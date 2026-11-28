@@ -7,6 +7,19 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-11-28
+- [page] Herald gains a WotLK build on Fire and Arcane Mage: 4,060 and 2,397.
+  Run by Fate on BracketSim, fully raid-buffed, in 31 parts each: 9,969 iterations on Fire,
+  19,969 on Arcane, with the first part's report kept beside the profile. Gear from Classic, TBC
+  and WotLK in every slot; the pill "WotLK" sits beside "Standard" on the Herald tab (2,970 and
+  1,967 on Raidbots, simmed self-buffed and without consumables, so the two do not compare).
+  Talents are the lists' own. All three Mage specs now have the build.
+  Fire ran without Flame Cap, which its All-Time and Obtainable lists carry: 115 DPS (2.5%) on
+  the Buff worth board, so the number reads low by that much. Arcane was simmed on Flask of
+  Supreme Power and shows a Consumables panel of its own. Arcane's shoulders wear Master's
+  Inscription of the Crag, new to the page and scribe-only like the Storm on Fire's.
+- [repo] list/Herald holds two more profiles and reports; gamedata.json rebuilt for six new ids.
+  Four items (Trousers of the Astromancer, Ring of the Empty Horizon, Aran's Sorcerous Slacks,
+  Sigil-Laced Boots) and two enchants (Master's Inscription of the Crag, Temporal Spellthread).
 - [page] Herald gains a WotLK build on Frost Mage, Survival and Feral: 3,580, 3,415 and 2,753.
   Run by Fate on BracketSim, fully raid-buffed, each in 31 parts: 9,969 iterations on Frost Mage
   and Survival, 19,969 on Feral, with the first part's report kept beside the profile. The build

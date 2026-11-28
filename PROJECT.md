@@ -1781,6 +1781,11 @@ re-sync from upstream must not bring them back.
   against Bonereaver's Edge's 9.44), so the one-hander costs no weapon damage, and the off
   hand stays empty in the run. The hands rule of validate.js wants a one-hander's off hand
   filled, and the list is an exception by name (ONE_HAND_ALONE_OK).
+- Fire Mage's Herald WotLK build (2026-11-28): OPEN, Fate's. The run has no Flame Cap: its buff
+  table shows no bracketsim_fire_spell_power, which the All-Time and Obtainable reports do.
+  Flame Cap is 116 and 115 DPS on Fire's two Buff worth boards (2.4% and 2.5%), so the 4,060
+  reads low by about that. Devastation's build of 2026-11-27 has the same gap. Arcane's run of
+  the same day has nothing to report (its records carry no Flame Cap).
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1918,6 +1923,8 @@ Three more on 2026-11-28: Frost Mage 3,580, Survival 3,415 and Feral 2,753. Surv
 carry `consumables` of their own (Skullfish Soup and a main-hand stone alone on Survival;
 Winterfall Firewater as `elixir` on Feral). Feral's build has a one-handed main hand and no Off
 Hand row, an exception by name in validate.js (Open rulings). Ten specs have the build.
+Fire and Arcane Mage followed the same day, 4,060 and 2,397 (Arcane with `consumables` of its
+own, Flask of Supreme Power): twelve specs have the build.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2134,6 +2141,19 @@ Firewater is item 12820 in SimulationCraft's item data; its buff is 7.99 attack 
 30, where Flask of Endless Rage gives 7.32 and Darkmoon Firewater, on Frost Death Knight's run
 of 2026-11-26, gave 7.01. gamedata.json was rebuilt for the five items and dropped nothing. What
 the Feral and Survival runs lack is under Open rulings.
+
+Fire and Arcane Mage came later on 2026-11-28: 4,060 and 2,397, in 31 parts (9,969 iterations
+and 19,969), first parts reading 4,054.1 and 2,394.9, git 212d55d; the reports' 59 and 67 CRLF
+pairs are stored as LF. Talents are those of both the Herald and the Obtainable records. Four
+items were new to the page. Ring of the Empty Horizon was read on the web (Wowhead and
+Wowpedia: looted from Sartharion in the Obsidian Sanctum, from the Obsidian Cache; Wowpedia
+dates it to patch 8.0.1, and the item's id, 43999, is of the Wrath range). The three others come
+from AtlasLootClassic's tables: Trousers of the Astromancer (Tempest Keep, High Astromancer
+Solarian), Aran's Sorcerous Slacks (Old Hillsbrad, Lieutenant Drake, heroic) and Sigil-Laced
+Boots (The Arcatraz, Harbinger Skyriss). Arcane's shoulders wear Master's Inscription of the
+Crag (enchant 3836, spell 61118, in SimulationCraft's spell data), which joins SCRIBE_ENCH on
+the page; its legs wear Temporal Spellthread (6544). Fire's missing Flame Cap is under Open
+rulings.
 
 Until 2026-10-22 (Raidbots):
 
