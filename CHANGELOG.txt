@@ -7,6 +7,19 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-11-28
+- [page] Herald gains a WotLK build on Marksmanship: 3,902.
+  Run by Fate on BracketSim, fully raid-buffed, in 31 parts (9,969 iterations), with the first
+  part's report kept beside the profile. Gear from Classic, TBC and WotLK in every slot; the
+  pill "WotLK" sits beside "Standard" on the Herald tab (3,143 on Raidbots, simmed self-buffed
+  and without consumables, so the two do not compare). Talents are the Obtainable list's. All
+  three Hunter specs now have the build.
+  Herkuml War Token ran at item level 1, the level of the base file, as on Beast Mastery's
+  build: at 15 it has 6 haste and its stacks give 5 attack power, about 100 DPS (2.5%) by the
+  run's stat weights. The run has Darkmoon Firewater in the flask's place (7.01 attack power;
+  Flask of Endless Rage gives 7.32 and Winterfall Firewater, on Feral's build, 7.99), and its
+  Consumables panel shows the elixir.
+- [repo] list/Herald holds one more profile and report; gamedata.json rebuilt for The Dragon's Eye.
+  validate.js words the Herkuml War Token exception for both builds that ran it at 1.
 - [page] Herald gains a WotLK build on Fire and Arcane Mage: 4,060 and 2,397.
   Run by Fate on BracketSim, fully raid-buffed, in 31 parts each: 9,969 iterations on Fire,
   19,969 on Arcane, with the first part's report kept beside the profile. Gear from Classic, TBC

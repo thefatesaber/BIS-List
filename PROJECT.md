@@ -1786,6 +1786,14 @@ re-sync from upstream must not bring them back.
   Flame Cap is 116 and 115 DPS on Fire's two Buff worth boards (2.4% and 2.5%), so the 4,060
   reads low by about that. Devastation's build of 2026-11-27 has the same gap. Arcane's run of
   the same day has nothing to report (its records carry no Flame Cap).
+- Marksmanship's Herald WotLK build (2026-11-28): OPEN, Fate's. (1) Herkuml War Token ran at
+  item level 1, as on Beast Mastery's build of 2026-11-27: no stats and no attack power from
+  Rage of the Fallen, where at 15 it has 6 Haste and 5 attack power at 20 stacks. On this run's
+  weights (Haste 6.30, AP 12.00) that is about 100 DPS, 2.5%. The item-level exception in
+  validate.js (ILVL_SPLIT_OK, 50355) names both builds. (2) The run has Darkmoon Firewater with
+  the flask disabled, 7.01 attack power, as Frost Death Knight's of 2026-11-26: the flask is
+  7.32 and Winterfall Firewater 7.99, so the elixir costs about 4 DPS against the flask and 12
+  against the other elixir.
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1925,6 +1933,7 @@ Winterfall Firewater as `elixir` on Feral). Feral's build has a one-handed main 
 Hand row, an exception by name in validate.js (Open rulings). Ten specs have the build.
 Fire and Arcane Mage followed the same day, 4,060 and 2,397 (Arcane with `consumables` of its
 own, Flask of Supreme Power): twelve specs have the build.
+Marksmanship made thirteen, 3,902, with Darkmoon Firewater as `elixir`.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2154,6 +2163,13 @@ Boots (The Arcatraz, Harbinger Skyriss). Arcane's shoulders wear Master's Inscri
 Crag (enchant 3836, spell 61118, in SimulationCraft's spell data), which joins SCRIBE_ENCH on
 the page; its legs wear Temporal Spellthread (6544). Fire's missing Flame Cap is under Open
 rulings.
+
+Marksmanship came the same afternoon: 3,902 in 31 parts (9,969 iterations), the first part
+reading 3,911.3 (plus or minus 13.1), git 212d55d; the report's 64 CRLF pairs are stored as LF,
+and the upload's name spelt the spec "Marskmanship", which the stored files do not. Talents are
+the Obtainable record's. One item was new to the page, The Dragon's Eye, read on the Warcraft
+Wiki (the Shade of Eranikus, Temple of Atal'Hakkar) and in AtlasLootClassic's table alike. What
+the run carries is under Open rulings.
 
 Until 2026-10-22 (Raidbots):
 

@@ -7,6 +7,7 @@
     "9461": {"name":"Charged Gear","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":11},
     "9485": {"name":"Vibroblade","quality":3,"class":2,"sub":0,"inv":13,"sockets":0,"bind":2,"reqLevel":11},
     "10769": {"name":"Glowing Eye of Mordresh","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":17},
+    "10829": {"name":"The Dragon's Eye","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":21},
     "11118": {"name":"Archaedic Stone","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":15},
     "13373": {"name":"Band of Flesh","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":21},
     "17076": {"name":"Bonereaver's Edge","quality":4,"class":2,"sub":8,"inv":17,"sockets":0,"bind":1,"reqLevel":25},
