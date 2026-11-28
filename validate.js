@@ -157,6 +157,15 @@ const BELT_PROC_OK = new Map([
   ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; no other belt on the page is simmed with a socket proc"],
 ]);
 const beltProcSeen = new Set();
+// A list simmed with a one-handed main hand and nothing in the off hand. The
+// hands rule wants the off hand filled, so such a list is an exception, named
+// here by entry and list with what was simmed, and held like the others: it
+// is printed on every run and fails once the page no longer shows the list
+// that way or its reason says something is still to be done.
+const ONE_HAND_ALONE_OK = new Map([
+  ["druid@wotlk/herald", "Eskhandar's Right Claw: Feral's Herald WotLK build ran it with nothing in the off hand, the sim of record on 2026-11-28; a druid does not dual wield, and the input names no off-hand item"],
+]);
+const oneHandAloneSeen = new Set();
 function socketIssue(r, it, L, id) {
   const gems = (r.gems || []).reduce((n, g) => n + (g.n || 1), 0);
   const extra = gems - it.sockets;
@@ -279,15 +288,18 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
     }
 
     // Hands. A two-handed or ranged main hand leaves no off hand (Titan's
-    // Grip aside); a one-handed one needs it filled.
+    // Grip aside); a one-handed one needs it filled, unless the list was
+    // simmed with the off hand empty and is named for it (ONE_HAND_ALONE_OK).
     {
       const mh = rows.find((r) => r.slot === "Main Hand"), oh = rows.find((r) => r.slot === "Off Hand");
       const mi = mh && GD.items[mh.wowhead], oi = oh && GD.items[oh.wowhead];
       const baseId = c.id.replace(/@.*$/, "");   // a build entry answers for its spec
       if (mi && twoHanded(mi) && oh && !TITANS_GRIP.has(baseId))
         err(`${at}: ${mh.item} takes both hands, and the list has an Off Hand row`);
-      if (mi && !twoHanded(mi) && !oh)
-        err(`${at}: ${mh.item} is one-handed and the list has no Off Hand row`);
+      if (mi && !twoHanded(mi) && !oh) {
+        if (ONE_HAND_ALONE_OK.has(`${c.id}/${L}`)) oneHandAloneSeen.add(`${c.id}/${L}`);
+        else err(`${at}: ${mh.item} is one-handed and the list has no Off Hand row`);
+      }
       if (oi && oi.inv === 17 && !TITANS_GRIP.has(baseId))
         err(`${at}: ${oh.item} is two-handed and sits in the Off Hand`);
     }
@@ -515,6 +527,8 @@ const ILVL_SPLIT_OK = new Map([
             why: "Helm of the Corrupted Mind: Unholy's Herald WotLK build ran it at 38 (ilevel=38 in the input), the sim of record on 2026-11-26; the five Herald lists that wear it (Fury, Arms, Retribution, Frost DK, Unholy) carry it at 39, the level of bonus 9039 on their Raidbots-era profiles" }],
   [50355, { levels: { 15: null, 1: ["herald"] },
             why: "Herkuml War Token: Beast Mastery's Herald WotLK build ran it at 1 (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-27; every other row that wears it carries it at 15, Havoc's WotLK build of the same day among them" }],
+  [28572, { levels: { 38: null, 1: ["herald"] },
+            why: "Blade of the Unrequited: Survival's Herald WotLK build ran it at 1 in the off hand (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-28; every other row that wears it carries it at 38" }],
 ]);
 for (const [id, byIlvl] of ilvlById) {
   if (byIlvl.size < 2) continue;
@@ -539,6 +553,12 @@ for (const [key, why] of BELT_PROC_OK) {
   if (!beltProcSeen.has(key)) err(`BELT_PROC_OK still lists ${key}, which the page no longer shows two gems over its sockets — remove the exception`);
   if (/pending|re-?run|until|to do|todo|tbd|await/i.test(why)) err(`BELT_PROC_OK ${key}: the reason says something is still open ("${why}") — an exception needs a ruling, not a promise`);
   notes.push(`belt socket-proc exception in force: ${why} (${key})`);
+}
+
+for (const [key, why] of ONE_HAND_ALONE_OK) {
+  if (!oneHandAloneSeen.has(key)) err(`ONE_HAND_ALONE_OK still lists ${key}, which the page no longer shows with a one-handed main hand alone — remove the exception`);
+  if (/pending|re-?run|until|to do|todo|tbd|await/i.test(why)) err(`ONE_HAND_ALONE_OK ${key}: the reason says something is still open ("${why}") — an exception needs a ruling, not a promise`);
+  notes.push(`one-hander-alone exception in force: ${why} (${key})`);
 }
 
 for (const [key, why] of ALT_BASE_OLD) {

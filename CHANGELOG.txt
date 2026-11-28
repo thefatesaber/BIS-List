@@ -6,6 +6,33 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-11-28
+- [page] Herald gains a WotLK build on Frost Mage, Survival and Feral: 3,580, 3,415 and 2,753.
+  Run by Fate on BracketSim, fully raid-buffed, each in 31 parts: 9,969 iterations on Frost Mage
+  and Survival, 19,969 on Feral, with the first part's report kept beside the profile. The build
+  holds the Herald list to gear from Classic, TBC and WotLK in every slot and has its pill on
+  the Herald tab, "WotLK", beside the list of record, "Standard" (3,184, 2,369 and 2,340 on
+  Raidbots, simmed self-buffed and without consumables, so the two pills do not compare).
+  Talents are the Obtainable lists'.
+  Two of the runs read low as sent. Feral has no enchant on any slot: the ten the Obtainable
+  list wears on neck, shoulders, back, chest, wrists, hands, legs, feet and rings are about 350
+  DPS (13%) by the run's stat weights, a weapon enchant on top. Survival's off hand, Blade of
+  the Unrequited, ran at item level 1, the level of the base file, with no enchant and no weapon
+  buff, where the Obtainable list has it at 38 with Dancing Steel and a Hissing Rune: about 180
+  DPS (5%) for the level and the enchant.
+  Feral holds Eskhandar's Right Claw alone, the off hand empty, and was simmed on Winterfall
+  Firewater in the flask's place (7.99 attack power against the flask's 7.32); Survival was
+  simmed on Skullfish Soup. Both show a Consumables panel of their own. Frost Mage's legs are
+  the tier 8 piece, from the 10-player token in Ulduar, at item level 40.
+- [repo] validate.js names Survival's off hand and Feral's one-hander; rebase_list.js reads the elixir.
+  Blade of the Unrequited at 1 and 38 is an item-level exception, and a one-handed main hand
+  simmed with nothing in the off hand is an exception by name (ONE_HAND_ALONE_OK), printed on
+  every run. rebase_list.js reads the profile's elixir line against the Consumables panel, says
+  when a profile switches off a flask the panel shows, and reads a build against its own panel.
+- [repo] list/Herald holds three more profiles and reports; gamedata.json rebuilt for five new items.
+  All five are Frost Mage's: Symbol of Redemption, Verdisa's Cuffs of Dreaming, Valorous Kirin
+  Tor Leggings, Soul-Strider Boots and Sextant of Unstable Currents.
+
 ## 2026-11-27
 - [page] Herald gains a WotLK build on five more specs, from Devourer at 4,556 to Beast Mastery at 2,459.
   Run by Fate on BracketSim, fully raid-buffed: Devourer 4,556, Devastation 3,783, Balance 3,053,

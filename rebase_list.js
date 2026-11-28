@@ -20,7 +20,10 @@
 // before landing. A report BracketSim split in parts is held to the number its
 // banner gives for all parts together. Alternates are not carried: a re-run
 // list has no sweep of record until one is read on it. Nor does a new build
-// take its record's row notes. Run the two gates after it.
+// take its record's row notes. The profile's potion, flask, elixir and food
+// are read against the Consumables panel, and a difference is said: a build
+// whose run differs from its list's takes a panel of its own, by hand. Run
+// the two gates after it.
 
 const fs = require("fs");
 const path = require("path");
@@ -181,13 +184,18 @@ for (const g of gear) {
 }
 rows.sort((a, b) => ORDER.indexOf(a.slot) - ORDER.indexOf(b.slot));
 
-// consumables: the profile's against the panel's
+// consumables: the profile's against the panel's (a build's own panel when
+// it has one). An elixir may stand in the flask's place: a flask or an elixir
+// the profile switches off and the panel still shows is said too.
 const tok = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const cons = c.consumables && (c.consumables.potion || c.consumables.flask || c.consumables.food || c.consumables.oil) ? c.consumables : (c.consumables || {})[LIST];
-const want = { potion: (lines.find((l) => /^potion=/.test(l)) || "").slice(7), flask: (lines.find((l) => /^flask=/.test(l)) || "").slice(6), food: (lines.find((l) => /^food=/.test(l)) || "").slice(5) };
-for (const k of ["potion", "flask", "food"]) {
+const listCons = c.consumables && (c.consumables.potion || c.consumables.flask || c.consumables.food || c.consumables.oil) ? c.consumables : (c.consumables || {})[LIST];
+const cons = (prevBuild && prevBuild.consumables) || listCons;
+const lineOf = (k) => (lines.find((l) => l.startsWith(k + "=")) || "").slice(k.length + 1);
+const want = { potion: lineOf("potion"), flask: lineOf("flask"), elixir: lineOf("elixir"), food: lineOf("food") };
+for (const k of ["potion", "flask", "elixir", "food"]) {
   const have = cons && cons[k] && cons[k].item;
   if (want[k] && want[k] !== "disabled" && tok(have) !== tok(want[k])) problems.push(`consumables: profile ${k}=${want[k]}, the panel shows ${have || "nothing"} - update the panel by hand`);
+  else if (want[k] === "disabled" && have && (k === "flask" || k === "elixir")) problems.push(`consumables: profile ${k}=disabled, the panel shows ${have} - update the panel by hand`);
 }
 
 // ---------------------------------------------------------------- write

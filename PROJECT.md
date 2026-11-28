@@ -1759,6 +1759,28 @@ re-sync from upstream must not bring them back.
   validate.js takes the waist among its proc slots; if not, the run is made again with two gems
   (a Quick Onyx less, about 45 DPS on this run's weights). Meanwhile the row is an exception by
   name (BELT_PROC_OK) and wears the Socket Proc badge.
+- Herald WotLK builds of 2026-11-28 (Frost Mage, Survival, Feral): OPEN, Fate's. Frost Mage's
+  run has nothing to report. (1) Feral ran with no enchant on any gear line: neck, shoulders,
+  back, chest, wrists, hands, legs, feet, both rings and the main hand are bare, as every line
+  of the Herald base is. The nine armor pieces and the claw are those of Havoc's WotLK build of
+  2026-11-27, which is enchanted. At
+  the values the Obtainable report shows for its own ten (Mark of the Claw, 8.13 crit and haste
+  for 29% of the fight; 3 AP and 1 crit; Minor Power 5; Waking Stats 5; 4 AP; Major Agility 5;
+  4 Agility and 2 crit; Greater Agility 4; two Accords of Haste, 4 each) and this run's weights
+  (Agility and AP 8.80, Haste 5.68, Crit 4.63), that is about 350 DPS, 13%, before a weapon
+  enchant. (2) Survival's off hand, Blade of the Unrequited, ran at item level 1 with no enchant
+  and no weapon buff: 0 to 1 damage and no stats, where the Obtainable record has it at 38 (6 to
+  10 damage, 4 Agility, 3 crit) with Dancing Steel and a Hissing Rune. The line still carries
+  the Obtainable line's bonus id and drop level, and three Delicate Crimson Spinels where the
+  rest of the run is gemmed with Adept Lava Coral. On this run's weights the level is about 85
+  DPS (60 for the stats, some 25 for the off-hand swing, 9% of its 261) and the second Dancing
+  Steel about 95 (21.23 Agility for 44% of the fight): 180 DPS, 5%, the rune not counted.
+  validate.js names the 1 and 38 as an item-level exception (ILVL_SPLIT_OK, 28572). (3) Feral
+  holds Eskhandar's Right Claw, a one-hander, with nothing in the off hand. A druid does not
+  dual wield, and at 38 the claw's damage is a two-hander's within half a point (9.04 a second
+  against Bonereaver's Edge's 9.44), so the one-hander costs no weapon damage, and the off
+  hand stays empty in the run. The hands rule of validate.js wants a one-hander's off hand
+  filled, and the list is an exception by name (ONE_HAND_ALONE_OK).
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1892,6 +1914,10 @@ Havoc's runs have a weapon buff, which their Herald panels do not list. One buil
 Socket Proc
 badge on a belt (Devourer, Binding of the Tranquil Glade), an exception by name in
 validate.js (Open rulings).
+Three more on 2026-11-28: Frost Mage 3,580, Survival 3,415 and Feral 2,753. Survival and Feral
+carry `consumables` of their own (Skullfish Soup and a main-hand stone alone on Survival;
+Winterfall Firewater as `elixir` on Feral). Feral's build has a one-handed main hand and no Off
+Hand row, an exception by name in validate.js (Open rulings). Ten specs have the build.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2091,6 +2117,24 @@ rebuilt at the commit on file (d38855b) for the 24 items, the gem Brilliant Card
 four enchants (Force Multiplier, Mongoose, Crusher and 3809), and dropped nothing. What the runs
 carry that the lists do not is under Open rulings.
 
+Three more came on 2026-11-28: Frost Mage 3,580, Survival 3,415 and Feral 2,753, in 31 parts
+each (9,969 iterations, 19,969 on Feral), their reports first parts reading 3,574.8, 3,417.6 and
+2,754.2, from a newer BracketSim build again (git 212d55d). Profiles are the reports' own; the
+reports' 62, 42 and 70 CRLF pairs are stored as LF. Talents are the Obtainable records'. Five
+items were new to the page, all Frost Mage's. Valorous Kirin Tor Leggings were read on the
+Warcraft Wiki: the 10-player leg token, Leggings of the Wayward Vanquisher, is in the Cache of
+Winter after Hodir, so the row's source is Ulduar, Hodir (token), and it carries hm "none", the
+decision an Ulduar source asks for (the wiki's page of the warrior's legs adds that Emalon the
+Storm Watcher drops them in the 10-player Vault of Archavon). At item level 40 the piece is
+under the Herald cap; it is the first tier 8 piece on the page. The four others come from
+AtlasLootClassic's tables: Symbol of Redemption (Trial of the Champion, The Black Knight,
+heroic), Verdisa's Cuffs of Dreaming (The Oculus, Drakos the Interrogator), Soul-Strider Boots
+and Sextant of Unstable Currents (Serpentshrine Cavern, Fathom-Lord Karathress). Winterfall
+Firewater is item 12820 in SimulationCraft's item data; its buff is 7.99 attack power at level
+30, where Flask of Endless Rage gives 7.32 and Darkmoon Firewater, on Frost Death Knight's run
+of 2026-11-26, gave 7.01. gamedata.json was rebuilt for the five items and dropped nothing. What
+the Feral and Survival runs lack is under Open rulings.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -2111,7 +2155,9 @@ gated on `validate.js` monotonicity against the untouched lists.
   number its list no longer has. Since 2026-11-27 a belt simmed with a
   socket proc beside its buckle is an exception by name (BELT_PROC_OK),
   data like the item-level exceptions: printed on every run, and failing
-  once the page no longer shows the row that way.
+  once the page no longer shows the row that way. Since 2026-11-28 a list
+  simmed with a one-handed main hand and nothing in the off hand is one
+  too (ONE_HAND_ALONE_OK).
 - `node talentdata.js --fetch` — rebuilds assets/talents.js, the talent
   trees the Talents card draws (since 2026-11-24): node order per class
   and, for the rows 11 class and 10 spec points can reach, each talent's
@@ -2166,7 +2212,10 @@ gated on `validate.js` monotonicity against the untouched lists.
   Socket Proc badge on a helm, bracers, a neck or a ring one gem over its
   item's sockets, and gives a new build none of its record's row notes
   (Devourer's WotLK build had taken the Standard list's note on Pendant of
-  the Violet Eye, a Raidbots-era trinket race).
+  the Violet Eye, a Raidbots-era trinket race). Since 2026-11-28 its
+  consumables check reads the elixir line too, says when a profile switches
+  off a flask or an elixir the panel shows, and reads a build against the
+  panel the build carries.
 - Planned: `gen_profiles.js`, page-to-profile generation, druid pilot
   first.
 
