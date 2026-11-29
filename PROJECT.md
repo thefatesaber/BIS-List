@@ -1809,8 +1809,9 @@ re-sync from upstream must not bring them back.
   3875. The name dates from the first export that carried the enchant (2026-10-22) and was not
   read against the table then. Nothing was renamed: the 40 rows and the two names in
   gamedata.js (59934, and 59937 for enchant 3810, which no row wears now) move together, on
-  Fate's word. Counted again on 2026-11-29: 45 rows show the Axe's name, and one wears enchant
-  3810 under the name Lesser Inscription of the Storm, Restoration's Herald WotLK build.
+  Fate's word. Counted again on 2026-11-29: 45 rows show the Axe's name, and two wear enchant
+  3810 under the name Lesser Inscription of the Storm, the Herald WotLK builds of Restoration and
+  Elemental.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -1947,6 +1948,8 @@ form, a stone on the main hand and a Howling Rune (`token` howling_rune_3) on th
 Restoration and Enhancement Shaman on 2026-11-29 made twenty, 4,992 and 2,991, both with
 `consumables` of their own (Enhancement's has no `oil`, as its lists'). Enhancement's is the
 second build row with the Socket Proc badge on a belt.
+Elemental followed the same morning, 2,656, with `consumables` of its own (Flask of Supreme
+Power, Skullfish Soup): twenty-one specs have the build.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2221,6 +2224,12 @@ Wardens of the Dream, the name the page uses. Enchant 3810 was new too; gamedata
 its spell (59937): 3 spell power and 1 crit in the report, where Restoration's Obtainable record
 wears Master's Inscription of the Storm (3838), 4 and 1. Five caster builds wear a Sons of Hodir
 inscription and five a Master's. Enhancement's belt is under Open rulings.
+
+Elemental came the same morning: 2,656 in 31 parts (19,969 iterations), the first part reading
+2,658.2 (plus or minus 7.1), git 4becfb5; the report's 68 CRLF pairs are stored as LF. Talents
+are the lists' own, race and professions the Obtainable record's. No item or enchant was new to
+the page and gamedata.json did not change; its shoulders wear enchant 3810, the sixth caster
+build with a Sons of Hodir inscription. Nothing on the run is open.
 
 Until 2026-10-22 (Raidbots):
 

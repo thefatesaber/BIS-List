@@ -7,6 +7,15 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-11-29
+- [page] Herald gains a WotLK build on Elemental: 2,656.
+  Run by Fate on BracketSim, fully raid-buffed, in 31 parts (19,969 iterations), with the first
+  part's report kept beside the profile. Gear from Classic, TBC and WotLK in every slot; the pill
+  "WotLK" sits beside "Standard" on the Herald tab (2,021 on Raidbots, simmed self-buffed and
+  without consumables, so the two do not compare). Talents are the lists' own. All three Shaman
+  specs now have the build, twenty-one specs in all.
+  The run was simmed on Flask of Supreme Power and Skullfish Soup and shows a Consumables panel
+  of its own. Nothing on it reads low: Flame Cap is there and every slot is enchanted.
+- [repo] list/Herald holds one more profile and report; nothing on the run was new to the page.
 - [page] Herald gains a WotLK build on Restoration and Enhancement Shaman: 4,992 and 2,991.
   Run by Fate on BracketSim, fully raid-buffed, each in 31 parts (19,969 iterations), with the
   first part's report kept beside the profile. Gear from Classic, TBC and WotLK in every slot;
