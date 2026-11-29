@@ -1794,6 +1794,12 @@ re-sync from upstream must not bring them back.
   the flask disabled, 7.01 attack power, as Frost Death Knight's of 2026-11-26: the flask is
   7.32 and Winterfall Firewater 7.99, so the elixir costs about 4 DPS against the flask and 12
   against the other elixir.
+- Enhancement's Herald WotLK build (2026-11-29): OPEN, Fate's. Its belt, Belt of Merciless
+  Cruelty, ran with three gems on one socket, bonus 1808 on the line and the buckle's: the
+  question the item of 2026-11-27 puts for Devourer's belt, now on two rows. If a belt counts no
+  proc the run is made again with two gems, an Adept Lava Coral less, about 29 DPS (1%) on this
+  run's weights (Agility 9.81, Mastery 4.70). The row is an exception by name (BELT_PROC_OK) and
+  wears the Socket Proc badge. Restoration's run of the same day has nothing to report.
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1803,7 +1809,8 @@ re-sync from upstream must not bring them back.
   3875. The name dates from the first export that carried the enchant (2026-10-22) and was not
   read against the table then. Nothing was renamed: the 40 rows and the two names in
   gamedata.js (59934, and 59937 for enchant 3810, which no row wears now) move together, on
-  Fate's word.
+  Fate's word. Counted again on 2026-11-29: 45 rows show the Axe's name, and one wears enchant
+  3810 under the name Lesser Inscription of the Storm, Restoration's Herald WotLK build.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -1937,6 +1944,9 @@ Marksmanship made thirteen, 3,902, with Darkmoon Firewater as `elixir`.
 Five more that night made eighteen: Fury 4,397, Affliction 3,490, Destruction 3,047, Arms 3,020
 and Demonology 2,932. All but Arms carry `consumables` of their own; Fury's `oil` is the per-hand
 form, a stone on the main hand and a Howling Rune (`token` howling_rune_3) on the off hand.
+Restoration and Enhancement Shaman on 2026-11-29 made twenty, 4,992 and 2,991, both with
+`consumables` of their own (Enhancement's has no `oil`, as its lists'). Enhancement's is the
+second build row with the Socket Proc badge on a belt.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2198,6 +2208,19 @@ Obtainable record's reads 28 to 40 under a stone: that is the stone's 12 damage,
 the run's weights the rune is about 70 DPS and a stone there about 54. Helm of the Corrupted Mind
 ran at 38 on Arms and Fury as on Unholy's build, and its exception in validate.js (ILVL_SPLIT_OK,
 39260) names the three. Herkuml War Token ran at 15 on both. Nothing on these five runs is open.
+
+Restoration and Enhancement Shaman came on 2026-11-29, each in 31 parts (19,969 iterations), on a
+newer BracketSim build, git 4becfb5 (212d55d until then): 4,992 (first part 4,992.7, plus or
+minus 7.2) and 2,991 (2,991.6, 8.2). The reports' CRLF pairs (64 and 68) are stored as LF.
+Restoration's talents are its Obtainable record's, Enhancement's the lists' own; Enhancement ran
+temporary_enchant=disabled, as its records do. Two items were new to the page: Belt of Merciless
+Cruelty (Trial of the Champion, The Black Knight), read on the Warcraft Wiki's loot page and in
+AtlasLootClassic's table, and Drakeclaw Band, which that table puts under the four drakes of the
+Temple of Atal'Hakkar and Guild Order's copy of the dungeon journal under their one encounter,
+Wardens of the Dream, the name the page uses. Enchant 3810 was new too; gamedata.js already named
+its spell (59937): 3 spell power and 1 crit in the report, where Restoration's Obtainable record
+wears Master's Inscription of the Storm (3838), 4 and 1. Five caster builds wear a Sons of Hodir
+inscription and five a Master's. Enhancement's belt is under Open rulings.
 
 Until 2026-10-22 (Raidbots):
 

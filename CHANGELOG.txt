@@ -6,6 +6,24 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-11-29
+- [page] Herald gains a WotLK build on Restoration and Enhancement Shaman: 4,992 and 2,991.
+  Run by Fate on BracketSim, fully raid-buffed, each in 31 parts (19,969 iterations), with the
+  first part's report kept beside the profile. Gear from Classic, TBC and WotLK in every slot;
+  the pill "WotLK" sits beside "Standard" on the Herald tab (3,871 and 2,245 on Raidbots, simmed
+  self-buffed and without consumables, so the two do not compare). Restoration's talents are the
+  Obtainable list's, Enhancement's the lists' own. Twenty specs have the build.
+  Enhancement's belt, Belt of Merciless Cruelty, ran with three gems on one socket: the buckle's
+  and a socket proc's beside its own, as Devourer's belt did. Whether a belt counts a socket proc
+  is still to rule; one Adept Lava Coral is about 29 DPS (1%) by the run's stat weights. The row
+  wears the Socket Proc badge.
+  Both builds were simmed on Haste Potion, Restoration on Flask of Supreme Power and Enhancement
+  on Skullfish Soup, and show a Consumables panel of their own. Restoration's shoulders wear the
+  Sons of Hodir inscription of the Storm, new to the page.
+- [repo] list/Herald holds two more profiles and reports; gamedata.json rebuilt for three new ids.
+  Belt of Merciless Cruelty, Drakeclaw Band and enchant 3810. validate.js names Enhancement's
+  belt beside Devourer's among its belt exceptions.
+
 ## 2026-11-28
 - [page] Herald gains a WotLK build on Fury, Arms and the three Warlock specs: 4,397 to 2,932.
   Fury 4,397, Affliction 3,490, Destruction 3,047, Arms 3,020 and Demonology 2,932, run by Fate

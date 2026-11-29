@@ -154,7 +154,8 @@ const JEWELLERY = new Set(["Neck", "Ring 1", "Ring 2"]);
 // the Socket Proc badge, and the entry fails once the page no longer shows
 // the row that way or its reason says something is still to be done.
 const BELT_PROC_OK = new Map([
-  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; no other belt on the page is simmed with a socket proc"],
+  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; Enhancement's belt is the one other on the page simmed with a socket proc"],
+  ["shaman_enhancement@wotlk/47231", "Belt of Merciless Cruelty: Enhancement's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-29; Devourer's belt is the one other on the page simmed with a socket proc"],
 ]);
 const beltProcSeen = new Set();
 // A list simmed with a one-handed main hand and nothing in the off hand. The
