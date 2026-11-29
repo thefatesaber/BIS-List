@@ -7,6 +7,23 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-11-28
+- [page] Herald gains a WotLK build on Fury, Arms and the three Warlock specs: 4,397 to 2,932.
+  Fury 4,397, Affliction 3,490, Destruction 3,047, Arms 3,020 and Demonology 2,932, run by Fate
+  on BracketSim, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. Gear from Classic, TBC and WotLK in every slot; the pill
+  "WotLK" sits beside "Standard" on the Herald tab (3,524, 2,848, 2,509, 2,221 and 2,274 on
+  Raidbots, simmed self-buffed and without consumables, so the two do not compare). Talents are
+  the lists' own, Fury's the Obtainable list's. Both Warrior specs and all three Warlock specs
+  now have the build, eighteen specs in all.
+  Four of the five were simmed on consumables other than their list's and show a Consumables
+  panel of their own: Skullfish Soup on Destruction and Demonology; Haste Potion and Flask of
+  Supreme Power on Affliction; Haste Potion, Ghost Elixir in the flask's place, Skullfish Soup
+  and a Howling Rune on the off hand on Fury. Haste Potion, Ghost Elixir and Howling Rune are new
+  to the page.
+- [repo] list/Herald holds five more profiles and reports; gamedata.json rebuilt for seven items.
+  Elder Magus Pendant, Duskhallow Mantle, Leggings of Sapphiron, Agamaggan's Clutch, Warbringer
+  Shoulderplates, Destroyer Breastplate and The Obliterator Greaves. validate.js words the Helm
+  of the Corrupted Mind exception for the three builds that ran it at 38.
 - [page] Herald gains a WotLK build on Marksmanship: 3,902.
   Run by Fate on BracketSim, fully raid-buffed, in 31 parts (9,969 iterations), with the first
   part's report kept beside the profile. Gear from Classic, TBC and WotLK in every slot; the

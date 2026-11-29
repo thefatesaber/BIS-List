@@ -524,7 +524,7 @@ const ILVL_SPLIT_OK = new Map([
   [231456, { levels: { 36: null, 51: ["alltime"] },
              why: "Heart of Roccor: Retribution All-Time ran it at 51, the sim of record on 2026-11-25 (ilevel=51 beside drop_level=30 in the input); Arms, Frost DK, Unholy and two Fury builds ran it at 36, the level SimulationCraft's game data gives its bonus 12378 at drop level 30 (51 is its level at drop level 43)" }],
   [39260, { levels: { 39: null, 38: ["herald"] },
-            why: "Helm of the Corrupted Mind: Unholy's Herald WotLK build ran it at 38 (ilevel=38 in the input), the sim of record on 2026-11-26; the five Herald lists that wear it (Fury, Arms, Retribution, Frost DK, Unholy) carry it at 39, the level of bonus 9039 on their Raidbots-era profiles" }],
+            why: "Helm of the Corrupted Mind: the Herald WotLK builds of Unholy (the sim of record on 2026-11-26), Arms and Fury (2026-11-28) ran it at 38, ilevel=38 in the input; the five Herald lists that wear it (Fury, Arms, Retribution, Frost DK, Unholy) carry it at 39, the level of bonus 9039 on their Raidbots-era profiles" }],
   [50355, { levels: { 15: null, 1: ["herald"] },
             why: "Herkuml War Token: the Herald WotLK builds of Beast Mastery (the sim of record on 2026-11-27) and Marksmanship (2026-11-28) ran it at 1, ilevel=1 in the input, the level every line of the Herald base file carries; every other row that wears it carries it at 15, five WotLK builds among them" }],
   [28572, { levels: { 38: null, 1: ["herald"] },

@@ -1934,6 +1934,9 @@ Hand row, an exception by name in validate.js (Open rulings). Ten specs have the
 Fire and Arcane Mage followed the same day, 4,060 and 2,397 (Arcane with `consumables` of its
 own, Flask of Supreme Power): twelve specs have the build.
 Marksmanship made thirteen, 3,902, with Darkmoon Firewater as `elixir`.
+Five more that night made eighteen: Fury 4,397, Affliction 3,490, Destruction 3,047, Arms 3,020
+and Demonology 2,932. All but Arms carry `consumables` of their own; Fury's `oil` is the per-hand
+form, a stone on the main hand and a Howling Rune (`token` howling_rune_3) on the off hand.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2170,6 +2173,31 @@ and the upload's name spelt the spec "Marskmanship", which the stored files do n
 the Obtainable record's. One item was new to the page, The Dragon's Eye, read on the Warcraft
 Wiki (the Shade of Eranikus, Temple of Atal'Hakkar) and in AtlasLootClassic's table alike. What
 the run carries is under Open rulings.
+
+Both Warrior specs and the three Warlock specs came that night, each in 31 parts (19,969
+iterations), git 212d55d: Fury 4,397 (first part 4,392.9, plus or minus 9.8), Affliction 3,490
+(3,491.6, 5.0), Destruction 3,047 (3,048.0, 4.6), Arms 3,020 (3,020.5, 9.2) and Demonology 2,932
+(2,933.3, 4.9). The reports' CRLF pairs (107, 50, 43, 57 and 42) are stored as LF. Talents are
+the Herald lists' own, which are their Obtainable lists' too, except Fury's, which are its
+Obtainable record's alone. Races and pets are the records'.
+Seven items were new to the page. Elder Magus Pendant (Dire Maul, Magister Kalendris) was read in
+AtlasLootClassic's table and on wowclassicdb; Duskhallow Mantle (Magisters' Terrace, Priestess
+Delrissa), Agamaggan's Clutch (Razorfen Kraul, Charlga Razorflank) and The Obliterator Greaves
+(The Violet Hold, Zuramat the Obliterator, heroic) on the Warcraft Wiki and in the same table;
+Leggings of Sapphiron (Naxxramas, Sapphiron, the 10-player raid) on Wowpedia and Wowhead,
+AtlasLootClassic listing it only under its Titan Rune dungeons. Warbringer Shoulderplates and
+Destroyer Breastplate are tier 4 and tier 5: their tokens, Pauldrons of the Fallen Defender and
+Chestguard of the Vanquished Defender, sit under High King Maulgar and Kael'thas Sunstrider in
+AtlasLootClassic's table.
+Three consumables were new to the page, all on Fury's panel, Haste Potion on Affliction's too:
+Haste Potion (22838) and Ghost Elixir (58084), ids from SimulationCraft's item table, and Howling
+Rune at rank 3 (194820, read on Saddlebag Exchange's item page; `ITEM_VARIANT` tags it Rank 3).
+The report gives Ghost Elixir 12.57 Versatility and the rune 9 Haste (151 on the stat table
+against 142 summed over the gear). Fury's off hand reads 16 to 28 damage under the rune where the
+Obtainable record's reads 28 to 40 under a stone: that is the stone's 12 damage, not a level. By
+the run's weights the rune is about 70 DPS and a stone there about 54. Helm of the Corrupted Mind
+ran at 38 on Arms and Fury as on Unholy's build, and its exception in validate.js (ILVL_SPLIT_OK,
+39260) names the three. Herkuml War Token ran at 15 on both. Nothing on these five runs is open.
 
 Until 2026-10-22 (Raidbots):
 

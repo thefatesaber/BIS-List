@@ -1,0 +1,153 @@
+# ============================================================================
+# Legacy Thirty BiS — Herald — Demonology Warlock, WotLK build
+# ----------------------------------------------------------------------------
+# Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
+#                    git 212d55d, WoW 12.1.5.70961 hotfix 2026-11-17
+# Result           : 2,932 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
+#                    stored report: the first part alone, 2,933.3 DPS (±4.9 / 0.166%), 646 iterations
+#                    Patchwerk 300s, fixed length (vary_combat_length=0)
+# Report           : 2932 - Warlock Demonology - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-11-28 by Fate
+#
+# BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
+# buff tables show them; this run carries every raid buff, not only its class's:
+#   Raid buff preset: Optimal Raid Buffs
+#   World buffs:   [x] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
+#                  [ ] Icecrown Citadel  [ ] Plague Stream
+#                  [ ] Adventurer's Journal
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
+#                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
+#   Teammate armor reduction: none
+#   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
+#                  [ ] Augmentation Evoker    [x] Stat weights
+#
+# Stat weights (DPS, first part): Int 9.18 > SP 8.20 > Haste 4.65 > Crit 4.61 > Vers 4.25 > Mastery 2.65
+# ============================================================================
+
+warlock="Fatecastr"
+source=default
+region=us
+server=thrall
+spec=demonology
+level=30
+race=orc
+role=spell
+position=back
+professions=tailoring=75/inscription=75
+talents=CoQAMrNP5kak+EBqLfUa3dMm+CYGBGmZAAAAAAAAAAAAAAYsNghBAMMDDAwAAAAMYAAAA
+
+# Default consumables
+potion=volcanic_potion
+flask=flask_of_distilled_wisdom
+elixir=disabled
+food=skullfish_soup
+augmentation=disabled
+temporary_enchant=main_hand:superior_wizard_oil
+
+# Executed before combat begins. Accepts non-harmful actions only.
+actions.precombat=summon_pet
+actions.precombat+=/snapshot_stats
+actions.precombat+=/potion
+actions.precombat+=/variable,name=in_opener,op=set,value=1
+actions.precombat+=/variable,name=trinket_1_buffs,value=trinket.1.has_use_buff
+actions.precombat+=/variable,name=trinket_2_buffs,value=trinket.2.has_use_buff
+actions.precombat+=/variable,name=trinket_1_buff_duration,value=trinket.1.proc.any_dps.duration
+actions.precombat+=/variable,name=trinket_2_buff_duration,value=trinket.2.proc.any_dps.duration
+actions.precombat+=/variable,name=trinket_1_sync,op=setif,value=1,value_else=0.5,condition=variable.trinket_1_buffs&(trinket.1.cooldown.duration%%cooldown.summon_demonic_tyrant.duration=0|cooldown.summon_demonic_tyrant.duration%%trinket.1.cooldown.duration=0)
+actions.precombat+=/variable,name=trinket_2_sync,op=setif,value=1,value_else=0.5,condition=variable.trinket_2_buffs&(trinket.2.cooldown.duration%%cooldown.summon_demonic_tyrant.duration=0|cooldown.summon_demonic_tyrant.duration%%trinket.2.cooldown.duration=0)
+actions.precombat+=/variable,name=damage_trinket_priority,op=setif,value=2,value_else=1,condition=!variable.trinket_1_buffs&!variable.trinket_2_buffs&trinket.2.ilvl>trinket.1.ilvl
+actions.precombat+=/variable,name=trinket_priority,op=setif,value=2,value_else=1,condition=!variable.trinket_1_buffs&variable.trinket_2_buffs|variable.trinket_2_buffs&((trinket.2.cooldown.duration%variable.trinket_2_buff_duration)*(1.5+trinket.2.has_buff.intellect)*(variable.trinket_2_sync))>(((trinket.1.cooldown.duration%variable.trinket_1_buff_duration)*(1.5+trinket.1.has_buff.intellect)*(variable.trinket_1_sync))*(1+((trinket.1.ilvl-trinket.2.ilvl)%100)))
+actions.precombat+=/power_siphon
+actions.precombat+=/demonbolt,if=!buff.power_siphon.up&(talent.ruination&!talent.grimoire_imp_lord|talent.ruination&!talent.summon_doomguard)
+actions.precombat+=/shadow_bolt
+
+# Executed every time the actor is available.
+actions=potion,if=pet.demonic_tyrant.active|fight_remains<=30
+actions+=/invoke_external_buff,name=power_infusion,if=pet.demonic_tyrant.active
+actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
+actions+=/call_action_list,name=racials,if=pet.demonic_tyrant.active|!talent.summon_demonic_tyrant|fight_remains<22,use_off_gcd=1
+actions+=/call_action_list,name=items,use_off_gcd=1
+actions+=/call_action_list,name=diabolist,if=talent.diabolic_ritual
+actions+=/call_action_list,name=soulharvest,if=talent.demonic_soul
+actions+=/call_action_list,name=diabolist,if=!talent.diabolic_ritual&!talent.demonic_soul
+actions+=/thorn_bloom
+
+actions.diabolist=power_siphon,if=buff.demonic_core.stack<=1|fight_remains<10
+actions.diabolist+=/hand_of_guldan,if=buff.dominion_of_argus.up
+actions.diabolist+=/grimoire_imp_lord
+actions.diabolist+=/grimoire_fel_ravager
+actions.diabolist+=/summon_doomguard
+actions.diabolist+=/call_dreadstalkers,if=talent.reign_of_tyranny&(cooldown.summon_demonic_tyrant.remains>=20+gcd.max|cooldown.summon_demonic_tyrant.remains<=12-gcd.max)
+actions.diabolist+=/call_dreadstalkers,if=!talent.reign_of_tyranny
+actions.diabolist+=/summon_demonic_tyrant,if=soul_shard=5
+actions.diabolist+=/implosion,if=buff.wild_imps.stack>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
+actions.diabolist+=/ruination
+actions.diabolist+=/hand_of_guldan,if=soul_shard>=3&cooldown.summon_demonic_tyrant.remains>5|soul_shard=5
+actions.diabolist+=/infernal_bolt,if=soul_shard<3
+actions.diabolist+=/demonbolt,target_if=(!debuff.doom.up),if=soul_shard<4&buff.demonic_core.react&talent.doom
+actions.diabolist+=/demonbolt,if=soul_shard<4&buff.demonic_core.react
+actions.diabolist+=/shadow_bolt
+actions.diabolist+=/infernal_bolt
+actions.diabolist+=/thorn_bloom
+
+actions.items=use_item,use_off_gcd=1,slot=trinket1,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.2.cooldown.remains>100)&(variable.trinket_1_buffs&(!pet.demonic_tyrant.active&trinket.1.cast_time>0|!trinket.1.cast_time>0)&(pet.demonic_tyrant.active|trinket.1.cast_time>0&cooldown.summon_demonic_tyrant.remains<=4|!talent.summon_demonic_tyrant|variable.trinket_priority=2&cooldown.summon_demonic_tyrant.remains>20&!pet.demonic_tyrant.active&trinket.2.cooldown.remains<cooldown.summon_demonic_tyrant.remains+5)&(!trinket.2.has_cooldown|trinket.2.cooldown.remains|variable.trinket_priority=1)|variable.trinket_1_buff_duration>=fight_remains)
+actions.items+=/use_item,use_off_gcd=1,slot=trinket2,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.1.cooldown.remains>100)&(variable.trinket_2_buffs&(!pet.demonic_tyrant.active&trinket.2.cast_time>0|!trinket.2.cast_time>0)&(pet.demonic_tyrant.active|trinket.2.cast_time>0&cooldown.summon_demonic_tyrant.remains<=4|!talent.summon_demonic_tyrant|variable.trinket_priority=1&cooldown.summon_demonic_tyrant.remains>20&!pet.demonic_tyrant.active&trinket.1.cooldown.remains<cooldown.summon_demonic_tyrant.remains+5)&(!trinket.1.has_cooldown|trinket.1.cooldown.remains|variable.trinket_priority=2)|variable.trinket_2_buff_duration>=fight_remains)
+actions.items+=/use_item,use_off_gcd=1,slot=trinket1,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.2.cooldown.remains>100)&(!variable.trinket_1_buffs&((variable.damage_trinket_priority=1|trinket.2.cooldown.remains)&(trinket.1.cast_time>0&!pet.demonic_tyrant.active|!trinket.1.cast_time>0)|(time<20&variable.trinket_2_buffs)|cooldown.summon_demonic_tyrant.remains_expected>20))
+actions.items+=/use_item,use_off_gcd=1,slot=trinket2,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.1.cooldown.remains>100)&(!variable.trinket_2_buffs&((variable.damage_trinket_priority=2|trinket.1.cooldown.remains)&(trinket.2.cast_time>0&!pet.demonic_tyrant.active|!trinket.2.cast_time>0)|(time<20&variable.trinket_1_buffs)|cooldown.summon_demonic_tyrant.remains_expected>20))
+actions.items+=/use_item,slot=trinket1,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.2.cooldown.remains>100)&(!variable.trinket_1_buffs&(variable.damage_trinket_priority=1|trinket.2.cooldown.remains))
+actions.items+=/use_item,slot=trinket2,if=!((trinket.1.is.pendant_of_the_violet_eye|trinket.1.is.meteorite_crystal)&(trinket.2.is.pendant_of_the_violet_eye|trinket.2.is.meteorite_crystal)&trinket.1.cooldown.remains>100)&(!variable.trinket_2_buffs&(variable.damage_trinket_priority=2|trinket.1.cooldown.remains))
+actions.items+=/use_item,use_off_gcd=1,slot=main_hand
+actions.items+=/thorn_bloom
+
+actions.racials=berserking,use_off_gcd=1
+actions.racials+=/blood_fury
+actions.racials+=/fireblood
+actions.racials+=/ancestral_call
+actions.racials+=/thorn_bloom
+
+actions.soulharvest=power_siphon,if=buff.demonic_core.stack<=1|fight_remains<10
+actions.soulharvest+=/hand_of_guldan,if=buff.dominion_of_argus.up
+actions.soulharvest+=/grimoire_imp_lord
+actions.soulharvest+=/grimoire_fel_ravager
+actions.soulharvest+=/summon_doomguard
+actions.soulharvest+=/call_dreadstalkers
+actions.soulharvest+=/summon_demonic_tyrant
+actions.soulharvest+=/implosion,if=buff.wild_imps.stack>=6&(active_enemies>2|talent.to_hell_and_back.enabled)
+actions.soulharvest+=/hand_of_guldan
+actions.soulharvest+=/infernal_bolt,if=soul_shard<3
+actions.soulharvest+=/demonbolt,target_if=(!debuff.doom.up),if=soul_shard<4&buff.demonic_core.stack>=1&talent.doom
+actions.soulharvest+=/demonbolt,if=soul_shard<4&buff.demonic_core.stack>=2&!talent.doom
+actions.soulharvest+=/demonbolt,if=soul_shard<4&buff.demonic_core.react
+actions.soulharvest+=/shadow_bolt
+actions.soulharvest+=/thorn_bloom
+
+head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/40155/40155
+neck=stygian_bone_amulet,id=6695,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=5437
+shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=40155/40155,enchant_id=3838
+back=pennant_cloak,id=44005,ilevel=39,gem_id=40155,enchant_id=3243
+chest=vestments_of_the_seawitch,id=30107,ilevel=40,gem_id=40155/40155/40155,enchant_id=6625
+wrists=bindings_of_raging_fire,id=34697,bonus_id=1808,ilevel=33,gem_id=40155/40155,enchant_id=2326
+hands=manaspark_gloves,id=24450,ilevel=33,gem_id=40155/40155,enchant_id=2322
+waist=belt_of_blasting,id=30038,ilevel=40,gem_id=40155/40155/40155
+legs=arans_sorcerous_slacks,id=28212,ilevel=33,gem_id=40155/40155/40155,enchant_id=6541
+feet=soulstrider_boots,id=30100,ilevel=40,gem_id=40155/40155,enchant_id=4069
+finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
+finger2=the_prospectors_prize,id=37651,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
+trinket1=dying_curse,id=40255,ilevel=39
+trinket2=pendant_of_the_violet_eye,id=28727,ilevel=38
+main_hand=greatstaff_of_the_nexus,id=40489,ilevel=38,enchant_id=2669
+
+# Gear Summary
+# gear_ilvl=35.87
+# gear_stamina=103
+# gear_intellect=188
+# gear_spell_power=32
+# gear_crit_rating=96
+# gear_haste_rating=130
+# gear_versatility_rating=19
+# gear_armor=44
+warlock.soul_shards=0
+warlock.default_pet=felguard
