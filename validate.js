@@ -154,8 +154,12 @@ const JEWELLERY = new Set(["Neck", "Ring 1", "Ring 2"]);
 // the Socket Proc badge, and the entry fails once the page no longer shows
 // the row that way or its reason says something is still to be done.
 const BELT_PROC_OK = new Map([
-  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; Enhancement's belt is the one other on the page simmed with a socket proc"],
-  ["shaman_enhancement@wotlk/47231", "Belt of Merciless Cruelty: Enhancement's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-29; Devourer's belt is the one other on the page simmed with a socket proc"],
+  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; six belts on the page are simmed with a socket proc, each on a Herald WotLK build and each named here"],
+  ["shaman_enhancement@wotlk/47231", "Belt of Merciless Cruelty: Enhancement's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-29"],
+  ["rogue@wotlk/47174", "Binding of the Tranquil Glade: Outlaw's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
+  ["rogue_subtlety@wotlk/47174", "Binding of the Tranquil Glade: Subtlety's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
+  ["rogue_assassination@wotlk/47174", "Binding of the Tranquil Glade: Assassination's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
+  ["monk@wotlk/47174", "Binding of the Tranquil Glade: Windwalker's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
 ]);
 const beltProcSeen = new Set();
 // A list simmed with a one-handed main hand and nothing in the off hand. The
@@ -530,6 +534,8 @@ const ILVL_SPLIT_OK = new Map([
             why: "Herkuml War Token: the Herald WotLK builds of Beast Mastery (the sim of record on 2026-11-27) and Marksmanship (2026-11-28) ran it at 1, ilevel=1 in the input, the level every line of the Herald base file carries; every other row that wears it carries it at 15, five WotLK builds among them" }],
   [28572, { levels: { 38: null, 1: ["herald"] },
             why: "Blade of the Unrequited: Survival's Herald WotLK build ran it at 1 in the off hand (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-28; every other row that wears it carries it at 38" }],
+  [9485, { levels: { 33: null, 1: ["herald"] },
+           why: "Vibroblade: Outlaw's Herald WotLK build ran it at 1 in the off hand (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-30; every other row that wears it carries it at 33" }],
 ]);
 for (const [id, byIlvl] of ilvlById) {
   if (byIlvl.size < 2) continue;

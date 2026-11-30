@@ -1,0 +1,76 @@
+# ============================================================================
+# Legacy Thirty BiS — Herald — Retribution Paladin, WotLK build
+# ----------------------------------------------------------------------------
+# Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
+#                    git 4becfb5, WoW 12.1.5.70961 hotfix 2026-11-17
+# Result           : 2,774 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
+#                    stored report: the first part alone, 2,773.6 DPS (±8.3 / 0.300%), 646 iterations
+#                    Patchwerk 300s, fixed length (vary_combat_length=0)
+# Report           : 2774 - Paladin Retribution - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-11-30 by Fate
+#
+# BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
+# buff tables show them; this run carries every raid buff, not only its class's:
+#   Raid buff preset: Optimal Raid Buffs
+#   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
+#                  [ ] Icecrown Citadel  [ ] Plague Stream
+#                  [ ] Adventurer's Journal
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
+#                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
+#   Teammate armor reduction: none
+#   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
+#                  [ ] Augmentation Evoker    [x] Stat weights
+#
+# Stat weights (DPS, first part): Wdps 46.66 > Str 8.06 > AP 7.85 > Mastery 6.80 > Haste 5.07 > Crit 4.67 > Vers 4.51
+# ============================================================================
+
+paladin="Exhibiting"
+source=default
+region=us
+server=thrall
+spec=retribution
+level=30
+race=tauren
+role=attack
+position=back
+talents=CYEAzbn3egSOtoSwvPw1U1vTLAAAAAwILbmZ2GYAAAAAAYUGAAbDmNwDAgFWAAAAAAAAAgBAYAAAADA
+
+# Default consumables
+potion=golemblood_potion
+flask=flask_of_endless_rage
+elixir=disabled
+food=beerbasted_crocolisk
+augmentation=disabled
+temporary_enchant=main_hand:adamantite_sharpening_stone
+
+head=crystalforge_warhelm,id=30131,ilevel=40,gem_id=213499/76886
+neck=stygian_bone_amulet,id=6695,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=5890
+shoulders=justicar_shoulderplates,id=29075,ilevel=38,gem_id=213499/213499,enchant_id=3808
+back=cloak_of_the_shadowed_sun,id=40252,ilevel=39,enchant_id=3243
+chest=crystalforge_breastplate,id=30129,ilevel=40,gem_id=213499/213499/213499,enchant_id=6625
+wrists=bracers_of_eradication,id=30057,ilevel=40,gem_id=213499,enchant_id=1885
+hands=ironblade_gauntlets,id=24387,ilevel=33,gem_id=213499/213499,enchant_id=4432
+waist=red_belt_of_battle,id=30032,ilevel=40,gem_id=213499/213499/213499
+legs=greaves_of_the_martyr,id=30536,ilevel=33,gem_id=213743/213499/213499,enchant_id=4881
+feet=sabatons_of_sudden_reprisal,id=39706,ilevel=39,gem_id=213499,enchant_id=1597
+finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=6110
+finger2=drakeclaw_band,id=10795,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=6110
+trinket1=herkuml_war_token,id=50355,ilevel=15
+trinket2=dragonspine_trophy,id=28830,ilevel=38
+main_hand=the_untamed_blade,id=19334,ilevel=40,enchant_id=1900
+
+# Gear Summary
+# gear_ilvl=35.60
+# gear_strength=111
+# gear_stamina=83
+# gear_attack_power=6
+# gear_crit_rating=108
+# gear_haste_rating=71
+# gear_mastery_rating=103
+# gear_versatility_rating=12
+# gear_armor=156
+# gear_dodge_rating=6
+# gear_parry_rating=1

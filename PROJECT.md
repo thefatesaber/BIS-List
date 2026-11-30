@@ -1800,6 +1800,24 @@ re-sync from upstream must not bring them back.
   proc the run is made again with two gems, an Adept Lava Coral less, about 29 DPS (1%) on this
   run's weights (Agility 9.81, Mastery 4.70). The row is an exception by name (BELT_PROC_OK) and
   wears the Socket Proc badge. Restoration's run of the same day has nothing to report.
+- Herald WotLK builds of 2026-11-30 (Outlaw, Subtlety, Assassination, Shadow, Retribution,
+  Windwalker): OPEN, Fate's. Shadow's, Retribution's and Assassination's runs read as intended.
+  (1) Outlaw's off hand, Vibroblade, ran at item level 1 with no enchant and no weapon buff: 0 to
+  1 damage, where the Obtainable record has it at 33 (7 to 15 damage before the stone) with
+  Gale-Force Striking and an Adamantite Sharpening Stone (12 damage). The line still carries the
+  Obtainable line's bonus id (6710), as Survival's off hand did on 2026-11-28. On this run's
+  weights (off-hand DPS 10.34) the level is about 42 DPS and the stone about 48: 90 DPS, 2.8%,
+  the enchant not counted. validate.js names the 1 and 33 as an item-level exception
+  (ILVL_SPLIT_OK, 9485). (2) Subtlety's off hand, Eskhandar's Right Claw, has Superior Mana Oil
+  as its weapon buff. The report shows the oil on the gear line and nowhere else, and the claw's
+  damage is its bare 9 to 14: a stone there, 12 damage, is about 30 DPS (1.4%) on this run's
+  weights (off-hand DPS 6.44). (3) Binding of the Tranquil Glade ran with three gems on one
+  socket on Outlaw, Subtlety, Assassination and Windwalker, bonus 1808 on the line and the
+  buckle's: the question the items of 2026-11-27 and 2026-11-29 put, now on six rows, each an
+  exception by name (BELT_PROC_OK) with the Socket Proc badge. Every row that wears one of the
+  two one-socket Trial of the Champion belts has the proc on it, which reads as a choice and not
+  a slip: if a belt counts a proc, validate.js takes the waist among its proc slots and the six
+  names go; if not, the six are made again with two gems (20 to 40 DPS each).
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1812,6 +1830,8 @@ re-sync from upstream must not bring them back.
   Fate's word. Counted again on 2026-11-29: 45 rows show the Axe's name, and two wear enchant
   3810 under the name Lesser Inscription of the Storm, the Herald WotLK builds of Restoration and
   Elemental.
+  On 2026-11-30 the Axe's name is on 50 rows, the three Rogue builds, Windwalker's and
+  Retribution's added.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -1950,6 +1970,10 @@ Restoration and Enhancement Shaman on 2026-11-29 made twenty, 4,992 and 2,991, b
 second build row with the Socket Proc badge on a belt.
 Elemental followed the same morning, 2,656, with `consumables` of its own (Flask of Supreme
 Power, Skullfish Soup): twenty-one specs have the build.
+The last six came on 2026-11-30: Shadow 4,384, Windwalker 3,825, Assassination 3,726, Outlaw
+3,212, Retribution 2,774 and Subtlety 2,178, each with `consumables` of its own. Every visible
+spec has the build, twenty-seven; Augmentation, hidden, has none. Six build rows wear the Socket
+Proc badge on a belt.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2230,6 +2254,34 @@ Elemental came the same morning: 2,656 in 31 parts (19,969 iterations), the firs
 are the lists' own, race and professions the Obtainable record's. No item or enchant was new to
 the page and gamedata.json did not change; its shoulders wear enchant 3810, the sixth caster
 build with a Sons of Hodir inscription. Nothing on the run is open.
+
+The last six specs came on 2026-11-30, each in 31 parts (19,969 iterations), git 4becfb5: Shadow
+4,384 (first part 4,386.9, plus or minus 5.3), Windwalker 3,825 (3,830.3, 9.4), Assassination
+3,726 (3,724.1, 5.5), Outlaw 3,212 (3,211.5, 11.2), Retribution 2,774 (2,773.6, 8.3) and Subtlety
+2,178 (2,175.5, 4.9). The reports' CRLF pairs (93, 111, 83, 117, 70 and 73) are stored as LF.
+Talents are the Obtainable records' on Outlaw, Shadow and Windwalker, whose Herald lists differ,
+and the lists' own on the other three.
+Eight items were new to the page. Silverlaine's Family Seal (Shadowfang Keep, Baron Silverlaine)
+was read in AtlasLootClassic's table and on Icy Veins' Cataclysm loot list for the boss; Mark of
+Norgannon (The Eye of Eternity, Malygos, the 10-player raid) on the Warcraft Wiki's loot page and
+in the same table; Esteemed Bindings (Naxxramas, Instructor Razuvious) on Wowpedia, which gives
+the 25-player raid, and WoWDB. Valorous Leggings of Sanctification are tier 8 of the 10-player
+raid, their token from Hodir's cache as Frost Mage's leggings of 2026-11-28, so the row reads
+Ulduar, Hodir (token) with hm "none". Crystalforge War-Helm, Crystalforge Breastplate and
+Justicar Shoulderplates are tier 5 and tier 4: their tokens (Helm and Chestguard of the
+Vanquished Champion, Pauldrons of the Fallen Champion) sit under Lady Vashj, Kael'thas Sunstrider
+and High King Maulgar in AtlasLootClassic's table, as Ironblade Gauntlets do under The Maker in
+The Blood Furnace.
+Three gem ids were new: Masterful Onyx 213499 on every socket of Retribution's run but two, Quick
+Emerald 213487 and Quick Ruby 213453 on Assassination's. The page's other rows wear Masterful
+Onyx 213500 and Quick Emerald 213488; the reports give 5 Mastery and 5 Haste for either id.
+Shadow's belt line keeps bonus 9035 and two Brilliant Crimson Spinels (3 Intellect each) where
+the rest of the run is gemmed with Artful Lava Coral, about 8 DPS by its weights; its buff table
+has no Flame Cap, as its Obtainable record's has none. Each of the six has a Consumables panel of
+its own: Outlaw a Weightstone on the main hand alone, Subtlety Skullfish Soup and the two weapon
+buffs of its run, Assassination Skullfish Soup, Shadow Flask of Supreme Power, Retribution a
+Sharpening Stone where its Herald list shows a Hissing Rune, Windwalker a Weightstone and a
+Hissing Rune. What the runs carry is under Open rulings.
 
 Until 2026-10-22 (Raidbots):
 

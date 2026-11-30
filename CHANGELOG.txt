@@ -6,6 +6,34 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-11-30
+- [page] Herald gains a WotLK build on the last six specs: every spec on the page now has one.
+  Shadow 4,384, Windwalker 3,825, Assassination 3,726, Outlaw 3,212, Retribution 2,774 and
+  Subtlety 2,178, run by Fate on BracketSim, fully raid-buffed, each in 31 parts (19,969
+  iterations), with the first part's report kept beside the profile. Gear from Classic, TBC and
+  WotLK in every slot; the pill "WotLK" sits beside "Standard" on the Herald tab (3,487, 2,693,
+  2,345, 2,140, 2,702 and 1,259 on Raidbots, simmed self-buffed and without consumables, so the
+  two do not compare). Talents are the Obtainable lists' on Outlaw, Shadow and Windwalker and the
+  lists' own on the other three. All twenty-seven specs have the build.
+  Two of the runs read low as sent. Outlaw's off hand, Vibroblade, ran at item level 1, the level
+  of the base file, with no enchant and no weapon buff, where the Obtainable list has it at 33
+  with Gale-Force Striking and a Sharpening Stone: about 90 DPS (2.8%) for the level and the
+  stone by the run's stat weights, the enchant on top. Subtlety's off hand has Superior Mana Oil
+  as its weapon buff, which shows no effect in the report: a stone there is about 30 DPS (1.4%).
+  The belt of the three Rogue specs and of Windwalker, Binding of the Tranquil Glade, ran with
+  three gems on one socket, the buckle's and a socket proc's beside its own, as Devourer's and
+  Enhancement's belts did: six rows now, and whether a belt counts a socket proc is still to
+  rule. The gem is 20 to 40 DPS (about 1%) on each. The rows wear the Socket Proc badge.
+  All six were simmed on consumables or weapon buffs other than their Herald list's and show a
+  Consumables panel of their own. Retribution's Masterful Onyx and Assassination's Quick Emeralds
+  are the ids one below those the page's other rows wear, with the same stats in the reports;
+  Assassination also has a Quick Ruby, new to the page.
+- [repo] list/Herald holds six more profiles and reports; gamedata.json rebuilt for eleven new ids.
+  Eight items (Silverlaine's Family Seal, Esteemed Bindings, Valorous Leggings of Sanctification,
+  Mark of Norgannon, Crystalforge War-Helm, Crystalforge Breastplate, Justicar Shoulderplates,
+  Ironblade Gauntlets) and three gems. validate.js names the four belts among its belt exceptions
+  and Vibroblade's item level 1 among its item-level exceptions.
+
 ## 2026-11-29
 - [page] Herald gains a WotLK build on Elemental: 2,656.
   Run by Fate on BracketSim, fully raid-buffed, in 31 parts (19,969 iterations), with the first
