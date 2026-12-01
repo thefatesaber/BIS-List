@@ -1800,24 +1800,25 @@ re-sync from upstream must not bring them back.
   proc the run is made again with two gems, an Adept Lava Coral less, about 29 DPS (1%) on this
   run's weights (Agility 9.81, Mastery 4.70). The row is an exception by name (BELT_PROC_OK) and
   wears the Socket Proc badge. Restoration's run of the same day has nothing to report.
-- Herald WotLK builds of 2026-11-30 (Outlaw, Subtlety, Assassination, Shadow, Retribution,
-  Windwalker): OPEN, Fate's. Shadow's, Retribution's and Assassination's runs read as intended.
-  (1) Outlaw's off hand, Vibroblade, ran at item level 1 with no enchant and no weapon buff: 0 to
-  1 damage, where the Obtainable record has it at 33 (7 to 15 damage before the stone) with
-  Gale-Force Striking and an Adamantite Sharpening Stone (12 damage). The line still carries the
-  Obtainable line's bonus id (6710), as Survival's off hand did on 2026-11-28. On this run's
-  weights (off-hand DPS 10.34) the level is about 42 DPS and the stone about 48: 90 DPS, 2.8%,
-  the enchant not counted. validate.js names the 1 and 33 as an item-level exception
-  (ILVL_SPLIT_OK, 9485). (2) Subtlety's off hand, Eskhandar's Right Claw, has Superior Mana Oil
-  as its weapon buff. The report shows the oil on the gear line and nowhere else, and the claw's
-  damage is its bare 9 to 14: a stone there, 12 damage, is about 30 DPS (1.4%) on this run's
-  weights (off-hand DPS 6.44). (3) Binding of the Tranquil Glade ran with three gems on one
-  socket on Outlaw, Subtlety, Assassination and Windwalker, bonus 1808 on the line and the
-  buckle's: the question the items of 2026-11-27 and 2026-11-29 put, now on six rows, each an
-  exception by name (BELT_PROC_OK) with the Socket Proc badge. Every row that wears one of the
-  two one-socket Trial of the Champion belts has the proc on it, which reads as a choice and not
-  a slip: if a belt counts a proc, validate.js takes the waist among its proc slots and the six
-  names go; if not, the six are made again with two gems (20 to 40 DPS each).
+- Herald WotLK builds of 2026-11-30, the belts: OPEN, Fate's. Binding of the Tranquil Glade
+  (Outlaw, Subtlety, Assassination, Windwalker, Devourer) and Belt of Merciless Cruelty
+  (Enhancement) are simmed with three gems on one socket, bonus 1808 on the line and the
+  buckle's; each row is an exception by name (BELT_PROC_OK) with the Socket Proc badge. Every row
+  that wears one of the two belts has the proc on it, which reads as a choice and not a slip.
+  Measured on 2026-11-30 (Batch Sim, 20,000 iterations each, the option block ticked as the
+  builds' runs were): with two gems and no bonus id the six read Devourer 4,511, Windwalker
+  3,788, Assassination 3,692, Outlaw 3,448, Enhancement 2,961 and Subtlety 2,167, so the gem is
+  45, 37, 34, 47, 30 and 22 DPS (0.9 to 1.3%). To rule: whether a belt counts a socket proc. If
+  so, validate.js takes the waist among its proc slots and the six names go; if not, those six
+  numbers land (their reports are in Fate's results zip of 2026-11-30, 18:59).
+- The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
+  Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
+  the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
+  enchant uncounted). Subtlety's off hand ran again with a Weightstone in place of Superior Mana
+  Oil: 2,189 against 2,178. The oil was read wrongly as without effect, from the gear line alone:
+  the stat table has 24 Versatility with it and 14 without, so it gave 10, and a stone gives 12
+  damage and 4 crit. The stone is 11 DPS better, not the 30 first written. Shadow's,
+  Retribution's, Assassination's and Windwalker's runs of that day had nothing to report.
 - The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
@@ -1974,6 +1975,8 @@ The last six came on 2026-11-30: Shadow 4,384, Windwalker 3,825, Assassination 3
 3,212, Retribution 2,774 and Subtlety 2,178, each with `consumables` of its own. Every visible
 spec has the build, twenty-seven; Augmentation, hidden, has none. Six build rows wear the Socket
 Proc badge on a belt.
+Outlaw and Subtlety were re-run the same evening with their off hands fixed, 3,495 and 2,189;
+Outlaw's build then has no `consumables` of its own, its run being on its Herald list's.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -2282,6 +2285,20 @@ its own: Outlaw a Weightstone on the main hand alone, Subtlety Skullfish Soup an
 buffs of its run, Assassination Skullfish Soup, Shadow Flask of Supreme Power, Retribution a
 Sharpening Stone where its Herald list shows a Hissing Rune, Windwalker a Weightstone and a
 Hissing Rune. What the runs carry is under Open rulings.
+
+Outlaw and Subtlety were run again that evening on Batch Sim, with the six belts at two gems
+beside them. A first batch (18:38) of bare profiles is not used: Batch Sim sims a file without an
+option block self-buffed and with the fight length varying by 20%, and the eight read 20 to 25%
+low. The second (18:59) carried the fight options and the option block that list/Buff
+worth/make_batch.py writes, ticked as the builds' runs of record were, stat weights included. Its
+reports are whole runs of 20,000 iterations with no parts banner, their number the one in
+summary.csv: Outlaw 3,495 (plus or minus 2.3) and Subtlety 2,189 (0.9), git 4becfb5; their CRLF
+pairs (117 and 73) are stored as LF. The batch sits on the single runs: the two-gem legs of
+Assassination, Windwalker, Devourer and Enhancement, whose profiles were otherwise those of their
+builds, read 30 to 45 DPS under them, one gem's worth by their stat weights. Windwalker's leg
+kept its main-hand stone beside the off-hand rune. The profiles of record of the two builds are
+the re-runs'; the files 3212 and 2178 are gone from list/Herald. What is left open is under Open
+rulings.
 
 Until 2026-10-22 (Raidbots):
 

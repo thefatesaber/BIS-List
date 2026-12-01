@@ -3,10 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 4becfb5, WoW 12.1.5.70961 hotfix 2026-11-17
-# Result           : 3,212 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,211.5 DPS (±11.2 / 0.349%), 646 iterations
+# Result           : 3,495 DPS (±2.3 / 0.065%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3212 - Rogue Outlaw - WotLK.html (same folder; /r/ share links expire)
+# Report           : 3495 - Rogue Outlaw - WotLK.html (same folder; /r/ share links expire)
 # Simmed           : 2026-11-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 49.65 > Agi 10.71 > WOHdps 10.34 > AP 10.09 > Mastery 7.48 > Haste 6.16 > Crit 5.83 > Vers 5.17
+# Stat weights (DPS): Wdps 52.37 > Agi 11.32 > WOHdps 11.03 > AP 10.67 > Mastery 7.95 > Haste 6.92 > Crit 6.28 > Vers 5.63
 # ============================================================================
 
 rogue="Fatesneak"
@@ -44,7 +43,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skewered_eel
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_weightstone
+temporary_enchant=main_hand:adamantite_weightstone/off_hand:adamantite_sharpening_stone
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=apply_poison,nonlethal=none,lethal=instant
@@ -120,14 +119,14 @@ finger2=silverlaines_family_seal,id=6321,bonus_id=1808,ilevel=33,gem_id=213500,e
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=4099
-off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=1,drop_level=30
+off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=5950,drop_level=30
 
 # Gear Summary
-# gear_ilvl=31.63
+# gear_ilvl=33.63
 # gear_agility=139
 # gear_stamina=86
 # gear_attack_power=5
-# gear_crit_rating=62
+# gear_crit_rating=66
 # gear_haste_rating=99
 # gear_mastery_rating=60
 # gear_versatility_rating=18

@@ -3,10 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 4becfb5, WoW 12.1.5.70961 hotfix 2026-11-17
-# Result           : 2,178 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 2,175.5 DPS (±4.9 / 0.227%), 646 iterations
+# Result           : 2,189 DPS (±0.9 / 0.041%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2178 - Rogue Subtlety - WotLK.html (same folder; /r/ share links expire)
+# Report           : 2189 - Rogue Subtlety - WotLK.html (same folder; /r/ share links expire)
 # Simmed           : 2026-11-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 30.40 > Agi 6.54 > WOHdps 6.44 > AP 6.17 > Haste 4.26 > Crit 4.10 > Vers 3.48 > Mastery 1.85
+# Stat weights (DPS): Wdps 30.17 > Agi 6.48 > WOHdps 6.40 > AP 6.12 > Haste 3.77 > Crit 3.72 > Vers 3.55 > Mastery 1.84
 # ============================================================================
 
 rogue="Fatesneak"
@@ -45,7 +44,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skullfish_soup
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:superior_mana_oil
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_weightstone
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=apply_poison
@@ -135,8 +134,8 @@ off_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=5950
 # gear_agility=142
 # gear_stamina=91
 # gear_attack_power=8
-# gear_crit_rating=93
+# gear_crit_rating=97
 # gear_haste_rating=135
-# gear_versatility_rating=19
+# gear_versatility_rating=9
 # gear_armor=71
 # gear_dodge_rating=1

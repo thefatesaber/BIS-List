@@ -7,6 +7,20 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-11-30
+- [page] Outlaw's and Subtlety's Herald WotLK builds re-run with their off hands fixed: 3,495 and 2,189.
+  Fate ran both again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each.
+  Outlaw's Vibroblade is at item level 33 with Gale-Force Striking and a Sharpening Stone: 3,495
+  where the run with the off hand at item level 1 read 3,212, 283 DPS (8.8%). Subtlety's off hand
+  has a Weightstone in place of Superior Mana Oil: 2,189 against 2,178. The oil was not without
+  effect, as the entry below says it was: it gave 10 Versatility, so the stone is 11 DPS better,
+  not 30. Outlaw's build now shows its Herald list's Consumables panel.
+  The same batch ran the six belts with two gems and no socket proc: Devourer 4,511, Windwalker
+  3,788, Assassination 3,692, Outlaw 3,448, Enhancement 2,961 and Subtlety 2,167, so the proc's
+  gem is 45, 37, 34, 47, 30 and 22 DPS. The builds keep three gems; whether a belt counts a
+  socket proc is still to rule.
+- [repo] list/Herald: the two builds' profiles and reports replaced by the re-runs'.
+  validate.js drops the Vibroblade item-level exception, the page no longer showing the dagger at
+  item level 1.
 - [page] Herald gains a WotLK build on the last six specs: every spec on the page now has one.
   Shadow 4,384, Windwalker 3,825, Assassination 3,726, Outlaw 3,212, Retribution 2,774 and
   Subtlety 2,178, run by Fate on BracketSim, fully raid-buffed, each in 31 parts (19,969

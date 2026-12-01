@@ -534,8 +534,6 @@ const ILVL_SPLIT_OK = new Map([
             why: "Herkuml War Token: the Herald WotLK builds of Beast Mastery (the sim of record on 2026-11-27) and Marksmanship (2026-11-28) ran it at 1, ilevel=1 in the input, the level every line of the Herald base file carries; every other row that wears it carries it at 15, five WotLK builds among them" }],
   [28572, { levels: { 38: null, 1: ["herald"] },
             why: "Blade of the Unrequited: Survival's Herald WotLK build ran it at 1 in the off hand (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-28; every other row that wears it carries it at 38" }],
-  [9485, { levels: { 33: null, 1: ["herald"] },
-           why: "Vibroblade: Outlaw's Herald WotLK build ran it at 1 in the off hand (ilevel=1 in the input, the level every line of the Herald base file carries), the sim of record on 2026-11-30; every other row that wears it carries it at 33" }],
 ]);
 for (const [id, byIlvl] of ilvlById) {
   if (byIlvl.size < 2) continue;
