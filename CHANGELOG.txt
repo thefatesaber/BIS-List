@@ -6,6 +6,21 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-01
+- [page] Fire Mage's Herald list is on BracketSim: 4,339, the first Herald list re-run.
+  Run by Fate, fully raid-buffed, in 31 parts (9,969 iterations), with the first part's report
+  kept beside the profile. The number was 2,970 on Raidbots, simmed self-buffed and without
+  consumables, so the two do not compare; the "re-sim pending" note is gone from the list. The
+  WotLK build beside it reads 4,060.
+  Seven slots changed: Gutpunch Choker on the neck, Pontiff's Pantaloons of Prophecy,
+  Soul-Strider Boots, Gordok Nose Ring in Ring 2 (Stitchflesh's Misplaced Signet moves to Ring
+  1), Pendant of the Violet Eye as the second trinket, and Rod of the Blazing Light in place of
+  The Turning Tide and Surplus Limb. Talents are unchanged. The Herald Consumables panel shows
+  Haste Potion in place of Volcanic Potion; the WotLK build, simmed on Volcanic Potion, keeps the
+  old panel as its own.
+- [repo] list/Herald holds the list's profile and report; gamedata.json rebuilt for two new items.
+  Gutpunch Choker and Pontiff's Pantaloons of Prophecy.
+
 ## 2026-11-30
 - [page] Outlaw's and Subtlety's Herald WotLK builds re-run with their off hands fixed: 3,495 and 2,189.
   Fate ran both again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each.

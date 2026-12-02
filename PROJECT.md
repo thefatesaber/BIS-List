@@ -2300,6 +2300,23 @@ kept its main-hand stone beside the off-hand rune. The profiles of record of the
 the re-runs'; the files 3212 and 2178 are gone from list/Herald. What is left open is under Open
 rulings.
 
+The Herald lists themselves began on 2026-12-01, the list Fate calls Herald with no restrictions
+(the Herald rule alone, where the WotLK build also holds necks, rings and trinkets to Classic,
+TBC and WotLK): Fire Mage 4,339 in 31 parts (9,969 iterations), the first part reading 4,341.8
+(plus or minus 7.4), git 4becfb5, from 2,970 on Raidbots. The report's 59 CRLF pairs are stored
+as LF. It landed as the list, not as a build: number, stamp, stat panel and rows are the run's,
+the pill beside the WotLK build keeps the name Standard, and the Raidbots-era profile stays in
+list/old/Herald. Talents are the list's own, unchanged. Seven slots moved (neck, legs, feet, both
+rings, the second trinket, and a staff where a main hand and an off hand were), so the list has
+15 rows for 16. Two items were new to the page: Gutpunch Choker, which searches of Wowhead, the
+Warcraft Wiki and WoWDB did not place and Fate gave from Wowhead's page (dropped by Araknath, the
+Skyreach boss), and Pontiff's Pantaloons of Prophecy, under Captain Skarloc of heroic Old
+Hillsbrad in AtlasLootClassic's table. The run is on Haste Potion where the list's panel had
+Volcanic Potion: the Herald panel follows the run, and the WotLK build of 2026-11-28, simmed on
+Volcanic Potion, takes the old panel as `consumables` of its own. Nothing on the run reads low:
+Flame Cap is in the buff table and every slot is enchanted. Twenty-six Herald lists still carry
+Raidbots numbers.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
