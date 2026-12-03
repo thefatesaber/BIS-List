@@ -7,6 +7,28 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-03
+- [page] The three Hunter Herald lists are on BracketSim: Beast Mastery 2,461, Marksmanship 3,914, Survival 3,599.
+  Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. The numbers were 1,878, 3,143 and 2,369 on Raidbots, simmed
+  self-buffed and without consumables, so they do not compare; the "re-sim pending" note is gone
+  from the three lists. Beast Mastery's and Marksmanship's Herald talents are now those of their
+  other lists.
+  Each list reads under its own WotLK build (2,475, 3,948 and 3,674) because the runs carry the
+  item level 1 pieces the builds shed earlier in the day: Herkuml War Token on Beast Mastery and
+  Marksmanship, worth 15 and 41 DPS at its real level by the builds' re-runs, and Blade of the
+  Unrequited in Survival's off hand, bare and with no weapon buff, about 260 DPS. The rows show
+  them as run. Re-run files are with Fate.
+  Beast Mastery changed seven slots: Amulet of the Stampede, Cloak of the Inciter, Rift Stalker
+  Hauberk, Gloves of Quickening, Dingy Wedding Band and Lavishly Jeweled Ring, and Fury of the
+  Five Flights. Its Herald Consumables panel shows Skullfish Soup in place of Skewered Eel, and
+  Superior Mana Oil. Marksmanship changed four: Slasher's Amulet, Cloak of the Inciter, Arachnid
+  Cipher Ring and Band of Twisted Bark. Survival changed seven: Chain of the Green Flight, Cloak
+  of the Inciter, Scalebane Signet and Seal of the City Watch, Herkuml War Token in place of
+  Dragonspine Trophy, and Heartrazor with Blade of the Unrequited where Black Ice was; its panel
+  gains Adamantite Sharpening Stone.
+- [repo] list/Herald gains the three runs; validate.js names the two item level 1 rows as exceptions again.
+  gamedata.json rebuilt for Dingy Wedding Band, Arachnid Cipher Ring and Leviathan's Eye of
+  Agility.
 - [page] Three Hunter Herald WotLK builds re-run with their item level 1 pieces fixed: 2,475, 3,948 and 3,674.
   Fate ran them on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each. Beast
   Mastery (2,475, was 2,459) and Marksmanship (3,948, was 3,902) wear Herkuml War Token at item

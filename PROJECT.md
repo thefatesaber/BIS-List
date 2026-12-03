@@ -1857,6 +1857,18 @@ re-sync from upstream must not bring them back.
   clear the build for every spec: a record older than 2026-12-03 is still a 12.1.5.70961 number,
   and talentdata.json and gamedata.json are still read at that build. The control reports are in
   Fate's results zip of 2026-12-03, 16:54, and are not stored.
+- Hunter Herald lists of 2026-12-03 (Beast Mastery, Marksmanship, Survival): OPEN, Fate's. The
+  three runs carry the item level 1 lines found on 2026-12-02 and fixed on the WotLK builds that
+  afternoon. (1) Beast Mastery and Marksmanship ran Herkuml War Token at ilevel=1; the builds'
+  re-runs and control runs put its real level at 15.3 and 41.3 DPS. (2) Survival ran Blade of the
+  Unrequited in the off hand at ilevel=1 with no enchant and no weapon buff on it; the same three
+  changes were worth 259 DPS on its WotLK build. So each list reads under its own WotLK build,
+  whose gear the list may wear: 2,461 under 2,475, 3,914 under 3,948, 3,599 under 3,674, and at
+  the builds' measures they would read about 2,477, 3,955 and 3,860. validate.js names the two
+  rows as item-level exceptions (ILVL_SPLIT_OK, 50355 and 28572) and the page shows them at item
+  level 1, as run. Batch Sim files with the lines fixed went to Fate with the landing (token at
+  15; blade at 38 with Dancing Steel and a Hissing Rune, as on the build), the option block
+  ticked as the runs were.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2394,6 +2406,23 @@ gear line of a WotLK build is at item level 1 on the page or in a profile.
 The same afternoon Fate ran Beast Mastery's and Marksmanship's old profiles unchanged on the new
 build, 2,460 and 3,907: the build reads them as the old one did (Open rulings, closed). No number
 of record came of it.
+
+The three Hunter Herald lists followed that evening (18:48 to 18:50), single runs in 31 parts
+(19,969 iterations) on the same build, git 4db89c4 on WoW 12.1.7.71263: Beast Mastery 2,461
+(first part 2,461.6, plus or minus 3.3), Marksmanship 3,914 (3,917.3, 9.4) and Survival 3,599
+(3,601.2, 6.0), from 1,878, 3,143 and 2,369 on Raidbots. They are the first lists of record on
+that build. The reports' 40, 64 and 44 CRLF pairs are stored as LF. All three landed as the list,
+ticked as their WotLK builds were, no Flame Cap. The runs' talents are the specs' All-Time and
+Obtainable strings, which the WotLK builds already had; Beast Mastery's and Marksmanship's Herald
+strings were other ones until now, so the page reads 40 distinct strings where it read 42. Beast
+Mastery moved seven slots, Marksmanship four, Survival seven (a two-hander gave way to two
+one-handers, 16 rows for 15). Two rings were new to the page: Dingy Wedding Band, under
+Millificent Manastorm of Assault on Violet Hold in AtlasLoot's Legion table, and Arachnid Cipher
+Ring, under Domina Venomblade of Plaguefall in its Shadowlands table. Beast Mastery's Herald
+panel follows its run (Skullfish Soup, Superior Mana Oil) and Survival's gains the main-hand
+stone; Marksmanship's was the run's already, and the three builds have had panels of their own.
+Each run carries an item level 1 line and reads under its WotLK build for it (Open rulings).
+Twenty-one Herald lists still carry Raidbots numbers.
 
 Until 2026-10-22 (Raidbots):
 
