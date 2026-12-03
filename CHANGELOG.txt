@@ -6,6 +6,21 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-03
+- [page] Three Hunter Herald WotLK builds re-run with their item level 1 pieces fixed: 2,475, 3,948 and 3,674.
+  Fate ran them on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each. Beast
+  Mastery (2,475, was 2,459) and Marksmanship (3,948, was 3,902) wear Herkuml War Token at item
+  level 15. Survival (3,674, was 3,415) holds Blade of the Unrequited at 38 with Dancing Steel
+  and a Hissing Rune on the off hand, and its build's Consumables panel shows the rune. No gear
+  in the 27 WotLK builds is at item level 1 any more.
+  The three runs are on a newer BracketSim build (git 4db89c4, WoW 12.1.7.71263); every other
+  number on the page is from 12.1.5.70961. Beast Mastery and Marksmanship gained about 50 DPS
+  less than the token's stats are worth by the runs' own weights; Survival gained what its fixes
+  are worth. Whether the new build reads the two ranged specs lower is not measured.
+- [repo] list/Herald: the three builds' profiles and reports replaced by the re-runs'.
+  validate.js drops the item-level exceptions of Herkuml War Token and Blade of the Unrequited,
+  the page no longer showing either at item level 1.
+
 ## 2026-12-02
 - [page] Frost and Arcane Mage's Herald lists are on BracketSim: 3,741 and 2,511.
   Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's

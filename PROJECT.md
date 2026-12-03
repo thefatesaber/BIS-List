@@ -1751,7 +1751,7 @@ re-sync from upstream must not bring them back.
   it at 15, as do the ten other rows that wear it. At 1 the token has no stats (6 Haste at 15)
   and Rage of the Fallen gives 0.00 attack power a stack where it gives 0.25 at 15, 5 at its 20
   stacks: about 60 DPS, 2.4%, on the Obtainable record's weights (Haste 4.47, AP 7.52).
-  validate.js names the 1 and 15 as an item-level exception (ILVL_SPLIT_OK, 50355). (2)
+  CLOSED on 2026-12-03 by re-run at 15 (2,475); the item-level exception is gone. (2)
   Devastation ran without Flame Cap: its buff table shows no bracketsim_fire_spell_power, which
   the All-Time and Obtainable reports do. Flame Cap is 43 DPS on both of its Buff worth boards
   (1.0% and 1.1%). The four other runs are of specs whose records do not carry it. (3) Devourer's
@@ -1778,7 +1778,8 @@ re-sync from upstream must not bring them back.
   rest of the run is gemmed with Adept Lava Coral. On this run's weights the level is about 85
   DPS (60 for the stats, some 25 for the off-hand swing, 9% of its 261) and the second Dancing
   Steel about 95 (21.23 Agility for 44% of the fight): 180 DPS, 5%, the rune not counted.
-  validate.js names the 1 and 38 as an item-level exception (ILVL_SPLIT_OK, 28572). (3) Feral
+  CLOSED on 2026-12-03 by re-run at 38 with Dancing Steel and a Hissing Rune (3,674); the
+  item-level exception is gone. (3) Feral
   holds Eskhandar's Right Claw, a one-hander, with nothing in the off hand. A druid does not
   dual wield, and at 38 the claw's damage is a two-hander's within half a point (9.04 a second
   against Bonereaver's Edge's 9.44), so the one-hander costs no weapon damage, and the off
@@ -1792,8 +1793,8 @@ re-sync from upstream must not bring them back.
 - Marksmanship's Herald WotLK build (2026-11-28): OPEN, Fate's. (1) Herkuml War Token ran at
   item level 1, as on Beast Mastery's build of 2026-11-27: no stats and no attack power from
   Rage of the Fallen, where at 15 it has 6 Haste and 5 attack power at 20 stacks. On this run's
-  weights (Haste 6.30, AP 12.00) that is about 100 DPS, 2.5%. The item-level exception in
-  validate.js (ILVL_SPLIT_OK, 50355) names both builds. (2) The run has Darkmoon Firewater with
+  weights (Haste 6.30, AP 12.00) that is about 100 DPS, 2.5%. CLOSED on 2026-12-03 by re-run at
+  15 (3,948); the item-level exception is gone. (2) The run has Darkmoon Firewater with
   the flask disabled, 7.01 attack power, as Frost Death Knight's of 2026-11-26: the flask is
   7.32 and Winterfall Firewater 7.99, so the elixir costs about 4 DPS against the flask and 12
   against the other elixir.
@@ -1838,6 +1839,18 @@ re-sync from upstream must not bring them back.
   Retribution's added.
   On 2026-12-02 three rows wear enchant 3810 under the Storm's name, Frost Mage's Herald list
   added.
+- BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN. The
+  three Hunter WotLK builds re-run that day are the first records on it; every other record is on
+  12.1.5.70961 (git 4becfb5 and earlier). By the re-runs' own weights Herkuml War Token at 15 is
+  worth about 65 DPS on Beast Mastery (6 Haste at 4.59, 5 attack power at 7.61) and 100 on
+  Marksmanship (6.68 and 12.11); the runs gained 16 and 46 over the banners of 2026-11-27 and
+  2026-11-28, about 50 DPS short each (2.0% and 1.4%). Survival gained 259 where its level, its
+  second Dancing Steel and the rune's 9 Mastery come to about 270 on its weights, so it shows no
+  such gap. Either the new build reads the two ranged specs lower or the token is worth less than
+  its weights say; the two are not told apart, no stored profile having been run unchanged on the
+  new build. To settle it: the old Beast Mastery and Marksmanship profiles as they ran, on the
+  current build. If the build moved, every number of record older than 2026-12-03 is from another
+  game build for those specs. talentdata.json and gamedata.json are still read at 12.1.5.70961.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2354,6 +2367,23 @@ ids nothing has named since 2026-12-01, Hook Charm Necklace and Quick Sapphire. 
 still reads Standard beside WotLK; Fate's name for the list is Herald with no restrictions, and
 the label is his to change. Nothing on either run reads low: every slot that takes an enchant has
 one. Twenty-four Herald lists still carry Raidbots numbers.
+
+On 2026-12-02 Fate asked for every piece of the Herald WotLK builds still at item level 1. A read
+of the 27 profiles and of the page's rows found three: Herkuml War Token on Beast Mastery's and
+Marksmanship's builds, and Blade of the Unrequited in Survival's off hand; the 13 other builds
+that wear the token have it at 15. He ran the three again on 2026-12-03 on Batch Sim, from files
+carrying the fight options and the option block of list/Buff worth/make_batch.py, ticked as the
+builds' runs of record were, stat weights included: Beast Mastery 2,475 (plus or minus 0.6),
+Marksmanship 3,948 (1.6) and Survival 3,674 (1.1), whole runs of 20,000 iterations with no parts
+banner, the number summary.csv's, git 4db89c4 on WoW 12.1.7.71263 (hotfix 2026-12-02), a newer
+engine and game build than any record before (Open rulings). The embedded profiles are the files
+sent, line for line. Two lines changed on Survival beside the level: the blade takes Dancing
+Steel (4444), and the off hand a Hissing Rune, both as its Obtainable record has them; its three
+Delicate Crimson Spinels are as run. The build's `consumables` shows the oil by hand, the rune
+with its token. The reports' CRLF pairs (40, 64 and 42) are stored as LF. The profiles of record
+are the re-runs'; the files 2459, 3902 and 3415 are gone from list/Herald. validate.js loses the
+ILVL_SPLIT_OK entries of 50355 and 28572, which it refuses once the page shows a single level. No
+gear line of a WotLK build is at item level 1 on the page or in a profile.
 
 Until 2026-10-22 (Raidbots):
 

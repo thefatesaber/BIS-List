@@ -2,12 +2,11 @@
 # Legacy Thirty BiS — Herald — Beast Mastery Hunter, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 1d676a6, WoW 12.1.5.70961 hotfix 2026-11-17
-# Result           : 2,459 DPS, 9,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 2,461.2 DPS (±4.9 / 0.198%), 323 iterations
+#                    git 4db89c4, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 2,475 DPS (±0.6 / 0.024%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2459 - Hunter Beast Mastery - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-11-27 by Fate
+# Report           : 2475 - Hunter Beast Mastery - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-03 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 44.78 > Agi 8.14 > AP 7.57 > Mastery 4.10 > Crit 4.02 > Vers 3.95 > Haste 3.28
+# Stat weights (DPS): Wdps 45.03 > Agi 8.19 > AP 7.61 > Haste 4.59 > Mastery 4.12 > Crit 4.03 > Vers 3.97
 # ============================================================================
 
 hunter="Legacythirty"
@@ -131,16 +130,16 @@ feet=starstrider_boots,id=29951,ilevel=40,gem_id=71852/71852,enchant_id=1887
 finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6108
 finger2=charged_gear,id=9461,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6108
 trinket1=fury_of_the_five_flights,id=40431,ilevel=39
-trinket2=herkuml_war_token,id=50355,ilevel=1
+trinket2=herkuml_war_token,id=50355,ilevel=15
 main_hand=arcanite_steampistol,id=29949,ilevel=40,enchant_id=6148
 
 # Gear Summary
-# gear_ilvl=33.33
+# gear_ilvl=34.27
 # gear_agility=145
 # gear_stamina=84
 # gear_attack_power=10
 # gear_crit_rating=132
-# gear_haste_rating=92
+# gear_haste_rating=98
 # gear_mastery_rating=41
 # gear_versatility_rating=15
 # gear_armor=104
