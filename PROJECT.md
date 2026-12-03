@@ -4,8 +4,9 @@ Sim-validated Best-in-Slot for all 13 classes at level 30 (12.1.0 / Midnight),
 hosted at thefatesaber.github.io/BIS-List/. One self-contained `index.html`
 with the dataset embedded as JS literals; `list/` holds the profile that
 produced every number on the page. Three constraint tiers per spec since
-2026-10-22 — All-time, Obtainable, Herald of the Titans (ilvl ≤ 41,
-Classic/TBC/WotLK sources, necks/rings/trinkets exempt) — every one simmed
+2026-10-22 — All-time, Obtainable, Herald of the Titans (ilvl ≤ 41; since
+2026-12-02 gear from any expansion, with a WotLK build beside it that takes
+Classic/TBC/WotLK gear only, in every slot) — every one simmed
 fully raid-buffed on BracketSim, and DPS must satisfy Herald ≤ Obtainable ≤
 All-time. Until 2026-10-22 there were four: a self-buffed rail (All-time,
 Obtainable, Herald) and All-time Full buffed, on Raidbots; see "Engine of
@@ -973,6 +974,8 @@ re-sync from upstream must not bring them back.
   left Full buffed optional), and a list with rows must have its dpsByList number. The
   entry-level dps field must equal dpsByList.alltime. The spec and class counts in the
   meta description and og:description must equal the entries listed (27 and 13).
+  Since 2026-12-02 T5's era rule is the WotLK build's alone, in every slot: the Herald
+  list takes gear from any expansion (Data shape, the Builds notes).
   T9. An Icecrown drop must sit on the level of its difficulty: 10-heroic 45, 25-normal
   46, 25-heroic 47, from the icc tag gamedata.json gives the 11 such items the page and
   profiles name (heroic flag and id block; a normal by its heroic twin's name). A
@@ -1833,6 +1836,8 @@ re-sync from upstream must not bring them back.
   Elemental.
   On 2026-11-30 the Axe's name is on 50 rows, the three Rogue builds, Windwalker's and
   Retribution's added.
+  On 2026-12-02 three rows wear enchant 3810 under the Storm's name, Frost Mage's Herald list
+  added.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -1939,13 +1944,14 @@ record by 2% to 9%; the record pill reads "Vibroblade". These answer the
 Herald took its first builds on 2026-11-26: a WotLK build on Frost and Unholy Death Knight
 (3,479 and 2,557), beside records whose pill reads "Standard". Fate's rule for it, in his words:
 "the WotLK gear restriction follow this rule : Only use gear from Classic, TBC and WotLK". The
-Herald list exempts necks, rings and trinkets from the era rule; the build exempts no slot, and
+Herald list exempted necks, rings and trinkets from the era rule then, and has had no era rule
+since 2026-12-02 (the ruling is with the landings below); the build exempts no slot, and
 validate.js holds a build whose id is `wotlk` to it (ids up to 51999, ERA_ID_OK for a Wrath item
 with a later id). Gems and enchants are not gear: both builds wear later gems and enchants, as
 every list does. The pill's tag reads "Classic, TBC and WotLK gear only". The two reports came
 named `<DPS> - <Class> <Spec> - WotLK`, a build's name, and were landed as builds for that
-reason; whether the WotLK build is to become the Herald list itself, on these two specs or on
-all 27, is not ruled. A `consumables` object takes `elixir` where a run has an elixir in its
+reason; whether the WotLK build was to become the Herald list itself was not ruled then, and
+on 2026-12-02 Fate ruled that the two stand side by side. A `consumables` object takes `elixir` where a run has an elixir in its
 flask's place (Frost's WotLK build, Darkmoon Firewater): the panel shows an Elixir line, the
 SimC export writes flask=disabled and the elixir, and validate.js asks for a flask or an elixir.
 Five more specs took the WotLK build on 2026-11-27: Devourer 4,556, Devastation 3,783, Balance
@@ -2316,6 +2322,38 @@ Volcanic Potion: the Herald panel follows the run, and the WotLK build of 2026-1
 Volcanic Potion, takes the old panel as `consumables` of its own. Nothing on the run reads low:
 Flame Cap is in the buff table and every slot is enchanted. Twenty-six Herald lists still carry
 Raidbots numbers.
+
+Frost and Arcane Mage followed on 2026-12-02: 3,741 and 2,511, each in 31 parts (19,969
+iterations), the first parts reading 3,739.4 (plus or minus 7.4) and 2,513.5 (plus or minus 6.4),
+git 4becfb5, from 3,184 and 1,967 on Raidbots. The reports' 62 and 67 CRLF pairs are stored as
+LF. Both landed as the list; talents are the lists' own, unchanged, and neither run has Flame
+Cap, as neither spec's records have. Both wear Aurelian Miter (56269, the heroic Throne of the
+Tides helm) on the head, a Cataclysm item in a slot the Herald rule then held to Classic, TBC and
+WotLK. Asked how a list with no restrictions lands beside that rule, Fate ruled: "There is a list
+with WotLK restriction and a list that don't have that restriction". So Herald has two lists and
+no third: the Herald list answers to the item-level cap alone and takes gear from any expansion,
+and its WotLK build holds every slot to Classic, TBC and WotLK. validate.js follows: the era rule
+reads a build whose id is `wotlk` and nothing else, ERA_EXEMPT_SLOTS is gone, and a later id put
+in the head, the neck or a trinket of a WotLK build on a copy of the page failed each time.
+CONFIG.heraldRule now ends "Gear from any expansion; the WotLK build takes Classic, TBC and WotLK
+gear only." The 24 lists still on Raidbots were built under the old rule and pass the new one as
+they are. Frost moved eight slots (head, neck, chest, legs, feet, a ring, the first trinket, and
+a staff where a main hand and an off hand were) and Arcane nine (head, neck, wrists, legs, feet,
+both rings, the second trinket, and a staff likewise); each list has 15 rows for 16. Three items
+were new to the page: Aurelian Miter, under Lady Naz'jar on the Warcraft Wiki; Masquerade Gown,
+under Romulo and Julianne in AtlasLootClassic's Karazhan table and given the Opera as its source,
+as Blade of the Unrequited has it; and Balefire Branch, under Soulbound Goliath of Waycrest Manor
+on the Warcraft Wiki. SimulationCraft's item table gives Aurelian Miter a required level of 32;
+the same field reads 32 on Gale of Shadows and 40 to 60 on the later necks and rings the page
+wears, and no check reads it. Frost's run is on Flask of Supreme Power where the list's panel had
+Flask of Distilled Wisdom: the Herald panel follows the run, and the WotLK build of 2026-11-28,
+simmed on Distilled Wisdom, takes the old panel as `consumables` of its own. Arcane's panel was
+the run's already, and its build has had its own since 2026-11-28. Frost's shoulders wear enchant
+3810 (Open rulings, the inscriptions by name). gamedata.json takes the three items and drops two
+ids nothing has named since 2026-12-01, Hook Charm Necklace and Quick Sapphire. The record's pill
+still reads Standard beside WotLK; Fate's name for the list is Herald with no restrictions, and
+the label is his to change. Nothing on either run reads low: every slot that takes an enchant has
+one. Twenty-four Herald lists still carry Raidbots numbers.
 
 Until 2026-10-22 (Raidbots):
 

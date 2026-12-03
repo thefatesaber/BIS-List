@@ -1,0 +1,164 @@
+# ============================================================================
+# Legacy Thirty BiS — Herald — Mage Frost
+# ----------------------------------------------------------------------------
+# Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
+#                    git 4becfb5, WoW 12.1.5.70961 hotfix 2026-11-17
+# Result           : 3,741 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
+#                    stored report: the first part alone, 3,739.4 DPS (±7.4 / 0.197%), 646 iterations
+#                    Patchwerk 300s, fixed length (vary_combat_length=0)
+# Report           : 3741 - Mage Frost.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-02 by Fate
+#
+# BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
+# buff tables show them; this run carries every raid buff, not only its class's:
+#   Raid buff preset: Optimal Raid Buffs
+#   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
+#                  [ ] Icecrown Citadel  [ ] Plague Stream
+#                  [ ] Adventurer's Journal
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
+#                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
+#   Teammate armor reduction: none
+#   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
+#                  [ ] Augmentation Evoker    [x] Stat weights
+#
+# Stat weights (DPS, first part): Int 12.08 > SP 11.16 > Mastery 7.90 > Crit 6.09 > Haste 5.53 > Vers 5.16
+# ============================================================================
+
+mage="Fateccaster"
+source=default
+region=us
+server=thrall
+spec=frost
+level=30
+race=orc
+role=spell
+position=back
+talents=CAEAche08tHz49KSVf7iKFnyuBAAmRMDDmxgZmBAAAAAAAAALAAAAAstBmBAgFAAAAwAAAA
+
+# Default consumables
+potion=volcanic_potion
+flask=flask_of_supreme_power
+elixir=disabled
+food=severed_sagefish_head
+augmentation=disabled
+temporary_enchant=main_hand:superior_wizard_oil
+
+# Executed before combat begins. Accepts non-harmful actions only.
+actions.precombat=arcane_intellect
+actions.precombat+=/snapshot_stats
+actions.precombat+=/summon_water_elemental
+actions.precombat+=/blizzard,if=talent.frostfire_bolt&active_enemies>=(8-3*talent.freezing_winds-2*talent.freezing_rain)|!talent.frostfire_bolt&active_enemies>=(7-2*talent.freezing_winds-2*talent.freezing_rain)
+actions.precombat+=/glacial_spike
+actions.precombat+=/frostbolt
+
+# Executed every time the actor is available.
+actions=use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
+actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
+actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
+actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
+actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
+actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
+actions+=/call_action_list,name=cds
+actions+=/run_action_list,name=frostfire,if=talent.frostfire_bolt
+actions+=/run_action_list,name=spellslinger
+actions+=/thorn_bloom
+
+actions.cds=variable,name=ff_trinket_timing,value=talent.frostfire_bolt&(fight_remains<15|prev_gcd.1.frozen_orb|prev_gcd.1.comet_storm|prev_gcd.1.glacial_spike|cooldown.ray_of_frost.charges>=1&debuff.freezing.react<12&buff.fingers_of_frost.react<2&buff.icicles.react<5&(!buff.frostfire_empowerment.react|active_enemies<=2)&(!buff.brain_freeze.react|buff.thermal_void.up))
+actions.cds+=/variable,name=ss_trinket_timing,value=!talent.frostfire_bolt&(fight_remains<15|prev_gcd.1.frozen_orb|time>1.5&cooldown.ray_of_frost.charges>=1&debuff.freezing.react<6&!buff.fingers_of_frost.react&buff.icicles.react<=3&(!buff.brain_freeze.react|buff.thermal_void.up))
+actions.cds+=/invoke_external_buff,name=power_infusion,if=buff.power_infusion.down&(variable.ff_trinket_timing|variable.ss_trinket_timing)
+actions.cds+=/blood_fury,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/berserking,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/fireblood,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/ancestral_call,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/use_item,name=font_of_venomous_rage,if=cooldown.potion.remains|!potion.potion_of_recklessness
+actions.cds+=/use_item,name=vexhuls_everflowing_gland,if=cooldown.potion.remains|!potion.potion_of_recklessness
+actions.cds+=/use_item,name=nevermelting_ice_crystal,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/use_item,name=freightrunners_flask,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/use_item,name=vaelgors_final_stare,if=(variable.ff_trinket_timing|variable.ss_trinket_timing)&(stat.haste_rating>stat.crit_rating|stat.versatility_rating>stat.crit_rating)
+actions.cds+=/potion,if=variable.ff_trinket_timing|variable.ss_trinket_timing|(trinket.font_of_venomous_rage.cooldown.ready|trinket.vexhuls_everflowing_gland.cooldown.ready)&potion.potion_of_recklessness|fight_remains<35
+actions.cds+=/use_item,name=vaelgors_final_stare,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/use_item,name=vile_vial_of_volatile_venom,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/use_items
+actions.cds+=/use_item,name=hex_lords_dooming_idol,if=variable.ff_trinket_timing|variable.ss_trinket_timing
+actions.cds+=/ray_of_frost,if=talent.frostfire_bolt,interrupt_if=!talent.hand_of_frost_4&active_enemies>=2&tick_time>gcd.remains&(!talent.crystalline_refraction|talent.crystalline_refraction&buff.fingers_of_frost.react=2),interrupt_global=1,interrupt_immediate=1,line_cd=9999
+actions.cds+=/flurry,if=talent.frostfire_bolt&talent.wintertide,line_cd=9999
+actions.cds+=/frozen_orb,if=talent.frostfire_bolt,line_cd=9999
+actions.cds+=/flurry,if=!talent.frostfire_bolt&talent.wintertide,line_cd=9999
+actions.cds+=/frozen_orb,if=!talent.frostfire_bolt,line_cd=9999
+actions.cds+=/ray_of_frost,if=!talent.frostfire_bolt,line_cd=9999
+actions.cds+=/ray_of_frost,if=fight_remains<12|charges=2,interrupt_if=talent.frostfire_bolt&!talent.hand_of_frost_4&active_enemies>=2&tick_time>gcd.remains&(!talent.crystalline_refraction|talent.crystalline_refraction&buff.fingers_of_frost.react=2),interrupt_global=1,interrupt_immediate=1
+actions.cds+=/comet_storm,if=fight_remains<8
+actions.cds+=/thorn_bloom
+
+actions.frostfire=glacial_spike,if=buff.glacial_spike.react|time-buff.rapid_refreezing.last_trigger<1.5
+actions.frostfire+=/comet_storm,if=active_enemies<=2|prev_gcd.2.glacial_spike&(time-buff.rapid_refreezing.last_trigger>1.5|!set_bonus.midnight_season_2_4pc)
+actions.frostfire+=/flurry,if=buff.brain_freeze.react&buff.thermal_void.down
+actions.frostfire+=/ice_lance,if=buff.fingers_of_frost.react=2
+actions.frostfire+=/ray_of_frost,if=!talent.hand_of_frost_4,interrupt_if=active_enemies>=2&tick_time>gcd.remains&(!talent.crystalline_refraction|talent.crystalline_refraction&buff.fingers_of_frost.react=2),interrupt_global=1,interrupt_immediate=1
+actions.frostfire+=/frozen_orb
+actions.frostfire+=/blizzard,if=active_enemies>=(8-3*talent.freezing_winds-2*talent.freezing_rain)|active_enemies>=3&buff.freezing_rain.up
+actions.frostfire+=/ice_lance,if=buff.fingers_of_frost.react&buff.thermal_void.up
+actions.frostfire+=/ice_lance,if=debuff.freezing.stack>=12
+actions.frostfire+=/flurry,if=cooldown_react
+actions.frostfire+=/ice_nova,if=active_enemies>=5&talent.cone_of_frost&!buff.frostfire_empowerment.react&cooldown.ray_of_frost.charges>=1
+actions.frostfire+=/cone_of_cold,if=active_enemies>=5&talent.cone_of_frost&!buff.frostfire_empowerment.react&cooldown.ray_of_frost.charges>=1
+actions.frostfire+=/ray_of_frost,if=active_enemies<=2|!buff.frostfire_empowerment.react
+actions.frostfire+=/glacial_spike
+actions.frostfire+=/frostbolt
+actions.frostfire+=/call_action_list,name=movement
+actions.frostfire+=/thorn_bloom
+
+actions.movement=any_blink,if=movement.distance>5
+actions.movement+=/blizzard,if=buff.freezing_rain.up
+actions.movement+=/ice_nova,if=talent.cone_of_frost
+actions.movement+=/cone_of_cold,if=talent.cone_of_frost
+actions.movement+=/ice_lance
+actions.movement+=/thorn_bloom
+
+actions.spellslinger=comet_storm
+actions.spellslinger+=/flurry,if=buff.brain_freeze.react&buff.thermal_void.down
+actions.spellslinger+=/ice_lance,if=buff.fingers_of_frost.react=2
+actions.spellslinger+=/frozen_orb
+actions.spellslinger+=/glacial_spike,if=buff.glacial_spike.react|time-buff.rapid_refreezing.last_trigger<1.5
+actions.spellslinger+=/blizzard,if=active_enemies>=(5-2*talent.freezing_winds)&buff.freezing_rain.up
+actions.spellslinger+=/ice_lance,if=buff.fingers_of_frost.react
+actions.spellslinger+=/ice_lance,if=debuff.freezing.react>=6
+actions.spellslinger+=/ray_of_frost,if=buff.icicles.react<=3|active_enemies>=3
+actions.spellslinger+=/flurry,if=cooldown_react
+actions.spellslinger+=/ice_nova,if=active_enemies>=4&talent.cone_of_frost
+actions.spellslinger+=/cone_of_cold,if=active_enemies>=4&talent.cone_of_frost
+actions.spellslinger+=/blizzard,if=active_enemies>=(7-2*talent.freezing_winds-2*talent.freezing_rain)
+actions.spellslinger+=/glacial_spike
+actions.spellslinger+=/frostbolt
+actions.spellslinger+=/call_action_list,name=movement
+actions.spellslinger+=/thorn_bloom
+
+head=aurelian_miter,id=56269,bonus_id=1808,ilevel=33,gem_id=68780/71854/71854
+neck=ukhel_ancestry_beads,id=193676,bonus_id=1808,ilevel=33,gem_id=71854,enchant_id=5890
+shoulders=mantle_of_tirisfal,id=30210,ilevel=40,gem_id=71854/71854,enchant_id=3810
+back=pennant_cloak,id=44005,ilevel=39,gem_id=213500,enchant_id=3243
+chest=masquerade_gown,id=28578,ilevel=38,enchant_id=6625
+wrists=bindings_of_raging_fire,id=34697,bonus_id=1808,ilevel=33,gem_id=71854/71854,enchant_id=2326
+hands=manaspark_gloves,id=24450,ilevel=33,gem_id=71854/71854,enchant_id=2322
+waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=213743/32196/32196,drop_level=30
+legs=valorous_kirin_tor_leggings,id=45367,ilevel=40,gem_id=71854/71854,enchant_id=6541
+feet=sigillaced_boots,id=28406,ilevel=33,gem_id=71854/71854,enchant_id=4069
+finger1=seal_of_the_city_watch,id=162542,bonus_id=1808,ilevel=33,gem_id=71854,enchant_id=6110
+finger2=scalebane_signet,id=193768,bonus_id=1808,ilevel=33,gem_id=213500,enchant_id=6110
+trinket1=balefire_branch,id=159630,ilevel=33
+trinket2=pendant_of_the_violet_eye,id=28727,ilevel=38
+main_hand=greatstaff_of_the_nexus,id=40489,ilevel=38,enchant_id=2669
+
+# Gear Summary
+# gear_ilvl=35.80
+# gear_stamina=108
+# gear_intellect=176
+# gear_spell_power=28
+# gear_crit_rating=68
+# gear_haste_rating=51
+# gear_mastery_rating=112
+# gear_versatility_rating=16
+# gear_armor=44

@@ -6,6 +6,31 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-02
+- [page] Frost and Arcane Mage's Herald lists are on BracketSim: 3,741 and 2,511.
+  Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. The numbers were 3,184 and 1,967 on Raidbots, simmed
+  self-buffed and without consumables, so they do not compare; the "re-sim pending" note is gone
+  from both lists. The WotLK builds beside them read 3,580 and 2,397. Talents are unchanged.
+  Frost changed eight slots: Aurelian Miter, Ukhel Ancestry Beads, Masquerade Gown, Valorous
+  Kirin Tor Leggings, Sigil-Laced Boots, Seal of the City Watch in Ring 1 (Scalebane Signet moves
+  to Ring 2), Balefire Branch as the first trinket, and Greatstaff of the Nexus in place of The
+  Turning Tide and Surplus Limb. Its Herald Consumables panel shows Flask of Supreme Power in
+  place of Flask of Distilled Wisdom; the WotLK build, simmed on Distilled Wisdom, keeps the old
+  panel as its own.
+  Arcane changed nine: Aurelian Miter, Chain of the Green Flight, Verdisa's Cuffs of Dreaming,
+  Aran's Sorcerous Slacks, Sigil-Laced Boots, Seal of the City Watch and Scalebane Signet, Dying
+  Curse as the second trinket, and Rod of the Blazing Light in place of The Turning Tide and
+  Surplus Limb. Its panel is unchanged.
+- [page] The Herald list takes gear from any expansion; its WotLK build keeps Classic, TBC and WotLK only.
+  Fate's ruling of the day: "There is a list with WotLK restriction and a list that don't have
+  that restriction". Until now the Herald list held every slot but the neck, rings and trinkets
+  to Classic, TBC and WotLK; both lists above wear Aurelian Miter, a Cataclysm helm. The rule
+  under the Herald tab is reworded to match. The item level 41 cap is unchanged, and the 24 lists
+  still on Raidbots are as they were.
+- [repo] validate.js holds the era rule on a WotLK build alone, in every slot; list/Herald gains both runs.
+  gamedata.json rebuilt for three new items: Aurelian Miter, Masquerade Gown and Balefire Branch.
+
 ## 2026-12-01
 - [page] Fire Mage's Herald list is on BracketSim: 4,339, the first Herald list re-run.
   Run by Fate, fully raid-buffed, in 31 parts (9,969 iterations), with the first part's report

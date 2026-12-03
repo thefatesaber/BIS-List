@@ -21,14 +21,18 @@ const engineOf = (c, L) => {
   return /BracketSim/i.test(p) ? "bracketsim" : /Raidbots/i.test(p) ? "raidbots" : "local";
 };
 
-// Herald: outside necks, rings and trinkets, every piece comes from Classic,
-// TBC or WotLK. The item id decides it, not the source label, which is free
-// text. Ids run in order of creation and the last Icecrown Citadel items sit
-// just under 52000: of the 24,216 equippable items below that line in the
-// game data, all but two stray entries can be worn at level 30. A Wrath item
-// with a later id (the Ruby Sanctum's are 53xxx to 54xxx) or an Anniversary
-// edition of an old item goes in ERA_ID_OK with the reason it counts.
-const ERA_EXEMPT_SLOTS = new Set(["Neck", "Ring 1", "Ring 2", "Trinket 1", "Trinket 2"]);
+// Herald has two lists (Fate, 2026-12-02: "There is a list with WotLK
+// restriction and a list that don't have that restriction"). The Herald list
+// itself answers to the item-level cap alone and takes gear from any
+// expansion. Its WotLK build (Fate, 2026-11-26: "Only use gear from Classic,
+// TBC and WotLK") holds every slot, neck, rings and trinkets included, to
+// those three; gems and enchants are not gear. The item id decides it, not
+// the source label, which is free text. Ids run in order of creation and the
+// last Icecrown Citadel items sit just under 52000: of the 24,216 equippable
+// items below that line in the game data, all but two stray entries can be
+// worn at level 30. A Wrath item with a later id (the Ruby Sanctum's are
+// 53xxx to 54xxx) or an Anniversary edition of an old item goes in ERA_ID_OK
+// with the reason it counts.
 const HERALD_ERA_LAST_ID = 51999;
 const ERA_ID_OK = new Map([
   // [id, "why it counts as Classic, TBC or WotLK"],
@@ -323,13 +327,9 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
       if (L === "herald") {
         if (r.ilvl > HERALD_ILVL_CAP)
           err(`${at}: ${item} is ilvl ${r.ilvl}, cap is ${HERALD_ILVL_CAP}`);
-        if (!ERA_EXEMPT_SLOTS.has(r.slot) && r.wowhead > HERALD_ERA_LAST_ID && !ERA_ID_OK.has(r.wowhead))
-          err(`${at}: ${item} in ${r.slot} is outside Classic/TBC/WotLK by its id (above ${HERALD_ERA_LAST_ID}) — if it is a Wrath or Anniversary item, add it to ERA_ID_OK with the reason`);
-        // The WotLK build of a Herald list (Fate, 2026-11-26: "Only use gear from
-        // Classic, TBC and WotLK") exempts no slot: its neck, rings and trinkets
-        // are held to the same line. Gems and enchants are not gear.
-        if (/@wotlk$/.test(c.id) && ERA_EXEMPT_SLOTS.has(r.slot) && r.wowhead > HERALD_ERA_LAST_ID && !ERA_ID_OK.has(r.wowhead))
-          err(`${at}: ${item} in ${r.slot} is outside Classic/TBC/WotLK by its id (above ${HERALD_ERA_LAST_ID}), and the WotLK build exempts no slot`);
+        // The era rule is the WotLK build's, in every slot; the list itself has none.
+        if (/@wotlk$/.test(c.id) && r.wowhead > HERALD_ERA_LAST_ID && !ERA_ID_OK.has(r.wowhead))
+          err(`${at}: ${item} in ${r.slot} is outside Classic/TBC/WotLK by its id (above ${HERALD_ERA_LAST_ID}), and the WotLK build exempts no slot — if it is a Wrath or Anniversary item, add it to ERA_ID_OK with the reason`);
       }
 
       // Ulduar drops have normal and hardmode versions; each needs a decision
