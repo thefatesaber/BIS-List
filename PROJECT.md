@@ -1839,18 +1839,24 @@ re-sync from upstream must not bring them back.
   Retribution's added.
   On 2026-12-02 three rows wear enchant 3810 under the Storm's name, Frost Mage's Herald list
   added.
-- BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN. The
-  three Hunter WotLK builds re-run that day are the first records on it; every other record is on
-  12.1.5.70961 (git 4becfb5 and earlier). By the re-runs' own weights Herkuml War Token at 15 is
-  worth about 65 DPS on Beast Mastery (6 Haste at 4.59, 5 attack power at 7.61) and 100 on
-  Marksmanship (6.68 and 12.11); the runs gained 16 and 46 over the banners of 2026-11-27 and
-  2026-11-28, about 50 DPS short each (2.0% and 1.4%). Survival gained 259 where its level, its
-  second Dancing Steel and the rune's 9 Mastery come to about 270 on its weights, so it shows no
-  such gap. Either the new build reads the two ranged specs lower or the token is worth less than
-  its weights say; the two are not told apart, no stored profile having been run unchanged on the
-  new build. To settle it: the old Beast Mastery and Marksmanship profiles as they ran, on the
-  current build. If the build moved, every number of record older than 2026-12-03 is from another
-  game build for those specs. talentdata.json and gamedata.json are still read at 12.1.5.70961.
+- BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
+  same day, by control run. The three Hunter WotLK builds re-run that day are the first records
+  on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
+  Marksmanship had gained 16 and 46 where the token's stats came to about 65 and 100 by the
+  re-runs' weights, which left two readings: the build reads the two specs lower, or the token is
+  worth less than its weights say. Fate ran the two builds' profiles of 2026-11-27 and 2026-11-28
+  unchanged on the new build (Batch Sim, 20,000 iterations, the option block of the re-runs,
+  16:50 and 16:46): Beast Mastery 2,459.9 (plus or minus 0.6) against the banner's 2,459, and
+  Marksmanship 3,907.1 (1.6) against 3,902, whose first part read 3,911.3. The embedded profiles
+  are the old ones line for line. The build did not move either number. So the token at 15 is
+  worth 15.3 DPS on Beast Mastery and 41.3 on Marksmanship, about its 6 Haste alone (3.39 to 4.59
+  a point on Beast Mastery, 6.68 to 6.78 on Marksmanship); the 5 attack power of Rage of the
+  Fallen at 20 stacks, 38 and 60 DPS by the AP weights, does not show in the result. The
+  estimates of 60 and 100 written with the flags of 2026-11-27 and 2026-11-28 were high by about
+  that much; why the buff's attack power is worth so little is not looked into. Two specs do not
+  clear the build for every spec: a record older than 2026-12-03 is still a 12.1.5.70961 number,
+  and talentdata.json and gamedata.json are still read at that build. The control reports are in
+  Fate's results zip of 2026-12-03, 16:54, and are not stored.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2384,6 +2390,10 @@ with its token. The reports' CRLF pairs (40, 64 and 42) are stored as LF. The pr
 are the re-runs'; the files 2459, 3902 and 3415 are gone from list/Herald. validate.js loses the
 ILVL_SPLIT_OK entries of 50355 and 28572, which it refuses once the page shows a single level. No
 gear line of a WotLK build is at item level 1 on the page or in a profile.
+
+The same afternoon Fate ran Beast Mastery's and Marksmanship's old profiles unchanged on the new
+build, 2,460 and 3,907: the build reads them as the old one did (Open rulings, closed). No number
+of record came of it.
 
 Until 2026-10-22 (Raidbots):
 

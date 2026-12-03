@@ -20,6 +20,14 @@ served by the site and linked from the header.
 - [repo] list/Herald: the three builds' profiles and reports replaced by the re-runs'.
   validate.js drops the item-level exceptions of Herkuml War Token and Blade of the Unrequited,
   the page no longer showing either at item level 1.
+- [repo] Control runs: BracketSim's new build reads Beast Mastery and Marksmanship as the old one did.
+  Fate ran the two WotLK builds' November profiles unchanged, the token still at item level 1, on
+  the build of 2026-12-03 (Batch Sim, 20,000 iterations each): 2,460 where the run of 2026-11-27
+  read 2,459, and 3,907 against 3,902. The build did not move either number, which closes the
+  question the first entry of the day leaves open. Herkuml War Token at item level 15 is then
+  worth 15 DPS on Beast Mastery and 41 on Marksmanship, about what its 6 Haste alone comes to;
+  the attack power of Rage of the Fallen does not show in the result, and the earlier estimates
+  of 60 and 100 were high. No number on the page changes.
 
 ## 2026-12-02
 - [page] Frost and Arcane Mage's Herald lists are on BracketSim: 3,741 and 2,511.
