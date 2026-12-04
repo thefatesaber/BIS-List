@@ -112,7 +112,15 @@ const parts = rep.match(/This detailed report is the first part only: [\d,]+ ite
 if (parts) {
   if (+parts[1].replace(/,/g, "") !== dps) console.error(`warning: BracketSim shows ${parts[1]} for the ${parts[2]} parts together (${parts[3]} iterations) and the header says ${dps}`);
 } else if (/first part only|parts together/.test(rep)) console.error("warning: the report carries a parts banner this script cannot read");
-else if (repDps && Math.round(+repDps[1].replace(/,/g, "")) !== dps) console.error(`warning: report DPS ${repDps[1]} differs from the header's ${dps}`);
+else {
+  // The DPS cell shows one decimal and the sample table under it two. A Batch
+  // Sim's summary.csv rounds the finer figure (a run at 3,885.47 reads 3,885.5
+  // in the cell and is 3,885); the number a single run showed rounded the cell
+  // (4,087.47, cell 4,087.5, shown as 4,088). The header may hold either.
+  const mean = rep.match(/Damage Per Second<\/th>\s*<\/tr>\s*<tr>\s*<td class="left">Count<\/td>\s*<td class="right">[\d,]+<\/td>\s*<\/tr>\s*<tr>\s*<td class="left">Mean<\/td>\s*<td class="right">([\d,.]+)<\/td>/);
+  const shown = [repDps && repDps[1], mean && mean[1]].filter(Boolean);
+  if (shown.length && !shown.some((x) => Math.round(+x.replace(/,/g, "")) === dps)) console.error(`warning: report DPS ${shown.join(" / ")} differs from the header's ${dps}`);
+}
 
 // ---------------------------------------------------------------- rows
 const everyRow = [];

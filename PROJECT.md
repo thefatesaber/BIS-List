@@ -1875,7 +1875,8 @@ re-sync from upstream must not bring them back.
   level 1, as run. Batch Sim files with the lines fixed went to Fate with the landing (token at
   15; blade at 38 with Dancing Steel and a Hissing Rune, as on the build), the option block
   ticked as the runs were.
-- Devastation's Herald list of 2026-12-03, the boots: OPEN, Fate's. The run has Star-Strider
+- Devastation's Herald list of 2026-12-03, the boots: CLOSED the same night by re-run, 3,885
+  (below). The run has Star-Strider
   Boots with two gems and no enchant: the feet line carries no enchant_id, where the spec's
   All-Time and Obtainable records have 4092 (Precision) and its WotLK build 851 (Versatility) on
   the same boots. It is the one list on the page with bare boots (Feral's WotLK build, run with
@@ -2467,6 +2468,24 @@ runs' already, and Balance's WotLK build, which has no panel of its own, ran on 
 Devastation's boots have no enchant (Open rulings). Each list reads above its WotLK build: by 610
 on Feral, whose build ran with no enchant, 84 on Balance and 84 on Devastation. Eighteen Herald
 lists still carry Raidbots numbers.
+
+Fate ran Devastation's list again at 20:53 on Batch Sim, from the file sent with the landing,
+Versatility (851) on the boots: 3,885, a whole run of 20,000 iterations (plus or minus 1.3), 18
+over the 3,867 of the first run, whose 9,969 iterations left about 1.7 of error. It replaces that
+run as the list's record; the files 3867 are gone from list/Herald and the report's 50 CRLF pairs
+are stored as LF. One row changed, the boots'. Two things showed on the way. First, the rounding:
+the run's mean is 3,885.47, the report's DPS cell reads 3,885.5 and summary.csv 3,885. The number
+of record is summary.csv's, as for every Batch Sim run; a single run's shown number rounded the
+cell instead (Devastation's Obtainable record: mean 4,087.47, cell 4,087.5, shown and filed as
+4,088). rebase_list.js compared the header with the cell alone and warned here; it now reads the
+sample table's mean as well and warns only when the header is neither. The six Hunter runs of
+Batch Sim that day round the same either way. Second, the action list: Devastation's profile carries
+its own actions, and BracketSim writes a line of its own into such a list
+(actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1). The file sent was the first
+report's embedded profile, which already held that line, so the re-run's embedded profile holds
+it twice; the second copy can never fire where the first did not, and the profile of record keeps
+both, as embedded. A re-run file built from an embedded profile should drop BracketSim's line
+first. Every other line is the file's.
 
 Until 2026-10-22 (Raidbots):
 

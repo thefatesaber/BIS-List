@@ -7,6 +7,14 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-03
+- [page] Devastation's Herald list re-run with its boots enchanted: 3,885.
+  Fate ran the list again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations, with
+  Versatility on Star-Strider Boots as on its WotLK build. It replaces the 3,867 of the entry
+  below, 18 DPS under it. No list on the page has bare boots any more.
+- [repo] list/Herald: Devastation's profile and report replaced by the re-run's; rebase_list.js reads a Batch Sim's rounding.
+  The run's mean is 3,885.47: its report shows 3,885.5 and BracketSim's summary 3,885, which is
+  the number of record. rebase_list.js checked the header against the one-decimal figure alone
+  and now accepts either.
 - [page] Feral, Balance and Devastation's Herald lists are on BracketSim: 3,363, 3,137 and 3,867.
   Run by Fate, fully raid-buffed, in 31 parts each (19,969 iterations for the two Druids, 9,969
   for Devastation), with the first part's report kept beside the profile. The numbers were 2,340,
