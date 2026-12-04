@@ -1815,6 +1815,10 @@ re-sync from upstream must not bring them back.
   45, 37, 34, 47, 30 and 22 DPS (0.9 to 1.3%). To rule: whether a belt counts a socket proc. If
   so, validate.js takes the waist among its proc slots and the six names go; if not, those six
   numbers land (their reports are in Fate's results zip of 2026-11-30, 18:59).
+  On 2026-12-03 two Herald lists join the six builds: Feral's (Binding of the Tranquil Glade) and
+  Balance's (Red Beam Cord, new to the page) ran with three gems on one socket, bonus 1808 on the
+  line, and are named in BELT_PROC_OK as druid/47174 and druid_balance/56429. Eight rows wear the
+  badge on a belt. The two lists' two-gem numbers are not measured.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -1839,6 +1843,7 @@ re-sync from upstream must not bring them back.
   Retribution's added.
   On 2026-12-02 three rows wear enchant 3810 under the Storm's name, Frost Mage's Herald list
   added.
+  On 2026-12-03 five rows carry the Storm's name and 54 the Axe's.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -1870,6 +1875,12 @@ re-sync from upstream must not bring them back.
   level 1, as run. Batch Sim files with the lines fixed went to Fate with the landing (token at
   15; blade at 38 with Dancing Steel and a Hissing Rune, as on the build), the option block
   ticked as the runs were.
+- Devastation's Herald list of 2026-12-03, the boots: OPEN, Fate's. The run has Star-Strider
+  Boots with two gems and no enchant: the feet line carries no enchant_id, where the spec's
+  All-Time and Obtainable records have 4092 (Precision) and its WotLK build 851 (Versatility) on
+  the same boots. It is the one list on the page with bare boots (Feral's WotLK build, run with
+  no enchant at all, is the other row). A Batch Sim file with 851 on the line went to Fate with
+  the landing, the option block ticked as the run was, Flame Cap included.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2438,6 +2449,24 @@ the two ILVL_SPLIT_OK entries again, and no row of the page and no gear line of 
 list/Herald is at item level 1. Each list reads at or above its WotLK build: Marksmanship by 7,
 Survival by 186, and Beast Mastery by 0.9 with 0.6 of error on each run, a tie, its list and its
 build differing by a ring and by gems. The reports' CRLF pairs (40, 64 and 44) are stored as LF.
+
+Feral, Balance and Devastation followed that night (19:59 to 20:42), single runs in 31 parts on
+git 4db89c4, WoW 12.1.7.71263: Feral 3,363 (first part 3,361.7, plus or minus 6.8) and Balance
+3,137 (3,137.8, 5.7) on 19,969 iterations, Devastation 3,867 (3,862.7, 9.5) on 9,969, from 2,340,
+2,229 and 2,824 on Raidbots. The reports' 72, 75 and 50 CRLF pairs are stored as LF. All three
+landed as the list, ticked as their WotLK builds were; Devastation has Flame Cap. The runs'
+talents are the specs' All-Time and Obtainable strings, which the builds already had, so the page
+reads 37 distinct strings where it read 40. Feral moved seven slots, Balance nine and Devastation
+eight; Balance and Devastation give up a main hand and an off hand for a staff, 15 rows for 16.
+One item was new to the page, Balance's Red Beam Cord, under Rajh of Halls of Origination in
+AtlasLoot's Cataclysm table. Feral wears Blade of the Unrequited with nothing in the off hand, as
+its WotLK build wears Eskhandar's Right Claw, and is named for it in ONE_HAND_ALONE_OK. Its belt
+and Balance's are simmed with a socket proc beside the buckle (Open rulings, the belts).
+Devastation's Herald panel takes the run's Flask of Supreme Power; Feral's and Balance's were the
+runs' already, and Balance's WotLK build, which has no panel of its own, ran on that same panel.
+Devastation's boots have no enchant (Open rulings). Each list reads above its WotLK build: by 610
+on Feral, whose build ran with no enchant, 84 on Balance and 84 on Devastation. Eighteen Herald
+lists still carry Raidbots numbers.
 
 Until 2026-10-22 (Raidbots):
 

@@ -7,6 +7,29 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-03
+- [page] Feral, Balance and Devastation's Herald lists are on BracketSim: 3,363, 3,137 and 3,867.
+  Run by Fate, fully raid-buffed, in 31 parts each (19,969 iterations for the two Druids, 9,969
+  for Devastation), with the first part's report kept beside the profile. The numbers were 2,340,
+  2,229 and 2,824 on Raidbots, simmed self-buffed and without consumables, so they do not
+  compare; the "re-sim pending" note is gone from the three lists. The WotLK builds beside them
+  read 2,753, 3,053 and 3,783. The three lists' Herald talents are now those of their other
+  lists.
+  Feral changed seven slots: Amulet of the Stampede, Cloak of the Inciter, Binding of the
+  Tranquil Glade, Boots of the Shifting Sands, Lavishly Jeweled Ring beside Seal of Questionable
+  Loyalties, and Blade of the Unrequited alone where Black Ice was. Balance changed nine:
+  Hatecoil Commander's Amulet, Pennant Cloak, Red Beam Cord, Midnight Legguards, Boots of the
+  Shifting Sands, Loop of Vitriolic Intent and Lavishly Jeweled Ring, Pendant of the Violet Eye
+  in place of Talisman of Ephemeral Power, and Rod of the Blazing Light in place of Torch of Holy
+  Fire and Surplus Limb. Devastation changed eight: Glowing Eye of Mordresh, Pennant Cloak,
+  Shamblehide Chestguard, Gloves of Quickening, Seal of Questionable Loyalties and Ring of
+  Contempt, Pendant of the Violet Eye in place of Talisman of Ephemeral Power, and Greatstaff of
+  the Nexus in place of the same two; its Herald Consumables panel shows Flask of Supreme Power
+  in place of Flask of Distilled Wisdom.
+  As run: Devastation's boots carry no enchant, the one list on the page without one, and a
+  re-run file is with Fate. Feral's and Balance's belts are simmed with a socket proc beside the
+  buckle and wear the Socket Proc badge.
+- [repo] list/Herald gains the three runs; validate.js names two belts and Feral's lone one-hander as exceptions.
+  gamedata.json rebuilt for Red Beam Cord and Leviathan's Eye of Intellect.
 - [page] The Hunter Herald lists re-run with no item level 1 gear: Beast Mastery 2,476, Marksmanship 3,955, Survival 3,860.
   Fate ran the three again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each,
   and they replace the runs of the entry below (2,461, 3,914 and 3,599). Beast Mastery and
