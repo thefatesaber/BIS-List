@@ -7,6 +7,14 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-04
+- [page] The Death Knights re-run with rune and wrist enchant: Frost 4,059 and Unholy 2,951, WotLK 3,878 and 2,861.
+  Fate ran the two Herald lists and their two WotLK builds again on BracketSim's Batch Sim, fully
+  raid-buffed, 20,000 iterations each, with Rune of the Fallen Crusader on Bonereaver's Edge and
+  Superior Strength on Bracers of Eradication, as the specs' other records have them. The lists
+  replace the 3,612 and 2,626 of the entry below; the builds read 3,479 and 2,557 since
+  2026-11-26. The two enchants are worth 447 and 325 DPS on the lists, 399 and 304 on the builds,
+  11 to 12% each. Every weapon and wrist row of the four is enchanted now.
+- [repo] list/Herald: the four Death Knight profiles and reports replaced by the re-runs'.
 - [page] Four Herald lists are on BracketSim: Devourer 4,600, Frost Death Knight 3,612, Havoc 2,805, Unholy 2,626.
   Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
   report kept beside the profile. The numbers were 2,943, 2,758, 1,683 and 2,414 on Raidbots,

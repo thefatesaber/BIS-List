@@ -1750,6 +1750,10 @@ re-sync from upstream must not bring them back.
   rune and four the wrist enchant. Both lists ran Flask of Endless Rage and wear Helm of the
   Corrupted Mind at 38. Batch Sim files for the two lists and the two builds, with 3368 on the
   weapon and 1885 on the wrists and nothing else changed, went to Fate with the landing.
+  (1) CLOSED the same day by re-run: the lists read 4,059 and 2,951 and the builds 3,878 and
+  2,861 (the landings below). (2) and (3) stand: Frost's build still runs Darkmoon Firewater with
+  the flask disabled, and Helm of the Corrupted Mind is 38 on the five BracketSim rows and 39 on
+  the three Raidbots-era lists that still wear it.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -2517,6 +2521,24 @@ have no panel of their own, ran on those. Devourer's belt is simmed with a socke
 build (Open rulings, the belts). Both Death Knight lists lack the rune and the wrist enchant
 (Open rulings, the two Death Knights). Each list reads above its WotLK build: Havoc by 56,
 Devourer by 44, Frost by 133, Unholy by 69. Fourteen Herald lists still carry Raidbots numbers.
+
+Fate ran the two Death Knight lists and the two builds again at 12:25 to 12:28 on Batch Sim, from
+the files sent with the landing: 3368 on the weapon and 1885 on the wrists, nothing else changed,
+the option block ticked as each run of record was. Whole runs of 20,000 iterations on git
+29f34f0, WoW 12.1.7.71263, the fourth engine build in two days: Frost's list 4,059 (plus or minus
+2.7) and Unholy's 2,951 (1.2), Frost's build 3,878 (2.5) and Unholy's 2,861 (1.2), the numbers
+summary.csv's. They replace the runs of that morning and the builds' of 2026-11-26; the files
+3612, 2626, 3479 and 2557 are gone from list/Herald, and the reports' CRLF pairs (44, 60, 42 and
+58) are stored as LF. The lists' embedded profiles are the files sent line for line; the builds'
+lack only the region and server lines the stored profiles carry and BracketSim does not write
+back. Two rows changed on each of the four, and each gained 5 Strength on the gear. The two
+enchants together are worth 447 DPS on Frost's list (12.4%), 325 on Unholy's (12.4%), 399 on
+Frost's build (11.5%) and 304 on Unholy's (11.9%), where the rune alone had been put at 340 and
+270 on 2026-11-26. The builds moved from WoW 12.1.5.70961 to 12.1.7.71263 in the same step, so
+their gain is not the enchants' alone to the last point; the lists' is, bar the engine build.
+Frost's build keeps its own panel (Darkmoon Firewater, no flask), as run. Each list reads above
+its build, by 181 and 90, and under its Obtainable list. Besides Feral's WotLK build, run with no
+enchant at all, no weapon or wrist row of the page lacks one.
 
 Until 2026-10-22 (Raidbots):
 

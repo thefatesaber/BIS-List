@@ -2,11 +2,10 @@
 # Legacy Thirty BiS — Herald — Death Knight Frost
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 0ffcdf6, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,612 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,600.7 DPS (±13.6 / 0.379%), 646 iterations
+#                    git 29f34f0, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,059 DPS (±2.7 / 0.068%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3612 - Death Knight Frost.html (same folder; /r/ share links expire)
+# Report           : 4059 - Death Knight Frost.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-04 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 68.83 > Str 11.76 > AP 11.13 > Mastery 7.73 > Haste 6.15 > Vers 5.86 > Crit 4.80
+# Stat weights (DPS): Wdps 68.99 > Str 13.72 > AP 11.58 > Mastery 8.72 > Haste 7.12 > Vers 6.60 > Crit 5.63
 # ============================================================================
 
 deathknight="Asimiir"
@@ -149,7 +148,7 @@ neck=ukhel_ancestry_beads,id=193676,bonus_id=1808,ilevel=33,gem_id=71856,enchant
 shoulders=pauldrons_of_the_wardancer,id=30053,ilevel=40,gem_id=71856/168636,enchant_id=3808
 back=cloak_of_the_shadowed_sun,id=40252,ilevel=39,enchant_id=3243
 chest=netherforce_chestplate,id=34615,ilevel=33,gem_id=71856/71856/71856,enchant_id=6625
-wrists=bracers_of_eradication,id=30057,bonus_id=9035,ilevel=40,gem_id=213743,drop_level=30
+wrists=bracers_of_eradication,id=30057,bonus_id=9035,ilevel=40,gem_id=213743,enchant_id=1885,drop_level=30
 hands=faith_bearers_gauntlets,id=25942,ilevel=33,gem_id=71856/71856,enchant_id=4432
 waist=red_belt_of_battle,id=30032,ilevel=40,gem_id=71856/71856/71856
 legs=greaves_of_the_martyr,id=30536,ilevel=33,gem_id=71856/71856/71856,enchant_id=4881
@@ -158,11 +157,11 @@ finger1=signet_of_the_false_accuser,id=178824,bonus_id=1808,ilevel=33,gem_id=718
 finger2=scalebane_signet,id=193768,bonus_id=1808,ilevel=33,gem_id=71856,enchant_id=6110
 trinket1=chaos_talisman,id=137459,ilevel=33
 trinket2=dragonspine_trophy,id=28830,ilevel=38
-main_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,drop_level=30
+main_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,enchant_id=3368,drop_level=30
 
 # Gear Summary
 # gear_ilvl=36.20
-# gear_strength=137
+# gear_strength=142
 # gear_stamina=90
 # gear_attack_power=6
 # gear_crit_rating=83
