@@ -1857,7 +1857,8 @@ re-sync from upstream must not bring them back.
   clear the build for every spec: a record older than 2026-12-03 is still a 12.1.5.70961 number,
   and talentdata.json and gamedata.json are still read at that build. The control reports are in
   Fate's results zip of 2026-12-03, 16:54, and are not stored.
-- Hunter Herald lists of 2026-12-03 (Beast Mastery, Marksmanship, Survival): OPEN, Fate's. The
+- Hunter Herald lists of 2026-12-03 (Beast Mastery, Marksmanship, Survival): CLOSED the same
+  evening by re-run (below). The
   three runs carry the item level 1 lines found on 2026-12-02 and fixed on the WotLK builds that
   afternoon. (1) Beast Mastery and Marksmanship ran Herkuml War Token at ilevel=1; the builds'
   re-runs and control runs put its real level at 15.3 and 41.3 DPS. (2) Survival ran Blade of the
@@ -2423,6 +2424,20 @@ panel follows its run (Skullfish Soup, Superior Mana Oil) and Survival's gains t
 stone; Marksmanship's was the run's already, and the three builds have had panels of their own.
 Each run carries an item level 1 line and reads under its WotLK build for it (Open rulings).
 Twenty-one Herald lists still carry Raidbots numbers.
+
+Fate ran the three lists again within the half hour (19:08 to 19:13) on Batch Sim, from the files
+sent with the landing: the embedded profiles are those files line for line, the option block
+ticked as the first runs were, whole runs of 20,000 iterations with no parts banner, the number
+summary.csv's. Beast Mastery 2,476 (2,476.1, plus or minus 0.6), Marksmanship 3,955 (3,955.1,
+1.6) and Survival 3,860 (3,859.7, 1.2), where the builds' measures had put them at about 2,477,
+3,955 and 3,860. They replace the runs of 18:48 as the lists' records; the files 2461, 3914 and
+3599 are gone from list/Herald. One row changed on each list: the token at 15 on Beast Mastery
+and Marksmanship, and on Survival the blade at 38 with Dancing Steel, its three Deadly Pyrestones
+as run; Survival's Herald panel shows the oil by hand, the rune with its token. validate.js loses
+the two ILVL_SPLIT_OK entries again, and no row of the page and no gear line of a profile in
+list/Herald is at item level 1. Each list reads at or above its WotLK build: Marksmanship by 7,
+Survival by 186, and Beast Mastery by 0.9 with 0.6 of error on each run, a tie, its list and its
+build differing by a ring and by gems. The reports' CRLF pairs (40, 64 and 44) are stored as LF.
 
 Until 2026-10-22 (Raidbots):
 

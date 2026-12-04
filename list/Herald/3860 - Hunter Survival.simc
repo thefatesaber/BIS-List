@@ -3,10 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 4db89c4, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,599 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,601.2 DPS (±6.0 / 0.167%), 646 iterations
+# Result           : 3,860 DPS (±1.2 / 0.032%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3599 - Hunter Survival.html (same folder; /r/ share links expire)
+# Report           : 3860 - Hunter Survival.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-03 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 58.95 > Agi 12.11 > AP 10.86 > Mastery 6.44 > Crit 6.33 > Vers 5.93 > Haste 5.84
+# Stat weights (DPS): Wdps 60.18 > Agi 12.33 > AP 11.05 > Mastery 6.80 > Crit 6.70 > Vers 6.35 > Haste 6.26
 # ============================================================================
 
 hunter="Legacythirty"
@@ -45,7 +44,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skewered_eel
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=summon_pet
@@ -137,15 +136,15 @@ finger2=seal_of_the_city_watch,id=162542,bonus_id=1808,ilevel=33,gem_id=213499,e
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=chaos_talisman,id=137459,ilevel=33
 main_hand=heartrazor,id=29962,ilevel=40,enchant_id=4444
-off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=1,gem_id=32222/32222/32222,drop_level=30
+off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=38,gem_id=32222/32222/32222,enchant_id=4444,drop_level=30
 
 # Gear Summary
-# gear_ilvl=31.06
-# gear_agility=97
-# gear_stamina=97
+# gear_ilvl=33.38
+# gear_agility=101
+# gear_stamina=100
 # gear_attack_power=11
-# gear_crit_rating=105
+# gear_crit_rating=108
 # gear_haste_rating=76
-# gear_mastery_rating=161
+# gear_mastery_rating=170
 # gear_versatility_rating=5
 # gear_armor=102

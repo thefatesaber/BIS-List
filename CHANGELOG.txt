@@ -7,6 +7,15 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-03
+- [page] The Hunter Herald lists re-run with no item level 1 gear: Beast Mastery 2,476, Marksmanship 3,955, Survival 3,860.
+  Fate ran the three again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations each,
+  and they replace the runs of the entry below (2,461, 3,914 and 3,599). Beast Mastery and
+  Marksmanship wear Herkuml War Token at item level 15. Survival holds Blade of the Unrequited at
+  38 with Dancing Steel and a Hissing Rune on the off hand, and its Herald Consumables panel
+  shows the rune. Each list now reads at or above its WotLK build (2,475, 3,948 and 3,674); Beast
+  Mastery's two are a tie, one DPS apart with 0.6 of error on each.
+- [repo] list/Herald: the three lists' profiles and reports replaced by the re-runs'.
+  validate.js drops the two item-level exceptions again; no row on the page is at item level 1.
 - [page] The three Hunter Herald lists are on BracketSim: Beast Mastery 2,461, Marksmanship 3,914, Survival 3,599.
   Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
   report kept beside the profile. The numbers were 1,878, 3,143 and 2,369 on Raidbots, simmed
