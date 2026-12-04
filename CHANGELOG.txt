@@ -6,6 +6,32 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-04
+- [page] Four Herald lists are on BracketSim: Devourer 4,600, Frost Death Knight 3,612, Havoc 2,805, Unholy 2,626.
+  Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. The numbers were 2,943, 2,758, 1,683 and 2,414 on Raidbots,
+  simmed self-buffed and without consumables, so they do not compare; the "re-sim pending" note
+  is gone from the four lists. The WotLK builds beside them read 4,556, 3,479, 2,749 and 2,557.
+  Devourer's and Frost's Herald talents are now those of their other lists.
+  As run: both Death Knight lists have no rune on Bonereaver's Edge and no enchant on Bracers of
+  Eradication, as their WotLK builds have had since 2026-11-26, where the specs' other records
+  carry Rune of the Fallen Crusader and Superior Strength. The rune alone was put at about 10% on
+  the builds, so the four numbers read low. Re-run files are with Fate.
+  Havoc changed seven slots: Frayed Scoundrel's Cap, Chain of the Green Flight, Cloak of the
+  Inciter, Gronn-Stitched Girdle, Boots of the Shifting Sands, Scalebane Signet, and The
+  Bladefist in the off hand. With Vibroblade gone the list's number is a plain sim result and no
+  longer an effective one. Its Herald Consumables panel shows Skullfish Soup in place of Skewered
+  Eel, and Adamantite Weightstone on both hands. Devourer changed nine: Chain of a Hundred Maws,
+  Pennant Cloak, Cuffs of the Arcane Storm, Binding of the Tranquil Glade, Midnight Legguards,
+  Boots of the Shifting Sands, Loop of Vitriolic Intent and Dingy Wedding Band, and Abyssal Rune;
+  its belt is simmed with a socket proc beside the buckle and wears the Socket Proc badge. Frost
+  changed four: Pauldrons of the Wardancer, Sabatons of Sudden Reprisal, Scalebane Signet and
+  Chaos Talisman. Unholy changed four: Pauldrons of the Wardancer, Sabatons of Sudden Reprisal,
+  Bloodied Ring of Mytosis and Loop of Eightfold Eyes.
+- [repo] list/Herald gains the four runs; validate.js names Devourer's belt as an exception.
+  gamedata.json rebuilt for five new items: The Bladefist, Chain of a Hundred Maws, Cuffs of the
+  Arcane Storm, Bloodied Ring of Mytosis and Loop of Eightfold Eyes.
+
 ## 2026-12-03
 - [page] Devastation's Herald list re-run with its boots enchanted: 3,885.
   Fate ran the list again on BracketSim's Batch Sim, fully raid-buffed, 20,000 iterations, with

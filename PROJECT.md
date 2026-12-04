@@ -1745,6 +1745,11 @@ re-sync from upstream must not bring them back.
   Knights, bonus 9039), and Helm of the Unsubmissive, from the same raid, is new to the page;
   validate.js names the 38 and 39 as an item-level exception (ILVL_SPLIT_OK, 39260). Also open:
   whether the WotLK build becomes the Herald list (Data shape, Builds).
+  On 2026-12-04 the two specs' Herald lists landed with the same two lines, the wrists and
+  Bonereaver's Edge carrying no enchant_id (3,612 and 2,626): four rows of the page now lack the
+  rune and four the wrist enchant. Both lists ran Flask of Endless Rage and wear Helm of the
+  Corrupted Mind at 38. Batch Sim files for the two lists and the two builds, with 3368 on the
+  weapon and 1885 on the wrists and nothing else changed, went to Fate with the landing.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -1819,6 +1824,8 @@ re-sync from upstream must not bring them back.
   Balance's (Red Beam Cord, new to the page) ran with three gems on one socket, bonus 1808 on the
   line, and are named in BELT_PROC_OK as druid/47174 and druid_balance/56429. Eight rows wear the
   badge on a belt. The two lists' two-gem numbers are not measured.
+  On 2026-12-04 Devourer's Herald list joins them with the belt its WotLK build wears
+  (demonhunter/47174): nine rows, three of them on lists.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -1844,6 +1851,7 @@ re-sync from upstream must not bring them back.
   On 2026-12-02 three rows wear enchant 3810 under the Storm's name, Frost Mage's Herald list
   added.
   On 2026-12-03 five rows carry the Storm's name and 54 the Axe's.
+  On 2026-12-04 six carry the Storm's and 57 the Axe's.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2486,6 +2494,29 @@ report's embedded profile, which already held that line, so the re-run's embedde
 it twice; the second copy can never fire where the first did not, and the profile of record keeps
 both, as embedded. A re-run file built from an embedded profile should drop BracketSim's line
 first. Every other line is the file's.
+
+Four more lists came on 2026-12-04 (11:40 to 11:43), single runs in 31 parts of 19,969 iterations
+on a newer engine build again, git 0ffcdf6 on the same WoW 12.1.7.71263: Havoc 2,805 (first part
+2,804.0, plus or minus 7.7), Devourer 4,600 (4,608.6, 8.3), Frost Death Knight 3,612 (3,600.7,
+13.6) and Unholy 2,626 (2,626.6, 6.1), from 1,683, 2,943, 2,758 and 2,414 on Raidbots. The
+reports' 85, 94, 44 and 60 CRLF pairs are stored as LF. All four landed as the list, ticked as
+their WotLK builds were. The runs' talents are the specs' All-Time and Obtainable strings, which
+the builds already had; Devourer's and Frost's Herald strings were other ones, so the page reads
+35 distinct strings where it read 37. Havoc moved seven slots, Devourer nine, the Death Knights
+four each. Five items were new to the page: The Bladefist, under Warchief Kargath Bladefist of
+The Shattered Halls in AtlasLootClassic; Chain of a Hundred Maws and Loop of Eightfold Eyes,
+under Mindflayer Kaahrj and Sael'orn of Assault on Violet Hold, and Cuffs of the Arcane Storm,
+under Wrath of Azshara of Eye of Azshara, in AtlasLoot's Legion table; and Bloodied Ring of
+Mytosis, which its Warlords table lists in every dungeon of that expansion and the page sources
+to their shared boss loot. Havoc's off hand is The Bladefist where Vibroblade was, so its Herald
+number stops being an effective one: rebase_list.js dropped rawByList.herald with the row's note,
+and three effective lists remain, all Herald (Enhancement, Outlaw, Windwalker). Havoc's Herald
+panel follows its run (Skullfish Soup, a weightstone on each hand), as its build's panel has
+read; the other three panels were the runs' already, and Devourer's and Unholy's builds, which
+have no panel of their own, ran on those. Devourer's belt is simmed with a socket proc, as on its
+build (Open rulings, the belts). Both Death Knight lists lack the rune and the wrist enchant
+(Open rulings, the two Death Knights). Each list reads above its WotLK build: Havoc by 56,
+Devourer by 44, Frost by 133, Unholy by 69. Fourteen Herald lists still carry Raidbots numbers.
 
 Until 2026-10-22 (Raidbots):
 
