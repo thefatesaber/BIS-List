@@ -7,6 +7,21 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-04
+- [page] The Warriors' Herald lists are on BracketSim: Fury 4,513 and Arms 3,073.
+  Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. The numbers were 3,524 and 2,221 on Raidbots, simmed
+  self-buffed and without consumables, so they do not compare; the "re-sim pending" note is gone
+  from both lists. The WotLK builds beside them read 4,397 and 3,020. Fury's Herald talents are
+  now those of its Obtainable list and its WotLK build.
+  Fury changed five slots: Destroyer Breastplate, The Obliterator Greaves, Dingy Wedding Band and
+  Bloodied Ring of Mytosis, and Chaos Talisman in place of Pendant of the Violet Eye. Its Herald
+  Consumables panel is now its WotLK build's: Haste Potion, Ghost Elixir in place of a flask,
+  Skullfish Soup, and a Howling Rune on the off hand. Arms changed seven: Ukhel Ancestry Beads,
+  Destroyer Breastplate, Sabatons of Sudden Reprisal, Dingy Wedding Band and Loop of Vitriolic
+  Intent, Chaos Talisman in place of Pendant of the Violet Eye, and Bonereaver's Edge in place of
+  The Untamed Blade; its panel is unchanged. Both wear Helm of the Corrupted Mind at item level
+  38, as run, where the Raidbots lists had it at 39.
+- [repo] list/Herald gains the two runs.
 - [page] The Death Knights re-run with rune and wrist enchant: Frost 4,059 and Unholy 2,951, WotLK 3,878 and 2,861.
   Fate ran the two Herald lists and their two WotLK builds again on BracketSim's Batch Sim, fully
   raid-buffed, 20,000 iterations each, with Rune of the Fallen Crusader on Bonereaver's Edge and

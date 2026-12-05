@@ -1754,6 +1754,8 @@ re-sync from upstream must not bring them back.
   2,861 (the landings below). (2) and (3) stand: Frost's build still runs Darkmoon Firewater with
   the flask disabled, and Helm of the Corrupted Mind is 38 on the five BracketSim rows and 39 on
   the three Raidbots-era lists that still wear it.
+  With the Warriors' lists of that night (below) the helm is 38 on seven BracketSim rows and 39
+  on Retribution's Herald list alone, and the reason in ILVL_SPLIT_OK says so.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -1856,6 +1858,7 @@ re-sync from upstream must not bring them back.
   added.
   On 2026-12-03 five rows carry the Storm's name and 54 the Axe's.
   On 2026-12-04 six carry the Storm's and 57 the Axe's.
+  The Warriors' lists of that night make it 59.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2539,6 +2542,20 @@ their gain is not the enchants' alone to the last point; the lists' is, bar the 
 Frost's build keeps its own panel (Darkmoon Firewater, no flask), as run. Each list reads above
 its build, by 181 and 90, and under its Obtainable list. Besides Feral's WotLK build, run with no
 enchant at all, no weapon or wrist row of the page lacks one.
+
+The Warriors' lists came that night (23:33), single runs in 31 parts of 19,969 iterations on git
+754d45e, the fifth engine build in three days, WoW 12.1.7.71263: Fury 4,513 (first part 4,524.0,
+plus or minus 9.5) and Arms 3,073 (3,078.1, 9.1), from 3,524 and 2,221 on Raidbots. The reports'
+109 and 59 CRLF pairs are stored as LF. Both landed as the list, ticked as their WotLK builds
+were. Arms's talents are unchanged; Fury's Herald string becomes the one its Obtainable list and
+its WotLK build carry (its All-Time list has another), so the page reads 34 distinct strings
+where it read 35. Fury moved five slots and Arms seven, and no item is new to the page. Fury's
+run is on its WotLK build's consumables (Haste Potion, Ghost Elixir with no flask, Skullfish
+Soup, a stone on the main hand and a Howling Rune on the off hand), so the Herald panel takes
+that panel; the build keeps its own. Arms's panel was the run's already. Both runs have Helm of
+the Corrupted Mind at ilevel=38, as every BracketSim record that wears it. Every slot that takes
+an enchant has one on both. Each list reads above its WotLK build, by 116 and 53, and under its
+Obtainable list. Twelve Herald lists still carry Raidbots numbers.
 
 Until 2026-10-22 (Raidbots):
 
