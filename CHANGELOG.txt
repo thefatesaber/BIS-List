@@ -6,6 +6,37 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-05
+- [page] Five Herald lists are on BracketSim: the three Warlocks, Restoration and Enhancement.
+  Restoration 5,072, Affliction 3,573, Destruction 3,128, Enhancement 3,031 and Demonology 2,930,
+  run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's
+  report kept beside the profile. The numbers were 3,871, 2,848, 2,509, 2,245 and 2,274 on
+  Raidbots, simmed self-buffed and without consumables, so they do not compare; the "re-sim
+  pending" note is gone from the five lists. The WotLK builds beside them read 4,992, 3,490,
+  3,047, 2,991 and 2,932. Restoration's Herald talents are now those of its other lists.
+  Demonology's list reads 2 under its WotLK build, about the two runs' error taken together: a
+  tie. The two differ in gems, both rings, a trinket, the staff and the food, and neither is
+  ahead.
+  Restoration changed eight slots: Stygian Bone Amulet, Pennant Cloak, Shamblehide Chestguard,
+  Gloves of Quickening, Seal of Questionable Loyalties and The Prospector's Prize, Pendant of the
+  Violet Eye in place of Talisman of Ephemeral Power, and Greatstaff of the Nexus in place of
+  Torch of Holy Fire and Surplus Limb; its Herald Consumables panel shows Flask of Supreme Power.
+  Enhancement changed six: Chain of the Underking, Cloak of the Inciter, Belt of Merciless
+  Cruelty, Band of Decaying Rubies and Scalebane Signet, and Blackout Truncheon in the off hand.
+  With Vibroblade gone its number is a plain sim result and no longer an effective one; its belt
+  is simmed with a socket proc and wears the badge, and its panel shows Haste Potion.
+  The three Warlocks trade The Turning Tide and Surplus Limb for Rod of the Blazing Light, and
+  Mantle of the Corruptor, Breeches of the Occultist and Savior's Slippers for Duskhallow Mantle,
+  Aran's Sorcerous Slacks and Soul-Strider Boots (Sigil-Laced Boots on Affliction). Affliction
+  also takes Glowing Eye of Mordresh, Diamondglow Circle and Band of Decaying Rubies, seven
+  slots, and its panel shows Haste Potion and Skullfish Soup. Demonology takes Stygian Bone
+  Amulet, Seal of Questionable Loyalties, Arachnid Cipher Ring and Abyssal Rune, eight slots.
+  Destruction takes Aurelian Miter, Verdisa's Cuffs of Dreaming, Scalebane Signet, Seal of the
+  City Watch and Dying Curse, nine slots, and its panel shows Skullfish Soup.
+- [repo] list/Herald gains the five runs; validate.js names Enhancement's belt as an exception.
+  gamedata.json rebuilt for three new items: Chain of the Underking, Band of Decaying Rubies and
+  Diamondglow Circle.
+
 ## 2026-12-04
 - [page] The Warriors' Herald lists are on BracketSim: Fury 4,513 and Arms 3,073.
   Run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations), with the first part's

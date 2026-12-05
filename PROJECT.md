@@ -1832,6 +1832,8 @@ re-sync from upstream must not bring them back.
   badge on a belt. The two lists' two-gem numbers are not measured.
   On 2026-12-04 Devourer's Herald list joins them with the belt its WotLK build wears
   (demonhunter/47174): nine rows, three of them on lists.
+  On 2026-12-05 Enhancement's Herald list joins with the belt its WotLK build wears
+  (shaman_enhancement/47231): ten rows, four on lists.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -1859,6 +1861,7 @@ re-sync from upstream must not bring them back.
   On 2026-12-03 five rows carry the Storm's name and 54 the Axe's.
   On 2026-12-04 six carry the Storm's and 57 the Axe's.
   The Warriors' lists of that night make it 59.
+  On 2026-12-05 seven carry the Storm's and 60 the Axe's.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2556,6 +2559,32 @@ that panel; the build keeps its own. Arms's panel was the run's already. Both ru
 the Corrupted Mind at ilevel=38, as every BracketSim record that wears it. Every slot that takes
 an enchant has one on both. Each list reads above its WotLK build, by 116 and 53, and under its
 Obtainable list. Twelve Herald lists still carry Raidbots numbers.
+
+Five more lists came on 2026-12-05 (17:07 to 17:13), single runs in 31 parts of 19,969 iterations
+on git 754d45e, WoW 12.1.7.71263: Destruction 3,128 (first part 3,129.8, plus or minus 4.2),
+Demonology 2,930 (2,927.7, 4.8), Affliction 3,573 (3,573.9, 4.6), Restoration 5,072 (5,070.7,
+6.8) and Enhancement 3,031 (3,023.7, 8.9), from 2,509, 2,274, 2,848, 3,871 and 2,245 on Raidbots.
+The reports' 43, 42, 50, 64 and 70 CRLF pairs are stored as LF. All five landed as the list,
+ticked as their WotLK builds were; the four casters have Flame Cap. The runs' talents are the
+specs' other strings; only Restoration's Herald string was another, so the page reads 33 distinct
+strings where it read 34. Destruction moved nine slots, Demonology and Restoration eight,
+Affliction seven and Enhancement six; the four casters give up a main hand and an off hand for a
+staff, 15 rows for 16. Three items were new to the page: Chain of the Underking, under Dargrul
+the Underking of Neltharion's Lair, and Band of Decaying Rubies, under Festerface of Assault on
+Violet Hold, in AtlasLoot's Legion table; and Diamondglow Circle, which its Warlords table lists
+in every dungeon of that expansion, sourced like Bloodied Ring of Mytosis to their shared boss
+loot. Enhancement's off hand is Blackout Truncheon where Vibroblade was, so its Herald number
+stops being an effective one, as Havoc's did; two effective lists remain, Outlaw's and
+Windwalker's Herald. Its belt is simmed with a socket proc, as on its build (Open rulings, the
+belts), and its run has no weapon buff line, as its build's and its other records'. The Herald
+panels follow the runs: Destruction's food, Affliction's potion and food, Restoration's flask,
+Enhancement's potion; Demonology's was the run's already, and each of the five builds has a panel
+of its own. Four lists read above their WotLK builds: Destruction by 81, Affliction by 83,
+Restoration by 80, Enhancement by 40. Demonology's reads 2 under its build's 2,932, where each
+run of 19,969 iterations carries about 0.9 of error and the build's is of 2026-11-28, on an older
+engine and game build: a tie, the list's gems, rings, second trinket, staff and food being other
+than the build's. Seven Herald lists still carry Raidbots numbers: Retribution, Elemental,
+Shadow, the three Rogues and Windwalker.
 
 Until 2026-10-22 (Raidbots):
 
