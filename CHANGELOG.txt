@@ -7,6 +7,13 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Feral's WotLK build has its Buff worth panel back, measured on the 3,694 record.
+  Fate ran the 15 files of the new record (20,000 iterations each), the same legs as the batch of
+  the afternoon. Everything off together is 1,343 DPS, 36.4% of the number, where the build
+  without enchants read 40.2%. The Sharpening Stone on Black Ice is 637 (17.2%), Skyfury 316
+  (8.6%), Battle Shout 175 (4.7%), the build's own Mark of the Wild 105 (2.8%), an external Power
+  Infusion 154 (4.2%), and a teammate's Annihilator with Phantom Blade 979 (26.5%). All 128
+  records have a panel again.
 - [page] Feral's WotLK build takes Black Ice and the Herald list's enchants: 3,694, from 3,138.
   Fate ran the 17 files of Feral's follow-up batch (20,000 iterations each). The WotLK build was
   the one record of the page with no enchant on any piece. With the Herald list's enchant on each

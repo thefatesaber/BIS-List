@@ -2065,6 +2065,7 @@ own array); a record that runs an elixir where the others run a flask has an `El
 `Flask` row's place.
 A build landed after the batch has no rows until it is measured: Feral's WotLK build since patch
 351.
+It was measured the same evening (patch 352), and all 128 records have rows.
 Builds (2026-10-29): `builds {list: [{id, label, dps, prov, talents, stats,
 rows, consumables?, tag?, buffWorth?}]}` holds alternative builds beside a list's number
 of record, and `buildLabel {list: name}` names the record build on its pill.
@@ -2939,6 +2940,21 @@ records have a panel, 1,931 rows, and the Total now runs from 18.2% to 37.8% (Fe
 list). Fifteen files for the new record, cut by make_batch_all.py from this tree, went to Fate
 with the landing. Not run: The Jackhammer on the WotLK build with enchants; any enchant but the
 five.
+
+The build's Buff worth came back within the hour (runs of 16:35, patch 352): the 15 files, whole
+runs of 20,000 iterations on git 754d45e with no notice, each report's profile the file that was
+sent (the override that forces Mark of the Wild off is a sim option and is not in a report's
+profile; both runs that carry it show the buff gone), each mean the summary's number, the stone
+on the weapon wherever the file names it, and each report's buff tables differing from the
+baseline's by what the leg switches. The baseline reads 3,695 (3,695.05, plus or minus 1.3) on a
+record of 3,694. Rows, of 3,694: Total 1,343 (36.4%), Consumables 760 (20.6%), Potion 20, Elixir
+58, Food 42, Sharpening Stone 637 (17.2%), Hunter's Mark 108 computed, Skyfury 316 (8.6%), Mark
+of the Wild 105 (2.8%, own cast), Battle Shout 175 (4.7%), Bloodlust 94 (2.5%), Power Infusion
+154 (4.2%), armor pair 979 (26.5%), Annihilator 765 (20.7%), Phantom Blade 131 (3.5%). The stone
+is 637 on Black Ice where it was 648 on the claw without enchants, 20.7% of that smaller number;
+with ten enchants on, every measured share but the armor's is a little lower. 128 records have a
+panel, 1,946 rows, and the Total runs from 18.2% to 37.8%. The summary sits in list/Buff worth
+beside the batch's, whose 15 rows for this build are those of the 3,138 record.
 
 Until 2026-10-22 (Raidbots):
 

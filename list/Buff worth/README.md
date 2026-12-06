@@ -60,6 +60,9 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   of this batch are whole runs of 20,000 iterations and their means are the csv's numbers.
   Every run was checked against its file (stones on the weapons, buff tables changed by the
   leg alone); none dropped its stone. The first column carries the folder the file was in.
+- `2026-12-06 feral wotlk build - summary.csv`: 15 files, the same legs on Feral's WotLK build as
+  landed that evening (3,694, Black Ice with the Herald list's enchants). They replace the
+  batch's 15 rows `HE - Druid Feral - WotLK`, which are the 3,138 record's.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
