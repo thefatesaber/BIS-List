@@ -7,6 +7,15 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Outlaw's and Subtlety's Herald lists re-run with both weapons enchanted: 3,614 and 2,308.
+  The morning's runs had Gale-Force Striking on the main hand and nothing on Vibroblade, and read
+  3,451 and 2,225. Fate ran five Batch Sim files (20,000 iterations each) with the off hand
+  enchanted and nothing else changed. Outlaw: Landslide on the main hand and Gale-Force on the
+  off hand 3,614, the other way round 3,582. Subtlety: Mongoose and Gale-Force 2,308.3, Landslide
+  and Gale-Force 2,307.9, Gale-Force and Landslide 2,294.0. The lists take the first of each:
+  Outlaw now reads 119 above its WotLK build, where it read 44 under, and Subtlety 119 above its
+  own. Subtlety's two best are a tie, 0.4 apart with 0.9 of error on each; the list wears
+  Mongoose, as its WotLK build does.
 - [page] The last seven Herald lists are on BracketSim, so every list on the site now is.
   Shadow 4,506, Windwalker 3,915, Assassination 3,793, Outlaw 3,451, Retribution 2,908, Elemental
   2,749 and Subtlety 2,225, run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations),

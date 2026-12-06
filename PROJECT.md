@@ -1881,6 +1881,9 @@ re-sync from upstream must not bring them back.
   Beast Mastery's list is 1 above its build (2,476 and 2,475), inside the runs' error. The other
   24 lists read 7 to 610 above. validate.js does not hold the rule yet: it would fail on the two
   lists.
+  Outlaw CLOSED the same day by re-run: Landslide on the main hand and Gale-Force Striking on
+  Vibroblade read 3,614, 119 above the build (the landing below). Demonology stands, and the rule
+  stays out of validate.js while it does.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2640,6 +2643,20 @@ effect. Six lists read above their WotLK builds: Retribution by 134, Shadow by 1
 where every other Rogue record has Landslide or Mongoose there and Gale-Force on the off hand.
 Subtlety ran the same two lines (Open rulings, a Herald list above its build). Every other slot
 that takes an enchant has one on the seven runs.
+
+The five re-runs came back the same morning (10:55 to 10:58, Batch Sim, whole runs of 20,000
+iterations on git 754d45e, the lists as run with both weapons enchanted). Outlaw: Landslide on
+Eskhandar's Right Claw and Gale-Force Striking on Vibroblade 3,614.0 (plus or minus 2.4),
+Gale-Force and Landslide 3,581.5 (2.4). Subtlety: Mongoose on Heartrazor and Gale-Force on
+Vibroblade 2,308.27 (0.9), Landslide and Gale-Force 2,307.87 (0.9), Gale-Force and Landslide
+2,294.01 (0.9). So Gale-Force belongs on the off hand on both, by about 32 and 14, and the lists
+as first run read 163 and 83 under the best of these. The two lists landed on the first of each,
+3,614 and 2,308, from 3,451 and 2,225; Subtlety's Mongoose and Landslide are a tie, and the list
+takes the one measured higher, which is also its WotLK build's. Profiles and reports are stored
+under the new numbers; the morning's are in the history. Only the number, the two weapon rows and
+the Vibroblade notes moved (Puncture Armor 84% and 85% of the fight); the stat panels are the
+same, both enchants being procs. Outlaw reads 119 above its WotLK build and Subtlety 119 above
+its own.
 
 Until 2026-10-22 (Raidbots):
 

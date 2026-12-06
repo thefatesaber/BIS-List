@@ -3,10 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,451 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,462.2 DPS (±12.7 / 0.367%), 646 iterations
+# Result           : 3,614 DPS (±2.4 / 0.066%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3451 - Rogue Outlaw.html (same folder; /r/ share links expire)
+# Report           : 3614 - Rogue Outlaw.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-06 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 56.79 > Agi 11.84 > AP 11.14 > WOHdps 11.03 > Mastery 7.35 > Haste 6.23 > Crit 6.13 > Vers 5.66
+# Stat weights (DPS): Wdps 56.58 > Agi 11.95 > AP 11.11 > WOHdps 11.00 > Mastery 7.65 > Haste 7.43 > Crit 6.44 > Vers 5.91
 # ============================================================================
 
 rogue="Fatesneak"
@@ -119,8 +118,8 @@ finger1=dingy_wedding_band,id=134534,bonus_id=1808,ilevel=33,gem_id=71852,enchan
 finger2=loop_of_vitriolic_intent,id=134530,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
 trinket1=dragonspine_trophy,id=28830,ilevel=38
 trinket2=chaos_talisman,id=137459,ilevel=33
-main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=5950
-off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,drop_level=30
+main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=4099
+off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=5950,drop_level=30
 
 # Gear Summary
 # gear_ilvl=34.38
