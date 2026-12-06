@@ -7,6 +7,22 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Buff worth measured again on every record: all three lists and every build have a panel.
+  Fate ran 1,976 Batch Sim files on 2026-12-06 (20,000 iterations each): each of the 128 records
+  with one thing switched off or on. The 27 All-Time lists, their 20 builds and 15 Obtainable
+  lists had a panel, measured in November on numbers that have since moved; the other 12
+  Obtainable lists, the 27 Herald lists and the 27 WotLK builds have their first. The rows are
+  the same on all: Total, Consumables and its parts, Hunter's Mark, Skyfury, Mark of the Wild,
+  Battle Shout or Arcane Intellect, Bloodlust, Flame Cap where the record runs it, an external
+  Power Infusion, and a teammate's armor debuffs.
+  Of the 945 cells that existed, 931 are within half a point of what they read. Feral's weapon
+  stone is the one large change, 17.9% of its All-Time number where it read 6.0%, on the engine's
+  new reading of stones. Three own-cast cells come down to what the buff is worth to everyone
+  else: Battle Shout on Fury and Arms (4.8%, from 6.4% and 10.4%) and Mark of the Wild on Feral
+  (2.9%, from 8.8%). Outlaw gains more from a teammate's Annihilator (7.6%, from 5.8%), its own
+  Vibroblade being up less.
+  A record that runs an elixir in its flask's place has an Elixir row: seven on Herald. On
+  All-Time the Total runs from 18.3% (Beast Mastery) to 37.6% (Feral).
 - [page] Feral takes new weapons: The Jackhammer on All-Time (4,892) and Black Ice on Herald (3,962).
   On today's BracketSim a weapon stone counts for much more on a two-hander in cat form, so
   Feral's weapons were run again: Fate simmed 48 Batch Sim files (20,000 iterations each), each
@@ -139,6 +155,7 @@ served by the site and linked from the header.
   Helm of the Corrupted Mind is at one level on every row that wears it now. gamedata.json
   rebuilt: seven items and one gem new to the page, sixteen items gone from it.
 - [repo] validate.js drops Feral's Herald one-hander exception; gamedata.json gains Black Ice.
+- [repo] list/Buff worth gains the batch's summary and make_batch_all.py, which writes its 1,976 files.
 
 ## 2026-12-05
 - [page] Five Herald lists are on BracketSim: the three Warlocks, Restoration and Enhancement.

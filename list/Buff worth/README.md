@@ -6,6 +6,8 @@ file the entry's profile with one buff switched off in BracketSim's option block
 (raid buffs, Flame Cap) or in the profile's own lines (potion, flask, food,
 temporary_enchant), plus a baseline with everything on. `make_batch.py` writes them;
 `entries` is the list of (profile, actor name, page id, class, title).
+`make_batch_all.py` (2026-12-06) writes the whole board in one batch, for every record the page
+holds, and a manifest of what each file switches.
 
 Read the numbers from `summary.csv`, not from the HTML reports: Batch Sim splits the
 20,000 iterations across the machine's cores and builds each report from the first
@@ -49,6 +51,15 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   file lost its main-hand stone in this run as in the first batch - a Batch Sim flake
   with a main-hand stone beside an off-hand rune; the ten-file run of the same file
   kept it, and that is the baseline of record.)
+- `2026-12-06 batch - summary.csv`: 1,976 files, the board of record. Every record of the page
+  (27 specs on three lists, 20 All-Time builds, 27 Herald WotLK builds) with every leg of the
+  batches above in one run: baseline, the raid buffs one at a time (the own cast forced off),
+  Flame Cap where the record runs it, the consumables one at a time and together (`no Elixir`
+  where a record runs an elixir), `bare`, `with Power Infusion` (and `with Power Infusion,
+  rotation line out` for the six specs named above), and the three armor scenarios. The reports
+  of this batch are whole runs of 20,000 iterations and their means are the csv's numbers.
+  Every run was checked against its file (stones on the weapons, buff tables changed by the
+  leg alone); none dropped its stone. The first column carries the folder the file was in.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

@@ -1724,6 +1724,8 @@ re-sync from upstream must not bring them back.
   on 2026-11-25 (Havoc first on 2026-11-16) have none until they are run through the
   same batch.
   Retribution's All-Time rows are those of the 3,238 run, carried under the 3,321 of 2026-11-25.
+  Superseded on 2026-12-06: one batch of 1,976 files measured every record again and the Herald
+  lists and WotLK builds for the first time (Wave workflow, the landing of that day).
 - Heart of Roccor at two item levels (2026-11-25): OPEN, Fate's. Retribution's All-Time re-run
   of that day (3,321, from 3,238) has the trinket at 51: the input reads ilevel=51 beside
   drop_level=30, with the two bonus ids every Roccor line in the repo has (7756, 12378). The
@@ -1945,6 +1947,7 @@ re-sync from upstream must not bring them back.
   calls Distant Land and Bloodfall a tie inside noise, where they now read 4,357 and 4,327. For
   the other physical specs (4) stands: the repository knows few weapons beyond those their builds
   already compare, and BracketSim's Loot Finder, corrected, searches them all.
+  (1) CLOSED the same day: every panel was measured again in one batch (the landing below).
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2054,6 +2057,9 @@ rows come from BracketSim Batch Sim minus-one runs (list/Buff worth, 2026-11-07:
 summary.csv - the HTML reports are one part of the run only). Own casts are
 not rows. Until 2026-11-09 buffWorth was one Raidbots-era array shown on
 All-Time only.
+Since 2026-12-06 every list and every build has rows (`buffWorth.herald`, and a Herald build's
+own array); a record that runs an elixir where the others run a flask has an `Elixir` row in the
+`Flask` row's place.
 Builds (2026-10-29): `builds {list: [{id, label, dps, prov, talents, stats,
 rows, consumables?, tag?, buffWorth?}]}` holds alternative builds beside a list's number
 of record, and `buildLabel {list: name}` names the record build on its pill.
@@ -2857,6 +2863,44 @@ Jackhammer and Heartpierce on Obtainable, Herald and the WotLK build, no list of
 them; any enchant but the two; any weapon the repository has no line for. Feral's Herald list now
 reads 824 above its WotLK build, which without enchants ranks its weapons by another measure than
 the lists do. All-Time rank: Feral 7th to 5th; Herald: 13th to 7th.
+
+Buff worth was measured again the same afternoon (14:02 to 15:31, patch 350): 1,976 Batch Sim
+files, whole runs of 20,000 iterations on git 754d45e, written by list/Buff
+worth/make_batch_all.py from the 128 records as stored (the 27 specs on three lists, 20 All-Time
+builds, 27 Herald WotLK builds). Legs: baseline; no Skyfury, no Mark of the Wild, no Battle Shout
+or no Arcane Intellect by the spec's main stat, no Drums of Fury; no Flame Cap on the 32 records
+that run it; no Potion, no Flask (no Elixir on 7), no Food, no Weapon Buff (122, Enhancement
+having none) and no Consumables; bare, everything off together; with Power Infusion, and for the
+six specs whose rotation line never fires at 30 a second file with the line out (30 files); the
+three armor scenarios. The spec's own cast is forced off as in November (SimC's override, and a
+mage's precombat line). Each file's option block is ticked as the stored header, so the All-Time
+and Obtainable records of October and November run with the boxes their headers show. The results
+zip was 687 MB and came in four parts; the numbers are summary.csv's. Every run was read against
+its file: all 1,976 are whole runs on the engine of record with no notice, each report's mean is
+the summary's number, every stone a file names shows on its weapon (no file lost one this time),
+and each report's buff tables differ from its baseline's by what the leg switches and nothing
+else (Arcane's familiar goes with Arcane Intellect; the bleeding state stays where the spec's own
+bleeds hold it). The baselines read their records: 59 the same number, 126 within 3, Fury's With
+BRE build 4 under and Windwalker's WotLK build 7 under. A cell is the baseline minus the leg, or
+the leg minus the baseline for Power Infusion and armor; its percentage is of the number of
+record; Hunter's Mark is computed as before. 1,946 rows replace 945: 62 records had a panel and
+66 have their first (12 Obtainable lists, 27 Herald lists, 27 WotLK builds). Of the 945 old cells
+931 are within half a point. The others: Feral's stone, 875 (17.9%) on All-Time and 761 (17.5%)
+on Obtainable where 227 (6.0% and 6.3%), with its Consumables and Total rows, the engine's new
+reading of stones; three own-cast cells that November read high and that now sit where the buff
+sits for every other spec, Battle Shout on Fury (259, 4.8%, from 348) and Arms (165, 4.8%, from
+355) and Mark of the Wild on Feral (141, 2.9%, from 329), their legs' buff tables showing the one
+buff gone and no more; Outlaw's Annihilator rows (310 and 298 alone, 7.6%, from 5.8% and 5.9%),
+Puncture Armor being up 85% of the fight where it was 94%; and Feral's Skyfury, 9.3% from 8.7%.
+Ranges on the 128 records: Total 18.2% to 40.2% (Feral's WotLK build), a weapon stone 5.3% to
+20.7%, an oil 1.6% to 10.8%, Skyfury 0 (Restoration, its own) to 14.7%, Mark of the Wild 2.4% to
+3.0%, Battle Shout 4.5% to 4.9%, Arcane Intellect 2.3% to 6.4%, Bloodlust 1.3% to 3.8%, Flame Cap
+0.2% to 2.5%, Power Infusion 2.2% to 7.4%, the armor pair up to 33.6% (Windwalker's WotLK build)
+and nothing on casters. Seven Herald records have an Elixir row (Fury's list and build,
+Assassination's and Windwalker's lists, the WotLK builds of Frost Death Knight, Feral and
+Marksmanship). The weapon row keeps its two names, Sharpening Stone for any stone or rune and
+Weapon Oil for an oil, which the all-specs charts read. The page's code is unchanged but for a
+comment; the panel and the charts already read rows from any list.
 
 Until 2026-10-22 (Raidbots):
 
