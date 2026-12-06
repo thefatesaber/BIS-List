@@ -142,6 +142,7 @@
     "40396": {"name":"The Turning Tide","quality":4,"class":2,"sub":7,"inv":13,"sockets":0,"bind":1,"reqLevel":30},
     "40431": {"name":"Fury of the Five Flights","quality":4,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":30},
     "40489": {"name":"Greatstaff of the Nexus","quality":4,"class":2,"sub":10,"inv":17,"sockets":0,"bind":1,"reqLevel":30},
+    "40497": {"name":"Black Ice","quality":4,"class":2,"sub":6,"inv":17,"sockets":0,"bind":1,"reqLevel":30},
     "40531": {"name":"Mark of Norgannon","quality":4,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":30},
     "43309": {"name":"Amulet of the Stampede","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":29},
     "43402": {"name":"The Obliterator Greaves","quality":3,"class":4,"sub":4,"inv":8,"sockets":1,"bind":1,"reqLevel":30},

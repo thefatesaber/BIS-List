@@ -180,7 +180,6 @@ const beltProcSeen = new Set();
 // that way or its reason says something is still to be done.
 const ONE_HAND_ALONE_OK = new Map([
   ["druid@wotlk/herald", "Eskhandar's Right Claw: Feral's Herald WotLK build ran it with nothing in the off hand, the sim of record on 2026-11-28; a druid does not dual wield, and the input names no off-hand item"],
-  ["druid/herald", "Blade of the Unrequited: Feral's Herald list ran it with nothing in the off hand, the sim of record on 2026-12-03; a druid does not dual wield, and the input names no off-hand item"],
 ]);
 const oneHandAloneSeen = new Set();
 function socketIssue(r, it, L, id) {

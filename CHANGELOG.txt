@@ -7,6 +7,20 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Feral takes new weapons: The Jackhammer on All-Time (4,892) and Black Ice on Herald (3,962).
+  On today's BracketSim a weapon stone counts for much more on a two-hander in cat form, so
+  Feral's weapons were run again: Fate simmed 48 Batch Sim files (20,000 iterations each), each
+  of Feral's four records with one main hand swapped in, the stone of its kind, the record's gem
+  in its sockets, Superior Impact on two-handers and Gale-Force Striking on one-handers.
+  All-Time: The Jackhammer 4,892, where Distant Land reads 4,530 in the same batch (4,528 on
+  record), Bloodfall 4,496 and Black Ice 4,361; the best one-hander, Eskhandar's Right Claw,
+  4,196. Herald: Black Ice 3,962, where Blade of the Unrequited reads 3,683; Eskhandar's Right
+  Claw 3,788, Rod of the Blazing Light 3,755. Both lists take the winner and nothing else changes
+  on them. Obtainable keeps Distant Land (4,357 in the batch, Bloodfall 4,327, Black Ice 4,194),
+  and the WotLK build keeps Eskhandar's Right Claw (3,138, Black Ice 3,128): that build runs no
+  enchants, so its two-handers had no Superior Impact.
+  The Jackhammer was run on All-Time only, and Heartpierce too: no Obtainable or Herald list
+  wears them.
 - [page] Demonology's Herald list reads 2,944 on a quest trinket, 2 above its WotLK build.
   It read 2,930, 12 under the build's 2,942, the last of the 27 lists not above its build. The
   list now wears the build's gear with one piece changed, Empowered Shark's Tooth where Dying
@@ -124,6 +138,7 @@ served by the site and linked from the header.
 - [repo] list/Herald gains the seven runs; validate.js names three Rogue belts and drops the helm's exception.
   Helm of the Corrupted Mind is at one level on every row that wears it now. gamedata.json
   rebuilt: seven items and one gem new to the page, sixteen items gone from it.
+- [repo] validate.js drops Feral's Herald one-hander exception; gamedata.json gains Black Ice.
 
 ## 2026-12-05
 - [page] Five Herald lists are on BracketSim: the three Warlocks, Restoration and Enhancement.

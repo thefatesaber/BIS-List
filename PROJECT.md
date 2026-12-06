@@ -1940,6 +1940,11 @@ re-sync from upstream must not bring them back.
   the fight, twice the priest's own cast. The build keeps the 4,384 of 2026-11-30, the one record
   of the 128 not on git 754d45e; a corrected file went to Fate with the landing.
   (5) CLOSED the same day: the corrected file read 4,356 (the landing below).
+  (2) and (4), for Feral: its weapons were run again the same day (the landing below) and
+  All-Time and Herald changed weapon. The two notes still stand as written; the Obtainable one
+  calls Distant Land and Bloodfall a tie inside noise, where they now read 4,357 and 4,327. For
+  the other physical specs (4) stands: the repository knows few weapons beyond those their builds
+  already compare, and BracketSim's Loot Finder, corrected, searches them all.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2821,6 +2826,37 @@ reward and first uncommon row; the Herald Consumables panel takes Skullfish Soup
 and as the build's own panel does; gamedata.json gains the item, rebuilt at the commit on file.
 validate.js holds the rule from this landing on. All 128 records remain runs of 2026-12-04 to
 2026-12-06 on git 754d45e.
+
+Feral's weapons followed (runs of 13:02 to 13:13, patch 349): 48 Batch Sim files, whole runs of
+20,000 iterations, each of Feral's four records as stored with one main hand of the pool the
+repository knows (15 weapons a druid can wield), the stone of its kind (Weightstone on staves,
+maces and fist weapons, Sharpening Stone on daggers and polearms), the record's gem in every
+socket of the weapon, Superior Impact (1896) on a two-hander and Gale-Force Striking (5950) on a
+one-hander, none on the WotLK build, which runs no enchant. All-Time, 15 files: The Jackhammer
+4,892 (4,891.6, plus or minus 2.5), control Distant Land 4,530, Bloodfall 4,496, Black Ice 4,361,
+Eskhandar's Right Claw 4,196, Greatstaff of the Nexus 4,140, The Bladefist 4,139, Rod of the
+Blazing Light 4,138, Hand of the Deceiver 4,133, Blackout Truncheon 4,130, Blade of the
+Unrequited 4,075, Heartrazor 4,070, Heartpierce 4,061, Claw of the Watcher 4,046, The Night Blade
+4,016. Obtainable, 13: control Distant Land 4,357, Bloodfall 4,327, Black Ice 4,194, Eskhandar's
+Right Claw 4,028, then 3,979 to 3,850. Herald, 10: Black Ice 3,962 (3,962.01, 1.4), Eskhandar's
+Right Claw 3,788, Rod of the Blazing Light 3,755, Greatstaff of the Nexus 3,744, The Bladefist
+3,736, Blackout Truncheon 3,727, Heartrazor 3,683, control Blade of the Unrequited 3,683, Claw of
+the Watcher 3,655, The Night Blade 3,630. WotLK build, 10: control Eskhandar's Right Claw 3,138,
+Black Ice 3,128, The Bladefist 3,082, Blackout Truncheon 3,049, then 3,015 to 2,935, the two
+staves last. The four controls read their records within 2. The weapon line of a report gives
+what the stone does: The Jackhammer 75.6 to 80.6, Black Ice 72.6 to 86.6 and Distant Land 79.6 to
+87.6 at 3.6 speed, against 40.2 to 45.2 on Eskhandar's Right Claw at 2.6; The Jackhammer leads on
+its haste proc, up 51% of the fight. The All-Time and Herald lists landed on their winners, 4,892
+and 3,962, from 4,528 and 3,683: only the main-hand row, the number, the stamp and the stat panel
+move, and both keep their stone's kind (Weightstone, Sharpening Stone). Black Ice is new to
+gamedata.json and takes the source the Raidbots-era Herald lists gave it, The Eye of Eternity,
+Malygos; its line was written by id and level, and Bloodfall's (50727) on the model of Distant
+Land's (bonus 9051, level 47), which the report took. With a two-hander on Feral's Herald list
+the exception druid/herald leaves ONE_HAND_ALONE_OK; the WotLK build's stays. Not run: The
+Jackhammer and Heartpierce on Obtainable, Herald and the WotLK build, no list of those wearing
+them; any enchant but the two; any weapon the repository has no line for. Feral's Herald list now
+reads 824 above its WotLK build, which without enchants ranks its weapons by another measure than
+the lists do. All-Time rank: Feral 7th to 5th; Herald: 13th to 7th.
 
 Until 2026-10-22 (Raidbots):
 
