@@ -7,6 +7,27 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] All-Time: all 47 records re-run on today's BracketSim. Feral reads 4,528, from 3,757.
+  BracketSim changed how weapon stones are simmed on 2026-12-04, and every record made before
+  that was run again by Fate on 2026-12-06, unchanged, as Batch Sim runs of 20,000 iterations
+  (git 754d45e, WoW 12.1.7). The 27 All-Time lists and their 20 builds take those numbers,
+  profiles and reports; no row of gear changed.
+  Feral gains 771: with the same Weightstone its Distant Land now reads 79.6 to 87.6 damage in
+  the report where it read 36 to 44, and weapon damage leads its stat weights. Five lists read
+  lower, on weapon procs that are up for less of the fight than in the runs of October and early
+  November: Outlaw 4,087 from 4,255 (Eskhandar's Rage 44% from 51%, Puncture Armor 85% from 94%),
+  Enhancement 3,230 from 3,345, Havoc 3,130 from 3,237, Windwalker 4,372 from 4,444 and Fury
+  5,372 from 5,396. Assassination, Subtlety and Beast Mastery lose 7, 3 and 1. The other 17 lists
+  that moved rise by 5 to 21 DPS, under half a percent, and Survival is unchanged at 4,387.
+  Builds: Outlaw's Night Blade 3,756, Blackout Truncheon 3,722 and Heartrazor 3,711 (from 3,935,
+  3,853 and 3,931, so the last two change places); Fury's With BRE 4,963 and UTB + UTB 4,655
+  (from 5,004 and 4,927); Enhancement's Hand of the Deceiver 3,148 and Blackout Truncheon 3,147
+  (from 3,258 and 3,254); Subtlety's Night Blade 2,498 and Heartpierce 2,468 (from 2,527 and
+  2,479); Survival's Heartrazor 4,149 (from 4,187); the ten Nibelung builds rise by 3 to 24.
+  The Vibroblade notes of Outlaw, Subtlety, Enhancement and Survival give the uptime of the new
+  reports. Beast Mastery's and Marksmanship's All-Time Consumables panels now list the Superior
+  Mana Oil their records have always run. The Buff worth panels were measured on the earlier
+  numbers and were not run again.
 - [page] Outlaw's and Subtlety's Herald lists re-run with both weapons enchanted: 3,614 and 2,308.
   The morning's runs had Gale-Force Striking on the main hand and nothing on Vibroblade, and read
   3,451 and 2,225. Fate ran five Batch Sim files (20,000 iterations each) with the off hand

@@ -1884,6 +1884,21 @@ re-sync from upstream must not bring them back.
   Outlaw CLOSED the same day by re-run: Landslide on the main hand and Gale-Force Striking on
   Vibroblade read 3,614, 119 above the build (the landing below). Demonology stands, and the rule
   stays out of validate.js while it does.
+- The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
+  17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
+  numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
+  (3,757 to 4,528, its Weightstone row above all), Outlaw (4,255 to 4,087), Enhancement (3,345 to
+  3,230), Havoc (3,237 to 3,130), Windwalker (4,444 to 4,372), and Retribution, whose panel was
+  already on the 3,238 of 2026-11-05. (2) Feral's page notes say weapon damage is normalized away
+  in cat form and the weapon is a stat stick; on today's engine a Weightstone adds 43.6 damage to
+  Distant Land and weapon damage is Feral's first stat weight (61.74 DPS a point). The notes were
+  not touched, and Feral's weapons were chosen under the old reading. (3) The All-Time and
+  Obtainable records of 2026-10-23 to 2026-11-06 show the narrower buff tables of their day
+  (Engine of record), and their re-runs were ticked as those headers are, so 46 All-Time and 15
+  Obtainable records still run without the bleeding box, Blessing of the Bronze and Power Word:
+  Fortitude where every Herald record has them; the bleeding flag is read by Feral and Survival
+  only. (4) The weapon sweep Fate asked for on 2026-12-06 (every candidate weapon of a physical
+  spec with the stone of its kind, on every list) has not been cut; it follows these numbers.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2657,6 +2672,38 @@ under the new numbers; the morning's are in the history. Only the number, the tw
 the Vibroblade notes moved (Puncture Armor 84% and 85% of the fight); the stat panels are the
 same, both enchants being procs. Outlaw reads 119 above its WotLK build and Subtlety 119 above
 its own.
+
+On 2026-12-04 at 17:47 BracketSim announced a change to weapon stones (Loot Finder and Best in
+Slot give a weapon of the other kind the matching stone, where it had none; "with Adamantite on a
+Level 30 Feral that made a staff look about 23% worse than it is"). Of the 128 stored runs 114
+were older than that. Their reports were read first: every stone a profile names shows as a
+temporary enchant on its weapon, none of the wrong kind, and the only weapons of physical specs
+without a stone are eight off hands under a rune (Survival's five, Fury's Herald list and build,
+Windwalker's WotLK build) and Enhancement's, whose imbues hold the slot. Fate had all 114 run
+again on 2026-12-06 (11:23 to 12:08, Batch Sim, whole runs of 20,000 iterations on git 754d45e,
+WoW 12.1.7.71263): each file the stored profile without its comments and without BracketSim's
+injected trinket lines, the fight options of the lists, and the option block ticked as the stored
+header. 113 are valid. The All-Time folder landed first, 47 records (patch 344): the lists read
+5,559 Restoration, 5,446 Devourer, 5,417 Shadow, 5,372 Fury, 4,780 Fire, 4,609 Frost Death
+Knight, 4,528 Feral, 4,387 Survival, 4,372 Windwalker, 4,363 Assassination, 4,333 Marksmanship,
+4,328 Frost Mage, 4,228 Devastation, 4,142 Affliction, 4,087 Outlaw, 3,705 Destruction, 3,597
+Balance, 3,433 Demonology, 3,421 Arms, 3,345 Unholy, 3,331 Retribution, 3,230 Enhancement, 3,130
+Havoc, 3,047 Elemental, 2,834 Arcane, 2,680 Beast Mastery and 2,587 Subtlety. Feral is the stone
+change itself: +771, the weapon line of its report 79.6 to 87.6 where it was 36 to 44 under the
+same Weightstone. The losses are weapon procs reading lower than on the engines of 2026-10-23 to
+2026-11-06, as the records of 2026-11-26 and later already had them: Eskhandar's Rage 44.1% from
+50.9% on Outlaw, 30.0% from 44.0% on Havoc, 31.7% from 45.5% on Enhancement, 28.9% from 35.3% on
+Windwalker; Puncture Armor 84.6% from 94.1% on Outlaw; Untamed Fury 90.3% from 93.9% on Fury and
+79.3% from 85.6% on its With BRE build, its off-hand copy 60.1% from 85.7% on UTB + UTB;
+Heartrazor's proc 27.3% from 41.3% on Survival's Heartrazor build. A point of crit and one to
+three of stamina left the sheets of eight leather-wearing lists and six of their builds (Feral's
+also a point of agility), the game data's. Gear, gems, enchants, talents and consumables are the
+stored ones on all 47; eight weapon builds show Arcane Intellect in their buff tables where their
+runs of 2026-11-01 to 2026-11-06 did not, on specs that do not use it. Fire's Nibelung build
+reads 5,042.50 and files as 5,043, the half rounded up as BracketSim's summary has it. On the
+page only numbers, stamps, stat panels and the four Vibroblade notes moved, and the All-Time
+panels of Beast Mastery and Marksmanship gained the Superior Mana Oil line their records run.
+All-Time rank: Feral 15th to 7th, Outlaw 12th to 15th.
 
 Until 2026-10-22 (Raidbots):
 
