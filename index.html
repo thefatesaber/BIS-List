@@ -494,7 +494,8 @@ a.tbtn{text-decoration:none}
 
 /* ---------- overview of all specs ---------- */
 /* Every listed spec on the three lists, one row a spec (ruling D36,
-   2026-10-13). While it is up, it is all that main shows. Numbers stand in
+   2026-10-13), and since 2026-12-06 the WotLK build of its Herald list in a
+   fourth column. While it is up, it is all that main shows. Numbers stand in
    one column per list: the place before a number has a fixed width, and so
    has the slot after it, which holds the star of an effective number. */
 main.ov > :not(#overview):not(#buffs){display:none !important}
@@ -537,7 +538,8 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 /* One chart a buff (ruling 2026-10-28): the specs as bars in their class
    colour, longest first, the way bloodmallet draws a buff. A hatched bar is
    the spec's own cast; a dash, a spec the buff was never measured on.     */
-.bwctl{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 12px}
+.bwctl{display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; margin:0 0 12px}
+.bwctl .grp{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .bwctl .lbl{color:var(--dim); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em}
 .bwctl .hbtn{margin:0}
 .bwcharts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:16px; max-width:1100px}
@@ -689,7 +691,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
   <span class="meta" id="metaline"></span>
   <div class="hbtns">
     <button type="button" class="hbtn" id="howtobtn" aria-expanded="false" aria-controls="howto">How to read this</button>
-    <button type="button" class="hbtn" id="ovbtn" aria-pressed="false" aria-label="Overview of all specs" title="All specs on the three lists, in one table">All specs</button>
+    <button type="button" class="hbtn" id="ovbtn" aria-pressed="false" aria-label="Overview of all specs" title="All specs on the three lists and the WotLK build, in one table">All specs</button>
     <button type="button" class="hbtn" id="bwbtn" aria-pressed="false" aria-label="Buff worth, every spec" title="What each buff adds, every spec in one chart">Buff worth</button>
   </div>
  </div>
@@ -2627,7 +2629,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 // is the column it is sorted by, null for the list the visitor was on.
 // ov: a page view is up in place of the lists; page says which one: "specs"
 // (All specs, #all-specs) or "buffs" (Buff worth, #buff-worth).
-let state = { cls: CLASSES[0].id, list: "alltime", sort: "dps", view: "best", ov: false, page: "specs", ovsort: null, bwmode: "dps", bwsort: "val", build: "" };
+let state = { cls: CLASSES[0].id, list: "alltime", sort: "dps", view: "best", ov: false, page: "specs", ovsort: null, bwmode: "dps", bwsort: "val", bwlist: "alltime", build: "" };
 /* Builds. An entry may carry, per list, alternatives beside the number of
    record: builds[list] = [{ id, label, dps, prov, talents, stats, rows,
    consumables?, tag? }], and buildLabel[list] names the record build on its
@@ -2635,6 +2637,13 @@ let state = { cls: CLASSES[0].id, list: "alltime", sort: "dps", view: "best", ov
    record alone; a build is shown in place of it when state.build names one,
    and shown() is the entry with that build's data laid over the list's.   */
 const buildsOf = (c, listId) => (c && c.builds && c.builds[listId != null ? listId : state.list]) || [];
+/* The WotLK build of a Herald list (id "wotlk": Classic, TBC and WotLK gear
+   only) stands beside the three lists on the two page views since 2026-12-06:
+   a column of All specs and a choice of list on Buff worth. A view id is a
+   list id or "wotlk"; viewList is the list its page sits on.               */
+const WOTLK = "wotlk";
+const wotlkOf = c => buildsOf(c, "herald").find(b => b.id === WOTLK) || null;
+const viewList = k => k === WOTLK ? "herald" : k;
 function shown(){
   const c = CLASSES.find(x => x.id === state.cls);
   const L = state.list, b = buildsOf(c, L).find(x => x.id === state.build);
@@ -2671,7 +2680,9 @@ const entryOf = id => CLASSES.find(x => x.id === id);
    list, and a spec that is unambiguous on its own resolves even if the class
    segment is wrong or missing. Unknown fragments are ignored rather than
    throwing, so an old or hand-typed link still loads instead of erroring.
-   #all-specs is the overview of all specs: no class and no list.            */
+   #all-specs is the overview of all specs: no class and no list.
+   #buff-worth is the Buff worth view on the All-Time lists; a second segment
+   names another list or the WotLK build (#buff-worth/herald, /wotlk).       */
 const slugify = v => String(v).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const classSlug = c => slugify(c.name);
 // spec may be one string for the whole class, or keyed per list when a list is
@@ -2692,7 +2703,7 @@ function readHash(){
   const seg = raw.split("/").map(x => slugify(decodeURIComponent(x || ""))).filter(Boolean);
   if(!seg.length) return false;
   if(seg[0] === "all-specs"){ state.ov = true; state.page = "specs"; return true; }
-  if(seg[0] === "buff-worth"){ state.ov = true; state.page = "buffs"; return true; }
+  if(seg[0] === "buff-worth"){ state.ov = true; state.page = "buffs"; state.bwlist = VIEW_IDS.includes(seg[1]) ? seg[1] : "alltime"; return true; }
 
   // Trailing segment is the list when it names one; otherwise treat all
   // segments as class/spec so #warrior/fury works as well as #warrior/fury/herald.
@@ -2744,7 +2755,7 @@ function readHash(){
    Forward or a typed address, where the browser has already moved.         */
 function writeHash(push){
   const c = CLASSES.find(x => x.id === state.cls);
-  const h = state.ov ? (state.page === "buffs" ? "#buff-worth" : "#all-specs") : "#" + classSlug(c) + "/" + specSlug(c, state.list) + "/" + state.list + (state.build ? "/" + state.build : "");
+  const h = state.ov ? (state.page === "buffs" ? "#buff-worth" + (state.bwlist && state.bwlist !== "alltime" ? "/" + state.bwlist : "") : "#all-specs") : "#" + classSlug(c) + "/" + specSlug(c, state.list) + "/" + state.list + (state.build ? "/" + state.build : "");
   if(location.hash === h) return;
   // A browser may refuse the call (Safari allows 100 in 30 seconds). The view
   // is drawn by then; only its address goes unwritten.
@@ -2760,6 +2771,10 @@ const dpsFor = (c, listId) => {
   const l = listId != null ? listId : state.list;
   return (c.dpsByList && c.dpsByList[l]) || 0;
 };
+// The four views of All specs and Buff worth: a number and an address for each.
+const VIEW_IDS = LIST_TYPES.map(l => l.id).concat(WOTLK);
+const viewDps = (c, k) => k === WOTLK ? ((wotlkOf(c) || {}).dps || 0) : dpsFor(c, k);
+const viewHref = (c, k) => "#" + classSlug(c) + "/" + specSlug(c, viewList(k)) + "/" + viewList(k) + (k === WOTLK ? "/" + WOTLK : "");
 // Engine of a list's number, read off its prov stamp: "bracketsim",
 // "raidbots" or "local". A list not yet on BracketSim is tagged on the page.
 const engineOf = (c, listId) => {
@@ -3141,14 +3156,22 @@ const resimTag = cls => (dpsFor(cls) && engineOf(cls) !== "bracketsim")
    sorts by its list; "Spec" sorts by class and then spec, as the class
    list's A-Z does. On arrival the table is sorted by the list the visitor
    was on. The overview has an address of its own, #all-specs, and a history
-   entry like any view; the order of its rows is not part of the address.   */
-const OV_LABEL = { alltime: "All-Time", obtainable: "Obtainable", herald: "Herald" };
-/* Buff worth, every spec (ruling 2026-10-28): the All-Time rows of the
-   entries, one chart a buff, the specs as bars longest first. Since
-   2026-11-07 the figures are BracketSim minus-one runs of every All-Time list
-   of record. A hatched bar is the spec's own cast (measured with the buff
-   forced off); a dash, a list not yet run. The values show as DPS or as a
-   share of the number of record, and sort by value or by spec.            */
+   entry like any view; the order of its rows is not part of the address.
+   The WotLK column is the Herald list's build of that name, ranked among the
+   builds; its number opens the build.                                      */
+const OV_LABEL = { alltime: "All-Time", obtainable: "Obtainable", herald: "Herald", wotlk: "WotLK" };
+/* Buff worth, every spec (ruling 2026-10-28): one chart a buff, the specs as
+   bars longest first. The figures are BracketSim minus-one runs of every
+   record (2026-12-06). Since that day the view reads the list the visitor
+   picks: All-Time, Obtainable, Herald or the Herald lists' WotLK builds, the
+   choice being part of the address. A hatched bar is the spec's own cast
+   (measured with the buff forced off); a dash, a record without that row.
+   The values show as DPS or as a share of the number of record, and sort by
+   value or by spec. A record that runs an elixir where the others run a
+   flask shows it in the Flask chart.                                      */
+const BW_WHAT = { alltime: "the All-Time lists of record", obtainable: "the Obtainable lists of record", herald: "the Herald lists of record",
+  wotlk: "the WotLK builds of the Herald lists" };
+const viewBw = (c, k) => { if(k !== WOTLK) return bwOf(c, k); const b = wotlkOf(c); return b && b.buffWorth && b.buffWorth.length ? b.buffWorth : null; };
 const BW_CHARTS = [
   ["Total", "every raid buff and consumable together, measured in one run"],
   ["Consumables", "potion, flask, food and weapon buff together"],
@@ -3170,24 +3193,28 @@ const BW_CHARTS = [
   ["Potion", ""], ["Flask", ""], ["Food", ""]
 ];
 function renderBuffs(){
-  const specs = CLASSES.filter(c => !c.hidden && bwOf(c, "alltime"));
+  const K = VIEW_IDS.includes(state.bwlist) ? state.bwlist : "alltime", L = viewList(K);
+  const specs = CLASSES.filter(c => !c.hidden && viewBw(c, K));
+  const elixir = specs.some(c => viewBw(c, K).some(x => x.buff === "Elixir"));
   const mode = state.bwmode, sort = state.bwsort;
   const btn = (k, v, label) => '<button type="button" class="hbtn'+(state[k] === v ? " on" : "")+'" data-bw="'+k+':'+v+'" aria-pressed="'+(state[k] === v)+'">'+label+'</button>';
   const charts = [];
-  for(const [buff, sub, only] of BW_CHARTS){
+  for(const [buff, sub0, only] of BW_CHARTS){
+    const sub = buff === "Flask" && elixir ? "or the elixir a record runs in its place" : sub0;
     const rows = specs.filter(c => !only || only.includes(c.id)).map(c => {
-      const b = bwOf(c, "alltime").find(x => x.buff === buff);
+      const own = viewBw(c, K);
+      const b = own.find(x => x.buff === buff) || (buff === "Flask" ? own.find(x => x.buff === "Elixir") : null);
       return b ? { c, v: mode === "dps" ? b.dps : b.pct, own: /own cast/.test(b.note || ""), status: b.status } : { c, v: null };
     });
     const have = rows.filter(r => r.v != null);
     if(!have.length && !only) continue;   // a chart with a spec list shows its dashes until measured
     const max = have.length ? Math.max(...have.map(r => r.v)) : 0;
     const list = sort === "val" ? rows.slice().sort((a, b) => ((b.v == null ? -1 : b.v) - (a.v == null ? -1 : a.v)))
-                                : rows.slice().sort((a, b) => (a.c.name + specOf(a.c, "alltime")).localeCompare(b.c.name + specOf(b.c, "alltime")));
+                                : rows.slice().sort((a, b) => (a.c.name + specOf(a.c, L)).localeCompare(b.c.name + specOf(b.c, L)));
     charts.push('<section class="bwchart" aria-label="'+esc(buff)+'"><h3>'+esc(buff)+(sub ? '<small>'+esc(sub)+'</small>' : '')
       + '<small>'+(have.length ? have.length+' of '+rows.length+' specs' : 'not measured yet')+'</small></h3>'
       + '<div class="bwrows">' + list.map(r => {
-          const name = '<a class="nm" style="--cc:'+r.c.color+'" href="#'+classSlug(r.c)+'/'+specSlug(r.c, "alltime")+'/alltime"><i class="dot"></i><b>'+esc(specOf(r.c, "alltime"))+'</b><small>'+esc(r.c.name)+'</small></a>';
+          const name = '<a class="nm" style="--cc:'+r.c.color+'" href="'+viewHref(r.c, K)+'"><i class="dot"></i><b>'+esc(specOf(r.c, L))+'</b><small>'+esc(r.c.name)+'</small></a>';
           if(r.v == null) return '<div class="bwrow missing" style="--cc:'+r.c.color+'">'+name+'<span class="bar"></span><span class="v">\u2014</span></div>';
           const w = max ? Math.max(0, r.v / max * 100) : 0;
           const label = mode === "dps" ? (r.v > 0 ? "+" : "") + r.v.toLocaleString() : (r.v > 0 ? "+" : "") + r.v.toFixed(1) + "%";
@@ -3196,22 +3223,24 @@ function renderBuffs(){
   }
   $("buffs").innerHTML =
     '<div class="ovhead"><h2>Buff worth</h2><span>What one buff adds to each spec: the number of record minus the same profile re-run without it. Click a spec to open its list.</span></div>'
-    + '<div class="bwctl"><span class="lbl">Values</span>'+btn("bwmode", "dps", "DPS")+btn("bwmode", "pct", "% of total")
-    + '<span class="lbl" style="margin-left:10px">Sort</span>'+btn("bwsort", "val", "by value")+btn("bwsort", "name", "by spec")+'</div>'
-    + '<p class="ovnote">Measured on BracketSim on 7 November 2026 against the All-Time lists of record, '+specs.length+' specs, 20,000 iterations a run; a hatched bar is the spec\'s own cast, forced off for its run. Each list and build has its own rows on its page.</p>'
+    + '<div class="bwctl"><span class="grp" role="group" aria-label="List"><span class="lbl">List</span>'+VIEW_IDS.map(k => btn("bwlist", k, OV_LABEL[k])).join("")+'</span>'
+    + '<span class="grp" role="group" aria-label="Values"><span class="lbl">Values</span>'+btn("bwmode", "dps", "DPS")+btn("bwmode", "pct", "% of total")+'</span>'
+    + '<span class="grp" role="group" aria-label="Sort"><span class="lbl">Sort</span>'+btn("bwsort", "val", "by value")+btn("bwsort", "name", "by spec")+'</span></div>'
+    + '<p class="ovnote">Measured on BracketSim on 6 December 2026 on '+BW_WHAT[K]+': '+specs.length+' specs, 20,000 iterations a run; a hatched bar is the spec\'s own cast, forced off for its run. Each list and build has its own rows on its page.</p>'
     + '<div class="bwcharts">'+charts.join("")+'</div>'
     + '<p class="bwkeyall"><span><i></i>own cast: the spec brings the buff itself</span><span>\u2014 not measured</span></p>';
 }
 function renderOverview(){
   const specs = CLASSES.filter(c => !c.hidden);
-  const byDps = l => (a, b) => (dpsFor(b, l) - dpsFor(a, l)) || ((b.dps||0) - (a.dps||0));
+  const byDps = k => (a, b) => (viewDps(b, k) - viewDps(a, k)) || ((b.dps||0) - (a.dps||0));
   const place = {}, count = {};
-  for(const l of LIST_TYPES){
-    const on = specs.filter(c => dpsFor(c, l.id)).sort(byDps(l.id));
-    count[l.id] = on.length;
-    on.forEach((c, i) => { (place[c.id] = place[c.id] || {})[l.id] = i + 1; });
+  for(const k of VIEW_IDS){
+    const on = specs.filter(c => viewDps(c, k)).sort(byDps(k));
+    count[k] = on.length;
+    on.forEach((c, i) => { (place[c.id] = place[c.id] || {})[k] = i + 1; });
   }
-  const key = state.ovsort || state.list;
+  const viewName = k => k === WOTLK ? "Herald of the Titans, WotLK build" : LIST_TYPES.find(l => l.id === k).label;
+  const key = state.ovsort || (state.list === "herald" && state.build === WOTLK ? WOTLK : state.list);
   const rows = specs.slice().sort(key === "name"
     ? (a, b) => a.name.localeCompare(b.name) || specOf(a, "alltime").localeCompare(specOf(b, "alltime"))
     : byDps(key));
@@ -3219,23 +3248,24 @@ function renderOverview(){
     + '<button type="button" class="ovh'+(k === key ? " on" : "")+'" data-ovsort="'+k+'">'+esc(label)
     + (k === key ? '<span class="ovarrow" aria-hidden="true"> \u25BE</span>' : '')+'</button></span>';
   $("overview").innerHTML =
-    '<div class="ovhead"><h2>All specs</h2><span>'+specs.length+' specs on the three lists. Click a column to sort by it, a number to open that list.</span></div>'
-    + '<div class="ovt" role="table" aria-label="All specs on the three lists">'
-    + '<div class="ovr head" role="row">'+head("name", "Spec")+LIST_TYPES.map(l => head(l.id, OV_LABEL[l.id] || l.label)).join("")+'</div>'
+    '<div class="ovhead"><h2>All specs</h2><span>'+specs.length+' specs on the three lists and the WotLK build. Click a column to sort by it, a number to open that list.</span></div>'
+    + '<div class="ovt" role="table" aria-label="All specs on the three lists and the WotLK build">'
+    + '<div class="ovr head" role="row">'+head("name", "Spec")+VIEW_IDS.map(k => head(k, OV_LABEL[k])).join("")+'</div>'
     + rows.map(c => '<div class="ovr" role="row" style="--cc:'+c.color+'">'
         + '<span class="ovspec" role="rowheader"><i class="dot"></i><b>'+esc(specOf(c, "alltime"))+'</b><small>'+esc(c.name)+'</small></span>'
-        + LIST_TYPES.map(l => {
-            const v = dpsFor(c, l.id), eff = v ? effOf(c, l.id) : null;
+        + VIEW_IDS.map(k => {
+            const v = viewDps(c, k), eff = v && k !== WOTLK ? effOf(c, k) : null;
             if(!v) return '<span role="cell"></span>';
-            return '<span role="cell"><a class="ovn'+(key === l.id ? " sorted" : "")+'" href="#'+classSlug(c)+"/"+specSlug(c, l.id)+"/"+l.id+'"'
-              + ' aria-label="'+esc(specOf(c, l.id)+" "+c.name+", "+l.label+": "+v.toLocaleString()+" DPS"+(eff ? ", effective" : "")
-                  +", place "+place[c.id][l.id]+" of "+count[l.id])+'">'
-              + '<small class="rk">'+place[c.id][l.id]+'</small>'+v.toLocaleString()
+            return '<span role="cell"><a class="ovn'+(key === k ? " sorted" : "")+'" href="'+viewHref(c, k)+'"'
+              + ' aria-label="'+esc(specOf(c, viewList(k))+" "+c.name+", "+viewName(k)+": "+v.toLocaleString()+" DPS"+(eff ? ", effective" : "")
+                  +", place "+place[c.id][k]+" of "+count[k])+'">'
+              + '<small class="rk">'+place[c.id][k]+'</small>'+v.toLocaleString()
               + '<i class="ef"'+(eff ? ' title="'+esc(eff.tip)+'"' : '')+'>'+(eff ? "*" : "")+'</i></a></span>';
           }).join("")
         + '</div>').join("")
     + '</div>'
     + "<p class=\"ovnote\">The small number is the spec's place on that list. "
+    + "WotLK is the Herald list's build with Classic, TBC and WotLK gear only. "
     + "<b>*</b> Effective DPS: the sim's result times a factor for the Vibroblade's armor shred.</p>";
 }
 function whRefresh(){
@@ -3570,6 +3600,8 @@ $("bwbtn").addEventListener("click", () => { const on = state.ov && state.page =
 $("buffs").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-bw]"); if(!b) return;
   const [k, v] = b.dataset.bw.split(":"); state[k] = v; renderBuffs();
+  // The list is part of the address, and a change of list an entry of its own.
+  if(k === "bwlist") writeHash(true);
 });
 document.addEventListener("click", ev => {
   // A column head of the overview: the table is drawn again in that order,

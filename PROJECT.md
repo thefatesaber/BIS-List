@@ -2020,6 +2020,25 @@ true of the page: the fight (one target, 300 seconds, fixed),
 self-buffed lists without consumables, Full buffed shown without Power
 Infusion.
 
+Since 2026-12-06 (patch 353, asked by Fate) the WotLK build of a Herald
+list (the build whose id is `wotlk`) stands beside the three lists on
+both views. All specs has a fourth column, WotLK: the build's number,
+its place among the builds, a link to the build
+(`#class/spec/herald/wotlk`); the column sorts as the others do, and the
+table arrives sorted by it when the visitor comes from a WotLK build.
+Buff worth has a List row (All-Time, Obtainable, Herald, WotLK) and
+charts the rows of the list picked, a build's own array for WotLK; until
+then it charted All-Time alone. The choice is `state.bwlist` and the
+second part of the address: `#buff-worth` is All-Time, `#buff-
+worth/obtainable`, `/herald` and `/wotlk` the others, an unknown name
+falling back to All-Time; a change of list adds a history entry, Values
+and Sort do not. The Flask chart takes a record's Elixir row where it
+has no Flask row, and says so in its subtitle on a list that has one.
+The line under the controls is written from the list picked and dated 6
+December 2026, the day every row was measured. The page's helpers for
+this are `wotlkOf`, `viewList`, `viewDps`, `viewHref` and `viewBw`, and
+`VIEW_IDS` names the four. No data changed.
+
 Adding a spec is the same loop as maintaining one: three benchmark
 profiles simmed at 50k, one page entry with `primary:false` (or a
 primary flip if the per-class ruling changes), stats and talents from

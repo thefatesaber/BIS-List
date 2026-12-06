@@ -7,6 +7,18 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] All specs gains a WotLK column, and Buff worth reads the list you pick, WotLK builds included.
+  Asked by Fate. All specs shows a fourth column beside All-Time, Obtainable and Herald: the
+  WotLK build of each spec's Herald list, with its place among the 27 builds. The column sorts
+  like the others and its number opens the build.
+  Buff worth has a List row above Values and Sort: All-Time, Obtainable, Herald or WotLK. The
+  charts rank the specs on the list picked, in DPS or as a share of that list's number, and a
+  spec's name opens that list or build. The choice is part of the address
+  (#buff-worth/obtainable, #buff-worth/herald, #buff-worth/wotlk; #buff-worth alone is All-Time)
+  and Back returns to the list before. The view charted the All-Time lists only.
+  On Herald and WotLK the Flask chart also carries the seven records that run an elixir in the
+  flask's place. The line under the controls now gives the day the rows were measured, 6 December
+  2026; it still said 7 November.
 - [page] Feral's WotLK build has its Buff worth panel back, measured on the 3,694 record.
   Fate ran the 15 files of the new record (20,000 iterations each), the same legs as the batch of
   the afternoon. Everything off together is 1,343 DPS, 36.4% of the number, where the build
