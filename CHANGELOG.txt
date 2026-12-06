@@ -7,6 +7,11 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Shadow's WotLK build re-run: 4,356, from 4,384. Every record is now on one engine build.
+  The one record the re-run of this morning left out: Fate ran the corrected file (Batch Sim,
+  20,000 iterations), with the Power Infusion box off, as the build was first simmed. The
+  priest's own cast is the 15% the report shows. Gear, gems, enchants, talents and consumables
+  are the stored ones. Shadow's Herald list reads 150 above it.
 - [page] Herald: 39 older records re-run, so all lists are on today's BracketSim. Feral reads 3,683.
   The last part of the re-run of 2026-12-06: 13 Herald lists and 26 WotLK builds made before
   BracketSim's stone update take the numbers, profiles and reports of Fate's Batch Sim runs

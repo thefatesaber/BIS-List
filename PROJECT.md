@@ -1906,6 +1906,7 @@ re-sync from upstream must not bring them back.
   read off a header that was wrong (below), and the run read 4,574 with Power Infusion up 30% of
   the fight, twice the priest's own cast. The build keeps the 4,384 of 2026-11-30, the one record
   of the 128 not on git 754d45e; a corrected file went to Fate with the landing.
+  (5) CLOSED the same day: the corrected file read 4,356 (the landing below).
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2747,6 +2748,15 @@ and the re-run carried an external Power Infusion (30%, 4,574). mksimc.py now ti
 priest only above its own cast's uptime, the two headers read [ ], and the build keeps 4,384.
 With this every record but that one is a run of 2026-12-04 to 2026-12-06 on git 754d45e. The
 re-runs also re-read the rule of 2026-12-05 (Open rulings, a Herald list above its build).
+
+Shadow's WotLK build came back at 12:28 (patch 347): 4,355.71 (plus or minus 0.9), a whole run of
+20,000 iterations on git 754d45e with the Power Infusion box off and the priest's own cast up 15%
+of the fight, against the 4,384 of 2026-11-30 (31 parts, first part 4,386.9). The profile is the
+stored one line for line, BracketSim's injected trinket lines apart (four in the stored profile,
+two in the run's, Mark of Norgannon's first in both), and the buff tables are the same; Void
+Volley is up 18.5% of the fight where 19.7%, and haste weighs 10.59 where 7.99. It is the one
+Shadow record that reads lower on this engine, by 28; the list (4,506) is 150 above it. All 128
+records are now runs of 2026-12-04 to 2026-12-06 on git 754d45e, WoW 12.1.7.71263.
 
 Until 2026-10-22 (Raidbots):
 

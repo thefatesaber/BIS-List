@@ -2,12 +2,11 @@
 # Legacy Thirty BiS — Herald — Shadow Priest, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 4becfb5, WoW 12.1.5.70961 hotfix 2026-11-17
-# Result           : 4,384 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 4,386.9 DPS (±5.3 / 0.121%), 646 iterations
+#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,356 DPS (±0.9 / 0.020%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4384 - Priest Shadow - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-11-30 by Fate
+# Report           : 4356 - Priest Shadow - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-06 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Int 14.85 > SP 13.36 > Mastery 9.47 > Haste 7.99 > Crit 7.63 > Vers 5.93
+# Stat weights (DPS): Int 14.74 > SP 13.25 > Haste 10.59 > Mastery 9.41 > Crit 7.63 > Vers 5.89
 # ============================================================================
 
 priest="Fateprayer"
@@ -62,8 +61,6 @@ actions.precombat+=/tentacle_slam
 
 # Executed every time the actor is available.
 actions=variable,name=holding_tentacle_slam,op=set,value=raid_event.adds.in<15
-actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
-actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
 actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
 actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
 actions+=/call_action_list,name=aoe,if=active_enemies>2
