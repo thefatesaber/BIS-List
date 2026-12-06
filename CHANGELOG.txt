@@ -7,6 +7,16 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Obtainable: all 27 lists re-run on today's BracketSim. Feral reads 4,355, from 3,595.
+  The second part of the re-run of 2026-12-06: the 27 Obtainable lists take the numbers, profiles
+  and reports of Fate's Batch Sim runs (20,000 iterations each), unchanged in gear. Feral gains
+  760 on the same weapon-stone change as on All-Time. Outlaw reads 3,916 from 4,076, Windwalker
+  4,214 from 4,284 and Fury 4,743 from 4,786, on the same weapon procs. The other 23 are within
+  half a percent: 20 rise by 1 to 23 DPS, Havoc and Assassination lose 1, Beast Mastery is
+  unchanged at 2,583.
+  The Vibroblade notes of Outlaw, Subtlety and Enhancement give the uptime of the new reports,
+  and the Hissing Rune on Survival's Obtainable panel carries its SimC token, so its export
+  matches the profile.
 - [page] All-Time: all 47 records re-run on today's BracketSim. Feral reads 4,528, from 3,757.
   BracketSim changed how weapon stones are simmed on 2026-12-04, and every record made before
   that was run again by Fate on 2026-12-06, unchanged, as Batch Sim runs of 20,000 iterations

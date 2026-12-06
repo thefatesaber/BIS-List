@@ -2705,6 +2705,21 @@ page only numbers, stamps, stat panels and the four Vibroblade notes moved, and 
 panels of Beast Mastery and Marksmanship gained the Superior Mana Oil line their records run.
 All-Time rank: Feral 15th to 7th, Outlaw 12th to 15th.
 
+The Obtainable folder followed, 27 lists (patch 345): 5,336 Restoration, 5,222 Devourer, 5,193
+Shadow, 4,743 Fury, 4,635 Fire, 4,360 Frost Death Knight, 4,355 Feral, 4,232 Survival, 4,214
+Windwalker, 4,172 Assassination, 4,169 Marksmanship, 4,157 Frost Mage, 4,095 Devastation, 4,005
+Affliction, 3,916 Outlaw, 3,593 Destruction, 3,460 Balance, 3,312 Demonology, 3,265 Arms, 3,166
+Unholy, 3,099 Enhancement, 3,056 Retribution, 3,027 Havoc, 2,944 Elemental, 2,731 Arcane, 2,583
+Beast Mastery and 2,470 Subtlety. Feral +760 on the stone; Outlaw -160 (Eskhandar's Rage 43.9%
+from 50.8%, Puncture Armor 84.6% from 94.0%), Windwalker -70 (Eskhandar's Rage 28.1% from 34.2%)
+and Fury -43 (Untamed Fury 79.4% from 85.7%), their records being of 2026-11-01 and 2026-11-06.
+The twelve records of 2026-11-25 and 2026-11-26 moved by 13 at most. Demonology's was a run in 31
+parts and is a whole run now. Four of the old reports named a ring or a neck by the token of
+Fate's input; the re-runs carry the id's name, as the stored profiles did, and the ids are the
+same. Survival's Vibroblade row carries no uptime note and was left so; its panel's Hissing Rune
+gained the token its All-Time panel has. Every list stays under its All-Time number and above its
+Herald one.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
