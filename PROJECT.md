@@ -158,6 +158,18 @@ that version actually exists in-game: raid items need the raid-difficulty
 Item Versions (Wowhead's Versions column), and a crafted piece with no
 higher version cannot be pinned up at all — relic-only wrists cap at 28
 (Server58's review, 2026-09-24). Check versions before pinning, not after.
+Loot that scales with the character takes its level from the character's and from its quality. By
+SimulationCraft's tables of WoW 12.1.7.71263 (read 2026-12-06), item bonus 6709, 6710 and 6712 make
+an item uncommon, rare or epic and put it at the level it dropped at plus 0, 3 and 6 (scaling
+configs 125 to 127 on curve 6243, one item level a character level): 30, 33 and 36 at level 30.
+Bonus 6710 is on 300 stored gear lines of 34 rare items, 267 of them at 33 (the other 33 lines are
+the Timewalking rings at 47), and the engine resolves a line with one of the three and drop_level=30
+to 30, 33 or 36. So an uncommon item that scales is at 30, and at 33 or 36 only as a rare or an epic
+version. Bonus 4790, 4791 and 4792 are the same three steps in one chain (4791 and 4792 apply the
+rare and the epic step), which reads like a reward's upgrades; which bonus a quest gives its reward
+is not in these tables, and no level here was read on a tooltip. The raid levels on file are the
+same tables at a fixed character level (bonus 9029 to 9051: 30 plus 8 to 17). Written after a quest
+trinket went to BracketSim at 33 (Open rulings, Demonology's Herald trinket).
 
 **Consumables are closed off.** `temporary_enchant=disabled` (not `none`,
 never blank — a blank field triggers the fallback) and
@@ -1869,7 +1881,7 @@ re-sync from upstream must not bring them back.
   On 2026-12-05 seven carry the Storm's and 60 the Axe's.
   On 2026-12-06 eight carry the Storm's and 65 the Axe's.
 - A Herald list reads above its WotLK build (Fate, 2026-12-05: "the WotLK build needs to be lower
-  DPS than the other one"): OPEN on two lists. Demonology's reads 2,930 against its build's
+  DPS than the other one"): CLOSED 2026-12-06. Demonology's reads 2,930 against its build's
   2,932; the build's profile, run unchanged that day on git 754d45e (Batch Sim, 20,000
   iterations), read 2,941, a number that was not landed (its report is in Fate's results zip of
   2026-12-05, 17:35). A patch that gave the list the build's gear, both at 2,941, went out as 341
@@ -1887,6 +1899,27 @@ re-sync from upstream must not bring them back.
   After the re-run of 2026-12-06 Demonology's list (2,930, not re-run, of 2026-12-05) is 12 under
   its build (2,942), Beast Mastery's 2 above its own (2,477 and 2,475), and the other 25 read 7
   (Marksmanship) to 545 (Feral) above.
+  Demonology CLOSED 2026-12-06 (patch 348): the build's gear with Empowered Shark's Tooth, an
+  uncommon quest reward at item level 30, where Dying Curse was reads 2,944, 2 above the build
+  (the landing below; the trinket's level and its other versions are the next item). All 27 lists
+  read above their builds: Beast Mastery and Demonology by 2, Marksmanship by 7, the other 24 by
+  32 (Devourer) to 545 (Feral). validate.js holds the rule from this landing on: a Herald list at
+  or under the build whose id is `wotlk` fails.
+- Demonology's Herald trinket (2026-12-06): OPEN, Fate's, on four things. (1) Its item level.
+  Empowered Shark's Tooth (159765) is on the list at 30, and no tooltip read in game says so: 30
+  is what the game's tables give an uncommon item that scales with the character (Standing
+  rulings, Items are explicit), and the trinket is the uncommon reward of a quest. The first Batch
+  Sim file had it at 33, the level of the page's rare drops, by mistake, and that run (2,948.11)
+  was not landed. If the quest log shows another level on a level-30 character, the run at that
+  level is the list: 33 is run, and 36 (2,961.45). (2) Upgraded rewards. 33 and 36 are the levels
+  a rare and an epic version of the trinket would have. Whether a turn-in still upgrades its
+  reward at level 30 was not confirmed, and whether such a version may stand on a list is Fate's
+  to say; neither is on the page. (3) Faction. The item is flagged Horde-only in the game data and
+  the list is simmed on an orc; no row of the page says anything of faction. Moonstone Luck Token
+  (113160), which read 2,963.75 at item level 33 in the same slot, is flagged Alliance-only (its
+  Horde twin, Asha's Fang, is an Agility trinket) and was not run at 30. (4) The stored record's
+  actor is named L01, the batch file's name for the run, where every other record carries a
+  character's name; the profile and the report are stored as they ran.
 - The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
   17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
   numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
@@ -2758,6 +2791,37 @@ Volley is up 18.5% of the fight where 19.7%, and haste weighs 10.59 where 7.99. 
 Shadow record that reads lower on this engine, by 28; the list (4,506) is 150 above it. All 128
 records are now runs of 2026-12-04 to 2026-12-06 on git 754d45e, WoW 12.1.7.71263.
 
+Demonology's Herald list followed (patch 348), which closes the rule of 2026-12-05 (Open rulings, a
+Herald list above its build). Two Batch Sim sets, every run whole, 20,000 iterations on git 754d45e.
+The first (12:14 to 12:20) was the build's profile with a trinket from after WotLK in Dying Curse's
+place, each written at item level 33: Fearwurm Relic (84070) 3,091.82, Fearwurm Relic with Maizer
+Leaf (81830) in the Pendant's place 3,090.97, Moonstone Luck Token (113160) 2,963.75, Empowered
+Shark's Tooth (159765) 2,948.11, and a control, 2,941.41. They were the leaders of a local screen
+(SimulationCraft 97d8498, the same game build, with stand-ins for BracketSim's flask, potion, drums
+and Flame Cap and a local model of Pendant of the Violet Eye; an instrument, never a number of
+record): every later piece the other lists wear, swapped into the build one slot at a time, read
+under the build's piece, and of 2,550 trinkets from after WotLK only these read above Dying Curse.
+None of the first set was landed. Wowhead marks Fearwurm Relic, Maizer Leaf and Lucky Springtail
+Foot as not available to players; they belong to a family of Pandaria uncommon trinkets whose procs
+are flat in the game data (189.66 haste for 20 seconds on Fearwurm Relic), and the others of the
+family were not looked up one by one. Moonstone Luck Token, a reward of the Draenor quest Forbidden
+Love, is flagged Alliance-only, and the list is an orc's. Empowered Shark's Tooth, the reward of
+Beneath the Waves in Zuldazar (quest 48026) and flagged Horde-only, had been written at the wrong
+level: 33 is a rare item's level at 30, and it is uncommon (Standing rulings, Items are explicit).
+The second set (13:17 to 13:22) ran it at 30 and at 36 with a control: 2,944.15 (plus or minus 0.8),
+2,961.45 (0.9) and 2,941.17. The list takes the run at 30: 2,944, from the 2,930 of 2026-12-05. Its
+record is the build's but for trinket 1 and the actor's name (Open rulings), with the build's gems,
+enchants, talents and consumables, and the report's profile is the file that ran, BracketSim's
+injected trinket line apart. At 30 the trinket has 7 Intellect and its proc, Shark's Bite, is 43.37
+critical strike, up 51.6% of the fight (45.21 at 33; 47.28 and 8 Intellect at 36); Dying Curse was 9
+critical strike and 72.35 spell power, up 20.2%. The build read 2,941.77 (its record, 11:32),
+2,941.41 and 2,941.17 on the day, so the list is 2.4 to 3.0 above it with 0.8 of error on each run,
+2 on the page. On the page the list's 15 rows are the build's but Trinket 1, the page's first quest
+reward and first uncommon row; the Herald Consumables panel takes Skullfish Soup, as the run has it
+and as the build's own panel does; gamedata.json gains the item, rebuilt at the commit on file.
+validate.js holds the rule from this landing on. All 128 records remain runs of 2026-12-04 to
+2026-12-06 on git 754d45e.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -2780,7 +2844,8 @@ gated on `validate.js` monotonicity against the untouched lists.
   data like the item-level exceptions: printed on every run, and failing
   once the page no longer shows the row that way. Since 2026-11-28 a list
   simmed with a one-handed main hand and nothing in the off hand is one
-  too (ONE_HAND_ALONE_OK).
+  too (ONE_HAND_ALONE_OK). Since 2026-12-06 a Herald list must read above
+  its WotLK build (the build whose id is `wotlk`); equal fails.
 - `node talentdata.js --fetch` — rebuilds assets/talents.js, the talent
   trees the Talents card draws (since 2026-11-24): node order per class
   and, for the rows 11 class and 10 spec points can reach, each talent's

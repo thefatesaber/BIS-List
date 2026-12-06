@@ -223,6 +223,7 @@
     "159461": {"name":"Band of the Ancient Dredger","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
     "159462": {"name":"Footbomb Championship Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
     "159630": {"name":"Balefire Branch","quality":3,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":0},
+    "159765": {"name":"Empowered Shark's Tooth","quality":2,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":0},
     "162542": {"name":"Seal of the City Watch","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
     "168636": {"name":"Leviathan's Eye of Strength","quality":4,"class":3,"sub":2,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
     "168637": {"name":"Leviathan's Eye of Agility","quality":4,"class":3,"sub":1,"inv":0,"sockets":0,"bind":0,"reqLevel":0},

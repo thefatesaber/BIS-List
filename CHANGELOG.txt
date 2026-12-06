@@ -7,6 +7,26 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Demonology's Herald list reads 2,944 on a quest trinket, 2 above its WotLK build.
+  It read 2,930, 12 under the build's 2,942, the last of the 27 lists not above its build. The
+  list now wears the build's gear with one piece changed, Empowered Shark's Tooth where Dying
+  Curse was, and takes the build's gems, enchants and food: its Consumables panel shows Skullfish
+  Soup.
+  The trinket is a Horde quest reward, from Beneath the Waves in Zuldazar, and the page's first
+  uncommon item. By the game's scaling tables, loot that scales with the character sits at the
+  character's level when uncommon, 3 above when rare and 6 above when epic, so it is item level 30
+  where the page's rare dungeon drops are 33. Fate ran it at 30, 33 and 36 (Batch Sim, 20,000
+  iterations each): 2,944, 2,948 and 2,961. The list takes the 30. The other two are the levels a
+  rare and an epic version would have, and are not on the page.
+  The margin is small: the build read 2,941 to 2,942 on three runs today and the list 2,944, each
+  run within 0.8 of error.
+  Four other candidates were run and none is on the page. Fearwurm Relic, alone and with Maizer
+  Leaf, read 3,092 and 3,091, but neither item is available to players. Moonstone Luck Token read
+  2,964 and is an Alliance quest reward, where the list is simmed on an orc. They came out of
+  2,550 trinkets from after WotLK screened on a local SimulationCraft build; nothing else read
+  above Dying Curse, and none of the later pieces the other lists wear beat the build's in its
+  slot.
+  With this every Herald list reads above its WotLK build, and the page's checks now hold that.
 - [page] Shadow's WotLK build re-run: 4,356, from 4,384. Every record is now on one engine build.
   The one record the re-run of this morning left out: Fate ran the corrected file (Batch Sim,
   20,000 iterations), with the Power Infusion box off, as the build was first simmed. The

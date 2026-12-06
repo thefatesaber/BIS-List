@@ -470,6 +470,15 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
         warn(`${c.id}: ${seq[i - 1]} ${d[seq[i - 1]]} > ${seq[i]} ${d[seq[i]]} across engines — column mid-migration`);
     }
 
+  // A Herald list reads above its WotLK build (Fate, 2026-12-05: "the WotLK
+  // build needs to be lower DPS than the other one"). The build is the list
+  // held to Classic, TBC and WotLK gear, so the list can always wear it: equal
+  // is not above. Held since 2026-12-06, when the last list under its build,
+  // Demonology's, first read above it.
+  const wotlk = ((c.builds || {}).herald || []).find((b) => b.id === "wotlk");
+  if (wotlk && d.herald != null && !(d.herald > wotlk.dps))
+    err(`${c.id}: the Herald list reads ${d.herald} and its WotLK build ${wotlk.dps}: the list must read above the build`);
+
   // Effective-DPS lists (ruling D4, 2026-10-11). rawByList names the raw sim
   // result behind a number that carries the Vibroblade factor; the page's
   // "effective" tag reads it, and the off-hand note states the same pair. All

@@ -3,11 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,930 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 2,927.7 DPS (±4.8 / 0.163%), 646 iterations
+# Result           : 2,944 DPS (±0.8 / 0.029%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2930 - Warlock Demonology.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-05 by Fate
+# Report           : 2944 - Warlock Demonology.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-06 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -24,10 +23,10 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Int 9.49 > SP 8.12 > Crit 4.37 > Haste 4.34 > Vers 4.21 > Mastery 2.65
+# Stat weights (DPS): Int 9.45 > SP 8.45 > Haste 4.56 > Crit 4.56 > Vers 4.28 > Mastery 2.66
 # ============================================================================
 
-warlock="Fatecastr"
+warlock="L01"
 source=default
 region=us
 server=thrall
@@ -43,7 +42,7 @@ talents=CoQAMrNP5kak+EBqLfUa3dMm+CYGBGmZAAAAAAAAAAAAAAYsNghBAMMDDAwAAAAMYAAAA
 potion=volcanic_potion
 flask=flask_of_distilled_wisdom
 elixir=disabled
-food=severed_sagefish_head
+food=skullfish_soup
 augmentation=disabled
 temporary_enchant=main_hand:superior_wizard_oil
 
@@ -67,7 +66,7 @@ actions.precombat+=/shadow_bolt
 # Executed every time the actor is available.
 actions=potion,if=pet.demonic_tyrant.active|fight_remains<=30
 actions+=/invoke_external_buff,name=power_infusion,if=pet.demonic_tyrant.active
-actions+=/use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
+actions+=/use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
 actions+=/call_action_list,name=racials,if=pet.demonic_tyrant.active|!talent.summon_demonic_tyrant|fight_remains<22,use_off_gcd=1
 actions+=/call_action_list,name=items,use_off_gcd=1
 actions+=/call_action_list,name=diabolist,if=talent.diabolic_ritual
@@ -124,30 +123,30 @@ actions.soulharvest+=/demonbolt,if=soul_shard<4&buff.demonic_core.react
 actions.soulharvest+=/shadow_bolt
 actions.soulharvest+=/thorn_bloom
 
-head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/213743/32218
-neck=stygian_bone_amulet,id=6695,bonus_id=1808,ilevel=33,gem_id=32218,enchant_id=5437
-shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=32218/32218,enchant_id=3838
-back=pennant_cloak,id=44005,ilevel=39,gem_id=32218,enchant_id=3243
-chest=vestments_of_the_seawitch,id=30107,ilevel=40,gem_id=32218/32218/32218,enchant_id=6625
-wrists=bindings_of_raging_fire,id=34697,bonus_id=1808,ilevel=33,gem_id=32218/32218,enchant_id=2326
-hands=manaspark_gloves,id=24450,ilevel=33,gem_id=32218/32218,enchant_id=2322
-waist=belt_of_blasting,id=30038,ilevel=40,gem_id=32218/32218/32218
-legs=arans_sorcerous_slacks,id=28212,ilevel=33,gem_id=32218/32218/32218,enchant_id=6541
-feet=soulstrider_boots,id=30100,ilevel=40,gem_id=32218/32218,enchant_id=4092
-finger1=seal_of_questionable_loyalties,id=158314,bonus_id=1808,ilevel=33,gem_id=32218,enchant_id=6108
-finger2=arachnid_cipher_ring,id=178933,bonus_id=1808,ilevel=33,gem_id=32218,enchant_id=6108
-trinket1=pendant_of_the_violet_eye,id=28727,ilevel=38
-trinket2=abyssal_rune,id=47213,ilevel=33
-main_hand=rod_of_the_blazing_light,id=34608,ilevel=33,gem_id=32218/32218/32218,enchant_id=2669
+head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/40155/40155
+neck=stygian_bone_amulet,id=6695,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=5437
+shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=40155/40155,enchant_id=3838
+back=pennant_cloak,id=44005,ilevel=39,gem_id=40155,enchant_id=3243
+chest=vestments_of_the_seawitch,id=30107,ilevel=40,gem_id=40155/40155/40155,enchant_id=6625
+wrists=bindings_of_raging_fire,id=34697,bonus_id=1808,ilevel=33,gem_id=40155/40155,enchant_id=2326
+hands=manaspark_gloves,id=24450,ilevel=33,gem_id=40155/40155,enchant_id=2322
+waist=belt_of_blasting,id=30038,ilevel=40,gem_id=40155/40155/40155
+legs=arans_sorcerous_slacks,id=28212,ilevel=33,gem_id=40155/40155/40155,enchant_id=6541
+feet=soulstrider_boots,id=30100,ilevel=40,gem_id=40155/40155,enchant_id=4069
+finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
+finger2=the_prospectors_prize,id=37651,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
+trinket1=empowered_sharks_tooth,id=159765,ilevel=30
+trinket2=pendant_of_the_violet_eye,id=28727,ilevel=38
+main_hand=greatstaff_of_the_nexus,id=40489,ilevel=38,enchant_id=2669
 
 # Gear Summary
-# gear_ilvl=35.13
-# gear_stamina=102
-# gear_intellect=188
+# gear_ilvl=35.27
+# gear_stamina=103
+# gear_intellect=195
 # gear_spell_power=32
-# gear_crit_rating=133
-# gear_haste_rating=84
-# gear_versatility_rating=32
+# gear_crit_rating=87
+# gear_haste_rating=130
+# gear_versatility_rating=19
 # gear_armor=44
 warlock.soul_shards=0
 warlock.default_pet=felguard
