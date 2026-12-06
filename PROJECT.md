@@ -1884,6 +1884,9 @@ re-sync from upstream must not bring them back.
   Outlaw CLOSED the same day by re-run: Landslide on the main hand and Gale-Force Striking on
   Vibroblade read 3,614, 119 above the build (the landing below). Demonology stands, and the rule
   stays out of validate.js while it does.
+  After the re-run of 2026-12-06 Demonology's list (2,930, not re-run, of 2026-12-05) is 12 under
+  its build (2,942), Beast Mastery's 2 above its own (2,477 and 2,475), and the other 25 read 7
+  (Marksmanship) to 545 (Feral) above.
 - The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
   17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
   numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
@@ -1899,6 +1902,10 @@ re-sync from upstream must not bring them back.
   Fortitude where every Herald record has them; the bleeding flag is read by Feral and Survival
   only. (4) The weapon sweep Fate asked for on 2026-12-06 (every candidate weapon of a physical
   spec with the stone of its kind, on every list) has not been cut; it follows these numbers.
+  (5) Shadow's WotLK build was not re-run validly: the batch file ticked the Power Infusion box,
+  read off a header that was wrong (below), and the run read 4,574 with Power Infusion up 30% of
+  the fight, twice the priest's own cast. The build keeps the 4,384 of 2026-11-30, the one record
+  of the 128 not on git 754d45e; a corrected file went to Fate with the landing.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2719,6 +2726,27 @@ Fate's input; the re-runs carry the id's name, as the stored profiles did, and t
 same. Survival's Vibroblade row carries no uptime note and was left so; its panel's Hissing Rune
 gained the token its All-Time panel has. Every list stays under its All-Time number and above its
 Herald one.
+
+The Herald folder closed it, 39 records (patch 346): 13 lists and 26 WotLK builds; the other 14
+lists are of 2026-12-04 to 2026-12-06 and were not in the batch. Lists: Devourer 4,600, Fire
+4,350, Frost Death Knight 4,057, Marksmanship 3,955, Devastation 3,884, Survival 3,859, Frost
+Mage 3,752, Feral 3,683, Balance 3,136, Unholy 2,951, Havoc 2,805, Arcane 2,513 and Beast Mastery
+2,477. WotLK builds: Restoration 5,000, Devourer 4,568, Fury 4,422, Fire 4,072, Marksmanship
+3,948, Frost Death Knight 3,880, Windwalker 3,829, Devastation 3,792, Assassination 3,726,
+Survival 3,674, Frost Mage 3,586, Affliction 3,496, Outlaw 3,495, Feral 3,138, Balance 3,053,
+Destruction 3,048, Arms 3,023, Enhancement 2,993, Demonology 2,942, Unholy 2,860, Retribution
+2,779, Havoc 2,751, Elemental 2,659, Beast Mastery 2,475, Arcane 2,400 and Subtlety 2,188. Feral
+again is the stone: its list's Blade of the Unrequited reads 27.6 to 31.6 where it read 18 to 22
+under the same Sharpening Stone (+320), its build's Eskhandar's Right Claw 40.2 to 45.2 where 21
+to 26 (+385). Fury's build gains 25 and nothing else moves by more than 12; 10 records read the
+same number, 26 of the 39 were runs in 31 parts and are whole runs now. Shadow's WotLK build is
+the one run of the 114 that is not a record: mksimc.py ticked Power Infusion in a header whenever
+the report's buff table showed it, which on a priest is its own cast; the headers of Shadow's
+Herald list and WotLK build said [x] for runs with 15% uptime, the batch file copied the tick,
+and the re-run carried an external Power Infusion (30%, 4,574). mksimc.py now ticks the box on a
+priest only above its own cast's uptime, the two headers read [ ], and the build keeps 4,384.
+With this every record but that one is a run of 2026-12-04 to 2026-12-06 on git 754d45e. The
+re-runs also re-read the rule of 2026-12-05 (Open rulings, a Herald list above its build).
 
 Until 2026-10-22 (Raidbots):
 

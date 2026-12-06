@@ -7,6 +7,19 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Herald: 39 older records re-run, so all lists are on today's BracketSim. Feral reads 3,683.
+  The last part of the re-run of 2026-12-06: 13 Herald lists and 26 WotLK builds made before
+  BracketSim's stone update take the numbers, profiles and reports of Fate's Batch Sim runs
+  (20,000 iterations each), unchanged in gear. Feral's list reads 3,683 from 3,363 and its WotLK
+  build 3,138 from 2,753, on the weapon-stone change. Fury's WotLK build reads 4,422 from 4,397.
+  The other 36 moved by 12 DPS at most, and 10 of them not at all. The 14 Herald lists simmed
+  since 2026-12-04 were already on this engine.
+  Shadow's WotLK build keeps its 4,384: its re-run file ticked the Power Infusion box by mistake
+  and read 4,574 with a second Power Infusion, so it is not a record. The two Shadow Herald
+  profiles said that box was ticked on their runs; it was not (the priest's own cast is the 15%
+  their reports show), and their headers now say so.
+  With the WotLK builds re-run, Demonology's list (2,930) reads 12 under its build (2,942), and
+  Beast Mastery's (2,477) 2 above its own (2,475).
 - [page] Obtainable: all 27 lists re-run on today's BracketSim. Feral reads 4,355, from 3,595.
   The second part of the re-run of 2026-12-06: the 27 Obtainable lists take the numbers, profiles
   and reports of Fate's Batch Sim runs (20,000 iterations each), unchanged in gear. Feral gains
