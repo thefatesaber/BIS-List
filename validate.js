@@ -179,7 +179,6 @@ const beltProcSeen = new Set();
 // is printed on every run and fails once the page no longer shows the list
 // that way or its reason says something is still to be done.
 const ONE_HAND_ALONE_OK = new Map([
-  ["druid@wotlk/herald", "Eskhandar's Right Claw: Feral's Herald WotLK build ran it with nothing in the off hand, the sim of record on 2026-11-28; a druid does not dual wield, and the input names no off-hand item"],
 ]);
 const oneHandAloneSeen = new Set();
 function socketIssue(r, it, L, id) {

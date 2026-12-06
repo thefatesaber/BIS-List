@@ -7,6 +7,22 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-06
+- [page] Feral's WotLK build takes Black Ice and the Herald list's enchants: 3,694, from 3,138.
+  Fate ran the 17 files of Feral's follow-up batch (20,000 iterations each). The WotLK build was
+  the one record of the page with no enchant on any piece. With the Herald list's enchant on each
+  of ten slots it reads 3,694 on Black Ice with Superior Impact and a Sharpening Stone, and 3,621
+  on Eskhandar's Right Claw with Gale-Force Striking and a Weightstone. The build takes the
+  first: its armor, gems, trinkets, talents and consumables are what they were, the ten enchants
+  and the weapon are new. The Herald list reads 268 above it (3,962).
+  The build's Buff worth panel is off the page until the new record is measured: its rows were
+  those of the 3,138 record.
+  Superior Impact stays on all three lists. Gale-Force Striking is next: 4,757 against 4,892 on
+  All-Time, 4,230 against 4,355 on Obtainable, 3,834 against 3,962 on Herald; Dancing Steel,
+  Mongoose and Landslide read lower still.
+  The Jackhammer was run where no list wears it: 4,713 on the Obtainable list (Distant Land
+  4,355), 4,444 on the Herald list (Black Ice 3,962) and 3,647 on the WotLK build as it was,
+  without enchants. None of the three takes it: the page holds The Jackhammer to All-Time, as on
+  Fury.
 - [page] Buff worth measured again on every record: all three lists and every build have a panel.
   Fate ran 1,976 Batch Sim files on 2026-12-06 (20,000 iterations each): each of the 128 records
   with one thing switched off or on. The 27 All-Time lists, their 20 builds and 15 Obtainable

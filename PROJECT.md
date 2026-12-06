@@ -1812,6 +1812,9 @@ re-sync from upstream must not bring them back.
   against Bonereaver's Edge's 9.44), so the one-hander costs no weapon damage, and the off
   hand stays empty in the run. The hands rule of validate.js wants a one-hander's off hand
   filled, and the list is an exception by name (ONE_HAND_ALONE_OK).
+  (1) and (3) CLOSED on 2026-12-06: the build was run with the Herald list's enchant on each of
+  the ten slots and reads 3,694 on Black Ice, a two-hander (the landing of that day); the
+  exception is gone and ONE_HAND_ALONE_OK is empty.
 - Fire Mage's Herald WotLK build (2026-11-28): OPEN, Fate's. The run has no Flame Cap: its buff
   table shows no bracketsim_fire_spell_power, which the All-Time and Obtainable reports do.
   Flame Cap is 116 and 115 DPS on Fire's two Buff worth boards (2.4% and 2.5%), so the 4,060
@@ -2060,6 +2063,8 @@ All-Time only.
 Since 2026-12-06 every list and every build has rows (`buffWorth.herald`, and a Herald build's
 own array); a record that runs an elixir where the others run a flask has an `Elixir` row in the
 `Flask` row's place.
+A build landed after the batch has no rows until it is measured: Feral's WotLK build since patch
+351.
 Builds (2026-10-29): `builds {list: [{id, label, dps, prov, talents, stats,
 rows, consumables?, tag?, buffWorth?}]}` holds alternative builds beside a list's number
 of record, and `buildLabel {list: name}` names the record build on its pill.
@@ -2901,6 +2906,39 @@ Assassination's and Windwalker's lists, the WotLK builds of Frost Death Knight, 
 Marksmanship). The weapon row keeps its two names, Sharpening Stone for any stone or rune and
 Weapon Oil for an oil, which the all-specs charts read. The page's code is unchanged but for a
 comment; the panel and the charts already read rows from any list.
+
+Feral's follow-up batch came back that evening (runs of 16:25 to 16:26, patch 351): 17 Batch Sim
+files, whole runs of 20,000 iterations on git 754d45e with no notice, each report's profile the
+file that was sent, BracketSim's injected trinket lines apart. A, the weapon enchant on each
+list's weapon of record, twelve files: Superior Impact (1896), the enchant of record, stays first
+on all three. All-Time, The Jackhammer at 4,892: Gale-Force Striking 4,757 (4,757.35, plus or
+minus 2.4), Dancing Steel 4,722, Mongoose 4,703, Landslide 4,689. Obtainable, Distant Land at
+4,355: 4,230, 4,208, 4,186, 4,174 in the same order. Herald, Black Ice at 3,962: 3,834, 3,820,
+3,795, 3,784. The weapon line of the reports shows why: Superior Impact is 14.4 weapon damage
+(The Jackhammer 61.2 to 66.2 without it, 75.6 to 80.6 with), and weapon damage is the first stat
+weight on every run, 52 to 73 DPS a point; Gale-Force Striking is up 43% of the fight, Dancing
+Steel 44%, Landslide 28 to 31%. B, The Jackhammer with a Weightstone where no list wears it,
+three files: Obtainable 4,713 (4,713.18, 2.4) against Distant Land's 4,355, Herald 4,444
+(4,444.28, 2.3) against Black Ice's 3,962, both with Superior Impact, and the WotLK build as it
+was, with no enchant, 3,647 (3,647.11, 2.3) against 3,138; its haste proc is up 51% of the fight
+on the lists and 47% on the build. None of the three landed: The Jackhammer (Uldaman, trash) is
+on the page's All-Time lists only, Fury's and Feral's, and Fury's Obtainable and Herald lists and
+its WotLK build do without it. C, the WotLK build with the enchant the Herald list has on each of
+ten slots (neck Mark of the Claw, shoulders Lesser Inscription of the Axe, back Minor Power,
+chest Waking Stats, wrists Greater Assault, hands Major Agility, legs Primal Leg Reinforcements,
+feet Greater Agility, two Accords of Haste), two files: Black Ice with Superior Impact and a
+Sharpening Stone 3,694 (3,694.31, 1.3), Eskhandar's Right Claw with Gale-Force Striking and a
+Weightstone 3,621 (3,621.25, 1.6). The build landed on the first, 3,694 from 3,138: eleven rows
+gain what the run has (ten enchants and the main hand), the number, the stamp and the stat panel
+move (Agility 211 to 242), the Consumables panel takes the Sharpening Stone, and the rest of the
+build is what it was (Winterfall Firewater, no flask). Black Ice is a WotLK item (40497, The Eye
+of Eternity), so the build's rule holds, and the list reads 268 above the build where it read
+824. With a two-hander on the build ONE_HAND_ALONE_OK is empty. The build's Buff worth rows were
+those of the 3,138 record (Total 40.2%, the highest of the 128) and were removed with it: 127
+records have a panel, 1,931 rows, and the Total now runs from 18.2% to 37.8% (Feral's Herald
+list). Fifteen files for the new record, cut by make_batch_all.py from this tree, went to Fate
+with the landing. Not run: The Jackhammer on the WotLK build with enchants; any enchant but the
+five.
 
 Until 2026-10-22 (Raidbots):
 
