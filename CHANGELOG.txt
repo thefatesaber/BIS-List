@@ -6,6 +6,47 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-06
+- [page] The last seven Herald lists are on BracketSim, so every list on the site now is.
+  Shadow 4,506, Windwalker 3,915, Assassination 3,793, Outlaw 3,451, Retribution 2,908, Elemental
+  2,749 and Subtlety 2,225, run by Fate, fully raid-buffed, each in 31 parts (19,969 iterations),
+  with the first part's report kept beside the profile. The numbers were 3,487, 2,693, 2,345,
+  2,140, 2,702, 2,021 and 1,259 on Raidbots, simmed self-buffed and without consumables, so they
+  do not compare. No list shows "re-sim pending" any more, and no number is an effective one:
+  BracketSim sims Vibroblade's armor shred itself, on Outlaw and now on Subtlety, and
+  Windwalker's off hand is Blackout Truncheon. The WotLK builds beside the seven read 4,384,
+  3,825, 3,726, 3,495, 2,774, 2,656 and 2,189.
+  Outlaw's list reads 44 under its WotLK build. Its Vibroblade ran with no enchant: Gale-Force
+  Striking is on the main hand, where the build has Landslide there and Gale-Force on the off
+  hand. Subtlety ran the same pair of weapon lines and reads 36 above its build.
+  Shadow changed eight slots and gave up its off hand for a staff: Aurelian Miter, Lavadrip
+  Pendant, Masquerade Gown, Aran's Sorcerous Slacks, Sigil-Laced Boots, Vithrak, Gaze of the
+  Deadman, Dingy Wedding Band and Greatstaff of the Nexus; its Herald Consumables panel shows
+  Haste Potion and Skullfish Soup. Retribution changed eight: Crystalforge War-Helm, Justicar
+  Shoulderplates, Crystalforge Breastplate, Sabatons of Sudden Reprisal, Loop of Eightfold Eyes,
+  Scalebane Signet, Dragonspine Trophy in place of Herkuml War Token, and Bonereaver's Edge; its
+  panel shows Adamantite Sharpening Stone. Elemental changed nine: Chain of the Green Flight,
+  Pennant Cloak, Shamblehide Chestguard, Wristguards of Ceaseless Regret, Gloves of Quickening,
+  Val'kyr Ascension Signet, Dying Curse, Shockwave Truncheon and Urn of Lost Memories; its panel
+  shows Flask of Supreme Power and Skullfish Soup.
+  The three Rogues and Windwalker trade Wastewalker Helm and Cloak of the Coming Night for Frayed
+  Scoundrel's Cap and Cloak of the Inciter, and Belt of One-Hundred Deaths for Binding of the
+  Tranquil Glade (Gronn-Stitched Girdle on Windwalker); the Rogues' belts are simmed with a
+  socket proc and wear the badge. Outlaw also takes Cuffs of the Arcane Storm, Midnight
+  Legguards, Boots of the Shifting Sands and Dingy Wedding Band, seven slots, and its panel shows
+  Skullfish Soup. Assassination takes Windseal Necklace, Esteemed Bindings, Midnight Legguards,
+  Seal of Questionable Loyalties and Ring of Contempt, eight slots, and its panel shows Ghost
+  Elixir in place of the flask and Skullfish Soup. Subtlety takes Windseal Necklace, Midnight
+  Legguards, Boots of the Shifting Sands, Lavishly Jeweled Ring, Seal of Questionable Loyalties
+  and Vibroblade, nine slots. Windwalker takes Ukhel Ancestry Beads, Boots of the Shifting Sands,
+  Dingy Wedding Band and Blackout Truncheon, seven slots, and its panel shows Winterfall
+  Firewater in place of the flask, Skullfish Soup and a Weightstone on both weapons.
+  Outlaw's WotLK build keeps the Consumables panel of its own run, which it read off the list
+  until now. Outlaw's two other Vibroblade notes no longer mention Raidbots-era lists.
+- [repo] list/Herald gains the seven runs; validate.js names three Rogue belts and drops the helm's exception.
+  Helm of the Corrupted Mind is at one level on every row that wears it now. gamedata.json
+  rebuilt: seven items and one gem new to the page, sixteen items gone from it.
+
 ## 2026-12-05
 - [page] Five Herald lists are on BracketSim: the three Warlocks, Restoration and Enhancement.
   Restoration 5,072, Affliction 3,573, Destruction 3,128, Enhancement 3,031 and Demonology 2,930,

@@ -1756,6 +1756,8 @@ re-sync from upstream must not bring them back.
   the three Raidbots-era lists that still wear it.
   With the Warriors' lists of that night (below) the helm is 38 on seven BracketSim rows and 39
   on Retribution's Herald list alone, and the reason in ILVL_SPLIT_OK says so.
+  (3) CLOSED on 2026-12-06: Retribution's Herald list on BracketSim wears Crystalforge War-Helm,
+  so the helm is 38 on every row that wears it and its entry is out of ILVL_SPLIT_OK.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -1834,6 +1836,9 @@ re-sync from upstream must not bring them back.
   (demonhunter/47174): nine rows, three of them on lists.
   On 2026-12-05 Enhancement's Herald list joins with the belt its WotLK build wears
   (shaman_enhancement/47231): ten rows, four on lists.
+  On 2026-12-06 the three Rogues' Herald lists join with the belt their WotLK builds wear
+  (rogue/47174, rogue_subtlety/47174 and rogue_assassination/47174): thirteen rows, seven on
+  lists.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -1862,6 +1867,20 @@ re-sync from upstream must not bring them back.
   On 2026-12-04 six carry the Storm's and 57 the Axe's.
   The Warriors' lists of that night make it 59.
   On 2026-12-05 seven carry the Storm's and 60 the Axe's.
+  On 2026-12-06 eight carry the Storm's and 65 the Axe's.
+- A Herald list reads above its WotLK build (Fate, 2026-12-05: "the WotLK build needs to be lower
+  DPS than the other one"): OPEN on two lists. Demonology's reads 2,930 against its build's
+  2,932; the build's profile, run unchanged that day on git 754d45e (Batch Sim, 20,000
+  iterations), read 2,941, a number that was not landed (its report is in Fate's results zip of
+  2026-12-05, 17:35). A patch that gave the list the build's gear, both at 2,941, went out as 341
+  and was withdrawn on Fate's word: equal is not above. 25 Batch Sim candidates on the build's
+  gear with pieces from after WotLK went to Fate the same day; he put Demonology off ("on va
+  gérer Demonology plus tard"). Outlaw's list of 2026-12-06 reads 3,451 against its build's
+  3,495, its off hand without an enchant; five re-run files with both weapons enchanted, two for
+  Outlaw and three for Subtlety, which ran the same weapon lines, went to Fate with the landing.
+  Beast Mastery's list is 1 above its build (2,476 and 2,475), inside the runs' error. The other
+  24 lists read 7 to 610 above. validate.js does not hold the rule yet: it would fail on the two
+  lists.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2585,6 +2604,42 @@ run of 19,969 iterations carries about 0.9 of error and the build's is of 2026-1
 engine and game build: a tie, the list's gems, rings, second trinket, staff and food being other
 than the build's. Seven Herald lists still carry Raidbots numbers: Retribution, Elemental,
 Shadow, the three Rogues and Windwalker.
+
+The last seven came on 2026-12-06 (09:42 to 09:46, Elemental at 10:37), single runs in 31 parts
+of 19,969 iterations on git 754d45e, WoW 12.1.7.71263: Subtlety 2,225 (first part 2,224.7, plus
+or minus 4.8), Outlaw 3,451 (3,462.2, 12.7), Shadow 4,506 (4,503.4, 5.3), Retribution 2,908
+(2,908.6, 8.7), Assassination 3,793 (3,792.6, 5.5), Windwalker 3,915 (3,905.0, 10.0) and
+Elemental 2,749 (2,745.6, 7.8), from 1,259, 2,140, 3,487, 2,702, 2,345, 2,693 and 2,021 on
+Raidbots. The reports' 75, 119, 93, 72, 85, 113 and 68 CRLF pairs are stored as LF. All seven
+landed as the list, ticked as their WotLK builds were; Elemental alone has Flame Cap. Every list
+of the page is on BracketSim now, 27 specs on three lists: no number wears the re-sim tag and
+rawByList is empty, Outlaw's and Windwalker's Herald numbers having been the last effective ones.
+Outlaw keeps Vibroblade and Subtlety takes it; their notes give Puncture Armor 85% and 86% of the
+fight from the reports, and Outlaw's notes on All-Time and Obtainable lose their mention of
+Raidbots-era lists. Windwalker's off hand is Blackout Truncheon. The runs' talents are the specs'
+other strings; Shadow's, Outlaw's and Windwalker's Herald strings were others, so the page reads
+30 distinct strings where it read 33. Elemental moved nine slots, Subtlety nine, Shadow,
+Retribution and Assassination eight, Outlaw and Windwalker seven; Shadow gives up a main hand and
+an off hand for a staff. Seven items were new to the page: Wristguards of Ceaseless Regret (Trial
+of the Champion, Argent Confessor Paletress), Shockwave Truncheon (Shadow Labyrinth, Murmur,
+heroic) and Urn of Lost Memories (Naxxramas, The Four Horsemen) in AtlasLootClassic's tables;
+Val'kyr Ascension Signet (Halls of Valor, Hyrja) and Lavadrip Pendant (Vault of the Wardens,
+Ash'Golm) in AtlasLoot's Legion table; Windseal Necklace, which its Warlords table lists in every
+dungeon of that expansion, sourced to their shared boss loot; and Vithrak, Gaze of the Deadman,
+which the Warcraft Wiki gives to Flameweaver Koegler of heroic Scarlet Halls. Quick Ruby is a new
+gem. The three Rogues' belts are simmed with a socket proc, as on their builds (Open rulings, the
+belts). The Herald panels follow the runs: Outlaw's food; Assassination's Ghost Elixir, with the
+flask disabled, and food; Shadow's potion and food; Retribution's Sharpening Stone where Hissing
+Rune stood; Windwalker's Winterfall Firewater, with the flask disabled, its food and a
+Weightstone on both weapons; Elemental's flask and food. Outlaw's WotLK build had no panel of its
+own and read the list's, which was its run's; it keeps that panel as its own. Shadow's input held
+BracketSim's injected trinket line twice already, so its profile holds it three times, without
+effect. Six lists read above their WotLK builds: Retribution by 134, Shadow by 122, Elemental by
+93, Windwalker by 90, Assassination by 67, Subtlety by 36. Outlaw's reads 44 under its build's
+3,495: its off hand, Vibroblade, has no enchant_id, and Gale-Force Striking sits on the main hand
+where every other Rogue record has Landslide or Mongoose there and Gale-Force on the off hand.
+Subtlety ran the same two lines (Open rulings, a Herald list above its build). Every other slot
+that takes an enchant has one on the seven runs.
 
 Until 2026-10-22 (Raidbots):
 

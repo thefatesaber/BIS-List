@@ -158,7 +158,7 @@ const JEWELLERY = new Set(["Neck", "Ring 1", "Ring 2"]);
 // the Socket Proc badge, and the entry fails once the page no longer shows
 // the row that way or its reason says something is still to be done.
 const BELT_PROC_OK = new Map([
-  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; ten belts on the page are simmed with a socket proc, six on Herald WotLK builds and four on Herald lists, each named here"],
+  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; thirteen belts on the page are simmed with a socket proc, six on Herald WotLK builds and seven on Herald lists, each named here"],
   ["shaman_enhancement@wotlk/47231", "Belt of Merciless Cruelty: Enhancement's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-29"],
   ["rogue@wotlk/47174", "Binding of the Tranquil Glade: Outlaw's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
   ["rogue_subtlety@wotlk/47174", "Binding of the Tranquil Glade: Subtlety's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
@@ -168,6 +168,9 @@ const BELT_PROC_OK = new Map([
   ["druid_balance/56429", "Red Beam Cord: Balance's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-03"],
   ["demonhunter/47174", "Binding of the Tranquil Glade: Devourer's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-04, as its WotLK build has it"],
   ["shaman_enhancement/47231", "Belt of Merciless Cruelty: Enhancement's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-05, as its WotLK build has it"],
+  ["rogue/47174", "Binding of the Tranquil Glade: Outlaw's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
+  ["rogue_subtlety/47174", "Binding of the Tranquil Glade: Subtlety's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
+  ["rogue_assassination/47174", "Binding of the Tranquil Glade: Assassination's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
 ]);
 const beltProcSeen = new Set();
 // A list simmed with a one-handed main hand and nothing in the off hand. The
@@ -533,8 +536,6 @@ const ILVL_SPLIT_OK = new Map([
              why: "Arch-Druid's Tainted Seal: 47 is its Timewalking version, on nine of the same ten (Fury keeps Fleshfused Circle in Ring 1); the same two rulings" }],
   [231456, { levels: { 36: null, 51: ["alltime"] },
              why: "Heart of Roccor: Retribution All-Time ran it at 51, the sim of record on 2026-11-25 (ilevel=51 beside drop_level=30 in the input); Arms, Frost DK, Unholy and two Fury builds ran it at 36, the level SimulationCraft's game data gives its bonus 12378 at drop level 30 (51 is its level at drop level 43)" }],
-  [39260, { levels: { 39: null, 38: ["herald"] },
-            why: "Helm of the Corrupted Mind: the seven BracketSim records that wear it ran it at 38, ilevel=38 in the input (the Herald lists of Fury, Arms, Frost Death Knight and Unholy and the WotLK builds of Fury, Arms and Unholy); Retribution's Herald list, the one Raidbots-era list left that wears it, carries it at 39, the level of bonus 9039 on its profile" }],
 ]);
 for (const [id, byIlvl] of ilvlById) {
   if (byIlvl.size < 2) continue;
