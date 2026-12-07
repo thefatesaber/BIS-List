@@ -6,6 +6,29 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-07
+- [page] Ten row notes rewritten to what their lists show today, and one ring reads the same source on every row.
+  Asked by Fate, from the site pass of 6 and 7 December (M4 and M6 of the board). Ten notes still
+  spoke of alternates, percentages or pairs that their lists no longer show; no row of the page
+  carries an alternate today.
+  Fury and Frost DK, Obtainable, Main Hand: the notes pointed to "these numbers" and "the
+  percentages below". Each now says only that the list's gems and enchants are tuned around its
+  weapon. Restoration, Obtainable, Main Hand: "4132 to 4185" is gone, the list reading 5,336 today;
+  the +1.3% of the weapon swap stays. Feral, Obtainable, Main Hand: "both weapons" are named,
+  Distant Land and Bloodfall, since no alternate stands under the row to say which; what the note
+  says of weapon damage in cat form is the open point of 2026-12-06 and is left as written. Frost
+  Mage, Obtainable, Trinket 2: the note said the on-use pair "should sim ahead" on a list that wears
+  it; it now names the other pair as the alternative.
+  Herald. Devourer, Trinket 1: the note keeps what still holds, that Meteorite Crystal is item level
+  43, above the cap of 41, and that the Pendant alone won its head-to-head of 2026-10-03.
+  Restoration and Shadow (Trinket 1), Devastation (Trinket 2) and Affliction (Trinket 1) offered
+  pairs no Herald list can wear: Meteorite Crystal is 43 and Solace of the Fallen 44 and 45. The
+  four notes say so.
+  Signet of the False Accuser at item level 33 read "(Timewalking)" on three Frost Mage rows
+  (All-Time Ring 2, the Nibelung build's Ring 1, Obtainable Ring 1) and not on the 25 other rows at
+  that level. The Timewalking version is the one at 47; the three rows lose the suffix and read like
+  the other 25. No number, item, gem or enchant changes.
+
 ## 2026-12-06
 - [page] All specs gains a WotLK column, and Buff worth reads the list you pick, WotLK builds included.
   Asked by Fate. All specs shows a fourth column beside All-Time, Obtainable and Herald: the

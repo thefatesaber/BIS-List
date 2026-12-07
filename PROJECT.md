@@ -1989,6 +1989,39 @@ re-sync from upstream must not bring them back.
   the same boots. It is the one list on the page with bare boots (Feral's WotLK build, run with
   no enchant at all, is the other row). A Batch Sim file with 851 on the line went to Fate with
   the landing, the option block ticked as the run was, Flame Cap included.
+- Site pass (2026-12-06 and 2026-12-07, project docs claude/site-audit-2026-12-06.md,
+  claude/site-propositions-2026-12-07.md and claude/site-prototypes-2026-12-07.md): the page read
+  again at commit edc76e5, 31 findings, then 35 changes put to Fate on a board with captures before
+  and after (M1 to M35), 24 of them tried first on a served copy of the page, never on the live
+  site. RULED by Fate on 2026-12-07, from the board. Taken, 26: M1 to M4, M6, M8 to M10, M12 to M16,
+  M18, M20, M21, M23 to M26, M28, M32 to M35, and M17 on a phone only (the gear list before the
+  panels at 860 px and under; a desktop keeps the panels first). On M33 he asked for more than was
+  proposed: "Il faudrait le faire pour toutes les spec et tous les builds", a page with its own card
+  for every spec and every build, not one a spec. Not taken, 6: M11 (numbers in English format
+  whatever the browser's language), M19 (stacked rows from 701 to 1040 px), M22 (marks on the rows
+  that differ from All-Time or from the build of record), M27 (the race a list is simmed as, beside
+  its sim date), M30 (a number without socket procs) and M31 (alternates on jewellery and weapons);
+  none of the six is to be proposed again without a new reason. M29: Restoration's All-Time record
+  is simmed as a Pandaren where its four other records are Orc, and that is intended ("Pandaren est
+  voulu"); nothing changes. M7: Frost DK's All-Time neck ran at item level 30, which ILVL_SPLIT_OK
+  has named since 2026-10-28; Fate re-runs the record with ilevel=33 on the line, as Outlaw was. M5
+  (the 18 hidden class notes moved out of index.html) is not decided: D11 stands and they stay in
+  the page, hidden. The patches follow, 354 on.
+  Patch 354 (M4, M6), data only. Ten row notes rewritten to what their lists show today: Fury, Frost
+  DK, Restoration and Feral Obtainable Main Hand, Frost Mage Obtainable Trinket 2, Devourer,
+  Restoration, Shadow and Affliction Herald Trinket 1, Devastation Herald Trinket 2. Four of them
+  spoke of alternates or percentages under the row, and no row has carried an alternate since the
+  lists were re-run on BracketSim (rebase_list.js does not carry them); four Herald notes offered
+  Meteorite Crystal (43) or Solace of the Fallen (44 and 45) under a cap of 41. The texts are the
+  ones Fate read on the board. Signet of the False Accuser at item level 33 lost "(Timewalking)" on
+  three Frost Mage rows (All-Time Ring 2, the Nibelung build's Ring 1, Obtainable Ring 1): the 25
+  other rows at 33 never had it, and the Timewalking version is the 47. Thirteen leaves of the
+  dataset differ, these and no other. Feral's note keeps its claim that weapon damage is normalized
+  away in cat form, which the re-run of 2026-12-06 left open, (2), with Distant Land at 4,357 and
+  Bloodfall at 4,327: the board proposed the names only and missed that point, so the text Fate read
+  is what landed and the claim is still his to rule. The other 16 notes were read and stand: nine on
+  the Vibroblade, whose uptimes are the reports', four on Nibelung against Abracadaver, Unholy's and
+  Devourer's Obtainable trinkets and Devastation's.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
