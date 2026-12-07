@@ -7,6 +7,20 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] On a phone the gear list comes first: it starts on the first screen, where it started three screens down.
+  Asked by Fate, from the site pass (M17, M20 and M21 of the board). All three apply at 860 px and
+  under; a desktop is as it was.
+  The gear list is drawn before the panels. The stat panel, the talents, the consumables and Buff
+  worth follow the list, its key and its copy button. Fate took this for the phone only: on a
+  desktop the panels stay first.
+  The class list is behind one button, which shows the class, the spec and the number of the list
+  open. It opens the Best per class and All specs switch, the order, and the classes as a grid of
+  chips; choosing one closes it. The three used to stand open between the header and the spec's
+  name, the classes as a strip that scrolled sideways.
+  The header's three buttons share one row, where Buff worth sat alone on a second.
+  On a 390 px phone the header is 213 px tall, from 262, the spec's name is at 298 px, from 438, and
+  the gear list starts at 696 px (median of the 128 lists and builds), from 2,559 the day before:
+  every one of them starts on the first screen, where none did.
 - [page] Epic names read in a lighter purple, Buff worth has a row of jumps, and the keyboard keeps its place.
   Asked by Fate, from the site pass (M23, M24 and M26 of the board).
   Epic item and gem names are drawn in a lighter purple, #b866f5 for the game's #a335ee: 5.3 to 1

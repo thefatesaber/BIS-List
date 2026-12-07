@@ -90,13 +90,18 @@ header h1 .thirty{color:var(--epic)}
   width:236px; flex:0 0 236px; border-right:1px solid var(--edge);
   display:flex; flex-direction:column; min-height:0;
 }
+/* The switch, the order and the list sit in one panel. On a desktop it is
+   the column itself; at 860 px and below a button stands in its place and
+   opens it (see the rules for that width). */
+.railbtn{display:none}
+.railpanel{display:flex; flex-direction:column; flex:1; min-height:0}
 nav{flex:1; padding:8px 0 12px; overflow-y:auto}
 main{flex:1; min-width:0; padding:20px 24px 48px}
 /* Beside a long list the class list stays in view: it sticks to the top of
    the window and scrolls in itself where the window is shorter than it is.
    The line between the two is then main's, which runs the height of the
    page where the list's own would stop with it. Not at 860 px and below,
-   where the list is a strip across the top. */
+   where the list is behind a button. */
 @media (min-width:861px){
   .side{position:sticky; top:0; align-self:flex-start; max-height:100vh; border-right:0}
   main{border-left:1px solid var(--edge)}
@@ -672,19 +677,48 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 /* At 860 px and below the rail keeps its switch and Order row, and the class
    list is one strip that scrolls sideways, each class a chip. */
 @media (max-width:860px){
+  header{padding:16px 14px 12px}
+  .howto{padding-left:14px; padding-right:14px}
   .layout{display:block}
   .side{width:auto; flex:none; display:block; border-right:0; border-bottom:1px solid var(--edge)}
-  .viewtoggle{margin:12px 12px 2px}
+  /* The class list is behind one button, which shows the class, the spec
+     and the number of the list open. It opens the switch, the order and
+     the classes as a grid of chips; choosing one closes it. Until
+     2026-12-07 the three stood open here, the classes as a strip that
+     scrolled sideways, 176 px between the header and the spec's name. */
+  .railbtn{display:grid; grid-template-columns:3px minmax(0,1fr) auto auto; align-items:center; gap:0 11px;
+    width:calc(100% - 28px); margin:10px 14px; padding:8px 12px 8px 0; overflow:hidden;
+    background:var(--slate); border:1px solid var(--edge); border-radius:6px;
+    color:var(--parchment); font:inherit; font-size:14px; text-align:left; cursor:pointer}
+  .railbtn .bar{align-self:stretch; background:var(--cc)}
+  .railbtn .who{display:flex; flex-direction:column; line-height:1.25; min-width:0}
+  .railbtn .who small{color:var(--dim); font-size:12px}
+  .railbtn .dps{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--cc); font-variant-numeric:tabular-nums}
+  .railbtn .chev{color:var(--dust); font-size:12px}
+  .railbtn:focus-visible{outline:2px solid var(--epic); outline-offset:2px}
+  .side.open .railbtn{border-color:var(--dust)}
+  .side.open .railbtn .chev{transform:rotate(180deg)}
+  .railpanel{display:none}
+  .side.open .railpanel{display:block}
+  .viewtoggle{margin:2px 14px 2px}
   .viewtoggle button{padding:7px 8px}
-  .sortrow{padding:10px 12px; border-bottom:0}
-  nav{display:flex; gap:6px; padding:2px 12px 12px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin}
-  .cls{width:auto; flex:none; gap:0 9px; padding:6px 10px 6px 0; border:1px solid var(--edge); border-radius:6px;
+  .sortrow{padding:10px 14px; border-bottom:0}
+  nav{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:6px; padding:2px 14px 12px; overflow:visible}
+  .cls{width:auto; min-width:0; gap:0 9px; padding:6px 10px 6px 0; border:1px solid var(--edge); border-radius:6px;
     background:var(--slate); overflow:hidden}
   .cls .bar{border-radius:0}
   .cls:hover, .cls.on{background:var(--slate2)}
   .cls.on{border-color:var(--cc)}
   .cls .who{line-height:1.25}
-  main{padding:16px 14px 40px}
+  /* The gear list comes before the panels here: it is what a visitor on a
+     phone came for, and it started three screens down, under the stat
+     panel, the talents, the consumables and Buff worth. The panels follow
+     the list, its key and its copy button. Drawn in that order only: the
+     document keeps the panels first, as a desktop shows them. */
+  main{padding:16px 14px 40px; display:flex; flex-direction:column}
+  main > *{min-width:0}
+  .tabs{align-self:flex-start}
+  #paneline{order:1; margin-top:18px}
   .statpanel{gap:0 10px; padding:12px}
   .statweb{width:104px; height:104px}
   .statcell .pct{font-size:14px}
@@ -724,6 +758,12 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
   .ovspec{grid-column:1 / -1}
 }
 @media (max-width:520px){
+  /* The header's three buttons share one row from 350 px up: a little
+     less padding and spacing, each taking its share of the width. They
+     may still wrap, so a narrower screen gets a second row and no
+     sideways scroll. */
+  .hbtns{gap:6px}
+  .hbtns .hbtn{flex:1 1 auto; padding:7px 9px; letter-spacing:.04em; text-align:center}
   .ovn{font-size:12.5px}
   .ovn .rk{margin-right:6px}
   .ovh{letter-spacing:.03em}
@@ -784,6 +824,8 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 
 <div class="layout wrap">
   <aside class="side">
+  <button type="button" class="railbtn" id="railbtn" aria-expanded="false" aria-controls="railpanel" title="Choose a class or a spec"></button>
+  <div class="railpanel" id="railpanel">
   <div class="viewtoggle" id="viewtoggle" role="group" aria-label="Spec view"><button type="button" data-view="best" class="on" aria-pressed="true">Best per class</button><button type="button" data-view="all" aria-pressed="false">All specs</button></div>
   <div class="sortrow">
     <label class="sortlabel" for="sortsel">Order</label>
@@ -793,6 +835,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     </select>
   </div>
   <nav id="rail" aria-label="Classes"></nav>
+  </div>
   </aside>
   <main id="main" tabindex="-1">
     <div class="overview" id="overview" hidden></div>
@@ -2940,15 +2983,7 @@ function renderRail(){
           + (effOf(c) ? '<i class="eff" title="'+esc(effOf(c).tip)+'"> eff</i>' : '')+'</span>' : "")
       + '</button>';
   }).join("");
-  // Where the list is a strip (860 px and below), the current class is
-  // brought into view when it is not already: on arrival, and after Back,
-  // Forward or a typed address.
   const nav = $("rail"), cur = nav.querySelector(".cls.on");
-  if(cur && nav.scrollWidth > nav.clientWidth){
-    const l = cur.offsetLeft - nav.offsetLeft, r = l + cur.offsetWidth;
-    if(l < nav.scrollLeft || r > nav.scrollLeft + nav.clientWidth)
-      nav.scrollLeft = l - (nav.clientWidth - cur.offsetWidth) / 2;
-  }
   // Where the list sticks to the window and scrolls in itself (a window
   // shorter than the list), the current class is brought to the middle of
   // the part that shows when it is outside it: a link to a spec far down
@@ -2958,6 +2993,23 @@ function renderRail(){
     const top = Math.max(n.top, 0), bottom = Math.min(n.bottom, window.innerHeight);
     if(bottom > top && (c.top < top || c.bottom > bottom)) nav.scrollTop += (c.top + c.bottom) / 2 - (top + bottom) / 2;
   }
+  // At 860 px and below the list is behind this button. It shows the class,
+  // the spec and the number of the list open (the record's, as the list
+  // does), or the page view that is up in its place.
+  const rc = entryOf(state.cls), rb = $("railbtn");
+  rb.style.setProperty("--cc", state.ov ? "var(--dim)" : rc.color);
+  rb.innerHTML = '<span class="bar"></span><span class="who">'
+    + (state.ov ? (state.page === "buffs" ? "Buff worth" : "Rankings")+'<small>Choose a spec</small>'
+                : esc(rc.name)+'<small>'+esc(specOf(rc))+'</small>')+'</span>'
+    + (state.ov || !dpsFor(rc) ? '<span></span>' : '<span class="dps">'+dpsFor(rc).toLocaleString()+'</span>')
+    + '<span class="chev" aria-hidden="true">\u25BE</span>';
+}
+// The phone's panel: open is a class on the column, and the button says so.
+function setRail(open){
+  const side = document.querySelector(".side"), was = side.classList.contains("open");
+  side.classList.toggle("open", open);
+  $("railbtn").setAttribute("aria-expanded", String(open));
+  return was;
 }
 
 /* Professions a list assumes, read from its own rows (ruling D2, 2026-10-11).
@@ -3581,7 +3633,7 @@ function render(push){
   if(buffs) renderBuffs(); else if(specs) renderOverview(); else renderMain();
   if(titled) document.title = viewTitle();
   whRefresh(); writeHash(push); countView();
-  if(fk) for(const q of fk){ const el = document.querySelector(q); if(el){ el.focus({ preventScroll: true }); break; } } }
+  if(fk) for(const q of fk){ const el = document.querySelector(q); if(el && el.getClientRects().length){ el.focus({ preventScroll: true }); break; } } }
 
 function asText(){
   const cls = shown();
@@ -3718,6 +3770,11 @@ $("consumcopy").addEventListener("click", () => {
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(()=>{});
   else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
 });
+// The phone's button opens and closes the class list; Escape closes it too.
+$("railbtn").addEventListener("click", () => setRail(!document.querySelector(".side").classList.contains("open")));
+document.addEventListener("keydown", ev => {
+  if(ev.key === "Escape" && setRail(false)) $("railbtn").focus({ preventScroll: true });
+});
 // "How to read this" opens in place and is not a view: no address, no entry.
 $("howtobtn").addEventListener("click", () => {
   const p = $("howto"), b = $("howtobtn"), open = p.hidden;
@@ -3751,7 +3808,15 @@ document.addEventListener("click", ev => {
     return;
   }
   const c = ev.target.closest(".cls");
-  if(c){ state.cls = c.dataset.cls; state.ov = false; render(true); return; }
+  if(c){
+    state.cls = c.dataset.cls; state.ov = false;
+    // On a phone the choice closes the panel, and the button that opened it
+    // takes the focus the chip had.
+    const wasOpen = setRail(false);
+    render(true);
+    if(wasOpen) $("railbtn").focus({ preventScroll: true });
+    return;
+  }
   const t = ev.target.closest(".tab");
   if(t){ state.list = t.dataset.list; state.build = ""; render(true); return; }
   const bd = ev.target.closest(".build");

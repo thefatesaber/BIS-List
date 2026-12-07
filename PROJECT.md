@@ -2088,6 +2088,25 @@ re-sync from upstream must not bring them back.
   Checked: 28 behaviours, 23 of which fail on the tree before; the 134 views at 1440 and 390 px
   against patch 357, where only the four Buff worth views differ in text (the jumps, and the class
   beside Frost at 390).
+  Patch 359 (M17 on a phone, M20, M21), page code; everything in it is under the rule for 860 px and
+  below, bar the markup and two base rules. M17: main is a flex column there and #paneline has order
+  1, so the list, its key, the credit line and the copy button come before the panels; the
+  document's order is the desktop's, panels first, which is also the order a screen reader and the
+  Tab key follow on a phone. Fate ruled it for the phone only. M21: the switch, the order and the
+  class list are wrapped in #railpanel, a plain column above 860 px; below, the panel is closed and
+  a button, #railbtn, drawn by renderRail(), shows the class, spec and number of the list open
+  ("Rankings" or "Buff worth" with "Choose a spec" on a page view); it opens the panel with the
+  classes as a grid of chips (two columns at 360 and 390 px, four at 768), a chosen class closes it
+  and the button takes the focus, and Escape closes it. The strip that scrolled sideways is gone,
+  and with it renderRail()'s sideways scroll to the current class. M20: the header's padding is 16px
+  14px 12px, and at 520 px and under its three buttons take equal shares of one row from 350 px up
+  (they still wrap below, so 320 and 340 px have no sideways scroll). Measured on the 128 list
+  views: at 390x844 the header is 213 px (262), the spec's name at 298 (438) and the gear list at
+  696, median (2,389 after patch 358, 2,559 at edc76e5), all 128 on the first screen; at 360x800 the
+  list is at 714 and 120 of 128 are on the first screen; at 768x1024 it is at 500 (1,783), all 128.
+  Checked: 43 behaviours at 390, 360, 768, 340, 320, 861 and 1440 px; the 134 views against patch
+  358, with no difference of text at 1440 and 861 px, and at 860 and 390 px none but the button's
+  own.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
