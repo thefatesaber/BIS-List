@@ -7,6 +7,25 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] On a desktop the class list stays in view, the chips get more room, and a teammate's buffs fold away.
+  Asked by Fate, from the site pass (M8, M9, M15, M16 and M18 of the board). Five changes to the
+  list page; no number and no row changes.
+  The class list stays at the top of the window while the page scrolls, on any screen wider than 860
+  px. Where the window is shorter than the list, the list scrolls in itself and opens on the class
+  shown.
+  In the gear table the item column gives width to the enchant and gems: at 1440 px, 481 rows broke
+  their chips over two lines and 136 still do. An item's icon keeps a column of its own, so a long
+  name or source wraps beside it and no longer runs on under it. The small ENCHANT label on a chip
+  is never broken.
+  The two talent trees stand side by side in the two-column band at every width. On a window 1181 to
+  1359 px wide they were stacked, which made the band the tallest part of the page. The rank badge
+  is a size smaller on a talent that small.
+  On the Buff worth card the rows that are a teammate's (an external Power Infusion and the three
+  armor debuffs) fold behind one line, "From a teammate", closed on arrival. They are not in the
+  number of record, and the armor debuffs, worth up to a third of a melee number, set the scale of
+  every bar: the list's own buffs now fill it.
+  The gear list starts 124 px higher at 1440 and 1920 px (1,008 px down the page, from 1,132) and
+  477 px higher at 1280 px (1,003, from 1,480).
 - [page] The header's All specs button is now Rankings, and How to read this says what the page shows today.
   Asked by Fate, from the site pass (M25, M3 and M28 of the board).
   Two controls were called "All specs": the switch above the class list, which lists every spec

@@ -2053,6 +2053,26 @@ re-sync from upstream must not bring them back.
   only". The code of both tags stays (resimTag, effOf, rawByList and their rules in validate.js).
   README.md names the view Rankings. Checked: 16 behaviours at 1440 and 390 px, 12 of which fail on
   the tree before; of the 134 views only the overview's text differs from patch 355.
+  Patch 357 (M8, M9, M15, M16, M18), page code. M18: above 860 px the class list is sticky at the
+  top of the window (max-height 100vh, the nav scrolling in itself) and the line between it and the
+  page is main's left border; renderRail() brings the current class to the middle of the visible
+  part of the list when it is outside it, which the board's prototype lacked: a link to a spec far
+  down the order opened with its class out of sight in a short window. M15: the row grid is 96px,
+  1fr, 1.1fr (item 1.55fr to 1 until then); of the 1,715 rows that carry chips, 481 broke them over
+  two lines at 1440 px and 136 do, 989 and 196 at 1280 px. M9: the item cell is padded 46 px and its
+  icon positioned in that column, where it floated; the chip's "Enchant" label has
+  white-space:nowrap and flex:none. M8: the trees stack at a card of 400 px and under (500 until
+  then), so from 1181 px they stand side by side in the two-column band, and from 401 to 500 px the
+  rank badge is 9 px (it covers 35% of a talent at 1181 px and 28% at 1280, 35% at 1440 with the 10
+  px badge). M16: on the Buff worth card the rows whose note says "not in the number of record"
+  (four on each of the 128 records) fold behind a head line, "From a teammate", with a scale of
+  their own, and lose that clause of their note, which the head line says once; the list's own rows
+  are scaled among themselves, so the largest fills the bar. Measured on the 128 list views: the
+  gear list starts at 1,008 px (median) at 1920x1080 and 1440x900, from 1,132, with 72 views
+  starting on the first screen at 1080p where none did; at 1,003 at 1280x720, from 1,480; at 1,002
+  at 1181x800, from 1,498. Checked: 44 behaviours, 15 of which fail on the tree before; the 134
+  views at 1440, 1181, 900 and 390 px against patch 356, where with the fold opened the text differs
+  by the head line and the clause only.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
