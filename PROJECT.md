@@ -2144,6 +2144,31 @@ re-sync from upstream must not bring them back.
   (it lands on its own view, and the card's number is the page's). What a search engine does with
   these pages is not gained: a page that sends its visitor on at once is read as a redirect, so the
   board's line that they could be indexed was too hopeful.
+  Patch 362 (M34, M35), tooling; index.html is not touched. The pass found its anomalies on a page
+  that passed both gates, so each rule is one that would have seen one. lint_profiles.js: (1) a
+  spec's records are simmed as one race, read off race= (a missing line fails); the record ruled to
+  differ is named in RACE_OK with its ruling, printed on every run, and fails once it no longer
+  differs, is on another race than the one ruled, or its reason reads as a promise; today it holds
+  one entry, shaman/alltime (M29), and the 26 other specs run one race each. (2) a BracketSim gear
+  line with no ilevel= is warned: 15 lines on 12 files, the one of M7 among them. Found while
+  writing (2), and fixed: the linter's SLOTS knew shoulder= and wrist=, the Raidbots spellings, and
+  BracketSim writes shoulders= and wrists=, so those two lines of every profile, 256 in all, were
+  read as no gear line and compared with nothing since the cutover of 2026-10-22; an alias maps them
+  and all 256 agree with their rows (the fifteenth warning is one of them, Marksmanship's Obtainable
+  shoulders). A level mismatch on a BracketSim line no longer calls the line "synthetic".
+  validate.js: (3) one item at one item level names one source (M6); (4) warnings for a note that
+  says "below" or "these numbers" on a row with no alternate, or quotes a four-digit number that is
+  not its list's number, raw number or build's (ISO dates and a month followed by a year are not
+  numbers); run on the page of edc76e5 it names the Signet and the notes of Fury, Frost DK,
+  Restoration and Devourer, four of the ten of M4, and on today's page nothing. rebase_list.js: (5)
+  every note carried is named, a note whose item is off the list is a problem, and a new build
+  reports none. Each rule was tried on today's files with one defect at a time: nine for the linter
+  (a race changed, the exception removed, the excepted record re-run as the others, on a third race,
+  a missing race line, two against two, a reason that promises, the three shoulders and wrists
+  defects, which the linter as it was passes, an ilevel removed), four for validate.js, three dry
+  runs of rebase_list.js. .nojekyll (M35) is an empty file at the root; whether Pages built with
+  Jekyll could not be seen from here, and the file is without effect if it did not. With these rules
+  the linter's usual line reads 0 errors and 15 warnings until the fifteen lines are re-run.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3168,7 +3193,14 @@ gated on `validate.js` monotonicity against the untouched lists.
   once the page no longer shows the row that way. Since 2026-11-28 a list
   simmed with a one-handed main hand and nothing in the off hand is one
   too (ONE_HAND_ALONE_OK). Since 2026-12-06 a Herald list must read above
-  its WotLK build (the build whose id is `wotlk`); equal fails.
+  its WotLK build (the build whose id is `wotlk`); equal fails. Since
+  2026-12-07 it holds CONFIG.buffWorthDate, the day the Buff worth view
+  states (there when the page carries rows, a real date, not after
+  CONFIG.updated); fails an item that names two sources at one item
+  level, a build's rows counted; and warns of a row note that has
+  outlived what it was written beside: one that says "below" or "these
+  numbers" on a row with no alternate, or that quotes a four-digit
+  number its list does not show (a date is not one).
 - `node talentdata.js --fetch` — rebuilds assets/talents.js, the talent
   trees the Talents card draws (since 2026-11-24): node order per class
   and, for the rows 11 class and 10 spec points can reach, each talent's
@@ -3200,7 +3232,19 @@ gated on `validate.js` monotonicity against the untouched lists.
   Since 2026-10-12 it fails a list that wears the Helm and Pauldrons of
   Desolation without the 2-piece token on its head line, any other head
   token that is not the crit of a Full buffed list's weapon stones, and a
-  line that leaves a socket of its item empty.
+  line that leaves a socket of its item empty. Since 2026-12-07 it reads
+  the shoulders= and wrists= lines of a BracketSim profile, which it had
+  taken for no gear line at all (its list of slots knew the Raidbots
+  spellings, shoulder= and wrist=): 256 lines on the 128 profiles had
+  been held to nothing, and all were found to agree with their rows. The
+  same day it began to fail a spec whose records are not all simmed as
+  one race, the record ruled to differ being an exception by name with
+  its ruling (RACE_OK: Restoration's All-Time record, a Pandaren among
+  four Orcs), and a BracketSim profile with no race= line; and to warn
+  of a BracketSim gear line with no ilevel=, whose level the engine
+  picks (15 lines that day, Frost DK's All-Time neck among them, to be
+  written as each record is re-run). A run on one folder reads the races
+  of that folder alone.
 - `node stale.js --simc <path to simc>` — the staleness screen: runs
   every list profile unchanged on a local SimulationCraft build and lists
   those more than 5 DPS, and three standard errors, from the number on
@@ -3226,7 +3270,10 @@ gated on `validate.js` monotonicity against the untouched lists.
   the Violet Eye, a Raidbots-era trinket race). Since 2026-11-28 its
   consumables check reads the elixir line too, says when a profile switches
   off a flask or an elixir the panel shows, and reads a build against the
-  panel the build carries.
+  panel the build carries. Since 2026-12-07 it names every row note it
+  carries, to be read against the new run, and reports as a problem a
+  note whose item the run no longer wears; a new build, which takes no
+  note from its record, reports none.
 - `node sharepages.js`: writes the share pages (since 2026-12-07): a
   small page for every list and build of a listed spec, at the words of
   its view as a path (`warrior/fury/herald/`,

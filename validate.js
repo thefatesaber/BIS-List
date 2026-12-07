@@ -747,6 +747,59 @@ const MAIN_STAT = {
   for (const k of TWIN_OK.keys()) if (!seen.has(k)) err(`TWIN_OK lists "${k}", which is on no row — remove the entry`);
 }
 
+// One item at one level names one source. The source line is free text, and
+// rebase_list.js carries it from a row the page already has, so a wrong one
+// spreads with the item: Signet of the False Accuser at 33 read "(Timewalking)",
+// the label of its version at 47, on three Frost Mage rows of 28 until
+// 2026-12-07. A build's rows count as a list's.
+{
+  const seen = new Map();   // "id@ilvl" -> Map(source -> [where])
+  for (const c of CLASSES.concat(BUILD_ENTRIES))
+    for (const L of LISTS)
+      for (const r of (c.lists || {})[L] || []) {
+        if (r.wowhead == null || r.ilvl == null) continue;
+        const k = `${r.wowhead}@${r.ilvl}`, s = r.source || "";
+        if (!seen.has(k)) seen.set(k, { item: r.item, by: new Map() });
+        const by = seen.get(k).by;
+        if (!by.has(s)) by.set(s, []);
+        by.get(s).push(`${c.id}/${L}/${r.slot}`);
+      }
+  for (const [k, { item, by }] of seen) {
+    if (by.size < 2) continue;
+    const parts = [...by].sort((a, b) => b[1].length - a[1].length)
+      .map(([s, at]) => `${s ? `"${s}"` : "no source"} on ${at.length} row${at.length > 1 ? "s" : ""} (${at.slice(0, 3).join(", ")}${at.length > 3 ? ", …" : ""})`);
+    err(`${item} (${k.replace("@", ") at ilvl ")} names ${by.size} sources: ${parts.join("; ")}. One item at one level drops in one place, so one of these is wrong`);
+  }
+}
+
+// Row notes that have outlived what they were written beside (warnings: a
+// note is prose, and these are the two ways one was found stale on
+// 2026-12-07). A re-run list keeps its rows' notes and loses its alternates,
+// so a note that points under its row ("the alternatives below", "these
+// numbers") is left pointing at nothing. And a number quoted in a note is the
+// list's as it read that day: a four-digit number that is not the list's
+// number of record today (nor its raw number, nor the build's own) is a
+// figure the page no longer shows. A date is not a number.
+{
+  const MONTH = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+  const noDates = (t) => t.replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ").replace(new RegExp(MONTH + "\\.? \\d{4}\\b", "g"), " ");
+  for (const c of CLASSES.concat(BUILD_ENTRIES)) {
+    const base = CLASSES.find((x) => x.id === c.id.replace(/@.*$/, "")) || c;
+    for (const L of LISTS)
+      for (const r of (c.lists || {})[L] || []) {
+        if (!r.why) continue;
+        const at = `${c.id}/${L}`, item = `${r.item} (${r.slot})`;
+        const points = r.why.match(/\bbelow\b|\bthese numbers\b/i);
+        if (points && !(r.alts || []).length)
+          warn(`${at}: the note on ${item} says "${points[0]}" and the row lists no alternate: it was written beside alternates the list no longer shows`);
+        const own = [(c.dpsByList || {})[L], (c.rawByList || {})[L], (base.dpsByList || {})[L], (base.rawByList || {})[L]].filter((x) => x != null);
+        const quoted = [...new Set((noDates(r.why).match(/\b\d,\d{3}\b|\b\d{4}\b/g) || []).map((x) => +x.replace(",", "")))].filter((x) => !own.includes(x));
+        if (quoted.length)
+          warn(`${at}: the note on ${item} quotes ${quoted.join(", ")}, not a number this list shows (${own[0]}): a number written in a note stays behind when the list is re-run`);
+      }
+  }
+}
+
 if (notes.length) {
   console.log("");
   for (const n of notes) console.log("  i", n);

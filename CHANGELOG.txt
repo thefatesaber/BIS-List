@@ -7,6 +7,23 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [repo] The checks read four things they did not: shoulders and wrists lines, a spec's race, a source per item, stale notes.
+  Asked by Fate, from the site pass (M34 and M35 of the board): the checks passed on a page that
+  carried every anomaly the pass found, so each rule here is one that would have seen one.
+  lint_profiles.js read no shoulders= or wrists= line of a BracketSim profile: its list of slots
+  knew the Raidbots spellings only (shoulder=, wrist=). 256 gear lines on the 128 profiles were held
+  to nothing; they are read now, and all agree with their rows. It fails a spec whose records are
+  not all simmed as one race, the one ruled to differ named with its ruling (Restoration's All-Time
+  record, a Pandaren among four Orcs: "Pandaren est voulu"). It warns of a BracketSim gear line with
+  no ilevel=, where the engine picks the level: 15 lines today, Frost DK's All-Time neck among them.
+  validate.js fails an item that names two sources at one item level (Signet of the False Accuser,
+  until this morning), and warns of a row note that points under a row with no alternate ("below",
+  "these numbers") or quotes a four-digit number its list does not show. On the page of 6 December
+  it names the Signet and four of the ten notes rewritten today.
+  rebase_list.js names every note it carries onto a re-run list, to be read against the run, and
+  reports a note whose item the run no longer wears.
+  .nojekyll is new: GitHub Pages serves the repository's files as they are and skips the Jekyll
+  build.
 - [page] Every list and build has a link of its own that shows its own card: Copy link, beside the tabs.
   Asked by Fate, from the site pass (M33 of the board), with what he added to it: a page for every
   spec and every build, not one a spec.

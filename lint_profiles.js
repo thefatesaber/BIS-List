@@ -42,6 +42,11 @@
 //  - any other head token is the crit of a Full buffed list's weapon stones,
 //    3 a stone, or it is no proxy on record
 //  - a line leaves no socket of its item empty
+//  - a spec is simmed as one race on all its records; a record that is not
+//    is an exception by name, with the ruling (RACE_OK)
+//  - a BracketSim gear line names its item level; one that does not is
+//    warned, since the engine then picks the level
+//  - shoulders= and wrists= are the shoulder and wrist lines
 
 const fs = require("fs");
 const path = require("path");
@@ -114,6 +119,11 @@ const LIST_OF_DIR = d => {
 
 const SLOTS = ["head","neck","shoulder","back","chest","wrist","hands","waist","legs","feet",
                "finger1","finger2","trinket1","trinket2","main_hand","off_hand","shirt","tabard"];
+// SimulationCraft reads both spellings of two slots, and the two engines' exports differ:
+// the Raidbots-era profiles write shoulder= and wrist=, BracketSim's shoulders= and wrists=.
+// Until 2026-12-07 only the first pair was in SLOTS, so the shoulders and wrists lines of
+// all 128 BracketSim profiles were read as no gear line at all and held to nothing.
+const SLOT_ALIAS = { shoulders: "shoulder", wrists: "wrist" };
 const PAGE_SLOT = { head:"Head", neck:"Neck", shoulder:["Shoulder","Shoulders"], back:"Back", chest:"Chest",
   wrist:"Wrist", hands:"Hands", waist:"Waist", legs:"Legs", feet:"Feet",
   main_hand:"Main Hand", off_hand:"Off Hand" };
@@ -139,7 +149,22 @@ const CALIBRATIONS = {
   "37str_15dur":         { label: "Crusader (ring encoding)", rates: { warrior: 3.0, warrior_arms: 3.0, paladin: 16.2 } },
 };
 
-const errs = [], warns = [];
+// A spec's records are simmed as one race: a racial is part of a number, and
+// two lists of a spec read on different races differ by more than their gear.
+// Read off the race= line of every profile of record (the page's entry id
+// names the spec). A record on another race than the rest of its spec fails,
+// unless it is named here with the ruling. Like validate.js's exceptions,
+// each one is data: printed on every run, and failing once the record no
+// longer differs or its reason says that something is still to be done.
+// Until 2026-12-07 nothing read the line, and Restoration's All-Time record
+// had been a Pandaren among four Orcs since its run of 2026-12-06.
+//   "entry id/list" or "entry id/list/build id" -> { race, why }
+const RACE_OK = new Map([
+  ["shaman/alltime", { race: "pandaren", why: "Restoration's All-Time record is simmed as a Pandaren and its four other records as Orcs; ruled as intended by Fate on 2026-12-07 (\"Pandaren est voulu\")" }],
+]);
+const racesBySpec = new Map();   // entry id -> [{ key, race, fp }]
+
+const errs = [], warns = [], notes = [];
 let files = 0;
 const seenRates = new Map(); // `${spec}|${sig}` -> Map(rate -> [where])
 
@@ -189,10 +214,12 @@ for (const dir of DIRS) {
     const cands = CLASSES.filter(x => x.name === cls);
     let c = cands.find(specHit) || cands[0];
     const onPage = cands.some(specHit);
+    let buildId = null;
     if (onPage && buildName) {
       const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       const b = ((c.builds || {})[list] || []).find(x => slug(x.label) === slug(buildName) || x.id === slug(buildName));
       if (!b) { E(`no build "${buildName}" on ${c.id}/${list} - the page's builds.${list} names ${((c.builds || {})[list] || []).map(x => '"' + x.label + '"').join(", ") || "none"}`); continue; }
+      buildId = b.id;
       // the build stands in for the entry: its rows, number, stamp and talents
       const cc = c.consumables || {};
       c = Object.assign({}, c, { lists: { [list]: b.rows }, dpsByList: { [list]: b.dps }, prov: { [list]: b.prov }, talents: { [list]: b.talents },
@@ -214,6 +241,13 @@ for (const dir of DIRS) {
     if (onPage && BS !== /BracketSim/i.test(prov))
       E(`page prov.${list} reads "${prov}" and the profile is ${BS ? "" : "not "}a BracketSim export`);
     if (BS) {
+      // The race the record is simmed as, for the one-race-a-spec rule below.
+      const rm = lines.map(x => x.match(/^race=(\S+)/)).find(Boolean);
+      if (!rm) E(`no race= line - the export writes one; without it the engine picks the race`);
+      else {
+        if (!racesBySpec.has(c.id)) racesBySpec.set(c.id, []);
+        racesBySpec.get(c.id).push({ key: `${c.id}/${list}${buildId ? "/" + buildId : ""}`, race: rm[1], fp });
+      }
       // A BracketSim profile: the page agreement checks below apply, the
       // Raidbots house-style rulings do not.
       const t = lines.find(l => /^talents=/.test(l));
@@ -290,8 +324,8 @@ function lintGear({ fp, c, list, rows, lines, onPage, E, W, bracketsim }) {
   lines.forEach((line, i) => {
     const ln = i + 1;
     const gm = line.match(/^([a-z_0-9]+)=(.*)$/);
-    if (!gm || !SLOTS.includes(gm[1])) return;
-    const slot = gm[1], rest = gm[2];
+    if (!gm || !SLOTS.includes(SLOT_ALIAS[gm[1]] || gm[1])) return;
+    const slot = SLOT_ALIAS[gm[1]] || gm[1], rest = gm[2];
     if (seenSlot[slot]) E(`line ${ln}: duplicate ${slot}= line (first at ${seenSlot[slot]})`);
     else seenSlot[slot] = ln;
 
@@ -343,6 +377,12 @@ function lintGear({ fp, c, list, rows, lines, onPage, E, W, bracketsim }) {
     // ilevel presence
     if (!bracketsim && kv.id && !kv.ilevel && slot !== "shirt" && slot !== "tabard")
       E(`line ${ln}: id=${kv.id} has no ilevel= — drop_level alone is insufficient`);
+    // A BracketSim line without it runs at the level the engine reads off the
+    // bonus ids, which the page then shows as run: Frost DK's All-Time neck ran
+    // at 30 that way where every other list wears it at 33. Warned, not failed:
+    // 15 lines of record lacked it on 2026-12-07, to be written as each is re-run.
+    if (bracketsim && kv.id && !kv.ilevel && slot !== "shirt" && slot !== "tabard")
+      W(`line ${ln}: ${slot} id=${kv.id} has no ilevel= - the engine picked its level; write ilevel= on the line at its next run`);
 
     // page agreement: find the row here, compare below once every line is read
     if (onPage && slot !== "shirt" && slot !== "tabard") {
@@ -359,7 +399,7 @@ function lintGear({ fp, c, list, rows, lines, onPage, E, W, bracketsim }) {
           if (kv.id && String(row.wowhead) !== kv.id)
             E(`line ${ln}: ${slot} id=${kv.id} but page has ${row.item} (${row.wowhead})`);
           if (kv.ilevel && row.ilvl != null && +kv.ilevel !== row.ilvl)
-            E(`line ${ln}: ${named ? "synthetic " : ""}${slot} ilevel=${kv.ilevel} but page pins ${row.ilvl} for ${row.item}`);
+            E(`line ${ln}: ${named && !bracketsim ? "synthetic " : ""}${slot} ilevel=${kv.ilevel} but page pins ${row.ilvl} for ${row.item}`);
         }
       }
     }
@@ -441,7 +481,7 @@ function lintGear({ fp, c, list, rows, lines, onPage, E, W, bracketsim }) {
     for (const g of got)
       if (!g.g.row && !g.id) W(`line ${g.ln}: cannot tell which page ${key} row ${g.named || g.slot} stands for - its level, gems and enchant are not compared`);
     for (const g of got) if (g.ilvl && g.g.row && g.g.row.ilvl != null && +g.ilvl !== g.g.row.ilvl)
-      E(`line ${g.ln}: ${g.named ? "synthetic " : ""}${g.slot} ilevel=${g.ilvl} but page pins ${g.g.row.ilvl} for ${g.g.row.item}`);
+      E(`line ${g.ln}: ${g.named && !bracketsim ? "synthetic " : ""}${g.slot} ilevel=${g.ilvl} but page pins ${g.g.row.ilvl} for ${g.g.row.item}`);
   }
 
   // -------- line against row: gems, enchant, sockets
@@ -524,6 +564,36 @@ for (const [k, mm] of seenRates) if (mm.size > 1) {
     `${cid}: ${cal.label} carries different rates across lists (${detail}) — one spec, one calibration${pending ? " (ruling A open)" : ""}`);
 }
 
+// one spec, one race - across every record of the spec read on this run
+const raceSeen = new Set();
+for (const [id, recs] of racesBySpec) {
+  const by = new Map();
+  for (const r of recs) { if (!by.has(r.race)) by.set(r.race, []); by.get(r.race).push(r); }
+  const ranked = [...by].sort((a, b) => b[1].length - a[1].length);
+  const tie = ranked.length > 1 && ranked[0][1].length === ranked[1][1].length;
+  const main = ranked[0][0];
+  for (const r of recs) {
+    const ok = RACE_OK.get(r.key);
+    if (ok) {
+      raceSeen.add(r.key);
+      if (!tie && r.race === main) errs.push(`RACE_OK still lists ${r.key}, whose race (${r.race}) is the one its spec's other records run - remove the exception`);
+      else if (r.race !== ok.race) errs.push(`${r.fp}: RACE_OK names ${r.key} as ${ok.race} and the profile is ${r.race} - the exception is for the race it was ruled on`);
+      continue;
+    }
+    if (tie) errs.push(`${r.fp}: ${id} is simmed as ${ranked.map(([race, x]) => `${race} on ${x.length}`).join(" and ")} record(s) - one spec, one race; none is the odd one out, so name the ruled one in RACE_OK or re-run`);
+    else if (r.race !== main)
+      errs.push(`${r.fp}: race=${r.race}, and the ${by.get(main).length} other record(s) of ${id} run race=${main} - one spec, one race (a record ruled to differ goes in RACE_OK with the ruling)`);
+  }
+}
+for (const [key, ok] of RACE_OK) {
+  const id = key.split("/")[0];
+  // a run on one folder does not read the others: the exception is held only when its spec's records were read
+  if (!raceSeen.has(key) && racesBySpec.has(id) && DIRS.length >= 3) errs.push(`RACE_OK lists ${key}, which is not a profile of record - remove the exception`);
+  if (/pending|re-?run|until|to do|todo|tbd|await/i.test(ok.why)) errs.push(`RACE_OK ${key}: the reason says something is still open ("${ok.why}") - an exception needs a ruling, not a promise`);
+  if (raceSeen.has(key)) notes.push(`race exception in force: ${ok.why} (${key})`);
+}
+
+for (const x of notes) console.log("i  " + x);
 for (const e of errs) console.log("E  " + e);
 for (const w of warns) console.log("W  " + w);
 console.log(`\n${errs.length} error(s), ${warns.length} warning(s) across ${files} profile(s)` +

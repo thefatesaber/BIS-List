@@ -38,6 +38,7 @@ list is re-run.
 | `talentdata.js`, `assets/talents.js` | The talent trees the Talents card draws, and the script that rebuilds them |
 | `assets/` | Icons, the share image and the talent trees |
 | `sharepages.js`, and one folder a class (`warrior/`, `death-knight/`, ...) | A small page for every list and build, at the view's words as a path (`warrior/fury/herald/`), so that a link to it shows its own card; it sends a visitor on to the view. The script writes them from `index.html`; the page's Copy link button gives their addresses |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are, with no Jekyll build |
 | `404.html` | What GitHub Pages serves for an address with no file: it sends an address written as a path (`/warrior/fury/herald`) to that view, and says so when there is nothing to send it to |
 
 ## Checking a change

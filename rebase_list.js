@@ -20,7 +20,9 @@
 // before landing. A report BracketSim split in parts is held to the number its
 // banner gives for all parts together. Alternates are not carried: a re-run
 // list has no sweep of record until one is read on it. Nor does a new build
-// take its record's row notes. The profile's potion, flask, elixir and food
+// take its record's row notes. A row's note stays with its item: the run
+// names every note it carries, to be read against the new list, and every
+// note that went with an item the run no longer wears. The profile's potion, flask, elixir and food
 // are read against the Consumables panel, and a difference is said: a build
 // whose run differs from its list's takes a panel of its own, by hand. Run
 // the two gates after it.
@@ -191,6 +193,19 @@ for (const g of gear) {
   rows.push(row);
 }
 rows.sort((a, b) => ORDER.indexOf(a.slot) - ORDER.indexOf(b.slot));
+
+// Notes. A note is free text written for the list as it was. It is carried
+// with its item, and may no longer be true of the list as it is: four notes
+// went on pointing at alternates their re-run lists had lost, and two quoted
+// numbers of an older run, until 2026-12-07. So every note carried is named,
+// and a note whose item is off the list is named as lost: it is not carried
+// to the item that took the slot.
+if (!(BUILD && !prevBuild)) for (const p of prevRows) {
+  if (!p.why) continue;
+  const now = rows.find((x) => x.wowhead === p.wowhead);
+  if (now) notes.push(`${now.slot}: the note on ${now.item} is carried - read it against this run: "${p.why}"`);
+  else problems.push(`${p.slot}: ${p.item} is off the list and its note is not carried - write one for the new row if it is still wanted: "${p.why}"`);
+}
 
 // consumables: the profile's against the panel's (a build's own panel when
 // it has one). An elixir may stand in the flask's place: a flask or an elixir
