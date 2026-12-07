@@ -6,6 +6,7 @@
 <title>Fate — BiS Compendium</title>
 <meta name="description" content="Sim-validated best-in-slot gear lists for 27 specs across all 13 classes at level 30 (patch 12.1.0, Midnight). All-Time, Obtainable and Herald of the Titans, every list fully raid-buffed, with talents, consumables and stat panels.">
 <meta name="theme-color" content="#0c0f15">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fate BiS Compendium">
 <meta property="og:title" content="Fate — BiS Compendium">
@@ -58,6 +59,8 @@ a{color:inherit}
 .skip{position:absolute; left:8px; top:-48px; z-index:10; padding:6px 12px; border-radius:4px;
   background:var(--parchment); color:var(--void); font-size:12px; font-weight:600; text-decoration:none}
 .skip:focus{top:8px}
+/* Shown only where scripts do not run: the lists are drawn by the script below. */
+.nojs{margin:0; padding:14px 24px; background:var(--slate); border-bottom:1px solid var(--edge); color:var(--parchment)}
 main:focus{outline:none}
 
 /* ---------- masthead ---------- */
@@ -683,6 +686,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 <script defer src="assets/talents.js" onload="window.drawTalents && drawTalents()"></script>
 </head>
 <body>
+<noscript><p class="nojs">This page draws its lists with JavaScript, which is turned off in this browser. Turn it on to read them.</p></noscript>
 
 <a class="skip" id="skiplink" href="#main">Skip to the list</a>
 <header>
@@ -830,6 +834,9 @@ const CONFIG = {
   bracket: "Level 30",
   // Bump on every data change — a sim-derived list with no date can't be trusted.
   updated: "2026-12-07",
+  // The day the Buff worth rows were measured, every record in one batch; the Buff worth
+  // view states it. Move it when the board is measured again.
+  buffWorthDate: "2026-12-06",
   // Herald of the Titans achievement requirements.
   heraldRule: "Defeat Algalon the Observer at level 30 with no one in the raid wearing items above item level 41. Gear from any expansion; the WotLK build takes Classic, TBC and WotLK gear only.",
   // Shown under the header until the changelog feed loads, and in its place when the
@@ -2700,7 +2707,8 @@ const specSlug  = (c, listId) => slugify(specOf(c, listId));
 function readHash(){
   const raw = (location.hash || "").replace(/^#/, "");
   if(!raw) return false;
-  const seg = raw.split("/").map(x => slugify(decodeURIComponent(x || ""))).filter(Boolean);
+  // A segment that does not decode (an address cut after a "%") is read as it stands.
+  const seg = raw.split("/").map(x => { try { return slugify(decodeURIComponent(x || "")); } catch(e) { return slugify(x || ""); } }).filter(Boolean);
   if(!seg.length) return false;
   if(seg[0] === "all-specs"){ state.ov = true; state.page = "specs"; return true; }
   if(seg[0] === "buff-worth"){ state.ov = true; state.page = "buffs"; state.bwlist = VIEW_IDS.includes(seg[1]) ? seg[1] : "alltime"; return true; }
@@ -3131,11 +3139,12 @@ function consumSimc(c){
 }
 const vTag = e => { const v = variantOf(e); return v ? '<span class="vtag">'+esc(v)+'</span>' : ""; };
 // Parsed as UTC so the rendered date doesn't shift a day west of Greenwich.
-function fmtUpdated(iso){
+// month: "short" (6 Dec 2026) unless "long" is asked for (6 December 2026).
+function fmtUpdated(iso, month){
   const [y, m, d] = String(iso).split("-").map(Number);
   if(!y || !m || !d) return iso;
   return new Date(Date.UTC(y, m-1, d)).toLocaleDateString("en-GB",
-    { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
+    { day:"numeric", month: month || "short", year:"numeric", timeZone:"UTC" });
 }
 // Sim date beside the number (ruling D5, 2026-10-11). prov reads
 // "simmed YYYY-MM-DD \u00b7 <engine>" and was only the badge's hover
@@ -3226,7 +3235,7 @@ function renderBuffs(){
     + '<div class="bwctl"><span class="grp" role="group" aria-label="List"><span class="lbl">List</span>'+VIEW_IDS.map(k => btn("bwlist", k, OV_LABEL[k])).join("")+'</span>'
     + '<span class="grp" role="group" aria-label="Values"><span class="lbl">Values</span>'+btn("bwmode", "dps", "DPS")+btn("bwmode", "pct", "% of total")+'</span>'
     + '<span class="grp" role="group" aria-label="Sort"><span class="lbl">Sort</span>'+btn("bwsort", "val", "by value")+btn("bwsort", "name", "by spec")+'</span></div>'
-    + '<p class="ovnote">Measured on BracketSim on 6 December 2026 on '+BW_WHAT[K]+': '+specs.length+' specs, 20,000 iterations a run; a hatched bar is the spec\'s own cast, forced off for its run. Each list and build has its own rows on its page.</p>'
+    + '<p class="ovnote">Measured on BracketSim'+(CONFIG.buffWorthDate ? ' on '+esc(fmtUpdated(CONFIG.buffWorthDate, "long")) : '')+' on '+BW_WHAT[K]+': '+specs.length+' specs, 20,000 iterations a run; a hatched bar is the spec\'s own cast, forced off for its run. Each list and build has its own rows on its page.</p>'
     + '<div class="bwcharts">'+charts.join("")+'</div>'
     + '<p class="bwkeyall"><span><i></i>own cast: the spec brings the buff itself</span><span>\u2014 not measured</span></p>';
 }
@@ -3291,7 +3300,7 @@ function renderMain(){
     + (line.length ? '<div class="shline">'+line.join('<span class="sep">\u00b7</span>')+'</div>' : "")
     + '</div>'
     + '<div class="dpsbig" style="--cc:'+cls.color+'">'
-    + (dpsFor(cls) ? '<b'+(cls.prov && cls.prov[state.list] ? ' title="'+esc(cls.prov[state.list])+'"' : '')+'>'+dpsFor(cls).toLocaleString()+'</b><span class="lbl">DPS \u00b7 '+esc(lt.label)+'</span>' : "")
+    + (dpsFor(cls) ? '<b'+(cls.prov && cls.prov[state.list] ? ' title="'+esc(cls.prov[state.list])+'"' : '')+'>'+dpsFor(cls).toLocaleString()+'</b><span class="lbl">DPS \u00b7 '+esc(lt.label)+(cls.build ? ' \u00b7 '+esc(cls.build.label) : '')+'</span>' : "")
     + (eff ? '<button type="button" class="efftag" aria-expanded="false" title="'+esc(eff.tip)+'">effective<span class="effraw"> \u00b7 '+esc(eff.raw)+'</span></button>' : "")
     + resimTag(cls)
     // Ruling D6, 2026-10-11: an entry kept out of the class list (hidden:true)
@@ -3300,8 +3309,10 @@ function renderMain(){
     + '</div>';
 
   // A tab carries its list's number: the one the rail shows for that list,
-  // effective where effective, the record's and not a build's.
-  $("tabs").innerHTML = LIST_TYPES.map(l =>
+  // effective where effective, the record's and not a build's. A hidden
+  // preview draws the tabs of the lists it has: a tab it lacks opened the
+  // class's listed spec without saying so.
+  $("tabs").innerHTML = LIST_TYPES.filter(l => !base.hidden || ((base.lists || {})[l.id] || []).length).map(l =>
     '<button class="tab'+(l.id===state.list?" on":"")+'" role="tab" aria-selected="'+(l.id===state.list)+'" data-list="'+l.id+'">'+esc(l.label)
     + (dpsFor(base, l.id) ? '<b>'+dpsFor(base, l.id).toLocaleString()+'</b>' : '')+'</button>'
   ).join("");
@@ -3424,6 +3435,17 @@ function countView(){
   lastCounted = path;
   window.goatcounter.count({ path: path, title: document.title, event: false });
 }
+// The tab, a bookmark and the history list name the view shown: "Fury Warrior
+// · All-Time · Fate BiS Compendium", a build after its list. A bare address
+// keeps the page's own title, which is the site's and the one a search engine
+// reads; titled is set once a link or a click has named a view.
+let titled = false;
+function viewTitle(){
+  const site = " \u00b7 Fate BiS Compendium";
+  if(state.ov) return (state.page === "buffs" ? "Buff worth" : "All specs") + site;
+  const v = shown(), lt = LIST_TYPES.find(l => l.id === state.list);
+  return specOf(v, state.list) + " " + v.name + " \u00b7 " + lt.label + (v.build ? " \u00b7 " + v.build.label : "") + site;
+}
 // push: the visitor chose this view (a class, a tab, the view switch), so it
 // gets a history entry. Left out by the first render and by the one that
 // answers Back, Forward or a typed address.
@@ -3451,6 +3473,7 @@ function render(push){
   $("bwbtn").setAttribute("aria-pressed", String(buffs));
   renderRail();
   if(buffs) renderBuffs(); else if(specs) renderOverview(); else renderMain();
+  if(titled) document.title = viewTitle();
   whRefresh(); writeHash(push); countView(); }
 
 function asText(){
@@ -3580,7 +3603,7 @@ $("talentcopy").addEventListener("click", () => {
   else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
 });
 $("consumcopy").addEventListener("click", () => {
-  const cls = CLASSES.find(c => c.id === state.cls);
+  const cls = shown();   // the build shown, where one is: a build may carry a panel of its own
   const cons = consumFor(cls, state.list);
   if(!cons) return;
   const t = consumSimc(cons), b = $("consumcopy");
@@ -3684,18 +3707,24 @@ function feedLine(t){
   }
   return s;
 }
+// The line and the day's list are for visitors: an entry about the repository,
+// its tooling or its docs stays in the file, which the link beside them opens.
+// A day that holds nothing else shows what it has.
+const forVisitors = e => !["repo", "tooling", "docs"].includes(e.tag);
 function renderNoticeFeed(n, top, whole){
   // whole: the full file has been read, so top holds every entry of the day.
   // Until then it holds what the first 4 KB had, which is enough for the line.
   let open = false;
   const draw = () => {
-    const head = '<b>Latest updates \u2014 ' + esc(fmtUpdated(top.date)) + '</b>'
-      + ' <span class="sep">\u00b7</span> <button type="button" class="nbtn" id="ntoggle" aria-expanded="' + open + '">'
+    // The date, the sentence, then the two links: the links used to come first
+    // and ran into the sentence.
+    const ctl = ' <span class="sep">\u00b7</span> <button type="button" class="nbtn" id="ntoggle" aria-expanded="' + open + '">'
       + (open ? "collapse" : "all updates") + '</button>' + CL_LINK;
+    const list = top.entries.some(forVisitors) ? top.entries.filter(forVisitors) : top.entries;
     n.innerHTML = open
-      ? head + '<ul class="nlist">' + top.entries.map(e =>
+      ? '<b>Updates of ' + esc(fmtUpdated(top.date)) + '</b>' + ctl + '<ul class="nlist">' + list.map(e =>
           "<li>" + (e.tag ? '<span class="chip">' + esc(e.tag) + "</span>" : "") + esc(feedLine(e.text)) + "</li>").join("") + "</ul>"
-      : head + " " + esc(feedLine(top.entries[0].text));
+      : '<b>Latest update, ' + esc(fmtUpdated(top.date)) + ':</b> ' + esc(feedLine(list[0].text)) + ctl;
     n.querySelector("#ntoggle").addEventListener("click", toggle);
   };
   const toggle = () => {
@@ -3716,7 +3745,9 @@ if (CONFIG.notice) {
   if (window.fetch) fetch(CL_HEAD_URL, { headers: { Range: "bytes=0-4095" } })
     .then(r => r.ok ? r.text().then(t => [t, r.status !== 206]) : null)
     .catch(() => null)
-    .then(a => (a && parseChangelogTop(a[0])) ? a : fetch(CL_URL).then(r => r.ok ? r.text().then(t => [t, true]) : null))
+    // The first 4 KB will do when they hold the line to show, the newest entry meant for visitors.
+    .then(a => { const t = a && parseChangelogTop(a[0]);
+      return (t && (a[1] || t.entries.some(forVisitors))) ? a : fetch(CL_URL).then(r => r.ok ? r.text().then(x => [x, true]) : null); })
     .then(a => { const top = a && parseChangelogTop(a[0]); if(top) renderNoticeFeed(n, top, a[1]); })
     .catch(() => {});
 }
@@ -3734,7 +3765,9 @@ document.getElementById("viewtoggle").addEventListener("click", e => {
 window.addEventListener("hashchange", () => { if(readHash()) render(); });
 
 const arrivedOnLink = readHash();
+titled = arrivedOnLink;
 render();
+titled = true;   // from here on every view names itself
 if(!arrivedOnLink) lastCounted = viewPath();   // bare address: the arrival is all there is to count
 window.addEventListener("load", countView);    // count.js has run by now, if it is going to
 </script>

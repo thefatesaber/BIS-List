@@ -221,6 +221,19 @@ else if (!/^\d{4}-\d{2}-\d{2}$/.test(CONFIG.updated))
   err(`CONFIG.updated "${CONFIG.updated}" is not YYYY-MM-DD`);
 if (/SET ME/i.test(CONFIG.heraldRule || ""))
   err("CONFIG.heraldRule still holds the placeholder text");
+// The Buff worth view states the day its rows were measured, and reads it
+// here since 2026-12-07; the day was written in the page's code until then
+// and stayed a month behind the rows once (7 November under rows of
+// 6 December). A page that carries Buff worth rows names the day.
+{
+  const anyRows = CLASSES.some((c) => Object.keys(c.buffWorth || {}).length ||
+    Object.values(c.builds || {}).some((bs) => bs.some((b) => (b.buffWorth || []).length)));
+  if (CONFIG.buffWorthDate == null) { if (anyRows) err("CONFIG.buffWorthDate is missing and the page carries Buff worth rows"); }
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(CONFIG.buffWorthDate) || Number.isNaN(Date.parse(CONFIG.buffWorthDate)))
+    err(`CONFIG.buffWorthDate "${CONFIG.buffWorthDate}" is not a date written YYYY-MM-DD`);
+  else if (CONFIG.updated && CONFIG.buffWorthDate > CONFIG.updated)
+    err(`CONFIG.buffWorthDate ${CONFIG.buffWorthDate} is later than CONFIG.updated ${CONFIG.updated}`);
+}
 
 // ------------------------------------------------------------ sweep bases
 // A row's alternates are measured against a base: the list itself, run beside

@@ -2022,6 +2022,25 @@ re-sync from upstream must not bring them back.
   is what landed and the claim is still his to rule. The other 16 notes were read and stand: nine on
   the Vibroblade, whose uptimes are the reports', four on Nibelung against Abracadaver, Unholy's and
   Devourer's Obtainable trinkets and Devastation's.
+  Patch 355 (M1, M10, M12, M13, M14), page code. M1: the Copy SimC button read the entry, not the
+  build shown (CLASSES.find where shown() was meant), so on the 20 builds whose own panel differs
+  from their list's it copied the list's potion, flask, food and stones; it reads shown(). M12: the
+  number's label adds the build's label. M13: the update line is date, sentence, links ("Latest
+  update, 7 Dec 2026: ... · all updates · full changelog"; "Updates of 7 Dec 2026" over the open
+  list); the line and the list skip entries tagged repo, tooling or docs (forVisitors), a day that
+  holds nothing else shows what it has, and the first 4 KB are enough only when they hold a
+  visitor's entry, the whole file being read otherwise. M14: viewTitle() names each view once a link
+  or a click has opened one (the flag titled), a bare address keeping the document's title, so
+  GoatCounter's count carries the view's title too; readHash() reads a segment that does not decode
+  as it stands; a noscript line says why the page is empty without scripts, with no link in it (the
+  board had promised one to the profiles, which D35 rules out); CONFIG.buffWorthDate holds the day
+  the Buff worth rows were measured, fmtUpdated() takes a second argument for the long month, and
+  validate.js fails a page with rows and no date, a date that is not one, or one after
+  CONFIG.updated; the tabs of a hidden entry are those of the lists it has. M10: a color-scheme
+  meta, dark. Checked in a browser, off the live site: 27 behaviours, 19 of which fail on the tree
+  before; all 134 views at 1440 and 390 px against patch 354, where the text of 96 renders differs
+  (the 47 builds' labels and the preview's two tabs, at both widths) and every title; the header
+  keeps its height at 1440, 1200, 1024, 768 and 390 px.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue

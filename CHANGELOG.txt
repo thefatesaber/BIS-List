@@ -7,6 +7,27 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Copy SimC copies the build shown, each view names itself in the tab, and the update line reads in order.
+  Asked by Fate, from the site pass (M1, M10, M12, M13 and M14 of the board).
+  Copy SimC, on the Consumables panel of a build, copied the lines of the build's list. 20 of the 47
+  builds carry a panel of their own that differs from it: a second stone, an elixir in the flask's
+  place, another food or potion. The button now copies the panel shown.
+  On a build, the label beside the number names it: "DPS · All-Time · With BRE", where it said "DPS
+  · All-Time" under a number that was the build's.
+  The line under the title reads "Latest update, 7 Dec 2026:", then the sentence, then "all updates"
+  and "full changelog". The two links used to come before the sentence and ran into it. The day's
+  list leaves out the entries tagged repo, tooling or docs, which stay in the changelog; the line
+  shows the newest entry that is not one of those.
+  Each view has its own title, for the tab, a bookmark and the history list: "Fury Warrior ·
+  All-Time · Fate BiS Compendium", a build after its list, "All specs" and "Buff worth" for the two
+  page views. The bare address keeps the site's title.
+  Four smaller things. An address cut after a "%" (#warrior/fury%) stopped the script and left the
+  page empty; it opens the list it names. With scripts turned off the page was an empty frame; it
+  says why. The day on the Buff worth view (6 December 2026) is read from the data,
+  CONFIG.buffWorthDate, where it was written in the code. The hidden Augmentation preview no longer
+  draws its Obtainable and Herald tabs, which opened Devastation without saying so. And the page
+  tells the browser it is dark, so scroll bars are drawn dark.
+- [repo] validate.js holds CONFIG.buffWorthDate to a real date, no later than CONFIG.updated.
 - [page] Ten row notes rewritten to what their lists show today, and one ring reads the same source on every row.
   Asked by Fate, from the site pass of 6 and 7 December (M4 and M6 of the board). Ten notes still
   spoke of alternates, percentages or pairs that their lists no longer show; no row of the page
