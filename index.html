@@ -695,7 +695,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
   <span class="meta" id="metaline"></span>
   <div class="hbtns">
     <button type="button" class="hbtn" id="howtobtn" aria-expanded="false" aria-controls="howto">How to read this</button>
-    <button type="button" class="hbtn" id="ovbtn" aria-pressed="false" aria-label="Overview of all specs" title="All specs on the three lists and the WotLK build, in one table">All specs</button>
+    <button type="button" class="hbtn" id="ovbtn" aria-pressed="false" aria-label="Rankings, every spec" title="All specs on the three lists and the WotLK build, in one table">Rankings</button>
     <button type="button" class="hbtn" id="bwbtn" aria-pressed="false" aria-label="Buff worth, every spec" title="What each buff adds, every spec in one chart">Buff worth</button>
   </div>
  </div>
@@ -705,11 +705,11 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
   <h2 id="howtohead">How to read this</h2>
   <dl>
     <dt>Numbers</dt>
-    <dd>Every DPS number is a <b>SimulationCraft</b> result, run on <a href="https://bracketsim.gg" target="_blank" rel="noopener">BracketSim</a>: a level-30 character on one target, in a fixed 300-second fight. The date beside a number is the day it was simmed. A number tagged <b>re-sim pending</b> is the one of record from the earlier engine (Raidbots) and stands until its list is re-run on BracketSim.</dd>
+    <dd>Every DPS number is a <b>SimulationCraft</b> result, run on <a href="https://bracketsim.gg" target="_blank" rel="noopener">BracketSim</a>: a level-30 character on one target, in a fixed 300-second fight. The date beside a number is the day it was simmed.</dd>
     <dt>Buffs</dt>
-    <dd>Every list is simmed fully raid-buffed: BracketSim's Optimal Raid Buffs preset, Drums of Fury and Hunter's Mark on the target, with the consumables its panel lists. No external Power Infusion (a priest's own cast stays in) and no teammate armor debuff. A list still carrying a Raidbots number on Obtainable or Herald was simmed self-buffed and without consumables, and its Consumables panel says so.</dd>
-    <dt>Effective</dt>
-    <dd>A number tagged <b>effective</b> is the sim's result times a factor for the Vibroblade's armor shred, which the sim does not model.</dd>
+    <dd>Every list is simmed fully raid-buffed: BracketSim's Optimal Raid Buffs preset, Drums of Fury and Hunter's Mark on the target, with the consumables its panel lists. No external Power Infusion (a priest's own cast stays in) and no teammate armor debuff.</dd>
+    <dt>Builds</dt>
+    <dd>A list can carry more than one build. The first pill is the <b>number of record</b>: the one the tabs, the class list and Rankings show. A build tagged <b>RNG ceiling</b> wears Nibelung: its number reads above the number of record, but its Val'kyr summons are pure RNG, so the build without it stays the one of record. On Herald of the Titans, the <b>WotLK</b> build wears Classic, TBC and WotLK gear only.</dd>
     <dt>Badges</dt>
     <dd>HM only, Socket Proc, Crafter only and Scribe only are explained in the key under each list.</dd>
     <dt>Changes</dt>
@@ -2635,7 +2635,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 // ov: the overview of all specs is up instead of a list (ruling D36); ovsort
 // is the column it is sorted by, null for the list the visitor was on.
 // ov: a page view is up in place of the lists; page says which one: "specs"
-// (All specs, #all-specs) or "buffs" (Buff worth, #buff-worth).
+// (Rankings, #all-specs) or "buffs" (Buff worth, #buff-worth). The header's
+// button for the first read "All specs" until 2026-12-07, the name the class
+// list's switch has for another thing; its address is the one it had.
 let state = { cls: CLASSES[0].id, list: "alltime", sort: "dps", view: "best", ov: false, page: "specs", ovsort: null, bwmode: "dps", bwsort: "val", bwlist: "alltime", build: "" };
 /* Builds. An entry may carry, per list, alternatives beside the number of
    record: builds[list] = [{ id, label, dps, prov, talents, stats, rows,
@@ -3257,7 +3259,7 @@ function renderOverview(){
     + '<button type="button" class="ovh'+(k === key ? " on" : "")+'" data-ovsort="'+k+'">'+esc(label)
     + (k === key ? '<span class="ovarrow" aria-hidden="true"> \u25BE</span>' : '')+'</button></span>';
   $("overview").innerHTML =
-    '<div class="ovhead"><h2>All specs</h2><span>'+specs.length+' specs on the three lists and the WotLK build. Click a column to sort by it, a number to open that list.</span></div>'
+    '<div class="ovhead"><h2>Rankings</h2><span>'+specs.length+' specs on the three lists and the WotLK build. Click a column to sort by it, a number to open that list.</span></div>'
     + '<div class="ovt" role="table" aria-label="All specs on the three lists and the WotLK build">'
     + '<div class="ovr head" role="row">'+head("name", "Spec")+VIEW_IDS.map(k => head(k, OV_LABEL[k])).join("")+'</div>'
     + rows.map(c => '<div class="ovr" role="row" style="--cc:'+c.color+'">'
@@ -3274,8 +3276,7 @@ function renderOverview(){
         + '</div>').join("")
     + '</div>'
     + "<p class=\"ovnote\">The small number is the spec's place on that list. "
-    + "WotLK is the Herald list's build with Classic, TBC and WotLK gear only. "
-    + "<b>*</b> Effective DPS: the sim's result times a factor for the Vibroblade's armor shred.</p>";
+    + "WotLK is the Herald list's build with Classic, TBC and WotLK gear only.</p>";
 }
 function whRefresh(){
   if (window.$WowheadPower && window.$WowheadPower.refreshLinks) window.$WowheadPower.refreshLinks();
@@ -3442,7 +3443,7 @@ function countView(){
 let titled = false;
 function viewTitle(){
   const site = " \u00b7 Fate BiS Compendium";
-  if(state.ov) return (state.page === "buffs" ? "Buff worth" : "All specs") + site;
+  if(state.ov) return (state.page === "buffs" ? "Buff worth" : "Rankings") + site;
   const v = shown(), lt = LIST_TYPES.find(l => l.id === state.list);
   return specOf(v, state.list) + " " + v.name + " \u00b7 " + lt.label + (v.build ? " \u00b7 " + v.build.label : "") + site;
 }

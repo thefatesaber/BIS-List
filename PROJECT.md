@@ -2041,6 +2041,18 @@ re-sync from upstream must not bring them back.
   before; all 134 views at 1440 and 390 px against patch 354, where the text of 96 renders differs
   (the 47 builds' labels and the preview's two tabs, at both widths) and every title; the header
   keeps its height at 1440, 1200, 1024, 768 and 390 px.
+  Patch 356 (M25, M3, M28), page code. The header button of the overview, the view's heading and its
+  title read "Rankings"; "All specs" is the class list's switch alone, and the view's address stays
+  #all-specs. How to read this has six rows: numbers, buffs, builds, badges, changes, contact. Out:
+  the sentence on a Raidbots number tagged "re-sim pending", the one on a Raidbots list simmed
+  self-buffed, the Effective row, and "* Effective DPS" under the overview's table; no listed spec
+  carries a Raidbots stamp or a rawByList entry (the hidden Augmentation preview alone still wears
+  the re-sim tag, with its own tooltip). In: the Builds row, in the words Fate read. What it states
+  was read on the data: the ten builds tagged "RNG ceiling" are the ten Nibelung builds and each
+  reads above its record (64 to 263 DPS), and the 27 WotLK builds carry "Classic, TBC and WotLK gear
+  only". The code of both tags stays (resimTag, effOf, rawByList and their rules in validate.js).
+  README.md names the view Rankings. Checked: 16 behaviours at 1440 and 390 px, 12 of which fail on
+  the tree before; of the 134 views only the overview's text differs from patch 355.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2090,6 +2102,21 @@ The line under the controls is written from the list picked and dated 6
 December 2026, the day every row was measured. The page's helpers for
 this are `wotlkOf`, `viewList`, `viewDps`, `viewHref` and `viewBw`, and
 `VIEW_IDS` names the four. No data changed.
+
+Since 2026-12-07 (patch 356, taken by Fate from the site pass) the
+header's button for the overview reads "Rankings", and so do the view's
+heading and its title. "All specs" is the name of the class list's
+switch alone, which lists every spec where "Best per class" lists one a
+class; until then the two controls shared it. The view's address is
+still `#all-specs`. "How to read this" has six rows: numbers, buffs,
+builds, badges, changes, contact. Its lines on a Raidbots number tagged
+"re-sim pending" and on effective DPS went with the last lists they
+described, and the Builds row says what a pill is: the first is the
+number of record, a build tagged "RNG ceiling" wears Nibelung and reads
+above it, and the WotLK build of a Herald list wears Classic, TBC and
+WotLK gear only. Anything said in the panel still has to stay true of
+the page: a build tagged "RNG ceiling" that wears something else or
+reads under its record makes the row wrong.
 
 Adding a spec is the same loop as maintaining one: three benchmark
 profiles simmed at 50k, one page entry with `primary:false` (or a

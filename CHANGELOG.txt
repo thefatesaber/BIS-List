@@ -7,6 +7,19 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] The header's All specs button is now Rankings, and How to read this says what the page shows today.
+  Asked by Fate, from the site pass (M25, M3 and M28 of the board).
+  Two controls were called "All specs": the switch above the class list, which lists every spec
+  where "Best per class" lists one a class, and the header button that opens the table of the 27
+  specs on the three lists and the WotLK build. The button, the table's heading and its title now
+  read Rankings. The switch keeps its name, and the table keeps its address, #all-specs.
+  How to read this lost three things that described no list any more: the sentence on a number
+  tagged "re-sim pending" from Raidbots, the one on a Raidbots list simmed self-buffed, and the
+  Effective row. The line "* Effective DPS" under the table went with them. It gains a Builds row:
+  the first pill of a list is its number of record, the one the tabs, the class list and Rankings
+  show; a build tagged RNG ceiling wears Nibelung and reads above the number of record, which stays
+  the build without it because the Val'kyr summons are pure RNG; on Herald of the Titans the WotLK
+  build wears Classic, TBC and WotLK gear only.
 - [page] Copy SimC copies the build shown, each view names itself in the tab, and the update line reads in order.
   Asked by Fate, from the site pass (M1, M10, M12, M13 and M14 of the board).
   Copy SimC, on the Consumables panel of a build, copied the lines of the build's list. 20 of the 47
