@@ -37,6 +37,7 @@ list is re-run.
 | `stats.xlsx` | A scratch sheet for comparing gem budgets |
 | `talentdata.js`, `assets/talents.js` | The talent trees the Talents card draws, and the script that rebuilds them |
 | `assets/` | Icons, the share image and the talent trees |
+| `sharepages.js`, and one folder a class (`warrior/`, `death-knight/`, ...) | A small page for every list and build, at the view's words as a path (`warrior/fury/herald/`), so that a link to it shows its own card; it sends a visitor on to the view. The script writes them from `index.html`; the page's Copy link button gives their addresses |
 | `404.html` | What GitHub Pages serves for an address with no file: it sends an address written as a path (`/warrior/fury/herald`) to that view, and says so when there is nothing to send it to |
 
 ## Checking a change
@@ -44,6 +45,8 @@ list is re-run.
 ```
 node validate.js index.html
 node lint_profiles.js --page index.html "list/All-time" "list/Obtainable" "list/Herald"
+node sharepages.js --check
 ```
 
-Both run on every push and need Node and nothing else.
+All three run on every push and need Node and nothing else. When a number, a name or a
+build changes, `node sharepages.js` writes the share pages again.

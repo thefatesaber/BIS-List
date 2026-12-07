@@ -169,6 +169,18 @@ main{flex:1; min-width:0; padding:20px 24px 48px}
 .shline .profs b{color:var(--dust); font-weight:600}
 .shline .profs .sep{opacity:.6; margin:0 5px}
 .shline .sep{color:var(--dim)}
+/* "Copy link": the address of the list or build shown as a page of its own
+   (written by sharepages.js), which shows that list's card where it is
+   pasted. The address in the browser's bar names the view after a "#",
+   which a link preview never sees. The button stands beside the tabs; at
+   860 px and below, where the tabs take the whole width, its twin stands
+   after the sim date. Neither costs a line. */
+.linkbtn{background:none; border:0; padding:0; font:inherit; font-size:12.5px; color:var(--dust); cursor:pointer; text-decoration:underline dotted}
+.linkbtn:hover{color:var(--parchment)}
+.linkbtn:focus-visible{outline:2px solid var(--epic); outline-offset:2px}
+#tablink{margin-left:14px}
+.shlink{display:none}
+@media (max-width:860px){ #tablink{display:none} .shlink{display:inline-flex; gap:0 6px} }
 /* The number of record (ruling 2026-10-29): mono 40 px in the class colour,
    on the right of the head row, its list's label and the tags beside it.
    Class colours are the game's own and are used as they are, on small text
@@ -843,7 +855,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <div class="overview" id="overview" hidden></div>
     <div class="buffs" id="buffs" hidden></div>
     <div class="spec-head" id="spechead"></div>
-    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="tabs" id="tabs" role="tablist"></div><button type="button" class="linkbtn" id="tablink" title="Copy a link to this list or build that shows its own card where it is pasted">Copy link</button>
     <div class="builds" id="builds" hidden></div>
     <p class="constraint" id="constraint"></p>
     <div class="paneline" id="paneline">
@@ -3426,10 +3438,15 @@ function renderMain(){
   const line = [dpsFor(cls) ? simDateHtml(cls) : "",
     pf.length ? '<span class="profs" id="profs">Professions assumed: ' + pf.map(p => '<b>'+esc(p[0])+'</b> ('+esc(p[1])+')').join('<span class="sep">\u00b7</span>') + '</span>' : ""
   ].filter(Boolean);
+  // "Copy link" (see shareUrl): a listed spec's lists and builds each have a
+  // page to link to, a preview has none. The phone's copy of the button goes
+  // after the first part of the line, the sim date.
+  const shlink = cls.hidden ? "" : '<span class="shlink"><span class="sep">\u00b7</span><button type="button" class="linkbtn">Copy link</button></span>';
+  $("tablink").hidden = !!cls.hidden;
   $("spechead").innerHTML =
     '<div class="shtext"><h2 style="--cc:'+cls.color+'">'+esc(specOf(cls, state.list))+'</h2>'
     + '<span class="clsname">'+esc(cls.name)+'</span>'
-    + (line.length ? '<div class="shline">'+line.join('<span class="sep">\u00b7</span>')+'</div>' : "")
+    + (line.length ? '<div class="shline">'+line.map((x, i) => i ? x : x + shlink).join('<span class="sep">\u00b7</span>')+'</div>' : "")
     + '</div>'
     + '<div class="dpsbig" style="--cc:'+cls.color+'">'
     + (dpsFor(cls) ? '<b'+(cls.prov && cls.prov[state.list] ? ' title="'+esc(cls.prov[state.list])+'"' : '')+'>'+dpsFor(cls).toLocaleString()+'</b><span class="lbl">DPS \u00b7 '+esc(lt.label)+(cls.build ? ' \u00b7 '+esc(cls.build.label) : '')+'</span>' : "")
@@ -3769,6 +3786,23 @@ $("consumcopy").addEventListener("click", () => {
   if(!cons) return;
   const t = consumSimc(cons), b = $("consumcopy");
   const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy SimC", 1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(()=>{});
+  else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+});
+// "Copy link", beside the tabs (after the sim date on a phone). The view
+// shown, with its words written as a path instead of after the "#":
+// sharepages.js writes a page there for every list and build of a listed
+// spec, which carries that list's card and sends whoever opens it to this
+// view.
+const shareUrl = () => {
+  const c = entryOf(state.cls);
+  return location.origin + location.pathname.replace(/[^/]*$/, "") + classSlug(c) + "/" + specSlug(c, state.list) + "/" + state.list + "/"
+    + (state.build ? state.build + "/" : "");
+};
+$("main").addEventListener("click", ev => {
+  const b = ev.target.closest(".linkbtn"); if(!b) return;
+  const t = shareUrl();
+  const done = () => { b.textContent = "Link copied"; setTimeout(() => { b.textContent = "Copy link"; }, 1400); };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(()=>{});
   else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
 });

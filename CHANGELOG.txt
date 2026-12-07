@@ -7,6 +7,21 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Every list and build has a link of its own that shows its own card: Copy link, beside the tabs.
+  Asked by Fate, from the site pass (M33 of the board), with what he added to it: a page for every
+  spec and every build, not one a spec.
+  A link to the site showed the same card wherever it was pasted, whatever list it opened: what
+  names the list comes after a "#" in the address, and a link preview never sees that part. Each
+  list and each build now has a small page of its own, at the same words written as a path:
+  /warrior/fury/herald/ for Fury's Herald list, /warrior/fury/herald/wotlk/ for its WotLK build,
+  /warrior/fury/ for the spec. 155 pages: 27 specs, 81 lists, 47 builds.
+  Pasted in Discord, such a link shows that list's card: "Fury Warrior · 5,372 DPS · All-Time" with
+  the two other lists' numbers under it, the class's colour on the card's edge and the site's image.
+  A build's card names the build, its tag and the list's number of record. Opened, the link goes
+  straight to the list, as the address with a "#" does.
+  Copy link gives these addresses. It stands beside the tabs, and after the sim date on a phone. The
+  address in the browser's bar is still the one with the "#" and still works.
+- [repo] sharepages.js writes the 155 share pages from index.html, and CI fails one that is out of date.
 - [page] The site's card and title name World of Warcraft, and the share image shows the three lists of today.
   Asked by Fate, from the site pass (M2 and M32 of the board).
   The share image still read "ALL-TIME · FULL BUFFED · OBTAINABLE · HERALD OF THE TITANS", the four

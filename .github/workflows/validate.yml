@@ -12,3 +12,5 @@ jobs:
         run: node validate.js index.html
       - name: profile linter (gating)
         run: node lint_profiles.js --page index.html "list/All-time" "list/Obtainable" "list/Herald"
+      - name: share pages (gating)
+        run: node sharepages.js --check

@@ -2120,6 +2120,30 @@ re-sync from upstream must not bring them back.
   other address reads "There is no page at this address" over a link to the site. Checked: 15
   behaviours, among them five addresses as paths and three that are no view; the page's own checks
   of patches 355 to 359 still pass.
+  Patch 361 (M33, widened by Fate to every spec and every build), sharepages.js, 155 pages, and the
+  page's Copy link. A view of the page is named after the "#", which no link preview reads, so every
+  link to the site showed the site's one card. sharepages.js writes a page for each list and build
+  of a listed spec at the view's words as a path, and one for each spec alone (its All-Time list):
+  27, 81 and 47. A page holds the card and one line of script, location.replace() to the view, so
+  Back does not return to it; without scripts it stays and offers the link. No meta refresh is used:
+  a preview that followed one would end on the site's own card. The pages load no GoatCounter; the
+  page counts the visit under the view, once. The card of a list: "Fury Warrior · 5,372 DPS ·
+  All-Time", then "Best in slot at level 30, simmed fully raid-buffed on BracketSim. Obtainable
+  4,743 · Herald of the Titans 4,513."; of a build: its label after the list's, then its tag and the
+  list's number of record; theme-color is the class's colour; the image is the site's. Everything is
+  read off index.html, the address from rel=canonical and the image from og:image, and --check, a CI
+  gate since this patch, fails a page missing, differing or left over; it was tried with a number
+  moved (six pages named: the list, the spec, its two builds, which quote the record, and the two
+  other lists, which quote it too), a page removed, a page left from a build that is gone, a build's
+  label changed, a file of someone else's in a class folder (left alone) and the canonical tag
+  removed. The page: a Copy link button beside the tabs (#tablink), and at 860 px and below its twin
+  after the sim date (.shlink), both copying shareUrl(), the view's page; a hidden preview has
+  neither. Placed so, the button costs no line: over the 128 list views the gear list starts where
+  it did at 1920, 1440, 1280, 1024, 861, 768, 390 and 360 px, and one line lower on five views at
+  860 px. Checked: 14 behaviours, among them Copy link on all 128 views and each link opened in turn
+  (it lands on its own view, and the card's number is the page's). What a search engine does with
+  these pages is not gained: a page that sends its visitor on at once is read as a redirect, so the
+  board's line that they could be indexed was too hopeful.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3203,6 +3227,25 @@ gated on `validate.js` monotonicity against the untouched lists.
   consumables check reads the elixir line too, says when a profile switches
   off a flask or an elixir the panel shows, and reads a build against the
   panel the build carries.
+- `node sharepages.js`: writes the share pages (since 2026-12-07): a
+  small page for every list and build of a listed spec, at the words of
+  its view as a path (`warrior/fury/herald/`,
+  `warrior/fury/herald/wotlk/`, and `warrior/fury/` for the spec alone,
+  which is its All-Time list): 155 pages for 27 specs, 81 lists and 47
+  builds. A page carries the view's card (title with the number of
+  record or the build's, a description, the class's colour, the site's
+  share image) and one line of script that sends a visitor to the view;
+  a link preview reads the card and runs no script. Everything a card
+  says is read off index.html, the site's address from its rel=canonical
+  and the image from its og:image, so the pages are written again after
+  any change of a number, a name, a build or a spec: after
+  `rebase_list.js`, in the same patch. `node sharepages.js --check`
+  fails on a page that is missing, differs from what would be written,
+  or is left over from a view that is gone, and is a CI gate. The script
+  removes its own leftovers and touches no file it did not write (its
+  pages carry a mark). The page's Copy link button gives these
+  addresses; an address with no page, a build since renamed say, falls
+  to 404.html, which sends it to the view by its name.
 - Planned: `gen_profiles.js`, page-to-profile generation, druid pilot
   first.
 
@@ -3214,7 +3257,11 @@ linked relatively from the header. The header notice reads the first
 first sentence of the newest entry, 120 characters at most, so an
 entry's first sentence is what a visitor reads; the newest day's other
 entries are read, with the rest of the file, when a visitor opens the
-list, or at once if the first request fails. CONFIG.notice is only
+list, or at once if the first request fails. Since 2026-12-07 (patch
+355) the line and the list are the visitor's: an entry tagged repo,
+tooling or docs is in neither, so the line shows the newest entry that
+is not one of those, and the whole file is read at once when the first
+4 KB hold none. CONFIG.notice is only
 what shows until the feed
 loads, or in its place when the fetch cannot run (file://, offline). It
 stays timeless, and about as long as a feed line so the page does not
