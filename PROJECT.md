@@ -2107,6 +2107,19 @@ re-sync from upstream must not bring them back.
   Checked: 43 behaviours at 390, 360, 768, 340, 320, 861 and 1440 px; the 134 views against patch
   358, with no difference of text at 1440 and 861 px, and at 860 and 390 px none but the button's
   own.
+  Patch 360 (M2, M32), the page's head, assets/og.png and 404.html. The share image is redrawn from
+  the project doc claude/share-image.svg with its lists line changed to the three lists ("ALL-TIME ·
+  OBTAINABLE · HERALD OF THE TITANS"; it had kept "FULL BUFFED" since the cutover of 2026-10-22), by
+  the recipe in that file's header; the render of the old source gives the old file pixel for pixel
+  and the new file differs from it inside x 484 to 1099, y 437 to 457 only. og:image and
+  twitter:image carry ?v=3. The title and og:title are "Fate BiS Compendium · WoW level 30 best in
+  slot", the two descriptions name World of Warcraft and keep "27 specs across all 13 classes", and
+  the head gains rel=canonical and og:url, both the site's address. 404.html is new: GitHub Pages
+  serves it for any address with no file; its script sends an address of one to four plain segments
+  to the view of that name (#warrior/fury/herald), which readHash() opens as far as it can, and any
+  other address reads "There is no page at this address" over a link to the site. Checked: 15
+  behaviours, among them five addresses as paths and three that are no view; the page's own checks
+  of patches 355 to 359 still pass.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue

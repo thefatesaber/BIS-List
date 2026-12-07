@@ -37,6 +37,7 @@ list is re-run.
 | `stats.xlsx` | A scratch sheet for comparing gem budgets |
 | `talentdata.js`, `assets/talents.js` | The talent trees the Talents card draws, and the script that rebuilds them |
 | `assets/` | Icons, the share image and the talent trees |
+| `404.html` | What GitHub Pages serves for an address with no file: it sends an address written as a path (`/warrior/fury/herald`) to that view, and says so when there is nothing to send it to |
 
 ## Checking a change
 

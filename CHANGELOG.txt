@@ -7,6 +7,18 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] The site's card and title name World of Warcraft, and the share image shows the three lists of today.
+  Asked by Fate, from the site pass (M2 and M32 of the board).
+  The share image still read "ALL-TIME · FULL BUFFED · OBTAINABLE · HERALD OF THE TITANS", the four
+  lists of before 22 October. It reads "ALL-TIME · OBTAINABLE · HERALD OF THE TITANS"; nothing else
+  in it moved. Its address ends in ?v=3 so that Discord and the others fetch it again.
+  The page's title named neither the game nor the bracket, and its description did not name the
+  game. The title is "Fate BiS Compendium · WoW level 30 best in slot" and both descriptions say
+  World of Warcraft; they keep the 27 specs and 13 classes that validate.js holds them to. The page
+  names its own address as canonical and as og:url.
+  A mistyped address gave GitHub's own "404" page. The site has one of its own: an address written
+  as a path (/warrior/fury/herald, or /mage) opens that view, and anything else gets a line and a
+  link to the compendium.
 - [page] On a phone the gear list comes first: it starts on the first screen, where it started three screens down.
   Asked by Fate, from the site pass (M17, M20 and M21 of the board). All three apply at 860 px and
   under; a desktop is as it was.
