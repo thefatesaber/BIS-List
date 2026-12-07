@@ -7,6 +7,17 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Epic names read in a lighter purple, Buff worth has a row of jumps, and the keyboard keeps its place.
+  Asked by Fate, from the site pass (M23, M24 and M26 of the board).
+  Epic item and gem names are drawn in a lighter purple, #b866f5 for the game's #a335ee: 5.3 to 1
+  against a row's background where it was 3.6. The title's FATE and the focus rings keep the game's
+  purple; the other quality colours are untouched.
+  The Buff worth view is eighteen charts long. A row of jumps above them, one a chart, scrolls to
+  the chart picked. On a phone, where the class beside each spec is dropped for room, the two Frost
+  rows read alike but for their colour: they read Frost DK and Frost Mage there.
+  With a keyboard, choosing a class, a list or a build drew those controls again and dropped the
+  focus, so the next Tab started over from the top of the page. The focus now stays on the control
+  chosen, and likewise on List, Values and Sort of the Buff worth view.
 - [page] On a desktop the class list stays in view, the chips get more room, and a teammate's buffs fold away.
   Asked by Fate, from the site pass (M8, M9, M15, M16 and M18 of the board). Five changes to the
   list page; no number and no row changes.

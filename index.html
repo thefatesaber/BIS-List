@@ -35,6 +35,11 @@
   --void:#0c0f15; --slate:#141822; --slate2:#191e2b; --edge:#262d3c;
   --parchment:#e8e5dd; --dust:#9ba4b5; --dim:#8691a3;
   --epic:#a335ee;
+  /* Epic names and gems are read as text, and the game's purple is 3.6 to 1
+     on a row (3.4 on an alternate row). --epic-text is the same hue lifted
+     to 5.3 and 5.0. --epic itself stays for the title's word and the focus
+     rings. */
+  --epic-text:#b866f5;
   --rare:#2f8dff;
   --amber:#e0a53f;
   --confirmed:#41c176;
@@ -272,7 +277,7 @@ main{flex:1; min-width:0; padding:20px 24px 48px}
 }
 .slot{color:var(--dust); font-size:13px; align-self:center}
 .item{position:relative; min-width:0; min-height:36px; line-height:1.3; padding-left:46px}
-.item a{color:var(--epic); text-decoration:none; font-weight:500; font-size:14.5px}
+.item a{color:var(--epic-text); text-decoration:none; font-weight:500; font-size:14.5px}
 /* The icon has a column of its own, 36 px and a 10 px gap, kept by the
    cell's padding: a name long enough to take a third line used to run on
    under the icon it floated beside. The name starts where it will stay,
@@ -289,7 +294,7 @@ main{flex:1; min-width:0; padding:20px 24px 48px}
    class q0 to q6, with !important. Ruling D9: the lighter rare blue. A link
    with no class is epic. */
 .item a.quality-1{color:#eaeaea}.item a.quality-2{color:#1eff00}.item a.quality-3{color:var(--rare)}.item a.quality-5{color:#ff8000}
-.gems a{--qc:var(--epic)}
+.gems a{--qc:var(--epic-text)}
 .gems a.quality-1{--qc:#eaeaea}
 .gems a.quality-2{--qc:#1eff00}
 .gems a.quality-3{--qc:var(--rare)}
@@ -338,7 +343,7 @@ main{flex:1; min-width:0; padding:20px 24px 48px}
 /* An alternate with a quality on record takes that colour; one without keeps
    the muted blue above. */
 .alts a.quality-1{color:#eaeaea}.alts a.quality-2{color:#1eff00}.alts a.quality-3{color:var(--rare)}
-.alts a.quality-4{color:var(--epic)}.alts a.quality-5{color:#ff8000}
+.alts a.quality-4{color:var(--epic-text)}.alts a.quality-5{color:#ff8000}
 .alts a:hover{text-decoration:underline}
 .alts a ins, .alts a del, .alts a span[class*="icon"]{display:none !important}
 .alts .delta{color:var(--dust); font-family:var(--mono); font-variant-numeric:tabular-nums}
@@ -581,8 +586,18 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 .bwctl .grp{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
 .bwctl .lbl{color:var(--dim); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em}
 .bwctl .hbtn{margin:0}
+/* The view is up to eighteen charts long: a row of jumps, one a chart,
+   above them. A jump scrolls its chart to the top and hands it the
+   keyboard's focus, so Tab goes on from there. */
+.bwidx{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 14px; max-width:1100px}
+.bwidx .lbl{color:var(--dim); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; margin-right:4px}
+.bwjump{font:inherit; font-size:12px; color:var(--dust); background:var(--slate); border:1px solid var(--edge); border-radius:999px; padding:3px 10px; cursor:pointer}
+.bwjump:hover{color:var(--parchment); border-color:var(--dust)}
+.bwjump:focus-visible{outline:2px solid var(--epic); outline-offset:2px}
 .bwcharts{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:16px; max-width:1100px}
-.bwchart{background:var(--slate); border:1px solid var(--edge); border-radius:6px; padding:12px 14px 10px; min-width:0}
+.bwchart{background:var(--slate); border:1px solid var(--edge); border-radius:6px; padding:12px 14px 10px; min-width:0; scroll-margin-top:10px}
+.bwchart:focus{outline:none}
+.bwchart:focus-visible{outline:2px solid var(--epic); outline-offset:2px}
 .bwchart h3{margin:0 0 10px; font-size:14px; font-weight:600; letter-spacing:.01em; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; color:var(--parchment)}
 .bwchart h3 small{color:var(--dim); font-size:12px; font-weight:400}
 .bwrows{display:grid; gap:3px; --lab:160px}
@@ -592,6 +607,11 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 .bwrow .nm .dot{width:8px; height:8px; border-radius:2px; background:var(--cc); flex:0 0 8px}
 .bwrow .nm b{font-weight:500; color:var(--parchment)}
 .bwrow .nm small{font-size:12px}
+/* Frost is a Death Knight's spec and a Mage's. Where the class name beside
+   the spec is dropped for room (520 px and under) the two rows read alike
+   but for their colour, so a spec name two classes share carries its class
+   there: "Frost DK", "Frost Mage". */
+.bwrow .nm b .cl{display:none; color:var(--dust); font-weight:400}
 .bwrow .bar{position:relative; height:14px; background:#1e2433; border-radius:2px; overflow:hidden}
 .bwrow .bar i{position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--cc); opacity:.85; border-radius:2px}
 .bwrow .bar i.own{background:repeating-linear-gradient(135deg, var(--cc) 0 6px, transparent 6px 9px)}
@@ -600,7 +620,13 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 .bwrow.missing .v{color:var(--dim)}
 .bwkeyall{display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--dim); font-size:12px; margin:14px 2px 0}
 .bwkeyall i{display:inline-block; width:14px; height:9px; vertical-align:middle; margin-right:6px; background:repeating-linear-gradient(135deg, var(--dust) 0 4px, transparent 4px 6px)}
-@media (max-width:520px){ .bwrows{--lab:112px} .bwrow .nm small{display:none} }
+@media (max-width:520px){ .bwrows{--lab:112px} .bwrow .nm small{display:none} .bwrow .nm b .cl{display:inline} }
+/* On a phone the jumps are one row that scrolls sideways, as the class list
+   does: wrapped, eighteen of them stood 230 px tall over the first chart. */
+@media (max-width:520px){
+  .bwidx{flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; padding:4px 4px 8px; margin:0 -4px 8px}
+  .bwidx .lbl, .bwjump{flex:none; white-space:nowrap}
+}
 @media (prefers-reduced-motion:no-preference){ .bwrow .bar i{transition:width .3s ease} }
 
 /* ---------- motion ---------- */
@@ -3254,7 +3280,10 @@ function renderBuffs(){
   const elixir = specs.some(c => viewBw(c, K).some(x => x.buff === "Elixir"));
   const mode = state.bwmode, sort = state.bwsort;
   const btn = (k, v, label) => '<button type="button" class="hbtn'+(state[k] === v ? " on" : "")+'" data-bw="'+k+':'+v+'" aria-pressed="'+(state[k] === v)+'">'+label+'</button>';
-  const charts = [];
+  const charts = [], idx = [];
+  // spec names more than one class has on this list (Frost)
+  const shared = {}; specs.forEach(c => { const s = specOf(c, L); shared[s] = (shared[s] || 0) + 1; });
+  const SHORT = { "Death Knight": "DK", "Demon Hunter": "DH" };
   for(const [buff, sub0, only] of BW_CHARTS){
     const sub = buff === "Flask" && elixir ? "or the elixir a record runs in its place" : sub0;
     const rows = specs.filter(c => !only || only.includes(c.id)).map(c => {
@@ -3267,10 +3296,12 @@ function renderBuffs(){
     const max = have.length ? Math.max(...have.map(r => r.v)) : 0;
     const list = sort === "val" ? rows.slice().sort((a, b) => ((b.v == null ? -1 : b.v) - (a.v == null ? -1 : a.v)))
                                 : rows.slice().sort((a, b) => (a.c.name + specOf(a.c, L)).localeCompare(b.c.name + specOf(b.c, L)));
-    charts.push('<section class="bwchart" aria-label="'+esc(buff)+'"><h3>'+esc(buff)+(sub ? '<small>'+esc(sub)+'</small>' : '')
+    idx.push('<button type="button" class="bwjump" data-bwjump="'+charts.length+'">'+esc(buff)+'</button>');
+    charts.push('<section class="bwchart" id="bwc'+charts.length+'" tabindex="-1" aria-label="'+esc(buff)+'"><h3>'+esc(buff)+(sub ? '<small>'+esc(sub)+'</small>' : '')
       + '<small>'+(have.length ? have.length+' of '+rows.length+' specs' : 'not measured yet')+'</small></h3>'
       + '<div class="bwrows">' + list.map(r => {
-          const name = '<a class="nm" style="--cc:'+r.c.color+'" href="'+viewHref(r.c, K)+'"><i class="dot"></i><b>'+esc(specOf(r.c, L))+'</b><small>'+esc(r.c.name)+'</small></a>';
+          const name = '<a class="nm" style="--cc:'+r.c.color+'" href="'+viewHref(r.c, K)+'"><i class="dot"></i><b>'+esc(specOf(r.c, L))
+            + (shared[specOf(r.c, L)] > 1 ? '<span class="cl"> '+esc(SHORT[r.c.name] || r.c.name)+'</span>' : '')+'</b><small>'+esc(r.c.name)+'</small></a>';
           if(r.v == null) return '<div class="bwrow missing" style="--cc:'+r.c.color+'">'+name+'<span class="bar"></span><span class="v">\u2014</span></div>';
           const w = max ? Math.max(0, r.v / max * 100) : 0;
           const label = mode === "dps" ? (r.v > 0 ? "+" : "") + r.v.toLocaleString() : (r.v > 0 ? "+" : "") + r.v.toFixed(1) + "%";
@@ -3283,6 +3314,7 @@ function renderBuffs(){
     + '<span class="grp" role="group" aria-label="Values"><span class="lbl">Values</span>'+btn("bwmode", "dps", "DPS")+btn("bwmode", "pct", "% of total")+'</span>'
     + '<span class="grp" role="group" aria-label="Sort"><span class="lbl">Sort</span>'+btn("bwsort", "val", "by value")+btn("bwsort", "name", "by spec")+'</span></div>'
     + '<p class="ovnote">Measured on BracketSim'+(CONFIG.buffWorthDate ? ' on '+esc(fmtUpdated(CONFIG.buffWorthDate, "long")) : '')+' on '+BW_WHAT[K]+': '+specs.length+' specs, 20,000 iterations a run; a hatched bar is the spec\'s own cast, forced off for its run. Each list and build has its own rows on its page.</p>'
+    + '<div class="bwidx" role="group" aria-label="Jump to a buff"><span class="lbl">Jump to</span>'+idx.join("")+'</div>'
     + '<div class="bwcharts">'+charts.join("")+'</div>'
     + '<p class="bwkeyall"><span><i></i>own cast: the spec brings the buff itself</span><span>\u2014 not measured</span></p>';
 }
@@ -3506,10 +3538,24 @@ function viewTitle(){
   const v = shown(), lt = LIST_TYPES.find(l => l.id === state.list);
   return specOf(v, state.list) + " " + v.name + " \u00b7 " + lt.label + (v.build ? " \u00b7 " + v.build.label : "") + site;
 }
+// A render draws the class list, the tabs and the build pills again, and
+// the one that had the focus went with the old ones: the keyboard was sent
+// back to the top of the page at every choice. focusKey() names the control
+// that has the focus before a render, and render() hands the focus to the
+// one drawn in its place.
+function focusKey(){
+  const a = document.activeElement;
+  if(!a || a === document.body || !a.classList) return null;
+  if(a.classList.contains("cls")) return ['.cls[data-cls="' + a.dataset.cls + '"]', ".cls.on"];
+  if(a.classList.contains("tab")) return ['.tab[data-list="' + a.dataset.list + '"]'];
+  if(a.classList.contains("build")) return ['.build[data-build="' + a.dataset.build + '"]'];
+  return null;
+}
 // push: the visitor chose this view (a class, a tab, the view switch), so it
 // gets a history entry. Left out by the first render and by the one that
 // answers Back, Forward or a typed address.
 function render(push){
+  const fk = focusKey();
   // The entry shown has to carry the list shown. Under "Best per class" it also
   // has to be its class's best on that list, because the class list offers no
   // other: Druid is Balance on All-Time and Obtainable and Feral on the other
@@ -3534,7 +3580,8 @@ function render(push){
   renderRail();
   if(buffs) renderBuffs(); else if(specs) renderOverview(); else renderMain();
   if(titled) document.title = viewTitle();
-  whRefresh(); writeHash(push); countView(); }
+  whRefresh(); writeHash(push); countView();
+  if(fk) for(const q of fk){ const el = document.querySelector(q); if(el){ el.focus({ preventScroll: true }); break; } } }
 
 function asText(){
   const cls = shown();
@@ -3681,8 +3728,15 @@ $("howtobtn").addEventListener("click", () => {
 $("ovbtn").addEventListener("click", () => { const on = state.ov && state.page === "specs"; state.ov = !on; state.page = "specs"; render(true); });
 $("bwbtn").addEventListener("click", () => { const on = state.ov && state.page === "buffs"; state.ov = !on; state.page = "buffs"; render(true); });
 $("buffs").addEventListener("click", ev => {
+  // A jump: its chart to the top of the window, and the keyboard's focus with it.
+  const j = ev.target.closest(".bwjump");
+  if(j){ const s = $("bwc" + j.dataset.bwjump); if(s){ s.scrollIntoView({ block: "start" }); s.focus({ preventScroll: true }); } return; }
   const b = ev.target.closest("button[data-bw]"); if(!b) return;
   const [k, v] = b.dataset.bw.split(":"); state[k] = v; renderBuffs();
+  // The view is drawn again, the button with it: the one that took the
+  // click gets the focus back, so the keyboard stays where it was.
+  const again = $("buffs").querySelector('button[data-bw="' + b.dataset.bw + '"]');
+  if(again) again.focus({ preventScroll: true });
   // The list is part of the address, and a change of list an entry of its own.
   if(k === "bwlist") writeHash(true);
 });

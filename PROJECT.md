@@ -2073,6 +2073,21 @@ re-sync from upstream must not bring them back.
   at 1181x800, from 1,498. Checked: 44 behaviours, 15 of which fail on the tree before; the 134
   views at 1440, 1181, 900 and 390 px against patch 356, where with the fold opened the text differs
   by the head line and the clause only.
+  Patch 358 (M23, M24, M26), page code. M23: a variable, --epic-text (#b866f5), for the three places
+  where epic purple is text (an item's name, a gem's, an alternate's); it reads 5.29 to 1 on a row
+  and 4.96 on an alternate row, where --epic (#a335ee, the game's) reads 3.63 and 3.41; --epic stays
+  for the title's word and every focus ring. M24: the Buff worth view draws a row of jumps over its
+  charts (18 on each of its four lists), a jump scrolling its chart to the top and giving it the
+  focus (the charts take tabindex -1); at 520 px and under the jumps are one row that scrolls
+  sideways, 52 px tall where the eighteen wrapped stood 232; a spec name that two classes share on
+  the list shown, which is Frost, carries its class in a span that shows at 520 px and under, where
+  the class name beside the spec is hidden ("Frost DK", "Frost Mage"). M26: render() notes which
+  class, tab or build pill has the focus (focusKey) and hands it to the one drawn in its place,
+  without scrolling; the Buff worth controls do the same in their own handler, which draws the view
+  again without render(). After a click of the mouse the control has the focus and shows no ring.
+  Checked: 28 behaviours, 23 of which fail on the tree before; the 134 views at 1440 and 390 px
+  against patch 357, where only the four Buff worth views differ in text (the jumps, and the class
+  beside Frost at 390).
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
