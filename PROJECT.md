@@ -2205,6 +2205,16 @@ re-sync from upstream must not bring them back.
   other weapon of the sweep of 2026-12-06 was run on this build. (3) The runs of 2026-12-06 that put
   The Jackhammer where no list wears it (Obtainable 4,713, Herald 4,444, the WotLK build 3,647) are
   of the old build.
+  (2) CLOSED the same evening, by control run (patch 367): Fate ran Feral's All-Time record with
+  Distant Land in the main hand, the list as it stood before 2026-12-06, on this build (21:59, Batch
+  Sim, 20,000 iterations). It reads 4,529 (4,529.27, plus or minus 1.6), where the same profile read
+  4,528 (4,527.59, 1.6) as the list's record of 2026-12-06 and 4,530 as that day's control, both on
+  754d45e. The two builds' reports of the profile show the same gear table, stat table and buffs,
+  and the 12 buffs and debuffs with an uptime agree to a tenth of a point. The Jackhammer keeps the
+  list by 86, on runs of one build, where it led by 362. The 13 other weapons of the sweep of
+  2026-12-06 were not run on this build: they read 34 (Bloodfall) to 514 under Distant Land on
+  754d45e. (1) and (3) stand. The control report is in Fate's results zip of 2026-12-07, 22:00, and
+  is not stored.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3361,6 +3371,26 @@ Death Knight's All-Time record of 19:03, 125 of the batch of 19:49 to 20:41, and
 record and Outlaw's Blackout Truncheon build of 20:55 and 20:57. 126 Buff worth panels are the
 batch's of 2026-12-06 on 754d45e, with their percentages of today's numbers, and two are of
 2026-12-07 on d57cd60 (Frost Death Knight's and Feral's All-Time).
+
+A control followed the same evening (patch 367), on the open ruling's second point. One Batch Sim
+file went to Fate at 21:17: Feral's All-Time record as stored, with the main-hand line of the list
+before 2026-12-06 (Distant Land 50695 at 47, three Delicate Crimson Spinels, Superior Impact 1896)
+under the record's Weightstone, so the file is the record's of 19:42 but for that line and two lines
+of comment. It ran at 21:59: a whole run of 20,000 iterations on git d57cd60 with no notice, the
+report's profile the file that was sent, its gear table the record's but the main hand (Distant Land
+79.6 to 87.6 at 3.6 with the stone on, as on 2026-12-06), its buff tables the record's without The
+Jackhammer's haste proc. It reads 4,529 (4,529.27, plus or minus 1.6), with Wdps 61.77 > Agi 10.96 >
+AP 10.38 > Vers 7.40 > Crit 7.36 > Haste 7.24 > Mastery 4.29. The same profile, under the actor's
+name Promoting, was the list's record of 2026-12-06 on 754d45e (run of 11:55): 4,528 (4,527.59,
+1.6), with Wdps 61.74 > Agi 10.95 > AP 10.38 > Crit 7.45 > Vers 7.40 > Haste 7.31 > Mastery 4.29,
+and it read 4,530 as the control of that day's weapon runs. Between that record's report and this
+one the gear table, the stat table (259 Agility, 117 crit, 144 haste) and the buff tables are the
+same, and the 12 buffs and debuffs with an uptime agree to a tenth of a point (Mark of the Claw
+28.97% where 28.87%, Sabertooth 39.10% where 39.09%). So the build reads Feral as the one before it
+did when The Jackhammer is not worn, and The Jackhammer's 4,615 (4,615.18, 2.4) leads Distant Land
+by 86 on runs of one build, where it led by 362 (4,892 and 4,530). Nothing on the page changes: the
+list wears The Jackhammer and its row carries no figure. The report is in Fate's results zip of
+22:00 and is not stored.
 
 Until 2026-10-22 (Raidbots):
 

@@ -7,6 +7,16 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [repo] Control run: Distant Land reads 4,529 on Feral's All-Time list, 86 under The Jackhammer.
+  Fate ran Feral's All-Time record with the main hand the list wore before 6 December, on
+  BracketSim's build of the day (Batch Sim, 20,000 iterations, git d57cd60): Distant Land with its
+  three gems and Superior Impact, under the record's Weightstone. It reads 4,529. The same profile
+  read 4,528 as the list's record of 6 December and 4,530 as that day's control, both on the build
+  before, and the two builds' reports of it agree to a tenth of a point on every uptime. So the new
+  build reads Feral as the old one did when The Jackhammer is not worn.
+  The Jackhammer, at 4,615, keeps the All-Time list by 86 DPS on runs of one build; it led by 362
+  before the build took its haste proc from 51% of the fight to 33%. No number on the page changes.
+  Whether the proc's new reading on a druid is meant stays open, BracketSim's to say.
 - [page] Herald: all 54 records re-run, so every record is on BracketSim's build of the day.
   The last part of the re-run of 7 December: the 27 Herald lists and their 27 WotLK builds take the
   numbers, profiles and reports of Fate's Batch Sim runs (20,000 iterations each, git d57cd60),
