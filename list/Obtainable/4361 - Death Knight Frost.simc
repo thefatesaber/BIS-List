@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Death Knight Frost
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,360 DPS (±2.9 / 0.067%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,361 DPS (±2.9 / 0.067%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4360 - Death Knight Frost.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 4361 - Death Knight Frost.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 73.04 > Str 14.60 > AP 12.27 > Mastery 9.18 > Haste 7.09 > Vers 6.98 > Crit 6.25
+# Stat weights (DPS): Wdps 73.04 > Str 14.60 > AP 12.27 > Mastery 9.18 > Haste 7.02 > Vers 6.98 > Crit 6.21
 # ============================================================================
 
 deathknight="Asimiir"

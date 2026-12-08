@@ -2189,10 +2189,10 @@ re-sync from upstream must not bring them back.
   new run's stat weights and 17.6 by the old's. The 14 buffs with an uptime in the record's two
   reports are up for the same share of the fight to 0.09 of a point (Bonereaver's Edge 84.27% and
   84.28%, Killing Machine 58.89% and 58.92%, Unholy Strength 76.40% and 76.31%). Fate then ran every
-  record on the build the same evening (Wave workflow): the All-Time folder is landed (patch 364),
-  and Obtainable and Herald follow in patches 365 and 366. Of the 127 records run again, 126 read
-  within 4 DPS of their number on 754d45e, 52 of them the same number, and over the 128 pairs of
-  reports (1,574 buff and debuff rows) no uptime moves by a point but on one record. Feral's
+  record on the build the same evening (Wave workflow): the All-Time and Obtainable folders are
+  landed (patches 364 and 365), and Herald follows in patch 366. Of the 127 records run again, 126
+  read within 4 DPS of their number on 754d45e, 52 of them the same number, and over the 128 pairs
+  of reports (1,574 buff and debuff rows) no uptime moves by a point but on one record. Feral's
   All-Time record reads 4,615 from 4,892: the same weapon, stone, enchant and profile, and The
   Jackhammer's haste proc up 32.70% of the fight where 51.06% (12.5 procs a fight where 22.6). The
   15 legs of its Buff worth batch, run again, read 182 to 348 under the same legs of 2026-12-06, so
@@ -3310,6 +3310,21 @@ number of record, which moves 15 of them by a tenth of a point. The summary of t
 list/Buff worth; 128 records have a panel, 1,946 rows, and the Buff worth view still dates its rows
 6 December (CONFIG.buffWorthDate), the day of 126 panels. After this patch 47 records are runs of
 2026-12-07 on git d57cd60 and the 81 of the Obtainable and Herald folders are on 754d45e.
+
+The Obtainable folder followed (patch 365): the 27 lists, runs of 20:22 to 20:41 in the same batch.
+Lists: 5,337 Restoration, 5,220 Devourer, 5,192 Shadow, 4,743 Fury, 4,634 Fire, 4,361 Frost Death
+Knight, 4,356 Feral, 4,231 Survival, 4,212 Windwalker, 4,172 Assassination, 4,169 Marksmanship,
+4,157 Frost Mage, 4,094 Devastation, 4,005 Affliction, 3,915 Outlaw, 3,592 Destruction, 3,461
+Balance, 3,313 Demonology, 3,265 Arms, 3,166 Unholy, 3,099 Enhancement, 3,056 Retribution, 3,028
+Havoc, 2,944 Elemental, 2,731 Arcane, 2,583 Beast Mastery and 2,468 Subtlety. Twelve read the same
+number, six gain 1 and nine lose 1 or 2 (Devourer, Windwalker and Subtlety lose 2). Gear, gems,
+enchants, talents, consumables and stat panels are the stored ones on all 27; on the page 42 leaves
+of numbers and stamps move, and four Buff worth percentages follow their list's number by a tenth of
+a point. The four other gear lines without a level are in this folder (Outlaw's off hand,
+Devastation's first trinket, Marksmanship's shoulders and legs), and the linter reads the 128
+profiles with no warning. 1,728 CRLF pairs are stored as LF over the 27 reports. Every list stays
+under its All-Time number and above its Herald one. After this patch 74 records are runs of
+2026-12-07 on git d57cd60 and the 54 of the Herald folder are on 754d45e.
 
 Until 2026-10-22 (Raidbots):
 

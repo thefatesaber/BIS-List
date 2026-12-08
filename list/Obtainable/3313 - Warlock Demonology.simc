@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Warlock Demonology
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,312 DPS (±0.9 / 0.027%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,313 DPS (±0.9 / 0.027%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3312 - Warlock Demonology.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 3313 - Warlock Demonology.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.75 > SP 8.68 > Crit 5.08 > Haste 4.62 > Vers 4.61 > Mastery 3.00
+# Stat weights (DPS): Int 9.76 > SP 8.68 > Crit 5.08 > Vers 4.61 > Haste 4.57 > Mastery 3.00
 # ============================================================================
 
 warlock="Fatecastr"

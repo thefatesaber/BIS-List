@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Demon Hunter Devourer
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 5,222 DPS (±1.6 / 0.031%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 5,220 DPS (±1.6 / 0.031%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 5222 - Demon Hunter Devour.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 5220 - Demon Hunter Devour.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 15.30 > SP 14.35 > Mastery 10.54 > Haste 8.96 > Crit 8.92 > Vers 6.74
+# Stat weights (DPS): Int 15.30 > SP 14.35 > Mastery 10.54 > Haste 9.14 > Crit 8.89 > Vers 6.74
 # ============================================================================
 
 demonhunter="fateberserkr"

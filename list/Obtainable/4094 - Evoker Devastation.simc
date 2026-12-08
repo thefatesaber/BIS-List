@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Evoker Devastation
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,095 DPS (±1.4 / 0.034%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,094 DPS (±1.4 / 0.034%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4095 - Evoker Devastation.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 4094 - Evoker Devastation.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 11.49 > SP 10.83 > Haste 6.36 > Crit 6.32 > Mastery 6.29 > Vers 6.14
+# Stat weights (DPS): Int 11.49 > SP 10.83 > Haste 6.42 > Crit 6.31 > Mastery 6.29 > Vers 6.14
 # ============================================================================
 
 evoker="Fatedefile"
@@ -160,7 +160,7 @@ legs=wyrmscale_greaves,id=30534,bonus_id=6652/7202,ilevel=33,gem_id=32196/32196/
 feet=starstrider_boots,id=29951,bonus_id=9035,ilevel=40,gem_id=32196/32196,enchant_id=4092,drop_level=30
 finger1=ritual_commanders_ring,id=178781,bonus_id=6710/8810,ilevel=33,gem_id=32218,enchant_id=6108,drop_level=30
 finger2=stitchfleshs_misplaced_signet,id=178736,bonus_id=6710/8810,ilevel=33,gem_id=32218,enchant_id=6108,drop_level=30
-trinket1=gale_of_shadows,id=56462,bonus_id=6652/6710,drop_level=30
+trinket1=gale_of_shadows,id=56462,bonus_id=6652/6710,ilevel=33,drop_level=30
 trinket2=solace_of_the_fallen,id=47432,bonus_id=9047,ilevel=45
 main_hand=abracadaver,id=51887,bonus_id=9050,ilevel=45,gem_id=32196/32196/32196,enchant_id=2669
 

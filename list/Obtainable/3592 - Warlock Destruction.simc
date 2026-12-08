@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Warlock Destruction
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,593 DPS (±0.8 / 0.023%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,592 DPS (±0.8 / 0.023%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3593 - Warlock Destruction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 3592 - Warlock Destruction.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 10.88 > SP 9.74 > Mastery 6.52 > Crit 5.76 > Vers 5.23 > Haste 5.10
+# Stat weights (DPS): Int 10.88 > SP 9.74 > Mastery 6.52 > Crit 5.86 > Vers 5.23 > Haste 5.11
 # ============================================================================
 
 warlock="Fatecastr"

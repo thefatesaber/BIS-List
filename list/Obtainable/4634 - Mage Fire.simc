@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Mage Fire
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,635 DPS (±0.7 / 0.016%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,634 DPS (±0.8 / 0.016%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4635 - Mage Fire.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 4634 - Mage Fire.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 12.74 > SP 11.97 > Vers 6.36 > Haste 6.32 > Mastery 5.50 > Crit 2.83
+# Stat weights (DPS): Int 12.74 > SP 11.97 > Haste 6.40 > Vers 6.36 > Mastery 5.50 > Crit 2.83
 # ============================================================================
 
 mage="Fateccaster"

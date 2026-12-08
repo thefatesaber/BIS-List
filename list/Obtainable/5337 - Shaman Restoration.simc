@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Shaman Restoration
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 5,336 DPS (±1.3 / 0.025%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 5,337 DPS (±1.3 / 0.024%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 5336 - Shaman Restoration.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 5337 - Shaman Restoration.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 14.80 > SP 13.92 > Vers 8.31 > Crit 8.25 > Haste 8.05
+# Stat weights (DPS): Int 14.80 > SP 13.93 > Vers 8.31 > Crit 8.28 > Haste 8.01
 # ============================================================================
 
 shaman="Broadcasting"

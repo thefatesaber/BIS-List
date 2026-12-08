@@ -7,6 +7,16 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Obtainable: all 27 lists re-run on BracketSim's build of the day. None moves by more than 2 DPS.
+  The second part of the re-run of 7 December (Batch Sim, 20,000 iterations each, git d57cd60): the
+  27 Obtainable lists take the numbers, profiles and reports of Fate's runs, unchanged in gear.
+  Twelve read the same number, six gain 1 and nine lose 1 or 2: Devourer 5,220 from 5,222,
+  Windwalker 4,212 from 4,214, Subtlety 2,468 from 2,470. Feral, on Distant Land, reads 4,356 from
+  4,355.
+  Four Buff worth rows move by a tenth of a point with their list's number. Four gear lines that
+  carried no item level have ilevel=33 written, the level their runs had (Outlaw's off hand,
+  Devastation's first trinket, Marksmanship's shoulders and legs), and the linter has no warning
+  left.
 - [page] All-Time: 46 records re-run on BracketSim's build of the day. Feral reads 4,615, from 4,892.
   Asked by Fate: Frost Death Knight's All-Time record was alone on BracketSim's build of 7 December
   (git d57cd60), so he ran every record of the page again that evening, unchanged, as Batch Sim runs

@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Hunter Marksmanship
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 4,169 DPS (±1.6 / 0.039%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 4169 - Hunter Marksmanship.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 76.71 > Agi 13.69 > AP 12.90 > Haste 7.19 > Crit 7.09 > Mastery 7.08 > Vers 6.75
+# Stat weights (DPS): Wdps 76.71 > Agi 13.69 > AP 12.90 > Haste 7.14 > Crit 7.08 > Mastery 7.08 > Vers 6.75
 # ============================================================================
 
 hunter="Legacythirty"
@@ -148,13 +148,13 @@ actions.trinkets+=/thorn_bloom
 
 head=helm_of_desolation,id=28192,bonus_id=6652/6710/8810,ilevel=33,gem_id=213743/76884/213464,drop_level=30
 neck=stormcharged_choker,id=134497,bonus_id=6710/8810,ilevel=33,gem_id=213491,enchant_id=5890,drop_level=30
-shoulders=pauldrons_of_desolation,id=27713,bonus_id=43/6710,gem_id=32194/32194,enchant_id=3808,drop_level=30
+shoulders=pauldrons_of_desolation,id=27713,bonus_id=43/6710,ilevel=33,gem_id=32194/32194,enchant_id=3808,drop_level=30
 back=drape_of_the_faceless_general,id=46032,bonus_id=9043,ilevel=43,gem_id=71852/71852,enchant_id=3243,drop_level=30
 chest=embrace_of_the_phoenix,id=34373,bonus_id=9037,ilevel=44,gem_id=32222/32222/32222,enchant_id=6625,drop_level=30
 wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=6652/7202/8810,ilevel=33,gem_id=32222/32222,enchant_id=3845,drop_level=30
 hands=thalassian_ranger_gauntlets,id=34343,bonus_id=9037,ilevel=44,gem_id=32222/32222,enchant_id=5259,drop_level=30
 waist=belt_of_dragons,id=45553,bonus_id=9043,ilevel=43,gem_id=32222/32222/32222,enchant_id=6904,drop_level=30
-legs=wyrmscale_greaves,id=30534,bonus_id=6652/6710,gem_id=32222/32222/32222,enchant_id=4880,drop_level=30
+legs=wyrmscale_greaves,id=30534,bonus_id=6652/6710,ilevel=33,gem_id=32222/32222/32222,enchant_id=4880,drop_level=30
 feet=starstrider_boots,id=29951,bonus_id=9035,ilevel=40,gem_id=32222/32222,enchant_id=1887
 finger1=band_of_twisted_bark,id=134531,bonus_id=6710/8810,ilevel=33,gem_id=32222,enchant_id=6108,drop_level=30
 finger2=platinum_star_band,id=193708,bonus_id=6710/8810,ilevel=33,gem_id=32222,enchant_id=6108,drop_level=30
