@@ -2,12 +2,11 @@
 # Legacy Thirty BiS — Herald — Shaman Enhancement
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,031 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,023.7 DPS (±8.9 / 0.295%), 646 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,031 DPS (±1.6 / 0.051%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3031 - Shaman Enhancement.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-05 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 36.63 > WOHdps 18.91 > Agi 9.62 > AP 9.31 > Crit 5.30 > Mastery 5.27 > Haste 5.05 > Vers 4.97
+# Stat weights (DPS): Wdps 36.74 > WOHdps 18.95 > Agi 9.64 > AP 9.34 > Crit 5.09 > Haste 5.07 > Vers 4.99 > Mastery 4.84
 # ============================================================================
 
 shaman="Broadcasting"

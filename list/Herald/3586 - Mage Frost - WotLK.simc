@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Frost Mage, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 3,586 DPS (±1.2 / 0.034%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3586 - Mage Frost - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 11.40 > SP 10.66 > Mastery 7.72 > Crit 5.60 > Vers 5.44 > Haste 4.80
+# Stat weights (DPS): Int 11.40 > SP 10.66 > Mastery 7.72 > Crit 5.63 > Vers 5.43 > Haste 4.82
 # ============================================================================
 
 mage="Fateccaster"

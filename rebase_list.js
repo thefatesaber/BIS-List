@@ -119,9 +119,14 @@ else {
   // Sim's summary.csv rounds the finer figure (a run at 3,885.47 reads 3,885.5
   // in the cell and is 3,885); the number a single run showed rounded the cell
   // (4,087.47, cell 4,087.5, shown as 4,088). The header may hold either.
+  // A mean the table prints at a half is a finer figure still, which the
+  // summary has rounded on either side: 5,042.50 was 5,043 (Fire's Nibelung
+  // build, 2026-12-06) and 2,188.50 is 2,188 (Subtlety's WotLK build,
+  // 2026-12-07). Such a header fits its report on both.
   const mean = rep.match(/Damage Per Second<\/th>\s*<\/tr>\s*<tr>\s*<td class="left">Count<\/td>\s*<td class="right">[\d,]+<\/td>\s*<\/tr>\s*<tr>\s*<td class="left">Mean<\/td>\s*<td class="right">([\d,.]+)<\/td>/);
   const shown = [repDps && repDps[1], mean && mean[1]].filter(Boolean);
-  if (shown.length && !shown.some((x) => Math.round(+x.replace(/,/g, "")) === dps)) console.error(`warning: report DPS ${shown.join(" / ")} differs from the header's ${dps}`);
+  const fits = (x) => { const v = +x.replace(/,/g, ""); return Math.round(v) === dps || (/\.50$/.test(x) && Math.floor(v) === dps); };
+  if (shown.length && !shown.some(fits)) console.error(`warning: report DPS ${shown.join(" / ")} differs from the header's ${dps}`);
 }
 
 // ---------------------------------------------------------------- rows

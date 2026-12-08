@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Hunter Survival
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 3,859 DPS (±1.2 / 0.032%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3859 - Hunter Survival.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 60.17 > Agi 12.33 > AP 11.05 > Mastery 6.80 > Crit 6.71 > Vers 6.35 > Haste 6.27
+# Stat weights (DPS): Wdps 60.18 > Agi 12.33 > AP 11.05 > Mastery 6.80 > Crit 6.72 > Vers 6.35 > Haste 6.29
 # ============================================================================
 
 hunter="Legacythirty"

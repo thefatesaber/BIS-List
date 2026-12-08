@@ -2,12 +2,11 @@
 # Legacy Thirty BiS — Herald — Rogue Assassination
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,793 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 3,792.6 DPS (±5.5 / 0.146%), 646 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,793 DPS (±1.0 / 0.027%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3793 - Rogue Assassination.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -24,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS, first part): Wdps 52.48 > WOHdps 11.25 > Agi 11.17 > AP 10.56 > Crit 7.07 > Haste 6.78 > Vers 5.97 > Mastery 5.18
+# Stat weights (DPS): Wdps 52.51 > WOHdps 11.24 > Agi 11.17 > AP 10.57 > Crit 6.85 > Haste 6.69 > Vers 5.97 > Mastery 5.19
 # ============================================================================
 
 rogue="Fatesneak"

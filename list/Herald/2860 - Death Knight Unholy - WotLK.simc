@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Unholy Death Knight, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 2,860 DPS (±1.2 / 0.043%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 2860 - Death Knight Unholy - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 47.74 > Str 9.58 > AP 7.98 > Mastery 5.66 > Haste 5.55 > Vers 4.45 > Crit 4.16
+# Stat weights (DPS): Wdps 47.75 > Str 9.58 > AP 7.98 > Mastery 5.66 > Haste 5.55 > Vers 4.45 > Crit 4.15
 # ============================================================================
 
 deathknight="Asimiir"

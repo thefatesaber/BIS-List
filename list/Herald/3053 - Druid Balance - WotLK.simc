@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Balance Druid, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 3,053 DPS (±1.0 / 0.034%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3053 - Druid Balance - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.68 > SP 9.08 > Mastery 5.58 > Haste 5.39 > Crit 4.92 > Vers 4.62
+# Stat weights (DPS): Int 9.68 > SP 9.08 > Mastery 5.57 > Haste 5.32 > Crit 4.92 > Vers 4.62
 # ============================================================================
 
 druid="Promoting"

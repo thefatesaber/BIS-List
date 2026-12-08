@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Marksmanship Hunter, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 3,948 DPS (±1.6 / 0.041%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3948 - Hunter Marksmanship - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 74.10 > Agi 12.80 > AP 12.11 > Mastery 7.04 > Crit 6.98 > Haste 6.69 > Vers 6.32
+# Stat weights (DPS): Wdps 74.11 > Agi 12.80 > AP 12.11 > Mastery 7.04 > Crit 6.96 > Haste 6.69 > Vers 6.32
 # ============================================================================
 
 hunter="Legacythirty"

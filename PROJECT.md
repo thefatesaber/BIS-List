@@ -2189,22 +2189,22 @@ re-sync from upstream must not bring them back.
   new run's stat weights and 17.6 by the old's. The 14 buffs with an uptime in the record's two
   reports are up for the same share of the fight to 0.09 of a point (Bonereaver's Edge 84.27% and
   84.28%, Killing Machine 58.89% and 58.92%, Unholy Strength 76.40% and 76.31%). Fate then ran every
-  record on the build the same evening (Wave workflow): the All-Time and Obtainable folders are
-  landed (patches 364 and 365), and Herald follows in patch 366. Of the 127 records run again, 126
-  read within 4 DPS of their number on 754d45e, 52 of them the same number, and over the 128 pairs
-  of reports (1,574 buff and debuff rows) no uptime moves by a point but on one record. Feral's
-  All-Time record reads 4,615 from 4,892: the same weapon, stone, enchant and profile, and The
-  Jackhammer's haste proc up 32.70% of the fight where 51.06% (12.5 procs a fight where 22.6). The
-  15 legs of its Buff worth batch, run again, read 182 to 348 under the same legs of 2026-12-06, so
-  the reading is the build's and not one run's. Fury wears the same weapon in the off hand and its
-  proc is unchanged (81.16% where 81.30%). What the build changed is not known: no note of
-  BracketSim's on it was read. Open: (1) whether the proc's new reading on a druid is meant is
-  BracketSim's to say and Fate's to ask. (2) The Jackhammer keeps Feral's All-Time list on
-  inference, not on a run: it reads 4,615 where Distant Land read 4,530 on that list on 2026-12-06
-  (754d45e), and Feral's Obtainable list, on Distant Land, reads 4,356 on the new build where 4,355.
-  Its lead is 85 where it was 362, and no other weapon of the sweep of 2026-12-06 was run on this
-  build. (3) The runs of 2026-12-06 that put The Jackhammer where no list wears it (Obtainable
-  4,713, Herald 4,444, the WotLK build 3,647) are of the old build.
+  record on the build the same evening (Wave workflow): it is landed folder by folder in patches 364
+  to 366, and the 128 records are on this build. Of the 127 records run again, 126 read within 4 DPS
+  of their number on 754d45e, 52 of them the same number, and over the 128 pairs of reports (1,574
+  buff and debuff rows) no uptime moves by a point but on one record. Feral's All-Time record reads
+  4,615 from 4,892: the same weapon, stone, enchant and profile, and The Jackhammer's haste proc up
+  32.70% of the fight where 51.06% (12.5 procs a fight where 22.6). The 15 legs of its Buff worth
+  batch, run again, read 182 to 348 under the same legs of 2026-12-06, so the reading is the build's
+  and not one run's. Fury wears the same weapon in the off hand and its proc is unchanged (81.16%
+  where 81.30%). What the build changed is not known: no note of BracketSim's on it was read. Open:
+  (1) whether the proc's new reading on a druid is meant is BracketSim's to say and Fate's to ask.
+  (2) The Jackhammer keeps Feral's All-Time list on inference, not on a run: it reads 4,615 where
+  Distant Land read 4,530 on that list on 2026-12-06 (754d45e), and Feral's Obtainable list, on
+  Distant Land, reads 4,356 on the new build where 4,355. Its lead is 85 where it was 362, and no
+  other weapon of the sweep of 2026-12-06 was run on this build. (3) The runs of 2026-12-06 that put
+  The Jackhammer where no list wears it (Obtainable 4,713, Herald 4,444, the WotLK build 3,647) are
+  of the old build.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3326,6 +3326,42 @@ profiles with no warning. 1,728 CRLF pairs are stored as LF over the 27 reports.
 under its All-Time number and above its Herald one. After this patch 74 records are runs of
 2026-12-07 on git d57cd60 and the 54 of the Herald folder are on 754d45e.
 
+The Herald folder closed it (patch 366): 27 lists and 27 WotLK builds, runs of 20:04 to 20:35 in the
+same batch. Lists: 5,073 Restoration, 4,599 Devourer, 4,513 Fury, 4,505 Shadow, 4,351 Fire, 4,058
+Frost Death Knight, 3,961 Feral, 3,955 Marksmanship, 3,918 Windwalker, 3,885 Devastation, 3,859
+Survival, 3,793 Assassination, 3,751 Frost Mage, 3,616 Outlaw, 3,573 Affliction, 3,136 Balance,
+3,127 Destruction, 3,072 Arms, 3,031 Enhancement, 2,951 Unholy, 2,945 Demonology, 2,907 Retribution,
+2,803 Havoc, 2,748 Elemental, 2,514 Arcane, 2,477 Beast Mastery and 2,309 Subtlety. WotLK builds:
+5,000 Restoration, 4,565 Devourer, 4,421 Fury, 4,356 Shadow, 4,072 Fire, 3,948 Marksmanship, 3,878
+Frost Death Knight, 3,825 Windwalker, 3,792 Devastation, 3,727 Assassination, 3,695 Feral, 3,675
+Survival, 3,586 Frost Mage, 3,497 Affliction, 3,494 Outlaw, 3,053 Balance, 3,048 Destruction, 3,023
+Arms, 2,994 Enhancement, 2,941 Demonology, 2,860 Unholy, 2,779 Retribution, 2,749 Havoc, 2,658
+Elemental, 2,476 Beast Mastery, 2,400 Arcane and 2,188 Subtlety. Nine lists read the same number,
+nine rise by 1 to 3 (Windwalker 3,918 from 3,915) and nine lose 1 or 2; thirteen builds read the
+same, six gain 1 and eight lose 1 to 4 (Windwalker 3,825 from 3,829, Devourer 4,565 from 4,568).
+Eleven lists were runs in 31 parts whose stored report was the first part alone, 646 iterations
+(Fury and Arms of 2026-12-04, the three Shamans and two Warlocks of 2026-12-05 and 2026-12-06,
+Retribution, Shadow, Assassination and Windwalker of 2026-12-06): their reports are whole runs now,
+their headers give one result line, and their stat weights are the whole run's. Every list reads
+above its WotLK build, as validate.js holds: Beast Mastery by 1 (2,477 and 2,476, each a whole run
+with an error of 1 or less), Demonology by 4 (2,945 and 2,941), Marksmanship by 7 and the 24 others
+by 34 (Devourer) to 279 (Fire). Subtlety's WotLK build files as 2,188, the summary's number: its
+report prints the mean as 2,188.50, and rebase_list.js, which warned of a header under its report,
+now takes a mean printed at a half on either side (Fire's Nibelung build was 5,042.50, filed as
+5,043, on 2026-12-06). Gear, gems, enchants, talents, consumables and stat panels are the stored
+ones on all 54; Shadow's list carried BracketSim's injected trinket line three times in its stored
+profile and carries it once. On the page 86 leaves of numbers and stamps move; 23 Buff worth leaves
+follow their record's number (21 percentages by a tenth of a point, Hunter's Mark 89 from 90 on
+Arms's list and 111 from 112 on Windwalker's WotLK build); and Outlaw's Vibroblade note says 85%
+where it said 84%, Puncture Armor being on the target 84.51% of the fight in the new report where
+84.45% (the eight other Vibroblade notes hold: Survival 71%, Outlaw 85% and 85%, Subtlety 87%, 86%
+and 85%, Enhancement 82% and 82%). 3,730 CRLF pairs are stored as LF over the 54 reports. With this
+the 128 records are runs of 2026-12-07 on git d57cd60 (WoW 12.1.7.71263, hotfix 2026-12-02): Frost
+Death Knight's All-Time record of 19:03, 125 of the batch of 19:49 to 20:41, and Survival's All-Time
+record and Outlaw's Blackout Truncheon build of 20:55 and 20:57. 126 Buff worth panels are the
+batch's of 2026-12-06 on 754d45e, with their percentages of today's numbers, and two are of
+2026-12-07 on d57cd60 (Frost Death Knight's and Feral's All-Time).
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -3430,6 +3466,9 @@ gated on `validate.js` monotonicity against the untouched lists.
   carries, to be read against the new run, and reports as a problem a
   note whose item the run no longer wears; a new build, which takes no
   note from its record, reports none.
+  Since 2026-12-07 (patch 366) it also takes a mean the report prints at
+  a half on either side: Batch Sim's summary rounds a finer figure than
+  the report shows (2,188.50 is 2,188 on Subtlety's WotLK build).
 - `node sharepages.js`: writes the share pages (since 2026-12-07): a
   small page for every list and build of a listed spec, at the words of
   its view as a path (`warrior/fury/herald/`,

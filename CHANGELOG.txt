@@ -7,6 +7,25 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Herald: all 54 records re-run, so every record is on BracketSim's build of the day.
+  The last part of the re-run of 7 December: the 27 Herald lists and their 27 WotLK builds take the
+  numbers, profiles and reports of Fate's Batch Sim runs (20,000 iterations each, git d57cd60),
+  unchanged in gear. No record moves by more than 4 DPS and 22 read the same number: Windwalker's
+  list reads 3,918 from 3,915 and its WotLK build 3,825 from 3,829, Devourer's WotLK build 4,565
+  from 4,568. Eleven lists were runs split in 31 parts, whose stored report was the first part alone
+  (646 iterations): their reports are whole runs now.
+  Every list still reads above its WotLK build: Beast Mastery by 1 (2,477 and 2,476), Demonology by
+  4 (2,945 and 2,941), Marksmanship by 7, the 24 others by 34 or more.
+  Outlaw's Vibroblade note gives its new report's figure, Puncture Armor on the target 85% of the
+  fight (84.5%, where the report of 6 December had 84.4%). 23 Buff worth rows follow their record's
+  number: 21 by a tenth of a point, and Hunter's Mark by 1 DPS on Arms's list and on Windwalker's
+  WotLK build.
+  With this the 128 records of the page are runs of 7 December on git d57cd60: the 127 landed today
+  in three patches and Frost Death Knight's All-Time record.
+- [repo] rebase_list.js takes a mean its report prints at a half on either side, as the summary rounds it.
+  Subtlety's WotLK build files as 2,188, the number of Batch Sim's summary, and its report prints
+  the mean as 2,188.50: the script warned that header and report disagreed. Fire's Nibelung build
+  was the other case on 6 December (5,042.50, filed as 5,043).
 - [page] Obtainable: all 27 lists re-run on BracketSim's build of the day. None moves by more than 2 DPS.
   The second part of the re-run of 7 December (Batch Sim, 20,000 iterations each, git d57cd60): the
   27 Obtainable lists take the numbers, profiles and reports of Fate's runs, unchanged in gear.

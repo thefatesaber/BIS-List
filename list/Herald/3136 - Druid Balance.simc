@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Druid Balance
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
 # Result           : 3,136 DPS (±1.0 / 0.032%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3136 - Druid Balance.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.96 > SP 9.38 > Mastery 5.57 > Crit 5.30 > Vers 4.63 > Haste 3.99
+# Stat weights (DPS): Int 9.95 > SP 9.37 > Mastery 5.57 > Crit 5.30 > Vers 4.63 > Haste 4.02
 # ============================================================================
 
 druid="Promoting"
