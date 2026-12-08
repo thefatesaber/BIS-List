@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,212 DPS (±1.8 / 0.042%), 20000 iterations
+# Result           : 4,212 DPS (±1.8 / 0.044%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 4212 - Monk Windwalker.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -14,16 +14,16 @@
 #   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
 #                  [ ] Icecrown Citadel  [ ] Plague Stream
 #                  [ ] Adventurer's Journal
-#   Raid buffs:    [ ] Arcane Intellect  [x] Battle Shout
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
 #                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
-#                  [x] Hunter's Mark  [ ] Blessing of the Bronze
-#                  [ ] Power Word: Fortitude  [ ] Chaos Brand
-#                  [ ] Mystic Touch  [ ] Bleeding  [ ] Power Infusion
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 63.06 > Agi 12.46 > AP 11.76 > WOHdps 8.12 > Mastery 7.70 > Haste 7.24 > Vers 7.03 > Crit 6.86
+# Stat weights (DPS): Wdps 62.99 > Agi 12.31 > AP 11.62 > WOHdps 8.15 > Mastery 7.59 > Haste 7.41 > Crit 7.02 > Vers 6.96
 # ============================================================================
 
 monk="Fateruler"

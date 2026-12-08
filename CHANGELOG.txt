@@ -7,6 +7,23 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] All-Time and Obtainable: 61 records run again under the whole raid set, none moves over 5.
+  On Fate's ruling of this morning, the 46 All-Time and 15 Obtainable records that ran without
+  Blessing of the Bronze, Power Word: Fortitude and the Bleeding box were run again with them, and
+  with the other spec group's primary buff where the record left it out (Arcane Intellect on 23,
+  Battle Shout on 30). All 128 records of the page now tick the same nine raid boxes. The boxes are
+  worth nothing a run of 20,000 can show: 17 numbers stay, 31 move by 1, 8 by 2, 4 by 3 and one by 5
+  (Frost Death Knight's All-Time list, 4,629 to 4,624), 23 up and 21 down, and no ranking changes.
+  Each of the 61 stat panels gains the 5% of Stamina that Power Word: Fortitude gives; no item, gem,
+  enchant or talent changes.
+  Their 61 Buff worth panels are measured again on the same boxes, 946 runs: of 930 rows, 304 keep
+  their DPS, 498 move by 1 or 2, 114 by 3 to 5, 12 by 6 to 10 and two by 11 (Windwalker's
+  Consumables row on both lists). No run of the 1,007 lost a weapon buff.
+- [repo] Fourteen stored records take the name and realm of the character that ran them.
+  The files of the batch carried the roster's character, so the records landed from it do: the five
+  warrior records (gilgammeshh on Moon Guard), the eight warlock ones (Zul'jin) and Feral's All-Time
+  record (Promoting); Frost Mage's All-Time record loses the stray space after its name. 14 stored
+  profiles still differ from the roster, two on Obtainable and twelve on Herald.
 - [page] Feral's Obtainable list drops the note that called its weapon a stat stick.
   The note under Distant Land said weapon damage is normalized away in cat form and that Distant
   Land and Bloodfall tie inside noise. On BracketSim that is not so: a Weightstone adds 43 damage to

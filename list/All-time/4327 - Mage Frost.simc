@@ -6,7 +6,7 @@
 # Result           : 4,327 DPS (±1.4 / 0.033%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 4327 - Mage Frost.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -14,19 +14,19 @@
 #   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
 #                  [ ] Icecrown Citadel  [ ] Plague Stream
 #                  [ ] Adventurer's Journal
-#   Raid buffs:    [x] Arcane Intellect  [ ] Battle Shout
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
 #                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
-#                  [x] Hunter's Mark  [ ] Blessing of the Bronze
-#                  [ ] Power Word: Fortitude  [ ] Chaos Brand
-#                  [ ] Mystic Touch  [ ] Bleeding  [ ] Power Infusion
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 13.04 > SP 11.84 > Mastery 9.04 > Crit 6.81 > Vers 6.04 > Haste 4.96
+# Stat weights (DPS): Int 13.05 > SP 11.85 > Mastery 9.05 > Crit 6.85 > Vers 6.04 > Haste 4.95
 # ============================================================================
 
-mage="Fateccaster "
+mage="Fateccaster"
 source=default
 region=us
 server=thrall

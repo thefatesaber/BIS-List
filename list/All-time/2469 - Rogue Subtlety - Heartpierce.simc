@@ -6,7 +6,7 @@
 # Result           : 2,469 DPS (±0.8 / 0.033%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 2469 - Rogue Subtlety - Heartpierce.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -16,14 +16,14 @@
 #                  [ ] Adventurer's Journal
 #   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
 #                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
-#                  [x] Hunter's Mark  [ ] Blessing of the Bronze
-#                  [ ] Power Word: Fortitude  [ ] Chaos Brand
-#                  [ ] Mystic Touch  [ ] Bleeding  [ ] Power Infusion
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 31.97 > Agi 6.76 > AP 6.39 > WOHdps 6.31 > Crit 4.24 > Haste 4.00 > Vers 3.98 > Mastery 2.14
+# Stat weights (DPS): Wdps 31.97 > Agi 6.76 > AP 6.39 > WOHdps 6.31 > Crit 4.24 > Haste 4.03 > Vers 3.98 > Mastery 2.14
 # ============================================================================
 
 rogue="Fatesneak"

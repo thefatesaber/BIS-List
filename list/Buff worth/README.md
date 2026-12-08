@@ -98,6 +98,19 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   copies each (the second in the folder `1 raid buffs, second copy`), run at 01:44 on 2026-12-08.
   All twenty kept their weapon buffs. The first copy of each is the row of record, in place of the
   batch's row of the same file; the second reads within 2 DPS of it.
+- `2026-12-08 full raid set - summary.csv`: 1,007 files, run from 10:34 to 11:34 on 2026-12-08 on
+  Fate's ruling of that morning. The 61 records whose headers left Blessing of the Bronze, Power
+  Word: Fortitude and the Bleeding box unticked (46 All-Time, 15 Obtainable) are run again with
+  them, and with the other spec group's primary buff where the header left it out (Arcane Intellect
+  on 23, Battle Shout on 30), so that every record of the page ticks the same nine raid boxes.
+  Folder `0 record` holds the 61 records' own runs, stat weights on: the numbers of record of those
+  lists and builds. The four other folders hold the legs of the batch under the same boxes, 946
+  files: they are the rows of record of those 61 entries, in place of every row the batch has under
+  the same entry (`AT - ...` and `OB - ...`). Retribution's All-Time record, twelve Obtainable
+  records and every Herald entry ticked the boxes already and keep the batch's rows. The reports are
+  whole runs of 20,000 iterations on git d57cd60 and their means are the csv's numbers. Every run
+  was checked against its file (stones on the weapons, buff tables changed by the leg alone); none
+  lost a weapon buff. The first column carries the folder the file was in.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

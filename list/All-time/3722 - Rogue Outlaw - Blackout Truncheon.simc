@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,722 DPS (±2.3 / 0.063%), 20000 iterations
+# Result           : 3,722 DPS (±2.4 / 0.063%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3722 - Rogue Outlaw - Blackout Truncheon.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -16,14 +16,14 @@
 #                  [ ] Adventurer's Journal
 #   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
 #                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
-#                  [x] Hunter's Mark  [ ] Blessing of the Bronze
-#                  [ ] Power Word: Fortitude  [ ] Chaos Brand
-#                  [ ] Mystic Touch  [ ] Bleeding  [ ] Power Infusion
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 52.77 > Agi 11.07 > AP 10.46 > WOHdps 9.58 > Mastery 7.44 > Haste 7.00 > Crit 6.59 > Vers 6.18
+# Stat weights (DPS): Wdps 52.76 > Agi 11.07 > AP 10.46 > WOHdps 9.57 > Mastery 7.44 > Haste 7.07 > Crit 6.60 > Vers 6.17
 # ============================================================================
 
 rogue="fatesneak"

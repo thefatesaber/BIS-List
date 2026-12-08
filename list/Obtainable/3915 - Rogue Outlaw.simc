@@ -6,7 +6,7 @@
 # Result           : 3,915 DPS (±2.6 / 0.067%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3915 - Rogue Outlaw.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -14,16 +14,16 @@
 #   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
 #                  [ ] Icecrown Citadel  [ ] Plague Stream
 #                  [ ] Adventurer's Journal
-#   Raid buffs:    [ ] Arcane Intellect  [x] Battle Shout
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
 #                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
-#                  [x] Hunter's Mark  [ ] Blessing of the Bronze
-#                  [ ] Power Word: Fortitude  [ ] Chaos Brand
-#                  [ ] Mystic Touch  [ ] Bleeding  [ ] Power Infusion
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 58.00 > Agi 12.10 > AP 11.44 > WOHdps 10.88 > Mastery 8.06 > Haste 7.93 > Crit 6.93 > Vers 6.50
+# Stat weights (DPS): Wdps 58.00 > Agi 12.10 > AP 11.44 > WOHdps 10.88 > Mastery 8.07 > Haste 7.93 > Crit 6.95 > Vers 6.50
 # ============================================================================
 
 rogue="Fatesneak"

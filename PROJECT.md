@@ -257,7 +257,10 @@ it and take the list at their next run of record: on 2026-12-08, 28 of the 128 d
 name or realm (the ten warrior records, Kleaveland on thrall; the fifteen warlock records, on
 thrall, Demonology's Herald list under the batch name L01; Feral's All-Time, Herald and WotLK
 records under FA03, FH01 and F16), and Frost Mage's All-Time record carries a stray space after its
-name.
+name. Since the 61 records run under the whole raid set landed (patch 370, 2026-12-08), 14 differ:
+five warrior records (Arms's Obtainable, Herald and WotLK ones and Fury's Herald and WotLK ones),
+seven warlock records (Demonology's Obtainable, Herald and WotLK ones, and the Herald and WotLK ones
+of Affliction and Destruction) and Feral's Herald and WotLK records; the stray space is gone.
 
 ## Open rulings
 
@@ -1974,6 +1977,8 @@ name.
   box on all 61, and the other spec group's primary buff where the header left it unticked, Arcane
   Intellect on 23 and Battle Shout on 30), stat weights on, and its Buff worth legs under the same
   boxes, 946 in all. Open until it lands. (4) stands.
+  (3) CLOSED 2026-12-08 (patch 370): the 61 records are landed under the nine boxes, and all 128
+  records tick one set. No number moves by more than 5 (the landing below).
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2471,6 +2476,15 @@ whose numbers the page still carries sit in `list/old` by their old folder
 names, so a list folder reads as the roster of what is on the new engine.
 `rebase_list.js` turns a profile and its report into the page's number,
 talents, stat panel and rows.
+
+Since 2026-12-08 every record of the page ticks the same nine raid boxes: Arcane Intellect, Battle
+Shout, Mark of the Wild, Skyfury, Drums of Fury, Hunter's Mark, Blessing of the Bronze, Power Word:
+Fortitude and Bleeding; Chaos Brand, Mystic Touch and Power Infusion are never ticked. The Herald
+records, Retribution's All-Time record and twelve Obtainable records ran so already (the wider buff
+tables below); the other 61, whose headers ticked only the buffs their class uses, were run again
+under the nine on Fate's ruling of that day (patch 370). What the wider set adds was measured there:
+nothing a run of 20,000 can show, no record moving by more than 5 and as many down as up. The world
+buffs, the armor debuffs and the consumables are as above.
 
 A run BracketSim splits across the cores (Batch Sim does, and so do some single runs since
 2026-11-25) comes with a report of its first part alone, and says so in a banner over the
@@ -3489,6 +3503,40 @@ in all (the note, the 18 class notes and three empty lists), and none is added o
 renders of the page are clean at 1,400 and 390 pixels, and their text is what it was but for the
 notice line and, on Feral's Obtainable view, the note. The notes are in the tree of patch 368
 (5b62e01) for whoever wants one back.
+
+The 61 records under the whole raid set (patch 370, 2026-12-08). Fate ran the batch of that morning
+from 10:34 to 11:34 and sent its results at 13:10: 1,007 runs, each a whole run of 20,000 iterations
+on git d57cd60, each report printing the file that was sent, each mean the summary's number. No run
+lost a weapon buff, Survival's All-Time record and its Heartrazor build included, which lost theirs
+in the batch of the night before. The 61 record runs show the stored reports' gear, talents and
+weapon buffs. Their buff tables gain what was ticked and nothing else: on the player Blessing of the
+Bronze, Power Word: Fortitude and the primary buff that was missing; on the target the same without
+Blessing of the Bronze, and `bleeding` as a constant flag, which 18 records showed before only while
+their own bleeds ran. Their stat tables move where those buffs act: Stamina and Health by 5% on all
+61, Intellect by 1.5 to 3% on the 23 that gained Arcane Intellect, Attack Power from about 70 to 73
+on six of the 30 that gained Battle Shout (the two Devourer records and four caster shaman ones; the
+others print none, or 1 to 4). The numbers say the boxes are worth nothing a run of 20,000 can show:
+17 stay, 31 move by 1, 8 by 2, 4 by 3 and one by 5 (Frost Death Knight's All-Time list, 4,629 to
+4,624, whose baseline legs read 4,624 on 2026-12-07 and 4,626 in both batches since), 23 up and 21
+down, and no ranking changes on any list. The bleeding flag, which SimulationCraft reads for Feral
+and Survival, moves neither: Feral 4,615 and 4,615 on All-Time, 4,356 and 4,357 on Obtainable;
+Survival 4,387 and 4,386, its Heartrazor build 4,148 and 4,149, its Obtainable list 4,231 and 4,230.
+Landed: the 61 profiles and reports of record, 44 under a new number, each header ticking the nine
+boxes, so that the 128 records tick one set (Engine of record); the page's numbers, stamps and stat
+panels by rebase_list.js, on 41 lists and 20 builds, where Stamina is the one stat line that moves;
+the five Vibroblade notes that quote Puncture Armor's uptime, read against the new reports and left
+as they are (71, 85, 87, 82 and 85%). The 61 Buff worth panels are the batch's 946 legs by the rule
+of record: of 930 rows 304 keep their DPS, 498 move by 1 or 2, 114 by 3 to 5, 12 by 6 to 10 and two
+by 11, Windwalker's Consumables rows; every baseline reads within 3 of its record but Windwalker's
+Obtainable one, 4 under. The summary is in list/Buff worth as it came, the line ends apart; the
+legs' reports are not stored. 14 of the 61 profiles took their character's name or realm from the
+files that ran (five warrior, eight warlock, Feral's All-Time), and Frost Mage's All-Time record
+lost the stray space after its name; 14 stored profiles still differ from the roster (Standing
+rulings, Characters). 100 share pages follow the numbers. Read back: every record of the tree
+against its own report (128 records, 11,781 checks, none disagrees); the 128 panels from the three
+stored summaries by the rule (1,946 rows, none disagrees); the dataset leaf for leaf against patch
+369 (1,063 leaves change, all under a number, a stamp, a Stamina line or a Buff worth row of those
+61, none added or removed).
 
 Until 2026-10-22 (Raidbots):
 
