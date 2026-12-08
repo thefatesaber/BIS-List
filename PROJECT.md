@@ -270,8 +270,17 @@ faction alone can get says so and names the other faction's equivalent (the same
 l'équivalent alliance et indique le sur la page"). Empowered Shark's Tooth is the first such row.
 The game data flags one more item of the page for a faction: Solace of the Fallen (47271 and 47432,
 on 27 rows of the caster lists) is the Horde's name of the trinket the Alliance loots as Solace of
-the Defeated (47041 and 47059), the same item but for the name. Its rows say nothing of it yet;
-whether they should was put to Fate that day.
+the Defeated (47041 and 47059), the same item but for the name. Asked, Fate wanted it said in a note
+with both links ("juste indiquer dans une note que of the fallen c'est horde et of the defeated est
+alliance avec les liens respectifs"): the page draws it under every row that wears the trinket, from
+a table of twins in its code (FACTION_TWIN, patch 373), so no row carries the text and a list that
+takes the trinket shows it.
+
+**Socket procs on belts.** A socket proc counts on a helm, bracers, a neck or a ring, and a belt's
+extra socket is its buckle's. Three belts can carry both at level 30, on Fate's word of 2026-12-08:
+Binding of the Tranquil Glade (47174), Belt of Merciless Cruelty (47231) and Red Beam Cord (56429).
+A row that wears one with three gems on its one socket wears the Socket Proc badge; validate.js
+holds the three by item, and another belt is added on his word, not on a run.
 
 ## Open rulings
 
@@ -1807,6 +1816,9 @@ whether they should was put to Fate that day.
   so the helm is 38 on every row that wears it and its entry is out of ILVL_SPLIT_OK.
   (2) RULED 2026-12-08, with Marksmanship's build below: both ways are run and the higher stays ("Il
   faut tester les deux builds et garder celui qui a le plus haut DPS"). Files out that day.
+  The question left beside the three, whether the WotLK build becomes the Herald list: CLOSED
+  2026-12-08. Asked, Fate keeps both ("3. A"): a Herald list and its WotLK build side by side, the
+  list above, as his rule of 2026-12-05 has it.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -1826,6 +1838,7 @@ whether they should was put to Fate that day.
   name (BELT_PROC_OK) and wears the Socket Proc badge.
   (2) RULED 2026-12-08: Devastation's build is run again with Flame Cap, as Fire Mage's below. (3)
   is the belts' item below.
+  (3) CLOSED 2026-12-08 (patch 373) with the belts' item below: the three belts can carry the proc.
 - Herald WotLK builds of 2026-11-28 (Frost Mage, Survival, Feral): CLOSED, Fate's. Frost Mage's
   run has nothing to report. (1) Feral ran with no enchant on any gear line: neck, shoulders,
   back, chest, wrists, hands, legs, feet, both rings and the main hand are bare, as every line
@@ -1878,13 +1891,17 @@ whether they should was put to Fate that day.
   legs. Marksmanship's Herald list (3,955, on the flask, 7 above its build) is run on Winterfall
   Firewater as well: a build that took the elixir could read above its list, which the rule of
   2026-12-05 forbids. Open until they land.
-- Enhancement's Herald WotLK build (2026-11-29): OPEN, Fate's. Its belt, Belt of Merciless
+- Enhancement's Herald WotLK build (2026-11-29): CLOSED 2026-12-08. Its belt, Belt of Merciless
   Cruelty, ran with three gems on one socket, bonus 1808 on the line and the buckle's: the
   question the item of 2026-11-27 puts for Devourer's belt, now on two rows. If a belt counts no
   proc the run is made again with two gems, an Adept Lava Coral less, about 29 DPS (1%) on this
   run's weights (Agility 9.81, Mastery 4.70). The row is an exception by name (BELT_PROC_OK) and
   wears the Socket Proc badge. Restoration's run of the same day has nothing to report.
-- Herald WotLK builds of 2026-11-30, the belts: OPEN, Fate's. Binding of the Tranquil Glade
+  CLOSED 2026-12-08 (patch 373): asked which of the three belts can carry a socket proc beside the
+  buckle, Fate answered yes for the three ("1. oui"). validate.js names them by item
+  (BELT_PROC_ITEMS: 47174, 47231, 56429); the 13 entries of BELT_PROC_OK are gone and nothing is run
+  again.
+- Herald WotLK builds of 2026-11-30, the belts: CLOSED 2026-12-08. Binding of the Tranquil Glade
   (Outlaw, Subtlety, Assassination, Windwalker, Devourer) and Belt of Merciless Cruelty
   (Enhancement) are simmed with three gems on one socket, bonus 1808 on the line and the
   buckle's; each row is an exception by name (BELT_PROC_OK) with the Socket Proc badge. Every row
@@ -1912,6 +1929,10 @@ whether they should was put to Fate that day.
   Devourer, Outlaw, Assassination and Subtlety, and Windwalker's WotLK build), Belt of Merciless
   Cruelty (Enhancement's Herald list and WotLK build) and Red Beam Cord (Balance's Herald list). The
   13 exceptions stand until he says.
+  CLOSED 2026-12-08 (patch 373): asked which of the three belts can carry a socket proc beside the
+  buckle, Fate answered yes for the three ("1. oui"). validate.js names them by item
+  (BELT_PROC_ITEMS: 47174, 47231, 56429); the 13 entries of BELT_PROC_OK are gone and nothing is run
+  again.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -2044,6 +2065,9 @@ whether they should was put to Fate that day.
   boxes, 946 in all. Open until it lands. (4) stands.
   (3) CLOSED 2026-12-08 (patch 370): the 61 records are landed under the nine boxes, and all 128
   records tick one set. No number moves by more than 5 (the landing below).
+  (4) RULED 2026-12-08: Fate wants the weapon test for every physical spec ("4a. A"), on the weapons
+  the page already wears, not on a list of his own or Loot Finder's ("4b. B"). Feral was done on
+  2026-12-06; the fourteen others are cut on its model. Open until its batch is run and read.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -3642,6 +3666,25 @@ by its ruling's change, its two comment lines and, on a record, the stat-weights
 with it, as numbered questions: which belts; Solace of the Fallen's rows; whether the WotLK build
 beside the Herald list stays as ruled on 2026-12-05; the weapon sweep; the 12 stored profiles still
 under another name; the README's three mentions of a pending re-sim.
+
+Fate's answers of 2026-12-08, 14:14 (patch 373), to the seven questions put with patch 372, which he
+had applied. (1) The three belts can carry a socket proc beside the buckle: validate.js rules them
+by item and its 13 exceptions are gone; the rule was tried on four defects written into a copy of
+the page (the badge off a ruled belt, a fourth gem on it, the badge on two gems, a gem too many on
+another belt) and catches each. (2) Solace of the Fallen's rows say that it is the Horde's name and
+Solace of the Defeated the Alliance's, each linked: the page pairs 47271 with 47041 and the heroic
+47432 with 47059 (the heroic flag of the item table), and draws the note under each row that wears
+the trinket, at the row's own level: 26 rows on 23 views (the 27th of the count is on Augmentation's
+hidden entry), each read in a browser with its two links. (3) The Herald list and its WotLK build
+stay side by side. (4) The weapon test is wanted for every physical spec, on the weapons the page
+already wears. (5) The 12 records stored under another name or realm are run again now under their
+character. (6) The README's mentions of a number tagged re-sim pending are removed; there were two,
+not three as the account above says. (7) If Winterfall Firewater wins on the two WotLK builds of the
+batch that is out, it is tested on the 63 records that run Flask of Endless Rage. One correction to
+patch 372: the note it put on Demonology's Herald trinket quoted 2,960, the Alliance trinket's own
+number, and validate.js warns of a number in a note that is not the list's; the gates were read for
+PASSED alone and the warning went out with the patch. The note now gives the gap as about 0.5%, and
+the validator runs without a warning. No number of the page changes.
 
 Until 2026-10-22 (Raidbots):
 

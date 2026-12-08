@@ -2306,7 +2306,7 @@ const CLASSES = [
       {"slot": "Feet", "item": "Soul-Strider Boots", "wowhead": 30100, "ilvl": 40, "source": "Serpentshrine Cavern — Fathom-Lord Karathress", "ench": "Haste", "enchsp": 74199, "gems": [{"id": 40155, "name": "Reckless Ametrine", "n": 2}]},
       {"slot": "Ring 1", "item": "Lavishly Jeweled Ring", "wowhead": 1156, "q": 3, "ilvl": 33, "source": "The Deadmines — Admiral Ripsnarl", "ench": "Accord of Haste", "enchsp": 297989, "gems": [{"id": 40155, "name": "Reckless Ametrine", "n": 1}], "hm": "socket"},
       {"slot": "Ring 2", "item": "The Prospector's Prize", "wowhead": 37651, "q": 3, "ilvl": 33, "source": "Halls of Stone — Krystallus", "ench": "Accord of Haste", "enchsp": 297989, "gems": [{"id": 40155, "name": "Reckless Ametrine", "n": 1}], "hm": "socket"},
-      {"slot": "Trinket 1", "item": "Empowered Shark's Tooth", "wowhead": 159765, "q": 2, "ilvl": 30, "source": "Zuldazar — Beneath the Waves (quest)", "why": "Horde only: the reward of Beneath the Waves in Zuldazar. The Alliance equivalent is Moonstone Luck Token at item level 30, a reward of Forbidden Love in Shadowmoon Valley (Draenor): in this slot, on the same profile, it reads 2,960."},
+      {"slot": "Trinket 1", "item": "Empowered Shark's Tooth", "wowhead": 159765, "q": 2, "ilvl": 30, "source": "Zuldazar — Beneath the Waves (quest)", "why": "Horde only: the reward of Beneath the Waves in Zuldazar. The Alliance equivalent is Moonstone Luck Token at item level 30, a reward of Forbidden Love in Shadowmoon Valley (Draenor): in this slot, on the same profile, it reads about 0.5% higher."},
       {"slot": "Trinket 2", "item": "Pendant of the Violet Eye", "wowhead": 28727, "ilvl": 38, "source": "Karazhan — Shade of Aran"},
       {"slot": "Main Hand", "item": "Greatstaff of the Nexus", "wowhead": 40489, "ilvl": 38, "source": "The Eye of Eternity — Malygos", "ench": "Major Spellpower", "enchsp": 27975}
     ]
@@ -3198,6 +3198,21 @@ function altLinks(e){
   return band2("within noise", e.alts.filter(altNear), "")
        + band2("fallback",     e.alts.filter(a => !altNear(a)), "fb");
 }
+// Faction twins (Fate's ruling of 2026-12-08): an item one faction loots under one
+// name and the other under another, the same item but for the name. A row that
+// wears one says so under it, each name linked at the row's own item level.
+const FACTION_TWIN = {
+  47271: { side: "Horde", other: "Alliance", name: "Solace of the Defeated", id: 47041 },
+  47432: { side: "Horde", other: "Alliance", name: "Solace of the Defeated", id: 47059 },
+};
+function twinNote(e){
+  const t = FACTION_TWIN[e.wowhead];
+  if(!t) return "";
+  const link = (id, name) => '<a'+whAttr(id, e.ilvl)+' href="https://www.wowhead.com/item='+id+(e.ilvl ? "?ilvl="+e.ilvl : "")
+    +'" target="_blank" rel="noopener">'+esc(name)+'</a>';
+  return '<span class="why twin"><b>'+t.side+':</b> '+link(e.wowhead, e.item)+'. <b>'+t.other+':</b> '+link(t.id, t.name)
+    +', the same trinket under its other name.</span>';
+}
 const CONSUM_ORDER = [["potion","Potion"],["flask","Flask"],["elixir","Elixir"],["food","Food"],["oil","Weapon"]];
 function consumFor(cls, listId){
   const c = cls.consumables;
@@ -3483,6 +3498,7 @@ function renderMain(){
       + '<span class="setup"><span class="ench">'+enchLink(e)+'</span>'
       + '<span class="gems">'+gemLinks(e)+'</span></span>'
       + (e.why ? '<span class="why">'+whyHtml(e.why)+'</span>' : "")
+      + (e.item ? twinNote(e) : "")
       + (e.item ? altLinks(e) : "")
       + '</div>';
   }).join("");

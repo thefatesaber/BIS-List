@@ -146,31 +146,29 @@ function equipIssues(it, c, slot) {
 // A row may show one gem more than its item has sockets only where the lists
 // count on a socket: the belt buckle on the waist, and a socket proc on a
 // helm, bracers, a neck or a ring, which then wears the Socket Proc badge.
-// A belt with both, two gems over, is an exception by name (BELT_PROC_OK).
+// A belt with both, two gems over, is right on the belts ruled to carry a
+// socket proc beside the buckle (BELT_PROC_ITEMS); on any other belt it is an
+// exception by name (BELT_PROC_OK).
 // Necks and rings on All-Time and Full buffed may carry two or three: their
 // sockets come from the jeweller's settings, named by bonus id in the profile.
 const SOCKET_PROC_SLOTS = new Set(["Head", "Wrist", "Neck", "Ring 1", "Ring 2"]);
 const JEWELLERY = new Set(["Neck", "Ring 1", "Ring 2"]);
-// A belt simmed with a socket proc beside its buckle shows two gems more than
-// it has sockets. The lists count no socket proc on a belt, so such a row is
-// an exception, named here by entry and item with what was simmed. Like an
-// item-level exception it is data: printed on every run, the row has to wear
-// the Socket Proc badge, and the entry fails once the page no longer shows
-// the row that way or its reason says something is still to be done.
+// Belts that can carry a socket proc beside their buckle at level 30, on
+// Fate's word (2026-12-08: "Certaines oui", then yes to each of the three the
+// page wore that way, thirteen rows named one by one in BELT_PROC_OK until
+// then). Such a row shows two gems more than the belt has sockets and wears
+// the Socket Proc badge. A belt joins the list on his word, not on a run.
+const BELT_PROC_ITEMS = new Map([
+  [47174, "Binding of the Tranquil Glade"],
+  [47231, "Belt of Merciless Cruelty"],
+  [56429, "Red Beam Cord"],
+]);
+// Any other belt simmed with a socket proc beside its buckle is an exception,
+// named here by entry and item with what was simmed. Like an item-level
+// exception it is data: printed on every run, the row has to wear the Socket
+// Proc badge, and the entry fails once the page no longer shows the row that
+// way or its reason says something is still to be done.
 const BELT_PROC_OK = new Map([
-  ["demonhunter@wotlk/47174", "Binding of the Tranquil Glade: Devourer's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-27; thirteen belts on the page are simmed with a socket proc, six on Herald WotLK builds and seven on Herald lists, each named here"],
-  ["shaman_enhancement@wotlk/47231", "Belt of Merciless Cruelty: Enhancement's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-29"],
-  ["rogue@wotlk/47174", "Binding of the Tranquil Glade: Outlaw's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
-  ["rogue_subtlety@wotlk/47174", "Binding of the Tranquil Glade: Subtlety's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
-  ["rogue_assassination@wotlk/47174", "Binding of the Tranquil Glade: Assassination's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
-  ["monk@wotlk/47174", "Binding of the Tranquil Glade: Windwalker's Herald WotLK build ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-11-30"],
-  ["druid/47174", "Binding of the Tranquil Glade: Feral's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-03"],
-  ["druid_balance/56429", "Red Beam Cord: Balance's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-03"],
-  ["demonhunter/47174", "Binding of the Tranquil Glade: Devourer's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-04, as its WotLK build has it"],
-  ["shaman_enhancement/47231", "Belt of Merciless Cruelty: Enhancement's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-05, as its WotLK build has it"],
-  ["rogue/47174", "Binding of the Tranquil Glade: Outlaw's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
-  ["rogue_subtlety/47174", "Binding of the Tranquil Glade: Subtlety's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
-  ["rogue_assassination/47174", "Binding of the Tranquil Glade: Assassination's Herald list ran it with three gems, in its own socket, the buckle's and a socket proc's (bonus 1808 on the line), the sim of record on 2026-12-06, as its WotLK build has it"],
 ]);
 const beltProcSeen = new Set();
 // A list simmed with a one-handed main hand and nothing in the off hand. The
@@ -188,6 +186,8 @@ function socketIssue(r, it, L, id) {
   if (extra < 0) return `shows ${gems} gem(s) and has ${it.sockets} socket(s) — an empty socket`;
   if (r.slot === "Waist") {
     const key = `${id}/${r.wowhead}`;
+    if (extra === 2 && BELT_PROC_ITEMS.has(r.wowhead))
+      return badge ? null : `is simmed with a socket proc beside its buckle and has no Socket Proc badge (hm:"socket")`;
     if (BELT_PROC_OK.has(key) && extra === 2) {
       beltProcSeen.add(key);
       return badge ? null : `is simmed with a socket proc beside its buckle and has no Socket Proc badge (hm:"socket")`;

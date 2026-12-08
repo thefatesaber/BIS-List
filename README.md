@@ -13,9 +13,7 @@ across all 13 classes, three lists each, every list fully raid-buffed.
 
 Every number on the site is a SimulationCraft result, run on
 [BracketSim](https://bracketsim.gg) with the site's raid-buff set. The exact
-input of each run and its report are kept in `list/`. A number still from the
-earlier engine (Raidbots) is tagged "re-sim pending" on the site until its
-list is re-run.
+input of each run and its report are kept in `list/`.
 
 ## What is in here
 
@@ -24,7 +22,7 @@ list is re-run.
 | `index.html` | The site: one self-contained page, data included. Three views beside the lists: How to read this, Rankings (`#all-specs`) and Buff worth (`#buff-worth`, or `#buff-worth/obtainable`, `/herald`, `/wotlk` for another list) |
 | `list/All-time/`, `list/Obtainable/`, `list/Herald/` | The BracketSim runs behind the site's numbers, one pair per list: `<DPS> - <Class> <Spec>.simc` and its report `<DPS> - <Class> <Spec>.html`; an alternative build of a list adds `<DPS> - <Class> <Spec> - <Build>.simc/.html` beside them. A list the site still shows from Raidbots has no file here until it is re-run |
 | `list/Buff worth/` | The Batch Sim summaries behind the Buff worth rows and the script that writes the minus-one files; its README says how to read them |
-| `list/old/` | The Raidbots-era profiles: the self-buffed rail (`All-time/`, `Obtainable/`, `Herald/`), `All-time Full buffed/`, and `Dummy mode/` working copies. The numbers tagged "re-sim pending" on the site came from these; no check covers them |
+| `list/old/` | The Raidbots-era profiles: the self-buffed rail (`All-time/`, `Obtainable/`, `Herald/`), `All-time Full buffed/`, and `Dummy mode/` working copies. No number the site shows comes from these any more; no check covers them |
 | The loose profiles in `list/` | Working copies that Fate keeps and uses; not lists of record either |
 | `CHANGELOG.txt` | Every change, dated, newest first. The site's header shows the latest entry |
 | `PROJECT.md` | Working notes: conventions, rulings and the record of each change |

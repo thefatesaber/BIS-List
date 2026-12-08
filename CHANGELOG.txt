@@ -7,6 +7,27 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] Solace of the Fallen's 26 rows say it is the Horde's name and link the Alliance's twin.
+  Solace of the Fallen is what the Horde loots; the Alliance loots the same trinket as Solace of the
+  Defeated. Each row that wears it now says so under the item, both names linked at the row's item
+  level, on Fate's word. The page draws the note from the item itself, so a list that takes the
+  trinket later shows it too.
+  Demonology's Herald trinket: the note of the last patch quoted the Alliance trinket's own number,
+  which the validator warns of (a number written in a note stays behind when the list is run again).
+  It now says the Alliance's Moonstone Luck Token reads about 0.5% higher in that slot.
+- [tooling] validate.js takes a socket proc on three belts as ruled; its 13 exceptions are gone.
+  Fate ruled that Binding of the Tranquil Glade, Belt of Merciless Cruelty and Red Beam Cord can
+  carry a socket proc beside the buckle. validate.js knows the three by item (BELT_PROC_ITEMS): such
+  a row shows two gems more than the belt has sockets and wears the Socket Proc badge. Any other
+  belt simmed that way is still an exception by name.
+- [docs] The README no longer speaks of numbers tagged re-sim pending.
+  Every number the site shows is a BracketSim run; the two sentences that described the tag are
+  gone, on Fate's word.
+- [repo] Fate's seven answers of the afternoon: belts, twins, the weapon test, names.
+  The Herald list and its WotLK build stay side by side, the list above. The weapon test is wanted
+  for every physical spec, on the weapons the page already wears. The 12 records stored under
+  another name or realm are run again under their character. If Winterfall Firewater wins on the two
+  WotLK builds, it is tested on the 63 records that run Flask of Endless Rage.
 - [page] 74 shoulder enchants read Greater Inscription, the enchant the lists ran all along.
   The 66 rows that showed Lesser Inscription of the Axe and the 8 that showed Lesser Inscription of
   the Storm wear the enchants of the Greater ones (3808 and 3810: 20 attack power and 15 critical
