@@ -7,6 +7,22 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] Feral's Obtainable list drops the note that called its weapon a stat stick.
+  The note under Distant Land said weapon damage is normalized away in cat form and that Distant
+  Land and Bloodfall tie inside noise. On BracketSim that is not so: a Weightstone adds 43 damage to
+  the staff, weapon damage is Feral's first stat weight, and the two weapons read 4,357 and 4,327 on
+  6 December. Fate's word: remove it. The row keeps its item, enchant and gems.
+  The page also carried 18 notes on ten classes that it never showed, written in the Raidbots
+  months. They are deleted on Fate's word (M5 of the pass of 7 December), with the hidden box, its
+  style rules and the lines that filled it.
+- [repo] Fate's answers of 8 December: The Jackhammer's proc is as meant; 61 records run again.
+  Asked what was left, Fate answered seven points. The Jackhammer's haste proc reading 33% of a
+  fight on a druid, where it read 51%, is meant: the open ruling on BracketSim's build of 7 December
+  is closed and Feral's All-Time list stands at 4,615. The 61 All-Time and Obtainable records that
+  ran without Blessing of the Bronze, Power Word: Fortitude and the Bleeding box are to be made
+  again with them, as the 67 others have them; the batch went to him the same morning, 1,007 files:
+  the 61 records and their 946 Buff worth legs. Beast Mastery's Herald list reading 1 above its
+  WotLK build is correct as it is.
 - [page] Buff worth: all 128 panels measured again, on the same build as the records.
   Fate ran the whole board again through the night of 7 December: 1,976 runs of 20,000 iterations
   for the 128 records (27 specs on three lists, 20 All-Time builds, 27 WotLK builds), on

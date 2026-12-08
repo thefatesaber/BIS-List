@@ -1966,6 +1966,14 @@ name.
   the other physical specs (4) stands: the repository knows few weapons beyond those their builds
   already compare, and BracketSim's Loot Finder, corrected, searches them all.
   (1) CLOSED the same day: every panel was measured again in one batch (the landing below).
+  (2) CLOSED 2026-12-08 (patch 369): on Fate's word the Obtainable note comes off the page, and the
+  hidden class notes are deleted with it, the one that called the weapon a stat stick among them.
+  (3) RULED 2026-12-08: the 61 records are made again with the three boxes ("on refait les 61 pour
+  qu'ils les aient"). The batch went to Fate at 10:00 that day, 1,007 files: each of the 61 records
+  under the boxes the 67 others tick (Blessing of the Bronze, Power Word: Fortitude and the Bleeding
+  box on all 61, and the other spec group's primary buff where the header left it unticked, Arcane
+  Intellect on 23 and Battle Shout on 30), stat weights on, and its Buff worth legs under the same
+  boxes, 946 in all. Open until it lands. (4) stands.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -2020,8 +2028,9 @@ name.
   is simmed as a Pandaren where its four other records are Orc, and that is intended ("Pandaren est
   voulu"); nothing changes. M7: Frost DK's All-Time neck ran at item level 30, which ILVL_SPLIT_OK
   has named since 2026-10-28; Fate re-runs the record with ilevel=33 on the line, as Outlaw was. M5
-  (the 18 hidden class notes moved out of index.html) is not decided: D11 stands and they stay in
-  the page, hidden. The patches follow, 354 on.
+  (the 18 hidden class notes moved out of index.html) was not decided that day: D11 stood and they
+  stayed in the page, hidden, until Fate had them deleted on 2026-12-08 (patch 369). The patches
+  follow, 354 on.
   Patch 354 (M4, M6), data only. Ten row notes rewritten to what their lists show today: Fury, Frost
   DK, Restoration and Feral Obtainable Main Hand, Frost Mage Obtainable Trinket 2, Devourer,
   Restoration, Shadow and Affliction Herald Trinket 1, Devastation Herald Trinket 2. Four of them
@@ -2195,8 +2204,8 @@ name.
   361. The changelog entry's first sentence has 91 characters: one of 116 moved the page by 19 px at
   340 and 320 px when the update line loaded, and this one holds at 17 widths from 1920 to 320 px.
   Of the board's 35, M5 alone is not decided.
-- BracketSim's build of 2026-12-07 (git d57cd60, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's,
-  on what it changed for The Jackhammer on Feral. Read first on Frost Death Knight alone, with the
+- BracketSim's build of 2026-12-07 (git d57cd60, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED
+  2026-12-08 by Fate's word on The Jackhammer. Read first on Frost Death Knight alone, with the
   landing of patch 363. The 15 Buff worth legs run with that record are the batch's files of
   2026-12-06 with an item level written on the neck's line, so each pair of legs is the old build
   against the new with the neck between them: the new read 13 to 24 above the old, 17.3 on average
@@ -2230,6 +2239,9 @@ name.
   2026-12-06 were not run on this build: they read 34 (Bloodfall) to 514 under Distant Land on
   754d45e. (1) and (3) stand. The control report is in Fate's results zip of 2026-12-07, 22:00, and
   is not stored.
+  (1) CLOSED 2026-12-08: asked whether the proc's reading on a druid is meant, Fate answered that it
+  is ("c'est voulu"). Feral's All-Time list stands on The Jackhammer at 4,615. (3) asks nothing:
+  those runs are of the build before and no list shows them.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3460,6 +3472,23 @@ Windwalker. No Hunter's Mark row moves. CONFIG.buffWorthDate says 2026-12-08, th
 1,976 runs of record were made, and every panel is of one batch again, on the build of its record.
 The two summaries are in list/Buff worth as they came, the line ends apart; the reports are not
 stored.
+
+Fate's answers of 2026-12-08, 09:57 (patch 369), to the seven things then left. (1) The Jackhammer's
+proc on a druid reads as meant: the open ruling on the build is closed. (2) The 61 records without
+the three boxes are made again with them; the batch went to him at 10:00 (the open ruling on the
+re-run of 2026-12-06, its third point). (3) Feral's Obtainable main-hand note comes off the page.
+(4) Beast Mastery's Herald list reading 1 above its WotLK build is correct as it is. (5)
+Demonology's Herald list is to be settled now. (6) The hidden class notes are deleted (M5). (7) The
+open items of late November were not understood as put and are to be explained to him one by one.
+Patch 369 does (3) and (6) on the page. The note under Distant Land on Feral's Obtainable list is
+gone and its row is otherwise as it was. The 18 class notes on ten classes are deleted with the
+three empty fields, the hidden box, its three style rules and the three statements that filled it:
+nothing showed them (D11 kept them hidden for the stat priorities of to-do H3, and D36 did not take
+a stat priority up). No number, item, gem or enchant changes: 14 fields of the dataset go, 22 leaves
+in all (the note, the 18 class notes and three empty lists), and none is added or changed. All 264
+renders of the page are clean at 1,400 and 390 pixels, and their text is what it was but for the
+notice line and, on Feral's Obtainable view, the note. The notes are in the tree of patch 368
+(5b62e01) for whoever wants one back.
 
 Until 2026-10-22 (Raidbots):
 
