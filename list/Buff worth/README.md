@@ -63,6 +63,14 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
 - `2026-12-06 feral wotlk build - summary.csv`: 15 files, the same legs on Feral's WotLK build as
   landed that evening (3,694, Black Ice with the Herald list's enchants). They replace the
   batch's 15 rows `HE - Druid Feral - WotLK`, which are the 3,138 record's.
+- `2026-12-07 frost dk all-time - summary.csv`: 16 files, Frost Death Knight's All-Time record
+  with `ilevel=33` written on its neck line (the line had none and the engine ran the neck at
+  30): the record's own run, stat weights on (4,629), and the 15 legs of the batch on it, whose
+  baseline reads 4,624. The 15 replace the batch's rows `AT - Death Knight Frost`, which are the
+  4,609 record's. These runs are on BracketSim's build git d57cd60 where the batch is on
+  754d45e; leg for leg they read 13 to 24 above the batch's, 17.3 on average, the neck's one
+  point of haste and one of mastery. The first column carries the two folders a file was in,
+  and the report names are cut short for it.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

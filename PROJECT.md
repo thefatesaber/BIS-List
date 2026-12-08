@@ -2169,6 +2169,29 @@ re-sync from upstream must not bring them back.
   runs of rebase_list.js. .nojekyll (M35) is an empty file at the root; whether Pages built with
   Jekyll could not be seen from here, and the file is without effect if it did not. With these rules
   the linter's usual line reads 0 errors and 15 warnings until the fifteen lines are re-run.
+  Patch 363 (M7), Fate's re-run, the same evening. He ran the 16 Batch Sim files that went out with
+  the series, the record with ilevel=33 on its neck line and the 15 legs of the Buff worth batch on
+  it, at 19:03 to 19:07: Frost DK's All-Time list reads 4,629 from 4,609, its neck's row shows 33,
+  the exception for 193676 is out of ILVL_SPLIT_OK (three remain: the Signet, the Seal and Heart of
+  Roccor), and its Buff worth rows are the new record's. The runs are read under Wave workflow, and
+  what they show of BracketSim's build of the day in the item after this one. M7 is CLOSED. The
+  linter's usual line reads 14 warnings, on 11 files. Four share pages changed with the number, the
+  spec's and its three lists'; a list with builds moves theirs too, six pages in the trial of patch
+  361. The changelog entry's first sentence has 91 characters: one of 116 moved the page by 19 px at
+  340 and 320 px when the update line loaded, and this one holds at 17 widths from 1920 to 320 px.
+  Of the board's 35, M5 alone is not decided.
+- BracketSim's build of 2026-12-07 (git d57cd60, WoW 12.1.7.71263, hotfix 2026-12-02): READ on Frost
+  Death Knight alone, with the landing of patch 363; nothing is asked. Frost DK's All-Time record is
+  the first on it; the 127 others are on 754d45e, on the same game build and hotfix. The 15 Buff
+  worth legs run with the record are the batch's files of 2026-12-06 with an item level written on
+  the neck's line, so each pair of legs is the old build against the new with the neck between them:
+  the new read 13 to 24 above the old, 17.3 on average (standard error 0.7), where the neck's point
+  of haste and point of mastery are worth 17.5 by the new run's stat weights and 17.6 by the old's.
+  The 14 buffs with an uptime in the record's two reports are up for the same share of the fight to
+  0.09 of a point (Bonereaver's Edge 84.27% and 84.28%, Killing Machine 58.89% and 58.92%, Unholy
+  Strength 76.40% and 76.31%). Nothing shows d57cd60 reading this spec another way than 754d45e. No
+  other spec has been run on it: a record run again from here on lands on this build or a later one,
+  beside records on 754d45e, and what the build changed is not known.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3169,6 +3192,43 @@ is 637 on Black Ice where it was 648 on the claw without enchants, 20.7% of that
 with ten enchants on, every measured share but the armor's is a little lower. 128 records have a
 panel, 1,946 rows, and the Total runs from 18.2% to 37.8%. The summary sits in list/Buff worth
 beside the batch's, whose 15 rows for this build are those of the 3,138 record.
+
+Frost Death Knight's All-Time record was run again on 2026-12-07 with its neck at item level 33
+(runs of 19:03 to 19:07, patch 363; M7 of the site pass, Open rulings). The neck's line, as
+Asimiir's export gave it, carried bonus 13642 in place of 7978 and no ilevel=, and the engine ran it
+at 30; the record of 2026-12-06 was still that run, and ILVL_SPLIT_OK had named it since 2026-10-28.
+Sixteen Batch Sim files went to Fate with patches 354 to 362: the stored record with ilevel=33 on
+the line and nothing else, ticked as its header with stat weights on, and the 15 legs list/Buff
+worth/make_batch_all.py writes for it, cut from a copy of the tree with the line changed. All
+sixteen came back as whole runs of 20,000 iterations with no notice, on git d57cd60 (WoW
+12.1.7.71263, hotfix 2026-12-02), each report's profile the file that was sent (region= and server=
+are not written back into a report's profile), each mean the summary's number, the stone on the
+weapon wherever the file names it (13 of 16), and each report's buff tables differing from the
+baseline's by what the leg switches. The record reads 4,629 (4,628.73, plus or minus 3.1) from 4,609
+(4,609.34): its gear table shows the neck at 33 with +7 Haste and +15 Mastery where it showed 30
+with +6 and +14, and no other line differs; the stat panel moves by those two points (haste 20.58%
+from 20.36%, mastery 65.33% from 64.93%); the weights read Wdps 75.27 > Str 14.97 > AP 12.63 >
+Mastery 9.52 > Haste 7.98 > Vers 7.41 > Crit 5.98. Eight leaves of the dataset move with the record
+(the number twice, the stamp, four of the stat panel, the neck's level) and no other row; Frost
+stays 7th of 27 on All-Time. The profile of record is the stored one with nine lines changed (five
+of the header, the neck, three of the gear summary), and the same text is the header followed by the
+report's own profile with region= and server= put back; the report's 32 CRLF pairs and the summary's
+17 are stored as LF. The legs' baseline reads 4,624 (4,624.14, plus or minus 3.1), 5 under the
+record it repeats, the widest gap of the 128 after Windwalker's WotLK build (7 under). Rows, of
+4,629: Total 1,204 (26.0%), Consumables 461 (10.0%), Potion 24, Flask 87, Food 68, Sharpening Stone
+272 (5.9%), Hunter's Mark 135 computed, Skyfury 309 (6.7%), Mark of the Wild 127 (2.7%), Battle
+Shout 219 (4.7%), Bloodlust 94 (2.0%), Power Infusion 152 (3.3%), armor pair 248 (5.4%), Annihilator
+191 (4.1%), Phantom Blade 34 (0.7%); 22 leaves, and no cell moves by more than 9 DPS or 0.2 of a
+point. A cell is the difference of two runs whose error is about 3 each, and this baseline is 4.6
+under its record, so the moves say nothing of the neck: the cells that fell while the list rose
+(Potion, Flask, Food, the stone, Skyfury, Mark of the Wild, by 3 to 4) and the armor pair's 9 are of
+that size. The rule is the batch's and is kept: a cell is the baseline minus the leg, its percentage
+of the number of record. All 1,946 rows of the page come out of the three stored summaries by it.
+The summary of the 16 runs sits in list/Buff worth beside the batch's, whose 15 rows for this record
+are the 4,609 run's; run on this tree, make_batch_all.py writes the 15 legs as they were run, their
+second comment line apart. The Buff worth view still dates its rows 6 December
+(CONFIG.buffWorthDate), the day of the 127 other panels. 127 records are runs of 2026-12-04 to
+2026-12-06 on git 754d45e and this one a run of 2026-12-07 on d57cd60 (Open rulings).
 
 Until 2026-10-22 (Raidbots):
 

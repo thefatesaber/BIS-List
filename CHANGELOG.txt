@@ -7,6 +7,27 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] Frost Death Knight's All-Time list reads 4,629, from 4,609, with its neck at item level 33.
+  Asked by Fate, from the site pass (M7 of the board): he ran the record again the same evening with
+  ilevel=33 written on the neck's line.
+  Ukhel Ancestry Beads is item level 33 on every list that wears it. On this one the profile's line
+  carried no item level and the engine ran the neck at 30 (+6 Haste, +14 Mastery, where 33 gives +7
+  and +15), and the page showed 30 on that row. The re-run reads 4,629 (4,628.7, plus or minus 3.1,
+  20,000 iterations), 20 above the run of 6 December. The neck's row shows 33 and the stat panel
+  gains one point of haste and one of mastery: 20.58% and 65.33%, from 20.36% and 64.93%. Nothing
+  else of the list changed, and Frost stays 7th of the 27 All-Time lists.
+  Its Buff worth panel is measured again on the new record, by 15 runs made with it: everything off
+  together is 1,204 (26.0% of the number), the Sharpening Stone 272, Skyfury 309, Battle Shout 219,
+  Mark of the Wild 127, Bloodlust 94, and a teammate's Annihilator with Phantom Blade 248 where it
+  read 239. No row moves by more than 9 DPS or 0.2 of a point.
+  The 16 runs are on a newer BracketSim build than the 127 other records (git d57cd60 where they are
+  on 754d45e, the same game build). Leg for leg the 15 read 13 to 24 above the same legs of 6
+  December, 17.3 on average, which is what the neck's two points are worth by the run's stat weights
+  (17.5), and the buffs of the two reports are up for the same share of the fight to a tenth of a
+  point. Nothing shows the new build reading this spec another way.
+  validate.js no longer lists the neck among the items allowed at two item levels: the page shows it
+  at 33 on all 39 rows. The linter's warnings fall from 15 to 14. Four share pages follow the
+  number, the spec's and its three lists'. list/Buff worth gains the summary of the 16 runs.
 - [repo] The checks read four things they did not: shoulders and wrists lines, a spec's race, a source per item, stale notes.
   Asked by Fate, from the site pass (M34 and M35 of the board): the checks passed on a page that
   carried every anomaly the pass found, so each rule here is one that would have seen one.

@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — All-time — Death Knight Frost
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 754d45e, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,609 DPS (±3.1 / 0.067%), 20000 iterations
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,629 DPS (±3.1 / 0.067%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4609 - Death Knight Frost.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-06 by Fate
+# Report           : 4629 - Death Knight Frost.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 74.94 > Str 14.91 > AP 12.58 > Mastery 9.50 > Haste 8.11 > Vers 7.38 > Crit 5.97
+# Stat weights (DPS): Wdps 75.27 > Str 14.97 > AP 12.63 > Mastery 9.52 > Haste 7.98 > Vers 7.41 > Crit 5.98
 # ============================================================================
 
 deathknight="Asimiir"
@@ -144,7 +144,7 @@ actions.variables+=/variable,name=frostscythe_priority,value=3
 actions.variables+=/variable,name=breath_of_sindragosa_check,value=!talent.breath_of_sindragosa|(cooldown.breath_of_sindragosa.remains>20|(cooldown.breath_of_sindragosa.remains<1*gcd.max&runic_power>=(60-20*hero_tree.deathbringer)))
 
 head=helm_of_the_faceless,id=45502,bonus_id=9043,ilevel=43,gem_id=76886/213743,drop_level=30
-neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/7975/8782/9477/13642,gem_id=213500/71856/71856,enchant_id=5890,drop_level=30
+neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/7975/8782/9477/13642,ilevel=33,gem_id=213500/71856/71856,enchant_id=5890,drop_level=30
 shoulders=spaulders_of_the_thalassian_savior,id=34193,bonus_id=9037,ilevel=44,gem_id=71856/71856,enchant_id=3808,drop_level=30
 back=titanskin_cloak,id=45496,bonus_id=9043,ilevel=43,gem_id=71856,enchant_id=3243,drop_level=30
 chest=hard_khorium_battleplate,id=34377,bonus_id=9037,ilevel=44,gem_id=71856/71856/71856,enchant_id=6625
@@ -160,12 +160,12 @@ trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=36,drop_level=30,c
 main_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,enchant_id=3368,drop_level=30
 
 # Gear Summary
-# gear_ilvl=41.33
+# gear_ilvl=41.53
 # gear_strength=150
 # gear_stamina=92
 # gear_attack_power=6
 # gear_crit_rating=87
-# gear_haste_rating=75
-# gear_mastery_rating=112
+# gear_haste_rating=76
+# gear_mastery_rating=113
 # gear_versatility_rating=22
 # gear_armor=170
