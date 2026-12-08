@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,624 DPS (±3.1 / 0.067%), 20000 iterations
+# Result           : 4,745 DPS (±3.1 / 0.066%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4624 - Death Knight Frost.html (same folder; /r/ share links expire)
+# Report           : 4745 - Death Knight Frost.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 75.18 > Str 14.95 > AP 12.62 > Mastery 9.51 > Haste 8.19 > Vers 7.40 > Crit 6.26
+# Stat weights (DPS): Wdps 75.53 > Str 15.61 > AP 12.69 > Mastery 9.76 > Haste 8.04 > Vers 7.59 > Crit 5.97
 # ============================================================================
 
 deathknight="Asimiir"
@@ -156,15 +156,15 @@ feet=dreadboots_of_the_legion,id=32345,bonus_id=9036,ilevel=42,gem_id=71856/7185
 finger1=signet_of_the_false_accuser,id=178824,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=71856,enchant_id=6110,drop_level=30
 finger2=archdruids_tainted_seal,id=134487,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=71856,enchant_id=6110,drop_level=30
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38,drop_level=30
-trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=36,drop_level=30,content_tuning=181
+trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=51,drop_level=30,content_tuning=181
 main_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,enchant_id=3368,drop_level=30
 
 # Gear Summary
-# gear_ilvl=41.53
+# gear_ilvl=42.53
 # gear_strength=150
 # gear_stamina=92
 # gear_attack_power=6
-# gear_crit_rating=87
+# gear_crit_rating=91
 # gear_haste_rating=76
 # gear_mastery_rating=113
 # gear_versatility_rating=22

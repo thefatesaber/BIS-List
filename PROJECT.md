@@ -282,6 +282,29 @@ Binding of the Tranquil Glade (47174), Belt of Merciless Cruelty (47231) and Red
 A row that wears one with three gems on its one socket wears the Socket Proc badge; validate.js
 holds the three by item, and another belt is added on his word, not on a run.
 
+**Heart of Roccor is 51.** Heart of Roccor (231456) is item level 51 on a level 30 character: Fate's
+tooltip of 2026-12-08 ("7a. 51"), where SimulationCraft's game data gives its bonus 12378 item level
+36 at drop level 30. The six entries that wear it, all on All-Time, run it with `ilevel=51` on the
+line: Retribution, Arms, Frost Death Knight, Unholy and Fury's With BRE and UTB + UTB builds. At 51
+it has 15 critical strike, and Iron Strength is 32 Strength at ten stacks.
+
+**Stats are whole numbers in the engine.** The engine cuts a buff's stat amount down to a whole
+number, whatever figure the report prints for it (SimulationCraft's
+`stat_buff_t::update_player_buff_stat`, read at revision d38855b: the amount times the stacks,
+truncated; BracketSim's reports agree, their stat tables showing the same attack power under three
+buffs printed as 7.01, 7.32 and 7.99). At level 30 Flask of Endless Rage (7.32 attack power),
+Darkmoon Firewater (7.01) and Winterfall Firewater (7.99) are each 7, and Heart of Roccor's Iron
+Strength at ten stacks is 25 Strength at 2.52 a stack and 32 at 3.29. So two such buffs are not
+compared by their printed amounts or by a stat weight: that gave gaps of 3, 4 and 12 DPS between the
+three consumables in 2026-11, and the runs of 2026-12-08 on Marksmanship's and Frost Death Knight's
+WotLK builds show none. They are compared whole number against whole number, or by a run. In the
+same source an attribute is floored after its multiplier (`get_attribute`) and total attack power is
+rounded after Battle Shout's 5% (`composite_total_attack_power_by_type`). So a flask's 7 points or a
+food's 5 Strength count for a point more or less of attack power according to the Strength under
+them, and their Buff worth rows move when another item changes that Strength: by 5 to 17 DPS when
+Heart of Roccor went to 51, up on Fury's two builds and down on Arms and Frost Death Knight
+(Unholy's stayed), with no fault in a run.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark).
@@ -1764,7 +1787,7 @@ holds the three by item, and another belt is added on his word, not on a run.
   Retribution's All-Time rows are those of the 3,238 run, carried under the 3,321 of 2026-11-25.
   Superseded on 2026-12-06: one batch of 1,976 files measured every record again and the Herald
   lists and WotLK builds for the first time (Wave workflow, the landing of that day).
-- Heart of Roccor at two item levels (2026-11-25): OPEN, Fate's. Retribution's All-Time re-run
+- Heart of Roccor at two item levels (2026-11-25): CLOSED 2026-12-08. Retribution's All-Time re-run
   of that day (3,321, from 3,238) has the trinket at 51: the input reads ilevel=51 beside
   drop_level=30, with the two bonus ids every Roccor line in the repo has (7756, 12378). The
   five other entries that wear it ran it at 36: Arms, Frost DK and Unholy on All-Time, and
@@ -1786,7 +1809,16 @@ holds the three by item, and another belt is added on his word, not on a run.
   that wear the trinket at 36 are run again at 51, each with its Buff worth legs: Arms's, Frost
   Death Knight's and Unholy's All-Time lists and Fury's two All-Time builds, With BRE and UTB + UTB.
   The files went to him that day. Open until they land; the entry leaves ILVL_SPLIT_OK then.
-- Herald WotLK builds of the two Death Knights (2026-11-26): OPEN, Fate's. Three things in the
+  CLOSED 2026-12-08 (patch 374): the five were run again at 51 between 14:24 and 14:29, stat weights
+  on, and read 3,496 (Arms, from 3,419), 5,073 and 4,761 (Fury's With BRE and UTB + UTB builds, from
+  4,961 and 4,656), 4,745 (Frost Death Knight, from 4,624) and 3,433 (Unholy, from 3,345): 77, 112,
+  105, 121 and 88 DPS, 2.3% to 2.6%, where Retribution's re-run of 2026-11-25 gained 83. Each report
+  prints the file that ran, and its gear table is that of the record it replaces but for the
+  trinket: 15 crit for 11, and Iron Strength at 3.29 Strength a stack for 2.52, which the engine
+  counts as 32 Strength at ten stacks for 25 (Standing rulings, stats are whole numbers in the
+  engine). All six rows that wear the trinket read 51 and its entry is out of ILVL_SPLIT_OK, where
+  the Signet and the Seal remain. The level is a standing ruling now (Heart of Roccor is 51).
+- Herald WotLK builds of the two Death Knights (2026-11-26): CLOSED 2026-12-08. Three things in the
   runs as sent. (1) No rune and no wrist enchant. Bonereaver's Edge carries no enchant, neither
   buff table shows Unholy Strength, and Bracers of Eradication carry none either, where the
   Raidbots-era Herald lists and every BracketSim record of the two specs have Rune of the Fallen
@@ -1819,8 +1851,12 @@ holds the three by item, and another belt is added on his word, not on a run.
   The question left beside the three, whether the WotLK build becomes the Herald list: CLOSED
   2026-12-08. Asked, Fate keeps both ("3. A"): a Herald list and its WotLK build side by side, the
   list above, as his rule of 2026-12-05 has it.
+  (2) CLOSED 2026-12-08 (patch 374) with Marksmanship's item below: the three ways read alike, the
+  engine counting 7 attack power for each, and Frost's build stays on Darkmoon Firewater. The "about
+  3 DPS" above was a figure from the amounts the reports print, not a measure. Nothing of this item
+  is left to rule.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
-  OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
+  CLOSED 2026-12-08. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
   it at 15, as do the ten other rows that wear it. At 1 the token has no stats (6 Haste at 15)
   and Rage of the Fallen gives 0.00 attack power a stack where it gives 0.25 at 15, 5 at its 20
@@ -1839,6 +1875,8 @@ holds the three by item, and another belt is added on his word, not on a run.
   (2) RULED 2026-12-08: Devastation's build is run again with Flame Cap, as Fire Mage's below. (3)
   is the belts' item below.
   (3) CLOSED 2026-12-08 (patch 373) with the belts' item below: the three belts can carry the proc.
+  (2) CLOSED 2026-12-08 (patch 374): with Flame Cap Devastation's build reads 3,836, from 3,792
+  (Fire Mage's item below). Nothing of this item is left to rule.
 - Herald WotLK builds of 2026-11-28 (Frost Mage, Survival, Feral): CLOSED, Fate's. Frost Mage's
   run has nothing to report. (1) Feral ran with no enchant on any gear line: neck, shoulders,
   back, chest, wrists, hands, legs, feet, both rings and the main hand are bare, as every line
@@ -1867,7 +1905,7 @@ holds the three by item, and another belt is added on his word, not on a run.
   exception is gone and ONE_HAND_ALONE_OK is empty.
   The title said OPEN until 2026-12-08, when the three points had been closed since the 6th; nothing
   of this item was left to rule.
-- Fire Mage's Herald WotLK build (2026-11-28): OPEN, Fate's. The run has no Flame Cap: its buff
+- Fire Mage's Herald WotLK build (2026-11-28): CLOSED 2026-12-08. The run has no Flame Cap: its buff
   table shows no bracketsim_fire_spell_power, which the All-Time and Obtainable reports do.
   Flame Cap is 116 and 115 DPS on Fire's two Buff worth boards (2.4% and 2.5%), so the 4,060
   reads low by about that. Devastation's build of 2026-11-27 has the same gap. Arcane's run of
@@ -1875,7 +1913,12 @@ holds the three by item, and another belt is added on his word, not on a run.
   RULED 2026-12-08: the two builds are run again with Flame Cap ("Relancer les deux builds avec
   Flame Cap"), each with its Buff worth legs, a no-Flame-Cap leg among them. Files out that day;
   open until they land.
-- Marksmanship's Herald WotLK build (2026-11-28): OPEN, Fate's. (1) Herkuml War Token ran at
+  CLOSED 2026-12-08 (patch 374): run again with the Flame Cap box ticked, the two builds read 4,170
+  (Fire Mage, from 4,072) and 3,836 (Devastation, from 3,792), under their Herald lists (4,351 and
+  3,885). Their buff tables show bracketsim_fire_spell_power, and the no-Flame-Cap leg of each panel
+  puts the buff at 98 and 42 DPS (2.4% and 1.1%), where the two numbers gained 98 and 44. All 34
+  records of the seven specs that take Flame Cap run it.
+- Marksmanship's Herald WotLK build (2026-11-28): CLOSED 2026-12-08. (1) Herkuml War Token ran at
   item level 1, as on Beast Mastery's build of 2026-11-27: no stats and no attack power from
   Rage of the Fallen, where at 15 it has 6 Haste and 5 attack power at 20 stacks. On this run's
   weights (Haste 6.30, AP 12.00) that is about 100 DPS, 2.5%. CLOSED on 2026-12-03 by re-run at
@@ -1891,6 +1934,23 @@ holds the three by item, and another belt is added on his word, not on a run.
   legs. Marksmanship's Herald list (3,955, on the flask, 7 above its build) is run on Winterfall
   Firewater as well: a build that took the elixir could read above its list, which the rule of
   2026-12-05 forbids. Open until they land.
+  (2) CLOSED 2026-12-08 (patch 374): the three ways read alike and both builds stay as stored.
+  Record runs, stat weights on: Marksmanship 3,947.80 as stored, 3,947.41 on the flask and 3,947.26
+  on Winterfall Firewater, a run's error being 1.6 (its stored record reads 3,947.96); Frost Death
+  Knight 3,879.15, 3,878.58 and 3,881.67, with an error of 2.6 (stored 3,877.86). The baselines of
+  the legs are a second run of the two changed ways: 3,947.77 and 3,946.81 on Marksmanship, 3,880.35
+  and 3,879.59 on Frost Death Knight, where the flask reads over the elixir that read over it in the
+  record runs. Marksmanship's Herald list on Winterfall Firewater reads 3,955.21 where its record,
+  on the flask, reads 3,954.90. The figures above expected a gap of 4 and 12 DPS, from the amounts
+  the reports print and a stat weight, and there is none to find: the engine counts a stat buff in
+  whole points (Standing rulings), so 7.01, 7.32 and 7.99 attack power are each 7. The stat tables
+  of these reports show it: 265 attack power on Marksmanship and 250 on Frost Death Knight with any
+  of the three; and on the legs of the flask and of Winterfall Firewater alike, 258 and 243 without
+  the consumable and 253 and 239 without Battle Shout, which is 7 points and their 5%, the table
+  cutting the product to a whole number. The three are one build to the engine and the readings are
+  draws of one number. Nothing of the page changes. The test Fate asked for if Winterfall Firewater
+  won (answer 7 of 14:14) is not cut: on the 63 records that run the flask the elixir would count
+  the same 7.
 - Enhancement's Herald WotLK build (2026-11-29): CLOSED 2026-12-08. Its belt, Belt of Merciless
   Cruelty, ran with three gems on one socket, bonus 1808 on the line and the buckle's: the
   question the item of 2026-11-27 puts for Devourer's belt, now on two rows. If a belt counts no
@@ -2574,6 +2634,11 @@ tables below); the other 61, whose headers ticked only the buffs their class use
 under the nine on Fate's ruling of that day (patch 370). What the wider set adds was measured there:
 nothing a run of 20,000 can show, no record moving by more than 5 and as many down as up. The world
 buffs, the armor debuffs and the consumables are as above.
+
+Flame Cap is ticked on every record of the seven specs BracketSim offers it to, 34 records, since
+Fire Mage's and Devastation's Herald WotLK builds were run again with it on 2026-12-08 (patch 374):
+Restoration and Elemental Shaman, Fire Mage, the three Warlocks and Devastation, on their three
+lists, their seven WotLK builds and the six Nibelung builds.
 
 A run BracketSim splits across the cores (Batch Sim does, and so do some single runs since
 2026-11-25) comes with a report of its first part alone, and says so in a banner over the
@@ -3685,6 +3750,67 @@ patch 372: the note it put on Demonology's Herald trinket quoted 2,960, the Alli
 number, and validate.js warns of a number in a note that is not the list's; the gates were read for
 PASSED alone and the warning went out with the patch. The note now gives the gap as about 0.5%, and
 the validator runs without a warning. No number of the page changes.
+
+The rulings batch landed (2026-12-08, patch 374). Fate applied patch 373 and sent back the results
+of `rulings-2026-12-08.zip`: 184 whole runs of 20,000 iterations on git d57cd60, made from 14:15 to
+14:29, 14 records with stat weights and 170 legs. Each report was read against the file that ran:
+its mean is the summary's number and it prints the file; its gear table is the stored report's, but
+for Heart of Roccor at 51 on the 82 runs of that ruling; a leg's buff tables are its baseline's but
+for what the leg switches; every weapon the file gives a stone or an oil has it. Seven records land.
+Five All-Time records wear the trinket at 51 (7a): Arms 3,496 (3,496.08, from 3,419), Fury's With
+BRE build 5,073 (5,073.24, from 4,961) and UTB + UTB build 4,761 (4,761.26, from 4,656), Frost Death
+Knight 4,745 (4,744.81, from 4,624) and Unholy 3,433 (3,433.03, from 3,345). Two Herald WotLK builds
+tick Flame Cap (7d): Fire Mage 4,170 (4,169.51, from 4,072) and Devastation 3,836 (3,836.46, from
+3,792), each under its list. A stored profile is the batch's copy of the one it replaces, with the
+run's own header lines and the body its report prints. Against the stored one the five differ by the
+result, report and stat-weight lines, the trinket's line and the two figures the report derives from
+the gear (the mean item level, up by 1.00, or by 0.94 on Fury's sixteen slots, and the crit rating,
+up by 4); the two differ by the same three header lines, the sim date and the Flame Cap box. The
+page takes 27 leaves from the records: the seven numbers (ten leaves, a list's number being written
+twice), five rows at 51, the crit rating and share of five stat panels, and the sim date of the two
+builds. The seven Buff worth panels are set from the batch's legs by the rule: 105 rows measured
+again and two added, the Flame Cap rows of the two builds (98 DPS, 2.4%, and 42, 1.1%), placed after
+Bloodlust (Drums) as on the 32 panels that had one. On the two builds the Total rows grow by 99 and
+42, the Flame Cap they now hold, and the 28 other rows move by 7 at most. On the five All-Time
+panels the Total rows grow by 15 to 34 DPS and the armor rows by 1 to 33; of the 55 other rows 51
+move by 10 at most, and the four others are on Fury's builds: Consumables on both (433 from 413, and
+377 from 365), and Food (70 from 53) and Battle Shout (249 from 232) on With BRE, whose baseline
+reads 3.4 over its record run. Those rows were looked at again and hold. The three batches before
+this one agree on them within 3 (Food 50, 53 and 53; Battle Shout 232, 235 and 232), the legs'
+reports show the stat tables of the morning's legs but for the trinket's 4 crit (all 77, table for
+table), and the Consumables and Total legs move with them. The cause is in the engine's whole
+numbers (Standing rulings): SimulationCraft rounds total attack power after Battle Shout's 5%, so a
+flask's 7 points count for 7 or 8 and a food's 5 Strength for 5 or 6 according to the Strength under
+them, which the trinket moves by 7. Worked on the stat tables' figures, with ten stacks of Iron
+Strength, no other proc and no weapon term, the food goes from 5 to 6 attack power on Fury's builds
+and from 6 to 5 on Arms, and the flask from 7 to 8 and from 8 to 7, the way the rows move (Food 53
+to 70 and 45 to 53 on Fury, 50 to 45 on Arms; Flask 74 to 84 and 61 to 68, and 68 to 63). On the
+All-Time board Arms passes Demonology (3,434) and is 18th, and Unholy, at 3,433, stays 20th one DPS
+under Demonology; among the WotLK builds Devastation's passes Windwalker's (3,825) and is 8th. The
+entry of 231456 is out of ILVL_SPLIT_OK, as validate.js asks once the page shows one level; the
+Signet and the Seal remain. 16 share pages follow: the three specs' own pages and their three
+lists', Fury's two builds and the two WotLK builds. The summary is stored as it came in list/Buff
+worth (`2026-12-08 rulings - summary.csv`, its rows in the order Batch Sim returned them) with a
+README entry: 117 rows of record and 67 of the elixir test. That test (7e) is closed under Open
+rulings, Marksmanship's Herald WotLK build: the three ways read alike on both builds, each run
+within its error of the others, and the baselines put the flask over the elixir that read over it in
+the record runs. The reason was read in the stat tables (the same attack power under buffs printed
+as 7.01, 7.32 and 7.99) and then in SimulationCraft's source, which truncates a stat buff's amount:
+each of the three is 7 attack power, and it is a standing ruling now. Both builds stay as stored,
+and the test on the 63 records that run the flask is not cut. The figures this record gave for the
+gap on 2026-11-26 and 2026-11-28 (about 3 DPS, then 4 and 12) were worked out from printed amounts
+and a stat weight, not run, and were wrong. Read back before the patch went out: the 128 stored
+records against their own reports and the page (11,783 checks, none disagrees); every Buff worth row
+from the four stored summaries by the rule, with a script written apart from the one that set them
+(128 panels, 1,948 rows, none disagrees); the dataset leaf for leaf against patch 373's (200 leaves
+on six specs: the 27 above and 173 in the seven panels, nothing else); in a browser, 132 views at
+1400, 390 and 320 px without a script error or a sideways overflow, the Buff worth card of each of
+the 128 list and build views against its panel at 1400 and 390 px, the six rows of the trinket at
+51, the rankings, and the Flame Cap chart of the WotLK view, which reads 7 of 7 specs. validate.js
+runs without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warnings on 128 profiles,
+and gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first
+sentence has 91 characters. Out with Fate after this patch: the batches `names-2026-12-08.zip` (12
+files) and `weapons-2026-12-08.zip` (635 files).
 
 Until 2026-10-22 (Raidbots):
 

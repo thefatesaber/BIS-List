@@ -7,6 +7,40 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] Heart of Roccor is item level 51 on five All-Time records; two WotLK builds take Flame Cap.
+  Fate read the trinket at 51 on a level 30 character, so the five records that wore it at 36 are
+  run again at 51, the level Retribution's record already ran: Arms 3,496 (from 3,419), Frost Death
+  Knight 4,745 (from 4,624), Unholy 3,433 (from 3,345), and Fury's With BRE and UTB + UTB builds
+  5,073 and 4,761 (from 4,961 and 4,656). That is 77 to 121 DPS, 2.3% to 2.6%. At 51 the trinket has
+  15 critical strike where it had 11, and Iron Strength holds 32 Strength at ten stacks where it
+  held 25. On the All-Time board Arms passes Demonology and is 18th; no other place changes. No
+  item, gem, enchant or talent changes.
+  Fire Mage's and Devastation's Herald WotLK builds are run again with Flame Cap, which their lists
+  run: 4,170 (from 4,072) and 3,836 (from 3,792). Each stays under its Herald list (4,351 and
+  3,885); among the WotLK builds Devastation's passes Windwalker's and is 8th. Every record of the
+  seven specs that take Flame Cap now runs it, 34 records.
+  The seven Buff worth panels are measured again on the new records, 110 runs. The two builds gain a
+  Flame Cap row, 98 DPS (2.4%) on Fire Mage's and 42 (1.1%) on Devastation's, and their Total rows
+  grow by as much. On the five All-Time panels the Total rows grow by 15 to 34 DPS and the armor
+  rows by up to 33, with the numbers; of the 55 other rows, 51 move by 10 at most. Fury's With BRE
+  panel moves most: Consumables 433 from 413, Food 70 from 53 and Battle Shout 249 from 232. No run
+  of the 117 lost a weapon buff.
+  validate.js no longer holds an item-level exception for the trinket: every row that wears it reads
+  51.
+- [repo] The elixir test: three consumables read alike on two WotLK builds, which stay as stored.
+  Fate's ruling was to run Marksmanship's and Frost Death Knight's WotLK builds both ways and keep
+  the higher. They were run three ways: as stored on Darkmoon Firewater, on Flask of Endless Rage
+  and on Winterfall Firewater, each as a record run and, for the two changed ways, again as the
+  baseline of its Buff worth legs. Marksmanship reads 3,947.80 as stored, 3,947.41 and 3,947.77 on
+  the flask, 3,947.26 and 3,946.81 on Winterfall Firewater, a run's error being 1.6; Frost Death
+  Knight reads 3,879.15, then 3,878.58 and 3,880.35, then 3,881.67 and 3,879.59, with an error of
+  2.6. No way stands out, and none can: the engine counts a stat buff in whole points, so the three,
+  which the reports print as 7.01, 7.32 and 7.99 attack power, are each 7, and every one of these
+  reports shows the same attack power in its stat table (265 and 250). Both builds stay as stored
+  and nothing of the page changes for them.
+  Winterfall Firewater did not win, so it is not tested on the 63 records that run the flask: it
+  would count the same 7 there. The batch's summary is stored in list/Buff worth, 184 rows: 117 of
+  record, 67 of this test.
 - [page] Solace of the Fallen's 26 rows say it is the Horde's name and link the Alliance's twin.
   Solace of the Fallen is what the Horde loots; the Alliance loots the same trinket as Solace of the
   Defeated. Each row that wears it now says so under the item, both names linked at the row's item

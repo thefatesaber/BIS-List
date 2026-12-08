@@ -3,15 +3,15 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,072 DPS (±0.9 / 0.023%), 20000 iterations
+# Result           : 4,170 DPS (±1.0 / 0.023%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4072 - Mage Fire - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 4170 - Mage Fire - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
 #   Raid buff preset: Optimal Raid Buffs
-#   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
+#   World buffs:   [x] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
 #                  [ ] Icecrown Citadel  [ ] Plague Stream
 #                  [ ] Adventurer's Journal
 #   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 11.61 > SP 10.39 > Haste 6.71 > Vers 5.38 > Mastery 4.80 > Crit 2.44
+# Stat weights (DPS): Int 11.61 > SP 10.39 > Haste 6.84 > Vers 5.52 > Mastery 4.92 > Crit 2.51
 # ============================================================================
 
 mage="Fateccaster"

@@ -552,8 +552,6 @@ const ILVL_SPLIT_OK = new Map([
              why: "Signet of the False Accuser: 47 is its Timewalking version, on ten Full buffed lists: Frost DK, Devourer and Shadow (ruled 2026-09-26) and the seven of S24 (D32, 2026-10-12)" }],
   [134487, { levels: { 33: null, 47: ["alltime"] },
              why: "Arch-Druid's Tainted Seal: 47 is its Timewalking version, on nine of the same ten (Fury keeps Fleshfused Circle in Ring 1); the same two rulings" }],
-  [231456, { levels: { 36: null, 51: ["alltime"] },
-             why: "Heart of Roccor: Retribution All-Time ran it at 51, the sim of record on 2026-11-25 (ilevel=51 beside drop_level=30 in the input); Arms, Frost DK, Unholy and two Fury builds ran it at 36, the level SimulationCraft's game data gives its bonus 12378 at drop level 30 (51 is its level at drop level 43)" }],
 ]);
 for (const [id, byIlvl] of ilvlById) {
   if (byIlvl.size < 2) continue;

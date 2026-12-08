@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,961 DPS (±2.0 / 0.040%), 20000 iterations
+# Result           : 5,073 DPS (±2.0 / 0.039%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4961 - Warrior Fury - With BRE.html (same folder; /r/ share links expire)
+# Report           : 5073 - Warrior Fury - With BRE.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 48.78 > WOHdps 16.89 > Str 11.60 > AP 11.03 > Mastery 8.92 > Haste 8.37 > Vers 7.94 > Crit 5.55
+# Stat weights (DPS): Wdps 49.00 > WOHdps 16.98 > Str 11.27 > AP 10.94 > Mastery 9.12 > Haste 8.65 > Vers 8.12 > Crit 5.53
 # ============================================================================
 
 warrior="gilgammeshh"
@@ -191,17 +191,17 @@ feet=onslaught_treads,id=34569,bonus_id=9037,ilevel=44,gem_id=213494,enchant_id=
 finger1=signet_of_the_false_accuser,id=178824,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=213494,enchant_id=6110,drop_level=30
 finger2=archdruids_tainted_seal,id=134487,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=213500,enchant_id=6110,drop_level=30
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38
-trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=36,drop_level=30,content_tuning=181
+trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=51,drop_level=30,content_tuning=181
 main_hand=the_untamed_blade,id=19334,bonus_id=9031,ilevel=40,enchant_id=1900
 off_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,enchant_id=1900
 
 # Gear Summary
-# gear_ilvl=41.44
+# gear_ilvl=42.38
 # gear_strength=110
 # gear_agility=7
 # gear_stamina=95
 # gear_attack_power=6
-# gear_crit_rating=91
+# gear_crit_rating=95
 # gear_haste_rating=149
 # gear_mastery_rating=100
 # gear_versatility_rating=22

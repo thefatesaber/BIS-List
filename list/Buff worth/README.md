@@ -111,6 +111,24 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   whole runs of 20,000 iterations on git d57cd60 and their means are the csv's numbers. Every run
   was checked against its file (stones on the weapons, buff tables changed by the leg alone); none
   lost a weapon buff. The first column carries the folder the file was in.
+- `2026-12-08 rulings - summary.csv`: 184 files, run from 14:15 to 14:29 on 2026-12-08 on three of
+  Fate's rulings of that day: whole runs of 20,000 iterations on git d57cd60, their means the csv's
+  numbers, every run checked against its file (stones on the weapons, buff tables changed by the leg
+  alone), none without its weapon buff. The rows are in the order Batch Sim returned them, and the
+  first column carries the folder the file was in. Folder `0 record` holds 14 record runs, stat
+  weights on; the four other folders hold 170 legs. Seven entries are of record, the record run
+  their number on the page and the legs their rows, in place of every row an earlier summary has
+  under the same entry. Five are All-Time entries with Heart of Roccor at item level 51 where they
+  ran it at 36: `AT - Warrior Arms`, `AT - Warrior Fury - With BRE`, `AT - Warrior Fury - UTB +
+  UTB`, `AT - Death Knight Frost` and `AT - Death Knight Unholy`, 77 legs. Two are Herald WotLK
+  builds with the Flame Cap box ticked: `HE - Mage Fire - WotLK` and `HE - Evoker Devastation -
+  WotLK`, 33 legs, a `no Flame Cap` leg on each, which is their new Flame Cap row. The 67 other rows
+  are a test and feed no panel: Marksmanship's and Frost Death Knight's WotLK builds on Flask of
+  Endless Rage (`... WotLK flask`) and on Winterfall Firewater (`... WotLK winterfall`), each a
+  record run and 15 legs, beside the two builds `as stored` on Darkmoon Firewater and Marksmanship's
+  Herald list on Winterfall Firewater, record runs alone. The three consumables read alike, within a
+  run's error: the engine counts a stat buff in whole points, and each of the three is 7 attack
+  power at level 30 (PROJECT.md, Standing rulings). Both builds stay as stored.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
