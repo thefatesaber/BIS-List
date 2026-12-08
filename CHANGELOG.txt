@@ -7,6 +7,31 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-07
+- [page] All-Time: 46 records re-run on BracketSim's build of the day. Feral reads 4,615, from 4,892.
+  Asked by Fate: Frost Death Knight's All-Time record was alone on BracketSim's build of 7 December
+  (git d57cd60), so he ran every record of the page again that evening, unchanged, as Batch Sim runs
+  of 20,000 iterations. This is the All-Time folder: 26 lists and their 20 builds take the numbers,
+  profiles and reports of those runs. No row of gear changed.
+  Feral loses 277 with the same weapon, stone and profile. The Jackhammer's haste proc is up 32.7%
+  of the fight where it was up 51.1% on the build of 6 December, 12.5 procs a fight where 22.6. On
+  Fury, which wears it in the off hand, the proc is up 81.2% where 81.3%, and Fury reads 5,370 from
+  5,372. The Jackhammer stays Feral's All-Time weapon: Distant Land read 4,530 on this list on 6
+  December, and Feral's Obtainable list, which wears it, reads 4,356 on the new build where it read
+  4,355. Feral is 7th of the 27 All-Time lists, from 5th, behind Fire (4,780) and Frost Death Knight
+  (4,629).
+  Feral's Buff worth panel is measured again on the new record, by 15 runs made the same evening:
+  everything off together is 1,743 (37.8% of the number), the weapon stone 826, Skyfury 441, Battle
+  Shout 215, Mark of the Wild 133, Bloodlust 127, and a teammate's Annihilator with Phantom Blade
+  1,235.
+  The 25 other lists moved by 2 DPS at most and eleven not at all; the 20 builds by 3 at most.
+  Survival (4,387) and Outlaw's Blackout Truncheon build (3,722) keep their numbers: their first
+  runs lost a weapon stone in Batch Sim and read 4,048 and 3,651, so both were run again, with their
+  stones. Frost Death Knight's record, already on this build, ran as the control and reads 4,629
+  again.
+  On the other panels a percentage is of the new number: 15 rows move by a tenth of a point. Ten
+  gear lines that carried no item level have ilevel=33 written, the level their runs had, and the
+  linter's warnings fall from 14 to 4. list/Buff worth gains the summary of the 19 runs made after
+  the batch.
 - [page] Frost Death Knight's All-Time list reads 4,629, from 4,609, with its neck at item level 33.
   Asked by Fate, from the site pass (M7 of the board): he ran the record again the same evening with
   ilevel=33 written on the neck's line.

@@ -2180,18 +2180,31 @@ re-sync from upstream must not bring them back.
   361. The changelog entry's first sentence has 91 characters: one of 116 moved the page by 19 px at
   340 and 320 px when the update line loaded, and this one holds at 17 widths from 1920 to 320 px.
   Of the board's 35, M5 alone is not decided.
-- BracketSim's build of 2026-12-07 (git d57cd60, WoW 12.1.7.71263, hotfix 2026-12-02): READ on Frost
-  Death Knight alone, with the landing of patch 363; nothing is asked. Frost DK's All-Time record is
-  the first on it; the 127 others are on 754d45e, on the same game build and hotfix. The 15 Buff
-  worth legs run with the record are the batch's files of 2026-12-06 with an item level written on
-  the neck's line, so each pair of legs is the old build against the new with the neck between them:
-  the new read 13 to 24 above the old, 17.3 on average (standard error 0.7), where the neck's point
-  of haste and point of mastery are worth 17.5 by the new run's stat weights and 17.6 by the old's.
-  The 14 buffs with an uptime in the record's two reports are up for the same share of the fight to
-  0.09 of a point (Bonereaver's Edge 84.27% and 84.28%, Killing Machine 58.89% and 58.92%, Unholy
-  Strength 76.40% and 76.31%). Nothing shows d57cd60 reading this spec another way than 754d45e. No
-  other spec has been run on it: a record run again from here on lands on this build or a later one,
-  beside records on 754d45e, and what the build changed is not known.
+- BracketSim's build of 2026-12-07 (git d57cd60, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's,
+  on what it changed for The Jackhammer on Feral. Read first on Frost Death Knight alone, with the
+  landing of patch 363. The 15 Buff worth legs run with that record are the batch's files of
+  2026-12-06 with an item level written on the neck's line, so each pair of legs is the old build
+  against the new with the neck between them: the new read 13 to 24 above the old, 17.3 on average
+  (standard error 0.7), where the neck's point of haste and point of mastery are worth 17.5 by the
+  new run's stat weights and 17.6 by the old's. The 14 buffs with an uptime in the record's two
+  reports are up for the same share of the fight to 0.09 of a point (Bonereaver's Edge 84.27% and
+  84.28%, Killing Machine 58.89% and 58.92%, Unholy Strength 76.40% and 76.31%). Fate then ran every
+  record on the build the same evening (Wave workflow): the All-Time folder is landed (patch 364),
+  and Obtainable and Herald follow in patches 365 and 366. Of the 127 records run again, 126 read
+  within 4 DPS of their number on 754d45e, 52 of them the same number, and over the 128 pairs of
+  reports (1,574 buff and debuff rows) no uptime moves by a point but on one record. Feral's
+  All-Time record reads 4,615 from 4,892: the same weapon, stone, enchant and profile, and The
+  Jackhammer's haste proc up 32.70% of the fight where 51.06% (12.5 procs a fight where 22.6). The
+  15 legs of its Buff worth batch, run again, read 182 to 348 under the same legs of 2026-12-06, so
+  the reading is the build's and not one run's. Fury wears the same weapon in the off hand and its
+  proc is unchanged (81.16% where 81.30%). What the build changed is not known: no note of
+  BracketSim's on it was read. Open: (1) whether the proc's new reading on a druid is meant is
+  BracketSim's to say and Fate's to ask. (2) The Jackhammer keeps Feral's All-Time list on
+  inference, not on a run: it reads 4,615 where Distant Land read 4,530 on that list on 2026-12-06
+  (754d45e), and Feral's Obtainable list, on Distant Land, reads 4,356 on the new build where 4,355.
+  Its lead is 85 where it was 362, and no other weapon of the sweep of 2026-12-06 was run on this
+  build. (3) The runs of 2026-12-06 that put The Jackhammer where no list wears it (Obtainable
+  4,713, Herald 4,444, the WotLK build 3,647) are of the old build.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3229,6 +3242,74 @@ are the 4,609 run's; run on this tree, make_batch_all.py writes the 15 legs as t
 second comment line apart. The Buff worth view still dates its rows 6 December
 (CONFIG.buffWorthDate), the day of the 127 other panels. 127 records are runs of 2026-12-04 to
 2026-12-06 on git 754d45e and this one a run of 2026-12-07 on d57cd60 (Open rulings).
+
+Fate ran every record again on 2026-12-07, the evening patch 363 left Frost Death Knight's All-Time
+record alone on git d57cd60 ("generate a batch to sim for every spec and every builds"). 128 Batch
+Sim files went to him at 19:42, one a record, cut from the tree of patch 363: the baseline leg
+list/Buff worth/make_batch_all.py writes for the record (the stored profile without its comments and
+without BracketSim's injected trinket lines, the fight options of the lists, the option block ticked
+as the stored header), with the stored actor's name back and stat weights on, as the record's file
+of patch 363 was made. Fourteen gear lines of eleven records carried no ilevel= (lint_profiles.js
+warns of them since patch 362) and went out with ilevel=33 written after bonus_id=: each stored
+report shows the item at 33, and every stored run of the same line with the level written, 1 to 21
+of them by item, reads the same stats. The runs came back at 20:41 (19:49 to 20:41): 128 whole runs
+of 20,000 iterations with no notice, on git d57cd60 (WoW 12.1.7.71263, hotfix 2026-12-02). Each was
+read against its file and its stored record. The report's own profile is the file that was sent
+(region= and server= are not written back, and BracketSim's injected trinket lines are its own), its
+mean is the summary's number, its gear table is the stored report's item for item, level for level
+and stat for stat, its constant buffs, Drums, Flame Cap, stat table and talents are the stored
+report's, and the stone or oil is on every weapon the file names. Two runs fail the last. Survival's
+All-Time record lost its main-hand stone (the report's profile reads
+temporary_enchant=off_hand:hissing_rune_3; Vibroblade 7 to 15 where 19 to 27, 96 crit where 100;
+4,048) and Outlaw's Blackout Truncheon build its off-hand stone
+(temporary_enchant=main_hand:adamantite_weightstone; Blackout Truncheon 9 to 13 where 21 to 25, 66
+crit where 70; 3,651). It is the flake Batch Sim showed in November (list/Buff worth/README.md),
+again on Survival's All-Time file. Both runs are void. The two files went back at 20:50, two copies
+each, with the 15 legs of Feral's All-Time Buff worth batch, and ran at 20:52 to 20:57: 19 whole
+runs on the same build, every stone on, each report's profile the file that was sent, each leg's
+buff tables differing from the baseline's by what the leg switches. Survival reads 4,387 (4,387.27,
+plus or minus 1.9) and 4,385 (4,384.89), Outlaw's build 3,722 (3,722.46, 2.3) and 3,724 (3,723.94):
+the first run of each is the record, and both numbers are those of 2026-12-06. Frost Death Knight's
+record ran as the control, on the file of patch 363: 4,629 (4,628.54, 3.1) where its record is
+4,628.73, and the record stays the run of 19:03.
+
+Of the 127 records run again, 126 read within 4 DPS of their number on 754d45e: 52 the same, 105
+within 1, 122 within 2. Feral's All-Time record is the one that moved, 4,615 (4,615.18, plus or
+minus 2.4) from 4,892 (4,891.60). Its report shows The Jackhammer with the Weightstone on (75.6 to
+80.6, as stored) and the same sheet (243 Agility, 134 haste, 107 crit); of its buffs only the
+weapon's haste proc moves, 7.8 starts and 4.7 refreshes a fight where 10.1 and 12.5, up 32.70% where
+51.06% (Mark of the Claw 28.96% where 28.93%, Dragonspine Flurry 29.42% where 29.99%). The weights
+follow: Wdps 67.21 > Agi 11.83 > AP 11.21 > Crit 7.61 > Vers 7.54 > Haste 6.63 > Mastery 4.35, where
+Wdps 71.24 > Agi 12.54 > AP 11.88 > Crit 8.24 > Vers 8.00 > Haste 6.19 > Mastery 4.61. Over the 128
+pairs of reports, the control's included, 1,574 buff and debuff rows have an uptime in both: none
+moves by a point but this one and, on the same record, Sabertooth on the target (41.95% where
+44.20%). Fury's Jackhammer, in the off hand, is up 81.16% where 81.30%. What follows from it is an
+open ruling (BracketSim's build of 2026-12-07).
+
+The All-Time folder landed first (patch 364): 26 lists and 20 builds, every record but Frost Death
+Knight's. Lists: 5,560 Restoration, 5,444 Devourer, 5,417 Shadow, 5,370 Fury, 4,780 Fire, 4,615
+Feral, 4,387 Survival, 4,371 Windwalker, 4,363 Assassination, 4,333 Marksmanship, 4,327 Frost Mage,
+4,230 Devastation, 4,141 Affliction, 4,085 Outlaw, 3,705 Destruction, 3,596 Balance, 3,433
+Demonology, 3,419 Arms, 3,345 Unholy, 3,332 Retribution, 3,231 Enhancement, 3,130 Havoc, 3,047
+Elemental, 2,833 Arcane, 2,680 Beast Mastery and 2,589 Subtlety. Eleven read the same number, five
+rise by 1 or 2 and nine lose 1 or 2. Builds: seven the same, eight up by 1 or 2, five down by 3 at
+most (Outlaw's Night Blade 3,753 from 3,756); Enhancement's Blackout Truncheon build reads 3,148,
+the number of its Hand of the Deceiver build. All-Time rank: Feral 5th to 7th, behind Fire and Frost
+Death Knight. Gear, gems, enchants, talents, consumables and stat panels are the stored ones on all
+46; only numbers and stamps move on the page, 89 leaves. Ten of the fourteen gear lines are in this
+folder (Fury's two rings, Retribution's neck and second ring, the first trinket of Balance,
+Affliction and Devastation, the first ring of Outlaw's three builds), and the linter's warnings fall
+from 14 to 4. A report's CRLF pairs are stored as LF, 2,906 over the 46. Feral's Buff worth panel is
+its 15 new legs' (baseline 4,616 on a record of 4,615). Rows, of 4,615: Total 1,743 (37.8%),
+Consumables 985 (21.3%), Potion 25, Flask 75, Food 55, Sharpening Stone 826 (17.9%), Hunter's Mark
+134 computed, Skyfury 441 (9.6%), Mark of the Wild 133 (2.9%, own cast), Battle Shout 215 (4.7%),
+Bloodlust 127 (2.8%), Power Infusion 199 (4.3%), armor pair 1,235 (26.8%), Annihilator 962 (20.8%),
+Phantom Blade 164 (3.6%). The shares are those of the 4,892 record to 0.3 of a point. On the other
+All-Time panels a cell is what the batch of 2026-12-06 measured and its percentage is of the new
+number of record, which moves 15 of them by a tenth of a point. The summary of the 19 runs sits in
+list/Buff worth; 128 records have a panel, 1,946 rows, and the Buff worth view still dates its rows
+6 December (CONFIG.buffWorthDate), the day of 126 panels. After this patch 47 records are runs of
+2026-12-07 on git d57cd60 and the 81 of the Obtainable and Herald folders are on 754d45e.
 
 Until 2026-10-22 (Raidbots):
 

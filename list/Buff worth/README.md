@@ -71,6 +71,15 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   754d45e; leg for leg they read 13 to 24 above the batch's, 17.3 on average, the neck's one
   point of haste and one of mastery. The first column carries the two folders a file was in,
   and the report names are cut short for it.
+- `2026-12-07 feral all-time - summary.csv`: 19 files, run after the 128 records were run again
+  that evening on BracketSim's build git d57cd60. Fifteen are the legs of the batch on Feral's
+  All-Time record, which reads 4,615 on that build where it read 4,892 on 754d45e (The
+  Jackhammer's haste proc is up 32.7% of the fight where 51.1%): the baseline reads 4,616, and
+  the 15 replace the batch's rows `AT - Druid Feral`, which are the 4,892 record's. Leg for leg
+  they read 182 to 348 under the batch's. The four others are two records run again with stat
+  weights on, twice each, after their first runs lost a weapon stone in Batch Sim: Survival's
+  All-Time record (4,387 and 4,385) and Outlaw's Blackout Truncheon build (3,722 and 3,724). The
+  first run of each is the record, and neither has rows here: their panels are the batch's.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
