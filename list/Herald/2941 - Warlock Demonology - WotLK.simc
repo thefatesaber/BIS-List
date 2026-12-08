@@ -6,7 +6,7 @@
 # Result           : 2,941 DPS (±0.8 / 0.028%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 2941 - Warlock Demonology - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,13 +23,13 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.20 > SP 8.23 > Crit 4.72 > Haste 4.52 > Vers 4.27 > Mastery 2.66
+# Stat weights (DPS): Int 9.20 > SP 8.23 > Crit 4.73 > Haste 4.49 > Vers 4.26 > Mastery 2.66
 # ============================================================================
 
 warlock="Fatecastr"
 source=default
 region=us
-server=thrall
+server=zuljin
 spec=demonology
 level=30
 race=orc

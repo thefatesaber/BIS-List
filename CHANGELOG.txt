@@ -24,6 +24,15 @@ served by the site and linked from the header.
   warrior records (gilgammeshh on Moon Guard), the eight warlock ones (Zul'jin) and Feral's All-Time
   record (Promoting); Frost Mage's All-Time record loses the stray space after its name. 14 stored
   profiles still differ from the roster, two on Obtainable and twelve on Herald.
+- [page] Demonology's Herald list is run again under its character: 2,944, from 2,945.
+  Fate ran the list and its WotLK build again as stored, under Fatecastr on Zul'jin; the list's
+  record carried the batch name L01 until now. The list reads 2,944 (2,944.10 ± 0.8, where its run
+  of 2026-12-07 read 2,944.77) and the build 2,941 (2,940.78), so the list stays above its build, by
+  3.3 ± 1.1. No item, gem, enchant, talent or Buff worth cell changes.
+  Three more runs came with them and are not on the page; they put numbers on the trinket's open
+  points. Empowered Shark's Tooth as a rare reward at item level 33 reads 2,949 and as an epic one
+  at 36 reads 2,962; the Alliance's Moonstone Luck Token at 30, in its place on the same orc, reads
+  2,960. Whether any of them may stand on the list is Fate's to rule.
 - [page] Feral's Obtainable list drops the note that called its weapon a stat stick.
   The note under Distant Land said weapon damage is normalized away in cat form and that Distant
   Land and Bloodfall tie inside noise. On BracketSim that is not so: a Weightstone adds 43 damage to

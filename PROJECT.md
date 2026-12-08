@@ -261,6 +261,7 @@ name. Since the 61 records run under the whole raid set landed (patch 370, 2026-
 five warrior records (Arms's Obtainable, Herald and WotLK ones and Fury's Herald and WotLK ones),
 seven warlock records (Demonology's Obtainable, Herald and WotLK ones, and the Herald and WotLK ones
 of Affliction and Destruction) and Feral's Herald and WotLK records; the stray space is gone.
+Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12.
 
 ## Open rulings
 
@@ -1943,6 +1944,17 @@ of Affliction and Destruction) and Feral's Herald and WotLK records; the stray s
   Horde twin, Asha's Fang, is an Agility trinket) and was not run at 30. (4) The stored record's
   actor is named L01, the batch file's name for the run, where every other record carries a
   character's name; the profile and the report are stored as they ran.
+  (4) CLOSED 2026-12-08 (patch 371): the list and its WotLK build were run again as stored under
+  Fatecastr on Zul'jin and are the records, 2,944 and 2,941 (the landing below). Three runs came
+  with them on the list's profile, on git d57cd60, to put numbers on (1) to (3): the trinket written
+  as a rare item at 33 (bonus 6710) reads 2,949.43, as an epic one at 36 (bonus 6712) 2,961.63, and
+  Moonstone Luck Token at 30 in its place, on the same orc, 2,959.71, where the list reads 2,944.10
+  and the build 2,940.78 (each ± 0.8 or 0.9). The reports show the trinket blue and purple, and
+  Shark's Bite at 45.21 and 47.28 critical strike, as the runs of 2026-12-06 that set the level
+  alone did: in the engine the quality adds nothing to the level. Moonstone Luck Token's Expanded
+  Mind is 55.25 Intellect for 20 s, up 20% of the fight. (1), (2) and (3) were put to Fate that day
+  as three questions (the level a tooltip shows; whether a rare or epic turn-in may stand on a list;
+  whether the row says Horde only) and stand until he answers.
 - The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
   17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
   numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
@@ -3537,6 +3549,21 @@ against its own report (128 records, 11,781 checks, none disagrees); the 128 pan
 stored summaries by the rule (1,946 rows, none disagrees); the dataset leaf for leaf against patch
 369 (1,063 leaves change, all under a number, a stamp, a Stamina line or a Buff worth row of those
 61, none added or removed).
+
+Demonology's Herald list under its character (patch 371, 2026-12-08). With the results of the 61,
+Fate sent five runs of 13:07 that day, cut that morning for the trinket's open points (Open
+rulings): the list and its WotLK build as stored, each under Fatecastr on Zul'jin with stat weights
+on, and three variants of the list's trinket line. All five are whole runs of 20,000 on git d57cd60
+and print the files that were sent; the two records show the gear, talents, buff tables and stat
+tables of the reports they replace. The list reads 2,944 (2,944.10 ± 0.8; 2,944.77 on 2026-12-07)
+and the build 2,941 (2,940.78; 2,941.25), so the list is above its build by 3.3 ± 1.1, as Fate's
+rule of 2026-12-05 wants. Landed: the two profiles and reports of record, the list's under its new
+number and under Fatecastr where it carried the batch name L01, both on `server=zuljin`; on the page
+the list's number and the two stamps, three leaves in all. The two Buff worth panels are the batch's
+rows of 2026-12-08, already run under Fatecastr, and no percentage of theirs moves. Five share pages
+follow. The changelog entry is filed under the two of the landing of the 61, so that the page's
+notice line keeps naming that landing. The three variants are not on the page and their reports are
+not stored; their numbers are in the open ruling.
 
 Until 2026-10-22 (Raidbots):
 
