@@ -263,6 +263,16 @@ seven warlock records (Demonology's Obtainable, Herald and WotLK ones, and the H
 of Affliction and Destruction) and Feral's Herald and WotLK records; the stray space is gone.
 Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12.
 
+**Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
+its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
+is not counted (Fate, 2026-12-08, on Demonology's Herald trinket: "non"). A row whose item one
+faction alone can get says so and names the other faction's equivalent (the same day: "Trouve
+l'équivalent alliance et indique le sur la page"). Empowered Shark's Tooth is the first such row.
+The game data flags one more item of the page for a faction: Solace of the Fallen (47271 and 47432,
+on 27 rows of the caster lists) is the Horde's name of the trinket the Alliance loots as Solace of
+the Defeated (47041 and 47059), the same item but for the name. Its rows say nothing of it yet;
+whether they should was put to Fate that day.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark).
@@ -1763,6 +1773,10 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   51 the five other entries are run at 51; at 36 Retribution is run at 36. validate.js holds the
   pair as an item-level exception (ILVL_SPLIT_OK, 231456) and fails once the page shows a single
   level, which is when the entry comes out.
+  RULED 2026-12-08: Fate read the tooltip on a level 30 character, 51 ("7a. 51"). The five entries
+  that wear the trinket at 36 are run again at 51, each with its Buff worth legs: Arms's, Frost
+  Death Knight's and Unholy's All-Time lists and Fury's two All-Time builds, With BRE and UTB + UTB.
+  The files went to him that day. Open until they land; the entry leaves ILVL_SPLIT_OK then.
 - Herald WotLK builds of the two Death Knights (2026-11-26): OPEN, Fate's. Three things in the
   runs as sent. (1) No rune and no wrist enchant. Bonereaver's Edge carries no enchant, neither
   buff table shows Unholy Strength, and Bracers of Eradication carry none either, where the
@@ -1791,6 +1805,8 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   on Retribution's Herald list alone, and the reason in ILVL_SPLIT_OK says so.
   (3) CLOSED on 2026-12-06: Retribution's Herald list on BracketSim wears Crystalforge War-Helm,
   so the helm is 38 on every row that wears it and its entry is out of ILVL_SPLIT_OK.
+  (2) RULED 2026-12-08, with Marksmanship's build below: both ways are run and the higher stays ("Il
+  faut tester les deux builds et garder celui qui a le plus haut DPS"). Files out that day.
 - Herald WotLK builds of 2026-11-27 (Devourer, Devastation, Balance, Havoc, Beast Mastery):
   OPEN, Fate's. Three things in the runs as sent. (1) Beast Mastery's Herkuml War Token ran at
   item level 1, the level every line of the Herald base carries; Havoc's run of the same day has
@@ -1808,7 +1824,9 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   validate.js takes the waist among its proc slots; if not, the run is made again with two gems
   (a Quick Onyx less, about 45 DPS on this run's weights). Meanwhile the row is an exception by
   name (BELT_PROC_OK) and wears the Socket Proc badge.
-- Herald WotLK builds of 2026-11-28 (Frost Mage, Survival, Feral): OPEN, Fate's. Frost Mage's
+  (2) RULED 2026-12-08: Devastation's build is run again with Flame Cap, as Fire Mage's below. (3)
+  is the belts' item below.
+- Herald WotLK builds of 2026-11-28 (Frost Mage, Survival, Feral): CLOSED, Fate's. Frost Mage's
   run has nothing to report. (1) Feral ran with no enchant on any gear line: neck, shoulders,
   back, chest, wrists, hands, legs, feet, both rings and the main hand are bare, as every line
   of the Herald base is. The nine armor pieces and the claw are those of Havoc's WotLK build of
@@ -1834,11 +1852,16 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   (1) and (3) CLOSED on 2026-12-06: the build was run with the Herald list's enchant on each of
   the ten slots and reads 3,694 on Black Ice, a two-hander (the landing of that day); the
   exception is gone and ONE_HAND_ALONE_OK is empty.
+  The title said OPEN until 2026-12-08, when the three points had been closed since the 6th; nothing
+  of this item was left to rule.
 - Fire Mage's Herald WotLK build (2026-11-28): OPEN, Fate's. The run has no Flame Cap: its buff
   table shows no bracketsim_fire_spell_power, which the All-Time and Obtainable reports do.
   Flame Cap is 116 and 115 DPS on Fire's two Buff worth boards (2.4% and 2.5%), so the 4,060
   reads low by about that. Devastation's build of 2026-11-27 has the same gap. Arcane's run of
   the same day has nothing to report (its records carry no Flame Cap).
+  RULED 2026-12-08: the two builds are run again with Flame Cap ("Relancer les deux builds avec
+  Flame Cap"), each with its Buff worth legs, a no-Flame-Cap leg among them. Files out that day;
+  open until they land.
 - Marksmanship's Herald WotLK build (2026-11-28): OPEN, Fate's. (1) Herkuml War Token ran at
   item level 1, as on Beast Mastery's build of 2026-11-27: no stats and no attack power from
   Rage of the Fallen, where at 15 it has 6 Haste and 5 attack power at 20 stacks. On this run's
@@ -1847,6 +1870,14 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   the flask disabled, 7.01 attack power, as Frost Death Knight's of 2026-11-26: the flask is
   7.32 and Winterfall Firewater 7.99, so the elixir costs about 4 DPS against the flask and 12
   against the other elixir.
+  (2) RULED 2026-12-08: both ways are run and the higher stays ("Il faut tester les deux builds et
+  garder celui qui a le plus haut DPS"). The files of that day run Marksmanship's and Frost Death
+  Knight's builds three ways: as stored (Darkmoon Firewater, no flask), on Flask of Endless Rage,
+  and on Winterfall Firewater, the elixir the figures above put over both and which Windwalker's
+  Herald list and Feral's WotLK build already run; the two changed ways come with their Buff worth
+  legs. Marksmanship's Herald list (3,955, on the flask, 7 above its build) is run on Winterfall
+  Firewater as well: a build that took the elixir could read above its list, which the rule of
+  2026-12-05 forbids. Open until they land.
 - Enhancement's Herald WotLK build (2026-11-29): OPEN, Fate's. Its belt, Belt of Merciless
   Cruelty, ran with three gems on one socket, bonus 1808 on the line and the buckle's: the
   question the item of 2026-11-27 puts for Devourer's belt, now on two rows. If a belt counts no
@@ -1875,6 +1906,12 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   On 2026-12-06 the three Rogues' Herald lists join with the belt their WotLK builds wear
   (rogue/47174, rogue_subtlety/47174 and rogue_assassination/47174): thirteen rows, seven on
   lists.
+  2026-12-08: asked whether a belt can carry a socket proc beside its buckle at level 30, Fate
+  answered that some can ("Certaines oui"). Which of the three was put to him the same day: Binding
+  of the Tranquil Glade (ten rows: Feral's Herald list, the Herald lists and WotLK builds of
+  Devourer, Outlaw, Assassination and Subtlety, and Windwalker's WotLK build), Belt of Merciless
+  Cruelty (Enhancement's Herald list and WotLK build) and Red Beam Cord (Balance's Herald list). The
+  13 exceptions stand until he says.
 - The two off hands flagged on 2026-11-30: CLOSED the same evening, by re-run. Outlaw's
   Vibroblade ran again at 33 with Gale-Force Striking and a Sharpening Stone: 3,495, 283 DPS over
   the 3,212 of the run at item level 1 (90 was the estimate for the level and the stone, the
@@ -1883,7 +1920,7 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   the stat table has 24 Versatility with it and 14 without, so it gave 10, and a stone gives 12
   damage and 4 crit. The stone is 11 DPS better, not the 30 first written. Shadow's,
   Retribution's, Assassination's and Windwalker's runs of that day had nothing to report.
-- The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): OPEN, Fate's. The three
+- The Sons of Hodir shoulder inscriptions by name (found 2026-11-27): CLOSED 2026-12-08. The three
   WotLK casters wear enchant 3809, which the page names Greater Inscription of the Crag:
   SimulationCraft's enchant table gives it 21 and 16 at base where enchant 3807 has 15 and 10,
   the Warcraft Wiki's figures for the Greater (exalted, account-bound) and the Lesser (honored).
@@ -1904,6 +1941,12 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   The Warriors' lists of that night make it 59.
   On 2026-12-05 seven carry the Storm's and 60 the Axe's.
   On 2026-12-06 eight carry the Storm's and 65 the Axe's.
+  CLOSED 2026-12-08 (patch 372) on Fate's word ("Renommer les 74 lignes en Greater"): the 66 rows
+  that wear enchant 3808 read Greater Inscription of the Axe and the 8 that wear 3810 Greater
+  Inscription of the Storm, and gamedata.js names spells 59934 and 59937 so. Read again in
+  SimulationCraft's table that day (d38855b): 3810 is 24 spell power and 15 critical strike at base
+  where 3806, the Lesser (spell 59927), is 18 and 10; 3808 is 20 and 15 where 3875 (spell 59929) is
+  15 and 10. No profile changes: the ids were the Greater's all along.
 - A Herald list reads above its WotLK build (Fate, 2026-12-05: "the WotLK build needs to be lower
   DPS than the other one"): CLOSED 2026-12-06. Demonology's reads 2,930 against its build's
   2,932; the build's profile, run unchanged that day on git 754d45e (Batch Sim, 20,000
@@ -1929,7 +1972,7 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   read above their builds: Beast Mastery and Demonology by 2, Marksmanship by 7, the other 24 by
   32 (Devourer) to 545 (Feral). validate.js holds the rule from this landing on: a Herald list at
   or under the build whose id is `wotlk` fails.
-- Demonology's Herald trinket (2026-12-06): OPEN, Fate's, on four things. (1) Its item level.
+- Demonology's Herald trinket (2026-12-06): CLOSED 2026-12-08, on four things. (1) Its item level.
   Empowered Shark's Tooth (159765) is on the list at 30, and no tooltip read in game says so: 30
   is what the game's tables give an uncommon item that scales with the character (Standing
   rulings, Items are explicit), and the trinket is the uncommon reward of a quest. The first Batch
@@ -1955,6 +1998,16 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
   Mind is 55.25 Intellect for 20 s, up 20% of the fight. (1), (2) and (3) were put to Fate that day
   as three questions (the level a tooltip shows; whether a rare or epic turn-in may stand on a list;
   whether the row says Horde only) and stand until he answers.
+  (1) CLOSED 2026-12-08: Fate read the level in game, 30 ("5a. 30"). (2) CLOSED the same day: a rare
+  or an epic turn-in does not stand on the list ("5b. non"); the row keeps the reward as the quest
+  gives it for sure. (3) CLOSED the same day (patch 372): on his word the row names the Alliance's
+  equivalent ("Trouve l'équivalent alliance et indique le sur la page"). It is Moonstone Luck Token:
+  of the trinkets from after WotLK that read above Dying Curse on the build (the landing of patch
+  348), the one an Alliance character can get. The game data flags it Alliance-only as it flags the
+  Shark's Tooth Horde-only (item_data.inc, flags_2), it is uncommon, and it is a reward of Forbidden
+  Love in Shadowmoon Valley of Draenor, an Alliance quest (Warcraft Wiki, read that day). The row's
+  note gives its run of that day at 30 on the list's profile, 2,960 (2,959.71). That run is an
+  orc's: an Alliance list of record would be its own run, on an Alliance race.
 - The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
   17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
   numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
@@ -3564,6 +3617,31 @@ rows of 2026-12-08, already run under Fatecastr, and no percentage of theirs mov
 follow. The changelog entry is filed under the two of the landing of the 61, so that the page's
 notice line keeps naming that landing. The three variants are not on the page and their reports are
 not stored; their numbers are in the open ruling.
+
+Fate's rulings of 2026-12-08, 13:38 (patch 372). He applied patches 370 and 371 and answered the
+eight questions of that morning in one message: the Shark's Tooth is item level 30 in game; no rare
+or epic turn-in on the list; find the Alliance's equivalent and show it on the page; Heart of Roccor
+is 51; some belts can carry a socket proc; rename the 74 inscription rows to Greater; run the two
+builds again with Flame Cap; test both ways of the two builds on Darkmoon Firewater and keep the
+higher. Patch 372 does what needs no run. The 74 rows are renamed with the two spell names of
+gamedata.js, and nothing else of them changes. Demonology's Herald trinket row carries a note, the
+page's first on faction, and the page links Moonstone Luck Token in it at item level 30 (a literal
+beside Nibelung's among the names a note may link, and a level for the tooltip, since no list wears
+the item). The open rulings on the trinket and on the inscriptions are closed, a standing ruling on
+quest rewards and faction is written, and the rulings that ask for runs are noted where each was
+open. Looking for other faction items, SimulationCraft's item table (d38855b) was read for the 222
+items the page wears: two more ids carry a faction flag, both Solace of the Fallen. sharepages.js
+--check now sets line ends apart (it called all 155 pages out of date on a checkout with
+core.autocrlf=true). The batch for the runs went with the patch, `rulings-2026-12-08.zip`, 184 files
+cut from 8e51c48 by the repository's generator on copies of the tree: 14 records and 170 legs.
+Roccor at 51 on five All-Time records (82 files); Flame Cap on two WotLK builds (35, a no-Flame-Cap
+leg on each); the flask and Winterfall Firewater on Marksmanship's and Frost Death Knight's WotLK
+builds (64) with the two builds as stored and Marksmanship's Herald list on Winterfall Firewater as
+three controls. Each file was read against the generator's file from the tree as stored: it differs
+by its ruling's change, its two comment lines and, on a record, the stat-weights box. Put to Fate
+with it, as numbered questions: which belts; Solace of the Fallen's rows; whether the WotLK build
+beside the Herald list stays as ruled on 2026-12-05; the weapon sweep; the 12 stored profiles still
+under another name; the README's three mentions of a pending re-sim.
 
 Until 2026-10-22 (Raidbots):
 

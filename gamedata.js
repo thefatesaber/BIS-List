@@ -30,10 +30,10 @@ const TABLES = ["item_data.inc", "sc_spell_data.inc", "spell_item_enchantment.in
 const MANUAL_SPELLS = {
   60582: { name: "Icescale Leg Armor", enchants: [3823],
            manual: "not in SimulationCraft's spell data; read on Wowhead 2026-10-11" },
-  59934: { name: "Lesser Inscription of the Axe", enchants: [3808],
-           manual: "not in SimulationCraft's spell data; spell_item_enchantment.inc names 59934 as the spell of enchant 3808 (Sons of Hodir, honored); read 2026-10-22" },
-  59937: { name: "Lesser Inscription of the Storm", enchants: [3810],
-           manual: "not in SimulationCraft's spell data; spell_item_enchantment.inc names 59937 as the spell of enchant 3810 (Sons of Hodir, honored); read 2026-10-22" },
+  59934: { name: "Greater Inscription of the Axe", enchants: [3808],
+           manual: "not in SimulationCraft's spell data; spell_item_enchantment.inc names 59934 as the spell of enchant 3808, 20 attack power and 15 critical strike at base where the Lesser (enchant 3875, spell 59929) has 15 and 10 (Sons of Hodir, exalted); read 2026-10-22 and named the Lesser until Fate's ruling of 2026-12-08" },
+  59937: { name: "Greater Inscription of the Storm", enchants: [3810],
+           manual: "not in SimulationCraft's spell data; spell_item_enchantment.inc names 59937 as the spell of enchant 3810, 24 spell power and 15 critical strike at base where the Lesser (enchant 3806, spell 59927) has 18 and 10 (Sons of Hodir, exalted); read 2026-10-22 and named the Lesser until Fate's ruling of 2026-12-08" },
   59936: { name: "Greater Inscription of the Crag", enchants: [3809],
            manual: "not in SimulationCraft's spell data; spell_item_enchantment.inc names 59936 as the spell of enchant 3809, 21 Intellect and 16 of its second stat at base where the Lesser (enchant 3807, spell 59928) has 15 and 10, the figures the Warcraft Wiki gives the two inscriptions (Sons of Hodir, exalted); read 2026-11-27" },
 };

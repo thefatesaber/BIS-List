@@ -153,7 +153,9 @@ for (const p of pages) {
   const f = fileOf(p), want = render(p);
   wanted.add(f);
   if (!fs.existsSync(f)) missing.push(f);
-  else if (fs.readFileSync(f, "utf8") !== want) {
+  // Line ends apart: a checkout with core.autocrlf=true holds every page with CRLF, and read byte for
+  // byte against what this script writes all 155 came out "out of date" there (found 2026-12-08).
+  else if (fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n") !== want.replace(/\r\n/g, "\n")) {
     if (!onDisk.has(f)) { console.error(`${rel(f)} exists and was not written by this script: it is in the way`); process.exit(2); }
     differs.push(f);
   }

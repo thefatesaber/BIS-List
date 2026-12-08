@@ -7,6 +7,26 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] 74 shoulder enchants read Greater Inscription, the enchant the lists ran all along.
+  The 66 rows that showed Lesser Inscription of the Axe and the 8 that showed Lesser Inscription of
+  the Storm wear the enchants of the Greater ones (3808 and 3810: 20 attack power and 15 critical
+  strike at base, and 24 spell power and 15, where the Lesser have 15 and 10, and 18 and 10). Fate's
+  word: rename them. No profile and no number changes; the Greater inscriptions are the Sons of
+  Hodir's at exalted.
+  Demonology's Herald list: the trinket's row now says that Empowered Shark's Tooth is a Horde
+  reward and names the Alliance's equivalent, Moonstone Luck Token at item level 30 (Forbidden Love,
+  Shadowmoon Valley in Draenor), which read 2,960 in that slot on the same profile. Fate read the
+  Shark's Tooth at 30 in game, and a rare or epic turn-in of it does not stand on the list.
+- [repo] Fate's eight rulings of 8 December on Demonology's trinket and the points of November.
+  Heart of Roccor is item level 51 on a level 30 character: the five All-Time records that wear it
+  at 36 are run again. Fire Mage's and Devastation's WotLK builds are run again with Flame Cap.
+  Marksmanship's and Frost Death Knight's WotLK builds are run on their elixir and on the flask, the
+  higher to stay. Some belts can carry a socket proc beside the buckle; which ones is asked. The
+  batch for the three sets of runs went to Fate with this patch, 184 files.
+- [tooling] sharepages.js --check passes on a checkout with Windows line ends.
+  Such a checkout holds every share page with CRLF, and the check read them byte for byte against
+  what the script writes: all 155 came out as out of date. It now sets the line ends apart. The CI,
+  on Linux, never saw it.
 - [page] All-Time and Obtainable: 61 records run again under the whole raid set, none moves over 5.
   On Fate's ruling of this morning, the 46 All-Time and 15 Obtainable records that ran without
   Blessing of the Bronze, Power Word: Fortitude and the Bleeding box were run again with them, and
