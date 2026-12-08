@@ -7,7 +7,8 @@ file the entry's profile with one buff switched off in BracketSim's option block
 temporary_enchant), plus a baseline with everything on. `make_batch.py` writes them;
 `entries` is the list of (profile, actor name, page id, class, title).
 `make_batch_all.py` (2026-12-06) writes the whole board in one batch, for every record the page
-holds, and a manifest of what each file switches.
+holds, and a manifest of what each file switches; since 2026-12-07 each file carries the
+character Fate plays in its class (the script's ROSTER; PROJECT.md, Standing rulings).
 
 Read the numbers from `summary.csv`, not from the HTML reports: Batch Sim splits the
 20,000 iterations across the machine's cores and builds each report from the first
@@ -51,9 +52,10 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   file lost its main-hand stone in this run as in the first batch - a Batch Sim flake
   with a main-hand stone beside an off-hand rune; the ten-file run of the same file
   kept it, and that is the baseline of record.)
-- `2026-12-06 batch - summary.csv`: 1,976 files, the board of record. Every record of the page
-  (27 specs on three lists, 20 All-Time builds, 27 Herald WotLK builds) with every leg of the
-  batches above in one run: baseline, the raid buffs one at a time (the own cast forced off),
+- `2026-12-06 batch - summary.csv`: 1,976 files, the board of record until 2026-12-08. Every
+  record of the page (27 specs on three lists, 20 All-Time builds, 27 Herald WotLK builds) with
+  every leg of the batches above in one run: baseline, the raid buffs one at a time (the own
+  cast forced off),
   Flame Cap where the record runs it, the consumables one at a time and together (`no Elixir`
   where a record runs an elixir), `bare`, `with Power Infusion` (and `with Power Infusion,
   rotation line out` for the six specs named above), and the three armor scenarios. The reports
@@ -80,6 +82,22 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   weights on, twice each, after their first runs lost a weapon stone in Batch Sim: Survival's
   All-Time record (4,387 and 4,385) and Outlaw's Blackout Truncheon build (3,722 and 3,724). The
   first run of each is the record, and neither has rows here: their panels are the batch's.
+- `2026-12-08 batch - summary.csv`: 1,976 files, the board of record. The batch of 2026-12-06
+  written again on the records of 2026-12-07, every one a run of BracketSim's build git d57cd60: the
+  same legs under the same file names, each file under the character of its class where the batch of
+  2026-12-06 named its actor after the entry. Run from 23:45 on 2026-12-07 to 01:10 on 2026-12-08.
+  The reports are whole runs of 20,000 iterations and their means are the csv's numbers. Every run
+  was checked against its file (stones on the weapons, buff tables changed by the leg alone). Ten
+  lost a weapon buff in Batch Sim and are void, their rows left in the csv as they came, 66 to 489
+  DPS under their runs of record: `AT - Hunter Survival` and `AT - Hunter Survival - Heartrazor` on
+  baseline, no Battle Shout, no Drums of Fury and no Mark of the Wild (the main-hand stone on the
+  first, the stone and the off-hand rune on the second), and the baselines of `HE - Demon Hunter
+  Havoc` and `HE - Demon Hunter Havoc - WotLK` (the off-hand stone). The first column carries the
+  folder the file was in.
+- `2026-12-08 batch rerun - summary.csv`: 20 files, the ten void files of the batch again, two
+  copies each (the second in the folder `1 raid buffs, second copy`), run at 01:44 on 2026-12-08.
+  All twenty kept their weapon buffs. The first copy of each is the row of record, in place of the
+  batch's row of the same file; the second reads within 2 DPS of it.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

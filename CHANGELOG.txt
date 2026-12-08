@@ -6,6 +6,31 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-08
+- [page] Buff worth: all 128 panels measured again, on the same build as the records.
+  Fate ran the whole board again through the night of 7 December: 1,976 runs of 20,000 iterations
+  for the 128 records (27 specs on three lists, 20 All-Time builds, 27 WotLK builds), on
+  BracketSim's build of that day (git d57cd60), the one every record has been a run of since that
+  evening. The panels were the batch's of 6 December on the build before, but for two measured since
+  (Frost Death Knight's and Feral's All-Time). The view says 8 December.
+  Nothing moves far. Of 1,946 rows, 619 keep their DPS, 1,295 move by 1 to 5, 28 by 6 to 10 and four
+  by 12 to 14, those four on Windwalker (Battle Shout on its WotLK build, 188 from 174). 599
+  percentages move, 563 of them by a tenth of a point and none by more than 0.4. Hunter's Mark is
+  computed from the number of record and does not move.
+  Ten of the runs lost a weapon stone in Batch Sim, as in earlier batches: Survival's All-Time
+  record and its Heartrazor build on four legs each (baseline, no Battle Shout, no Drums of Fury, no
+  Mark of the Wild) and the baselines of Havoc's Herald list and WotLK build. Fate ran the ten
+  again, twice; all twenty kept their stones and the first copy of each is the row of record. Every
+  report was read against its file before a number was taken.
+- [repo] The Buff worth batch script writes each file under the character Fate plays in its class.
+  Fate's ruling of 7 December: a simc file carries the character of its class, name, region and
+  realm (the list is in PROJECT.md, Standing rulings, Characters). list/Buff worth/make_batch_all.py
+  writes the three lines from it, where it named the actor after the entry; a stored name that is
+  the list's but for its case is kept as written. In this batch the warrior's 156 files are
+  gilgammeshh's, on Moon Guard, and the warlock's 245 are on Zul'jin; the summary's character column
+  shows the names. The stored records keep their lines until their next run: 28 of the 128 differ
+  from the list in name or realm.
+
 ## 2026-12-07
 - [repo] Control run: Distant Land reads 4,529 on Feral's All-Time list, 86 under The Jackhammer.
   Fate ran Feral's All-Time record with the main hand the list wore before 6 December, on

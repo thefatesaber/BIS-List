@@ -6,6 +6,10 @@ with one thing switched off or on, the option block ticked as the stored header 
 The entries are read off index.html (node is needed); the legs are those of README.md. The
 manifest names, for every file, its entry, its leg and what the file switches.
 
+Since 2026-12-07 a file carries the character Fate plays in its class (ROSTER, his list of that
+day): the actor's name, region= and server=. A stored name that is the list's but for its case or a
+stray space is kept as it is written, without the space; any other becomes the list's.
+
 usage, from the repository's root: python3 "list/Buff worth/make_batch_all.py" <out dir> <manifest.json>
 """
 import importlib.util, json, os, re, subprocess, sys
@@ -25,6 +29,25 @@ OVERRIDE = {"Arcane Intellect": "override.arcane_intellect=0", "Battle Shout": "
 # the rotation's own Power Infusion line never fires at 30 on these (list/Buff worth/README.md)
 PI_LINE_OUT = {"druid_balance", "hunter_survival", "monk", "warlock_demonology", "warrior", "evoker"}
 FOLDER = {"raid": "1 raid buffs", "cons": "2 consumables", "total": "3 total and power infusion", "armor": "4 armor"}
+# Fate's characters, as he gave them on 2026-12-07 (class-name-realm; the region is us on all, and case does not matter)
+ROSTER = {"shaman": ("Broadcasting", "us", "thrall"), "demonhunter": ("Fateberserkr", "us", "thrall"), "priest": ("Fateprayer", "us", "thrall"),
+          "warrior": ("gilgammeshh", "us", "moonguard"), "mage": ("fateccaster", "us", "thrall"), "deathknight": ("Asimiir", "us", "thrall"),
+          "druid": ("Promoting", "us", "thrall"), "hunter": ("Legacythirty", "us", "thrall"), "monk": ("Fateruler", "us", "thrall"),
+          "rogue": ("Fatesneak", "us", "thrall"), "evoker": ("Fatedefile", "us", "thrall"), "warlock": ("Fatecastr", "us", "zuljin"),
+          "paladin": ("Exhibiting", "us", "thrall")}
+def identity(lines, stored):
+    """the three lines that say whose profile it is, set to the character of the class"""
+    out = []; who = None; seen = {"actor": 0, "region": 0, "server": 0}
+    for l in lines:
+        m = re.match(r'^(\w+)="([^"]*)"$', l)
+        if m:
+            who = ROSTER[m.group(1)]; cur = m.group(2).strip(); seen["actor"] += 1
+            out.append(f'{m.group(1)}="{cur if cur.lower() == who[0].lower() else who[0]}"')
+        elif l.startswith("region="): seen["region"] += 1; out.append("region=" + who[1])
+        elif l.startswith("server="): seen["server"] += 1; out.append("server=" + who[2])
+        else: out.append(l)
+    assert seen == {"actor": 1, "region": 1, "server": 1}, (stored, seen)
+    return out
 full = lambda short, names: next(n for n in names if n == short or n.startswith(short))
 hit = lambda x, names: any(n == x or n.startswith(x) for n in names)
 slug = lambda t: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", t.lower()))
@@ -58,7 +81,7 @@ for e in entries:
     assert not any(l.startswith("override.") for l in base), stored
     primary = mb.primary_of(e["id"], e["cls"]); own = OWN.get(e["cls"])
     assert {"Skyfury", "Mark of the Wild", "Drums of Fury", "Hunter's Mark", primary} <= raid, (stored, primary, raid)
-    name = f"{TAG[L]} - {title}"; actor = re.sub(r"[^A-Za-z0-9]+", "_", name)
+    name = f"{TAG[L]} - {title}"
     cval = lambda lines, k: next((l.split("=", 1)[1] for l in lines if l.startswith(k + "=")), "disabled")
     has = {k: cval(base, k) != "disabled" for k in ("potion", "flask", "elixir", "food", "temporary_enchant")}
     assert has["potion"] and has["food"] and (has["flask"] != has["elixir"]), (stored, has)
@@ -72,7 +95,7 @@ for e in entries:
                 assert out[i].startswith("actions.precombat+=/"), out[i]; out[i] = "actions.precombat=" + out[i][len("actions.precombat+=/"):]
         return out + [OVERRIDE[buff]]
     def emit(family, leg, lines, raid_on, world_on, armor="none"):
-        lines = [re.sub(r'^(\w+)="[^"]*"$', lambda m: f'{m.group(1)}="{actor}"', l) for l in lines]
+        lines = identity(lines, stored)
         te = cval(lines, "temporary_enchant"); wb = "none"
         if te != "disabled":
             parts = dict(x.split(":") for x in te.split("/")); wb = parts.get("main_hand") or parts.get("off_hand") or "none"

@@ -244,6 +244,21 @@ iterations did not remove. The two lines (`default_st`, `multitarget`) are
 out of the four list profiles and a comment marks the spot. An action-list
 re-sync from upstream must not bring them back.
 
+**Characters.** A simc file carries the character Fate plays in its class: the actor's name,
+`region=` and `server=` (his ruling of 2026-12-07, "whenever I submit to you a simc file, here are
+the infos I want to be saved", given as class-name-realm). On Thrall: Shaman Broadcasting, Demon
+Hunter Fateberserkr, Priest Fateprayer, Mage fateccaster, Death Knight Asimiir, Druid Promoting,
+Hunter Legacythirty, Monk Fateruler, Rogue Fatesneak, Evoker Fatedefile and Paladin Exhibiting. On
+Moon Guard (`server=moonguard`): Warrior gilgammeshh. On Zul'jin (`server=zuljin`): Warlock
+Fatecastr. The region is `us` on all thirteen, and case does not matter: a name that is the list's
+but for its case stays as it is written. `list/Buff worth/make_batch_all.py` writes the three lines
+from the list (its ROSTER) since the batch of 2026-12-08. The stored records are not rewritten for
+it and take the list at their next run of record: on 2026-12-08, 28 of the 128 differ from it in
+name or realm (the ten warrior records, Kleaveland on thrall; the fifteen warlock records, on
+thrall, Demonology's Herald list under the batch name L01; Feral's All-Time, Herald and WotLK
+records under FA03, FH01 and F16), and Frost Mage's All-Time record carries a stray space after its
+name.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark).
@@ -3391,6 +3406,60 @@ did when The Jackhammer is not worn, and The Jackhammer's 4,615 (4,615.18, 2.4) 
 by 86 on runs of one build, where it led by 362 (4,892 and 4,530). Nothing on the page changes: the
 list wears The Jackhammer and its row carries no figure. The report is in Fate's results zip of
 22:00 and is not stored.
+
+The Buff worth board was measured again that night (patch 368), asked by Fate at 23:26 ("a batch to
+resim all the consummables and all the buffs for every build and spec"). The batch is the batch of
+2026-12-06 written again by list/Buff worth/make_batch_all.py on the tree of patch 367: 1,976 files
+for the 128 records, the same legs under the same file names, 14 to 17 a record. One thing is new: a
+file carries the character of its class (Standing rulings, Characters), where the batch of
+2026-12-06 named its actor after the entry. It went to Fate at 23:32, checked by a script written
+apart from the generator (each file's profile is its stored record's with the leg's one change, its
+option block the stored header's but for the leg; 20 injected defects, 20 found) and against the
+same batch written earlier that evening on the tree of patch 363, the 14 item levels of patches 364
+and 365 written in: 1,976 files met, differing in the actor line (1,976), the comment that names a
+record whose number had changed (1,165) and server= (401).
+
+It ran from 23:45 on 2026-12-07 to 01:10 on 2026-12-08. The results zip was 655 MB and came in four
+parts, as on 2026-12-06; the numbers are summary.csv's. Every run was read against its file: all
+1,976 are whole runs of 20,000 iterations on git d57cd60 (WoW 12.1.7.71263, hotfix build 2026-12-02)
+with no notice, and each report's mean is the summary's number. The profile a report prints is the
+file that was sent, but for the override line of an own cast, which 98 reports do not print back and
+whose buff is gone from their tables. Each gear table is its stored record's but for the weapon
+buffs: 252 weapon lines read without their stone by the leg's own doing (no Weapon Buff, no
+Consumables, bare), every one 12 damage under its stored line (43.2 on Feral's four records, 12 at
+3.6 speed), and ten runs lost a buff their file names. Each report's buff tables differ from its
+baseline's by what the leg switches and nothing else: Arcane's familiar goes with Arcane Intellect
+(5 files), a class's own bleed shows on the target once a bare run unticks the Bleeding box (22),
+and a demon hunter's own Chaos Brand stays through Devourer's bare runs (4).
+
+The ten void runs are Batch Sim's flake of the earlier batches: Survival's All-Time record and its
+Heartrazor build on baseline, no Battle Shout, no Drums of Fury and no Mark of the Wild (the
+record's files ran with the off-hand rune alone, the build's with neither buff; their no Skyfury
+files, run in the same seconds, kept both), and the baselines of Havoc's Herald list and WotLK build
+(the off-hand Weightstone). They read 66 to 489 under their runs of record. The ten files went back
+to Fate at 01:42, two copies each, and ran at 01:44: all twenty are whole runs with their buffs on,
+the second copy within 2 DPS of the first, and the first copy of each is the row of record. So four
+panels read their baseline from the second summary, and Survival's two read three more legs from it.
+
+The baselines read their records: 54 the same number, 103 within 1, 127 within 3, and Windwalker's
+All-Time 6 under (4,365 for 4,371). Leg for leg the batch reads as the board before it did (the
+batch of 2026-12-06 on 754d45e, with the legs run since for Feral's WotLK build, Frost Death
+Knight's All-Time and Feral's All-Time): of the 1,976 files 714 read the same number, 1,860 within 2
+and 1,975 within 10, and Windwalker's All-Time no Consumables reads 12 under (3,792 where 3,804).
+The four Windwalker entries scatter by 4 to 5 DPS leg for leg where no other scatters by more than
+2.4 (the median entry by 1.0).
+
+A cell is the baseline minus the leg, or the leg minus the baseline for Power Infusion and armor,
+the file with the rotation's line out being the Power Infusion leg where there is one; its
+percentage is of the number of record; Hunter's Mark is computed. All 128 panels take the batch's
+cells. Of 1,946 rows, 619 keep their DPS, 1,295 move by 1 to 5, 28 by 6 to 10 and four by 12 to 14:
+Battle Shout, Sharpening Stone and Mark of the Wild on Windwalker's WotLK build (188 from 174, 375
+from 362, 114 from 102) and Armor: Annihilator on its All-Time list (1,155 from 1,143). 599
+percentages move, 563 by a tenth of a point, 30 by two and six by three or four, all six on
+Windwalker. No Hunter's Mark row moves. CONFIG.buffWorthDate says 2026-12-08, the day 1,647 of the
+1,976 runs of record were made, and every panel is of one batch again, on the build of its record.
+The two summaries are in list/Buff worth as they came, the line ends apart; the reports are not
+stored.
 
 Until 2026-10-22 (Raidbots):
 
