@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Monk Windwalker
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,214 DPS (±1.8 / 0.043%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,236 DPS (±1.7 / 0.040%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4214 - Monk Windwalker.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 4236 - Monk Windwalker.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 67.05 > Agi 13.20 > AP 12.70 > WOHdps 8.83 > Haste 8.25 > Mastery 7.83 > Crit 7.06 > Vers 6.70
+# Stat weights (DPS): Wdps 68.25 > Agi 13.49 > AP 12.75 > WOHdps 8.82 > Mastery 7.85 > Haste 7.82 > Crit 7.45 > Vers 6.80
 # ============================================================================
 
 monk="Fateruler"
@@ -43,7 +43,7 @@ flask=disabled
 elixir=winterfall_firewater
 food=skullfish_soup
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_weightstone
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -198,10 +198,10 @@ back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
 chest=bloodsea_brigands_vest,id=30101,ilevel=40,gem_id=71852/71852/71852,enchant_id=6625
 wrists=eversong_cuffs,id=34602,bonus_id=1808,ilevel=33,gem_id=71852/71852,enchant_id=3845
 hands=liars_tongue_gloves,id=28776,ilevel=38,gem_id=71852/71852,enchant_id=5259
-waist=gronnstitched_girdle,id=28828,ilevel=38,gem_id=71852/71852/71852
+waist=binding_of_the_tranquil_glade,id=47174,bonus_id=1808,ilevel=33,gem_id=71852/71852/71852
 legs=moonchild_leggings,id=27492,ilevel=33,gem_id=213743/71852/71852,enchant_id=4880
 feet=boots_of_the_shifting_sands,id=28339,ilevel=33,gem_id=71852/71852,enchant_id=1887
-finger1=seal_of_the_city_watch,id=162542,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
+finger1=loop_of_vitriolic_intent,id=134530,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
 finger2=dingy_wedding_band,id=134534,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
 trinket1=chaos_talisman,id=137459,ilevel=33
 trinket2=dragonspine_trophy,id=28830,ilevel=38
@@ -209,13 +209,13 @@ main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=
 off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
 
 # Gear Summary
-# gear_ilvl=34.38
-# gear_agility=145
-# gear_stamina=82
+# gear_ilvl=34.06
+# gear_agility=144
+# gear_stamina=85
 # gear_attack_power=9
-# gear_crit_rating=80
-# gear_haste_rating=65
-# gear_mastery_rating=97
-# gear_versatility_rating=13
-# gear_armor=72
+# gear_crit_rating=59
+# gear_haste_rating=86
+# gear_mastery_rating=100
+# gear_versatility_rating=17
+# gear_armor=71
 # gear_dodge_rating=1

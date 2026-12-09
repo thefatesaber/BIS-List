@@ -7,6 +7,39 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [page] Survival Herald reads 4,102 and its WotLK build 3,947; eight more Herald records land.
+  Ten Herald records land, each run by Fate on his own page on 2026-12-09 and run again by a batch
+  as a whole record with its legs. They are the last ten of the fifteen records of the weapon test,
+  which Fate has now run again one by one. Four lists. Survival: 4,102 from 4,035, 7th of 27 where
+  it was 8th, on Dragonspine Trophy in place of Herkuml War Token, Wristguards of Ceaseless Regret
+  in place of Bracers of the Forest Stalker, and Adept Lava Coral in the sockets that held Masterful
+  Onyx and Deadly Pyrestone (the new bracers hold two Masterful Onyx). Windwalker: 4,236 from 4,214,
+  still 6th, on Binding of the Tranquil Glade in place of Gronn-Stitched Girdle, Loop of Vitriolic
+  Intent in place of Seal of the City Watch, and a Hissing Rune on the off hand. Enhancement: 3,088
+  from 3,068, 18th where it was 19th, on Deft Ametrine in the sockets that held Adept Lava Coral,
+  and Skullfish Soup. Assassination: 3,891 from 3,883, 11th where it was 12th, on Darkmoon Firewater
+  in place of Ghost Elixir and Deft Ametrine in place of three Quick Emerald.
+  Six WotLK builds. Survival: 3,947 from 3,888, still 8th of the 27 builds, on Barbed Ymirheim
+  Choker, Hauberk of Desolation, Gauntlets of Desolation, Belt of Merciless Cruelty and Deep Fathom
+  Ring, Masterful Onyx in the helm, bracers, belt, legs and off hand, and Skewered Eel. Windwalker:
+  4,147 from 4,136, still 6th, on Gemshard Heart in place of Slasher's Amulet. Enhancement: 3,058
+  from 3,041, 16th where it was 18th, on Deft Ametrine, Elder Magus Pendant and Band of Flesh.
+  Assassination: 3,820 from 3,808, still 11th, on Gemshard Heart and a Deft Ametrine in the helm.
+  Havoc, 2,754 from 2,752, and Subtlety, 2,279 from 2,278, still 23rd and 27th, are the builds as
+  they stood: Fate ran them again and changed nothing.
+  Every list still reads above its WotLK build. Deep Fathom Ring (Wailing Caverns, Mutanus the
+  Devourer) is new to the page. The numbers are the batch's whole runs of 20,000 iterations; Fate's
+  own runs, each in 31 parts, read 4,103, 4,235, 3,090 and 3,891 on the lists and 3,947, 4,145,
+  3,057, 3,822, 2,754 and 2,278 on the builds.
+  Buff worth: the ten panels are measured again, 142 runs. The batch also ran the stored records of
+  the eight changed entries as they stood, on the same engine build as the new ones (git 0429222):
+  the new gear reads 69 and 61 DPS above the old on Survival's list and build, 20 and 17 on
+  Enhancement's, 17 and 9 on Windwalker's, 6 and 13 on Assassination's. Fifteen records are on that
+  build with these, the 113 others on d57cd60 (PROJECT.md, Open rulings).
+- [tooling] gamedata.json takes Deep Fathom Ring and lets Quick Ruby go.
+  Deep Fathom Ring (no socket of its own) comes with Survival's WotLK build; Quick Ruby goes with
+  the helm of Assassination's, no record holding one any more. The file is read from SimulationCraft
+  81cc2a0, where it was 99d9e8f, on the same game build (12.1.7.71319). No other entry changes.
 - [page] Windwalker All-Time reads 4,883, Arms 3,722 and Retribution 3,532 on Fate's new gear.
   Four lists land, each run by Fate on his own page on 2026-12-09 and run again by a batch as a
   whole record with its legs. Windwalker All-Time: 4,883 from 4,738, 5th of 27 where it was 7th, on

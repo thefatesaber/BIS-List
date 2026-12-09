@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Herald — Rogue Assassination
+# Legacy Thirty BiS — Herald — Assassination Rogue, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,883 DPS (±1.2 / 0.031%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,820 DPS (±1.2 / 0.031%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3883 - Rogue Assassination.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3820 - Rogue Assassination - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 55.59 > WOHdps 11.88 > Agi 11.80 > AP 11.16 > Haste 7.69 > Crit 6.25 > Vers 6.11 > Mastery 5.32
+# Stat weights (DPS): Wdps 53.54 > Agi 11.56 > WOHdps 11.41 > AP 10.87 > Haste 7.86 > Crit 6.27 > Vers 6.07 > Mastery 5.25
 # ============================================================================
 
 rogue="Fatesneak"
@@ -40,8 +40,8 @@ talents=CMQA5HmDzx68KWyrW/8Y781L7zYMbAAAAAAglBMAAAAAgsNMDMwAGMAMDGwAAAAAAAAAAMDA
 
 # Default consumables
 potion=potion_of_the_tolvir
-flask=disabled
-elixir=ghost_elixir
+flask=flask_of_endless_rage
+elixir=disabled
 food=skullfish_soup
 augmentation=disabled
 temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_sharpening_stone
@@ -107,30 +107,30 @@ actions.spend+=/envenom,if=energy.pct>30&(target.time_to_die<12|spell_targets.fa
 actions.vanish=vanish,if=variable.single_target&talent.improved_garrote&dot.garrote.pmultiplier<=1&(dot.deathmark.ticking|cooldown.deathmark.remains>target.time_to_die-10)&!raid_event.adds.in<=30
 actions.vanish+=/vanish,if=!variable.single_target&talent.improved_garrote&dot.garrote.pmultiplier<=1&(raid_event.adds.remains>=10|!raid_event.adds.in<=30)
 
-head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/213479/40150
-neck=windseal_necklace,id=109953,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=5437
+head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/40150/40150
+neck=gemshard_heart,id=17707,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=5437
 shoulders=mantle_of_perenolde,id=27434,ilevel=33,gem_id=213743/40150,enchant_id=3808
 back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
 chest=bloodsea_brigands_vest,id=30101,ilevel=40,gem_id=40150/40150/40150,enchant_id=6625
-wrists=esteemed_bindings,id=40323,ilevel=39,gem_id=213488,enchant_id=3845
-hands=liars_tongue_gloves,id=28776,ilevel=38,gem_id=40150/213488,enchant_id=5259
+wrists=esteemed_bindings,id=40323,ilevel=39,gem_id=213487,enchant_id=3845
+hands=liars_tongue_gloves,id=28776,ilevel=38,gem_id=40150/40150,enchant_id=5259
 waist=binding_of_the_tranquil_glade,id=47174,bonus_id=1808,ilevel=33,gem_id=40150/40150/40150
 legs=midnight_legguards,id=30538,ilevel=33,gem_id=40150/40150/40150,enchant_id=4880
-feet=footwraps_of_vile_deceit,id=40243,ilevel=39,gem_id=213488,enchant_id=1887
-finger1=seal_of_questionable_loyalties,id=158314,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=6109
-finger2=ring_of_contempt,id=134490,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=6109
-trinket1=dragonspine_trophy,id=28830,ilevel=38
-trinket2=chaos_talisman,id=137459,ilevel=33
+feet=footwraps_of_vile_deceit,id=40243,ilevel=39,gem_id=213487,enchant_id=1887
+finger1=emerald_flame_ring,id=18395,bonus_id=1808,ilevel=33,gem_id=213487,enchant_id=6109
+finger2=archaedic_stone,id=11118,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=6109
+trinket1=herkuml_war_token,id=50355,ilevel=15
+trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=heartrazor,id=29962,ilevel=40,enchant_id=4099
 off_hand=the_night_blade,id=31331,bonus_id=6661,ilevel=37,enchant_id=5950,drop_level=26,content_tuning=1694
 
 # Gear Summary
-# gear_ilvl=35.50
-# gear_agility=128
+# gear_ilvl=34.38
+# gear_agility=130
 # gear_stamina=92
 # gear_attack_power=9
-# gear_crit_rating=78
-# gear_haste_rating=169
-# gear_versatility_rating=16
+# gear_crit_rating=70
+# gear_haste_rating=161
+# gear_versatility_rating=22
 # gear_armor=72
 # gear_dodge_rating=1

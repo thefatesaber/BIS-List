@@ -1,8 +1,9 @@
 {
-  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"99d9e8f","build":"12.1.7.71319"},
+  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"81cc2a0","build":"12.1.7.71319"},
   "items": {
     "1156": {"name":"Lavishly Jeweled Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":7},
     "6321": {"name":"Silverlaine's Family Seal","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":8},
+    "6463": {"name":"Deep Fathom Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":8},
     "6693": {"name":"Agamaggan's Clutch","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":13},
     "6695": {"name":"Stygian Bone Amulet","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":13},
     "9423": {"name":"The Jackhammer","quality":3,"class":2,"sub":5,"inv":17,"sockets":0,"bind":2,"reqLevel":15},
@@ -246,7 +247,6 @@
     "193809": {"name":"Bromach's Disentombed Locket","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":58},
     "200210": {"name":"Amnesia","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":60},
     "200284": {"name":"Phoenix Feather Pendant","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":60},
-    "213453": {"name":"Quick Ruby","quality":3,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
     "213455": {"name":"Quick Ruby","quality":3,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
     "213458": {"name":"Masterful Ruby","quality":3,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
     "213464": {"name":"Deadly Ruby","quality":3,"class":3,"sub":5,"inv":0,"sockets":0,"bind":0,"reqLevel":1},

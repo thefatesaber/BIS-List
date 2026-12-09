@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Survival Hunter, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,888 DPS (±1.7 / 0.043%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,947 DPS (±1.8 / 0.045%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3888 - Hunter Survival - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3947 - Hunter Survival - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 58.91 > Agi 12.18 > AP 10.93 > Mastery 9.55 > Crit 6.30 > Vers 6.27 > Haste 5.66
+# Stat weights (DPS): Wdps 64.59 > Agi 13.36 > AP 11.82 > Mastery 8.73 > Haste 6.46 > Crit 6.41 > Vers 6.27
 # ============================================================================
 
 hunter="Legacythirty"
@@ -42,7 +42,7 @@ talents=C8PAAAAAAAAAAAAAAAAAAAAAAMAAQAACYMzwgBAAAAAgZMMWMgBABAAAAAAAGjBDAAAGYAAA
 potion=potion_of_the_tolvir
 flask=flask_of_endless_rage
 elixir=disabled
-food=skullfish_soup
+food=skewered_eel
 augmentation=disabled
 temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
@@ -121,30 +121,30 @@ actions.sentst+=/kill_command,if=cooldown.takedown.remains
 actions.sentst+=/wildfire_bomb
 actions.sentst+=/takedown
 
-head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=71852/76884/71852
-neck=slashers_amulet,id=35610,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=5890
+head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=213500/76884/213500
+neck=barbed_ymirheim_choker,id=50228,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=5890
 shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=71852/71852,enchant_id=3808
 back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
-chest=rift_stalker_hauberk,id=30139,ilevel=40,gem_id=71852/71852/71852,enchant_id=6625
-wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=71852/71852,enchant_id=4416
-hands=gloves_of_quickening,id=28519,ilevel=38,gem_id=71852/71852,enchant_id=5259
-waist=terror_pit_girdle,id=28778,ilevel=38,gem_id=71852/71852/71852
-legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=71852/71852/71852,enchant_id=4880
+chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=71852/71852/71852,enchant_id=6625
+wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=213500/213500,enchant_id=4416
+hands=gauntlets_of_desolation,id=27528,ilevel=33,gem_id=71852/71852,enchant_id=5259
+waist=belt_of_merciless_cruelty,id=47231,bonus_id=1808,ilevel=33,gem_id=213500/213500/213500
+legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=213500/213500/213500,enchant_id=4880
 feet=starstrider_boots,id=29951,ilevel=40,gem_id=71852/71852,enchant_id=1887
-finger1=charged_gear,id=9461,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
+finger1=deep_fathom_ring,id=6463,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
 finger2=band_of_flesh,id=13373,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
-off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=38,gem_id=32194/32194/32194,enchant_id=4444,drop_level=30
+off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=38,gem_id=213500/213500/213500,enchant_id=4444,drop_level=30
 
 # Gear Summary
-# gear_ilvl=34.00
-# gear_agility=158
-# gear_stamina=87
+# gear_ilvl=32.94
+# gear_agility=125
+# gear_stamina=98
 # gear_attack_power=7
-# gear_crit_rating=110
-# gear_haste_rating=90
-# gear_mastery_rating=64
-# gear_versatility_rating=12
-# gear_armor=104
+# gear_crit_rating=114
+# gear_haste_rating=72
+# gear_mastery_rating=109
+# gear_versatility_rating=27
+# gear_armor=102

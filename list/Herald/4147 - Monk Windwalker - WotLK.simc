@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Windwalker Monk, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,136 DPS (±1.7 / 0.042%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,147 DPS (±1.7 / 0.041%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4136 - Monk Windwalker - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 4147 - Monk Windwalker - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 65.99 > Agi 13.06 > AP 12.27 > WOHdps 8.71 > Mastery 8.02 > Haste 7.72 > Crit 6.87 > Vers 6.70
+# Stat weights (DPS): Wdps 66.90 > Agi 13.41 > AP 12.75 > WOHdps 8.85 > Mastery 8.09 > Haste 7.68 > Crit 6.99 > Vers 6.66
 # ============================================================================
 
 monk="Fateruler"
@@ -192,7 +192,7 @@ actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(var
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&fight_style.dungeonslice|talent.flurry_strikes&fight_style.dungeonslice&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&time<60&!buff.zenith.up
 
 head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/213500/71852
-neck=slashers_amulet,id=35610,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=5890
+neck=gemshard_heart,id=17707,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=5890
 shoulders=mantle_of_perenolde,id=27434,ilevel=33,gem_id=71852/71852,enchant_id=3808
 back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
 chest=bloodsea_brigands_vest,id=30101,ilevel=40,gem_id=71852/71852/71852,enchant_id=6625
@@ -210,12 +210,12 @@ off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=444
 
 # Gear Summary
 # gear_ilvl=32.94
-# gear_agility=142
+# gear_agility=138
 # gear_stamina=85
 # gear_attack_power=9
-# gear_crit_rating=88
-# gear_haste_rating=79
+# gear_crit_rating=83
+# gear_haste_rating=85
 # gear_mastery_rating=77
-# gear_versatility_rating=12
+# gear_versatility_rating=19
 # gear_armor=71
 # gear_dodge_rating=1

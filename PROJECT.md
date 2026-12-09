@@ -2494,19 +2494,31 @@ are not covered: there such a piece shows the one gem of its socket proc.
 - BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
   Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
   samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
-  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Five records are on the new
-  build since patch 379, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
-  All-Time, Windwalker Obtainable, all from Fate's runs of 2026-12-09): the 123 others are on
-  d57cd60. A control went to Fate at 01:10 on the 9th (`build-control-2026-12-09.zip`: the baseline
-  leg of the 128 records as they stood at patch 377, about eight minutes) and has not come back;
-  four of its files are of records patch 379 replaced. No profile has been run on both builds, so
-  what this one moves, if anything, is not known: the batch's control reads 3,620.51 where Fate's
-  own run of the same profile read 3,620.61, and both are on the new build. A control is stored
-  records run again as they stand; on 2026-12-07 one record was read first and all 128 were run
-  again the same evening. Seen with it: Batch Sim's Run button stayed grey on the batch's files at
-  00:30 and at 00:35, and the batch ran at 00:45 as first sent. The cause was not found. The file
-  names were not it: a second cut that gave every file a name of its own was sent and was not
-  needed.
+  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Fifteen records are on the
+  new build since patch 380, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
+  All-Time, Windwalker Obtainable and ten Herald records, all from Fate's runs of 2026-12-09): the
+  113 others are on d57cd60. A control went to Fate at 01:10 on the 9th
+  (`build-control-2026-12-09.zip`: the baseline leg of the 128 records as they stood at patch 377,
+  about eight minutes) and has not come back; fifteen of its files are of records patches 378 to 380
+  replaced. Ten profiles have been run on both builds, in the Herald batch of 11:01 on the 9th
+  (patch 380): the stored records of eight Herald entries, run again as they stood, and the WotLK
+  builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against d57cd60 they
+  read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against 3,887.76;
+  Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01; Enhancement's 3,067.71
+  against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54 against 3,883.08 and
+  3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11; Subtlety's 2,278.77
+  against 2,278.17. Nine of the ten are within 1.9, inside the error of the runs (0.9 to 1.8 each,
+  at 95%); Windwalker's list is 4.7 above; the mean of the ten is +0.5. Two runs of one profile on
+  one build can be as far apart: in that batch Windwalker's WotLK build read 4,147.09 on its run of
+  record and 4,141.66 on its baseline leg, the same file but for the stat weights box (plus or minus
+  1.7 each). So on these six specs the new build moves nothing the runs can tell from their own
+  scatter. The 21 other specs are not measured, and before these ten the one reading was Unholy's:
+  the batch's control reads 3,620.51 where Fate's own run of the same profile read 3,620.61, and
+  both are on the new build. A control is stored records run again as they stand; on 2026-12-07 one
+  record was read first and all 128 were run again the same evening. Seen with it: Batch Sim's Run
+  button stayed grey on the batch's files at 00:30 and at 00:35, and the batch ran at 00:45 as first
+  sent. The cause was not found. The file names were not it: a second cut that gave every file a
+  name of its own was sent and was not needed.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4138,6 +4150,86 @@ cards against their panels at 1400 and 390 px, and the 124 other cards against t
 errors and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and sharepages.js pass their
 checks. The changelog entry's first sentence has 85 characters. Out with Fate after this patch: the
 new build and its control batch (Open rulings, the last item).
+
+Ten Herald records on Fate's runs of the morning (2026-12-09, patch 380). Fate applied patch 379 at
+06:58 and went on with the fifteen records of the weapon test (patch 376), whose stored profiles he
+had asked for at 00:51 to test on his own page: five had landed overnight from his runs (Unholy's
+All-Time record, sent at 00:04, patches 377 and 378; the four of patch 379), and the ten others came
+in three sendings. At 09:39: the Herald lists of Survival, Windwalker, Enhancement and Assassination
+and the WotLK builds of Windwalker, Enhancement and Assassination. At 10:37: the WotLK builds of
+Havoc and Subtlety, and Assassination's again. At 10:51, after he had asked which of the fifteen had
+not come back and been told it was that one: Survival's WotLK build. Each is a run of his page in 31
+parts on git 0429222, 19,969 iterations, its report the first part alone. Two are the stored records
+line for line, Havoc's WotLK build (2,754 on his page, 2,752 stored) and Subtlety's (2,278 and
+2,278): they were cut as records run again as stored, and Fate was told they were unchanged.
+Assassination's WotLK build came twice with one profile (3,821 at 09:38, 3,822 at 10:36). A batch
+was cut from 6c12716 at each sending and the last replaced the two before it
+(`herald-2026-12-09-v3.zip`, 170 files: the ten runs of record with stat weights, their 152 legs,
+the ten baselines among them, and as a build control the stored records of the eight changed entries
+as they stood). Before the first cut went out, and again with all ten, the profiles were put on a
+copy of the page with Fate's reports and passed validate.js and lint_profiles.js: nothing in them
+needed a ruling. Fate ran the batch from 11:01 to 11:21 and the results came back at 11:29. All 170
+are whole runs of 20,000 iterations on git 0429222. Each report prints the file sent and its mean is
+the summary's number; a leg's gear is that of its record run and its buff tables are its baseline's
+but for what the leg switches; the eight records that carry weapon buffs have them on but on the 24
+legs that take them off (Enhancement's two carry none); the ten runs of record have the gear,
+constant buffs and talents of the reports Fate sent; the eight controls have the gear and buff
+tables of the stored reports. No run is flagged. The runs of record read, on the lists, 4,102 for
+Survival (4,102.08, plus or minus 1.8; Fate's page run read 4,103), 4,236 for Windwalker (4,236.47,
+1.7; 4,235), 3,088 for Enhancement (3,088.48, 1.5; 3,090) and 3,891 for Assassination (3,890.58,
+1.2; 3,891); on the WotLK builds, 3,947 for Survival (3,947.47, 1.8; 3,947), 4,147 for Windwalker
+(4,147.09, 1.7; 4,145), 3,058 for Enhancement (3,058.34, 1.5; 3,057), 3,820 for Assassination
+(3,819.78, 1.2; 3,822 and 3,821), 2,754 for Havoc (2,753.80, 1.3; 2,754) and 2,279 for Subtlety
+(2,278.77, 0.9; 2,278): his page runs and the whole runs agree within 2. All ten land. On Herald,
+Survival, 4,102 from 4,035, is 7th of 27 past Frost Death Knight (8th before); Windwalker, 4,236
+from 4,214, stays 6th; Assassination, 3,891 from 3,883, is 11th past Devastation (12th);
+Enhancement, 3,088 from 3,068, is 18th past Arms (19th). Among the 27 WotLK builds, Survival's,
+3,947 from 3,888, stays 8th, one under Marksmanship's; Windwalker's, 4,147 from 4,136, stays 6th;
+Assassination's, 3,820 from 3,808, stays 11th; Enhancement's, 3,058 from 3,041, is 16th past
+Balance's and Destruction's (18th); Havoc's, 2,754 from 2,752, and Subtlety's, 2,279 from 2,278,
+stay 23rd and 27th. Each list reads above its WotLK build: by 155 on Survival, 89 on Windwalker, 71
+on Assassination, 49 on Havoc, 30 on Enhancement and on Subtlety. The controls, read against the new
+profiles on one build, give what the gear is worth: 69 on Survival's list (4,102 against 4,033) and
+61 on its build (3,947 against 3,886), 20 on Enhancement's list (3,088 against 3,068) and 17 on its
+build (3,058 against 3,041), 17 on Windwalker's list (4,236 against 4,219) and 9 on its build (4,147
+against 4,138), 13 on Assassination's build (3,820 against 3,807) and 6 on its list (3,891 against
+3,885). Windwalker's WotLK build is the one entry whose two runs of the new profile disagree past
+their error, 4,147.09 on the run of record and 4,141.66 on the baseline leg: its new neck is worth 4
+to 9. What the controls say of the engine build is in Open rulings, the last item. One piece was new
+to the page and to gamedata.json, rebuilt from SimulationCraft 81cc2a0 where it was 99d9e8f, on the
+same game build: Deep Fathom Ring in (6463, no socket of its own), Quick Ruby out (213453, no record
+holding one any more), no other entry changed. The ring's source, Wailing Caverns, Mutanus the
+Devourer, was read on the web (warcraft.wiki.gg) and written by hand. The eleven other pieces new to
+their rows were on the page already, at the item level Fate pins here, and brought their source.
+Belt of Merciless Cruelty on Survival's WotLK build and Binding of the Tranquil Glade on
+Windwalker's list hold three gems under the badge, as the rows that wore them already (Standing
+rulings, Socket procs on belts): eleven rows wear the binding and three the belt. Also set by hand,
+the page tool leaving them alone: four Consumables panels (Enhancement's list takes Skullfish Soup,
+as its build; Assassination's list Darkmoon Firewater where it had Ghost Elixir; Windwalker's list a
+Hissing Rune on the off hand where it had Adamantite Weightstone; Survival's WotLK build Skewered
+Eel, as its list), after which the ten panels were read against the profiles that ran; and the note
+of five Vibroblade rows, Puncture Armor being up 70% of the fight on Survival's list and build (69%
+and 72% before), 91% on Windwalker's list (90%) and 82% on Enhancement's list and build (81%), while
+Windwalker's build (91%) and Subtlety's (85%) keep theirs. None of the replaced rows carried a note.
+The ten Buff worth panels are set from the batch's 142 legs by the rule (Totals: Survival 1,220 from
+1,211 on the list and 1,204 from 1,161 on the build; Windwalker 1,255 from 1,250 and 1,229 from
+1,227; Enhancement 784 from 774 and 778 from 773; Assassination 1,374 from 1,378 and 1,356 from
+1,354; Havoc's build 949 from 951; Subtlety's 811, as before), and the summary is stored whole in
+list/Buff worth (`2026-12-09 ten herald records - summary.csv`). With it no panel reads the weapon
+winners' summary any more. 22 share pages follow. Read back before the patch went out: the 128
+stored records against their own reports and the page (11,783 checks, none disagrees; 113 records on
+d57cd60 and fifteen on 0429222); every Buff worth row from the eight stored summaries by the rule
+(128 panels, 1,948 rows, none disagrees); the dataset leaf for leaf against patch 379's (481 leaves,
+all of the ten records: 10 number leaves, 10 sim dates, 165 of the rows, 66 of the stat panels, 9 of
+the Consumables panels, 221 of the Buff worth panels); in a browser, 132 views at 1400, 390 and 320
+px without a script error or a sideways overflow, the ten Buff worth cards against their panels at
+1400 and 390 px, and the 118 other cards against their text in patch 379's sweep, unchanged.
+validate.js runs without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warnings on
+128 profiles, and gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog
+entry's first sentence has 86 characters. Seen with it: validate.js says nothing of a row whose
+source is still the page tool's placeholder; the tool's own message is the one warning. The batch's
+170 files ran in 20 minutes, where the 66 of the night before took 27. Out with Fate after this
+patch: the engine build (Open rulings, the last item) and its control batch.
 
 Until 2026-10-22 (Raidbots):
 

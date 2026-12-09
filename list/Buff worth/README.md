@@ -164,6 +164,19 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   (`bonus_id=1808/10878`), where Fate's own lines wrote 1808 alone under two gems. These rows are
   the rows of record of the four entries since patch 379, in place of every row an earlier summary
   has under them; Windwalker All-Time has a `no Elixir` leg where it had `no Flask`.
+- `2026-12-09 ten herald records - summary.csv`: 170 files, run from 11:01 to 11:21 on 2026-12-09 on
+  ten Herald records as Fate had run them on his own page that morning (the lists of Survival,
+  Windwalker, Enhancement and Assassination; the WotLK builds of Survival, Windwalker, Enhancement,
+  Assassination, Havoc and Subtlety, the last two as they were stored): whole runs of 20,000
+  iterations on git 0429222, their means the csv's numbers, every run checked against its file, the
+  weapon buffs on wherever a profile names them, the legs that take them off aside. Folder `0
+  record` holds the ten runs of record (stat weights on), folders 1 to 4 their 152 legs, the ten
+  baselines among them. Folder `5 build control` holds eight runs that feed no panel: the stored
+  records of the eight changed entries, run again as they stood at patch 379, which were on git
+  d57cd60 (PROJECT.md, Open rulings). These rows are the rows of record of the ten entries since
+  patch 380, in place of every row an earlier summary has under them. With them no panel reads
+  `2026-12-08 weapon winners - summary.csv` any more: its fifteen entries have all been run again
+  since (patches 378, 379 and 380).
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
