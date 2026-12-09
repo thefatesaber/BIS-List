@@ -324,6 +324,18 @@ to 542 on Outlaw. A second Vibroblade adds little to a debuff the first already 
 hand gives up its own weapon. The one pair of the page, The Untamed Blade twice on a Fury build, is
 a build of its own and not a list. A weapon test may leave the pairs out.
 
+**Two sockets on the item-level-51 jewellery.** On All-Time a neck or ring of the Blackrock Depths
+anniversary raid (Embershard Pendant, Bloodclot Band) or of Black Temple Timewalking (Stormrage
+Signet Ring and the raid's other rings) carries two gems: a socket proc and one Magnificent
+Jeweler's Setting, written `bonus_id=1808/10878` on its line, and its row wears no Socket Proc badge
+(validate.js: two or three gems on All-Time jewellery come from settings). The basis is the
+setting's tooltip, a War Within amulet or ring with two sockets at most, and the hotfix of 2 October
+2024 that made it work on Timewalking raid items; Fate's runs of 2026-12-09 all carry the two gems
+(Open rulings, closed that day). A profile of his that writes `bonus_id=1808` alone under two gems
+is run again with the second socket named before it lands: the label moves nothing (3,620 against
+3,621 on Unholy), and lint_profiles.js holds a line's socket ids to its gems. Obtainable and Herald
+are not covered: there such a piece shows the one gem of its socket proc.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark).
@@ -2437,8 +2449,9 @@ a build of its own and not a list. A weapon test may leave the pairs out.
   (1) CLOSED 2026-12-08: asked whether the proc's reading on a druid is meant, Fate answered that it
   is ("c'est voulu"). Feral's All-Time list stands on The Jackhammer at 4,615. (3) asks nothing:
   those runs are of the build before and no list shows them.
-- Unholy All-Time's three pieces at item level 51 (Fate's run of 2026-12-09): OPEN, Fate's. He ran
-  the list himself on BracketSim's own page (3,621; one sim, not Batch Sim) with Embershard Pendant
+- Unholy All-Time's three pieces at item level 51 (Fate's run of 2026-12-09): CLOSED 2026-12-09 on
+  evidence and on his own runs (patch 378, at the end of this item); his to overrule. He ran the
+  list himself on BracketSim's own page (3,621; one sim, not Batch Sim) with Embershard Pendant
   (231455) and Bloodclot Band (231447), of the Blackrock Depths anniversary raid, and Stormrage
   Signet Ring (150524), the Black Temple Timewalking version, each at `ilevel=51` with
   `bonus_id=1808` and two gems. Bonus 1808 is one socket, a socket proc; the game data gives none of
@@ -2463,6 +2476,21 @@ a build of its own and not a list. A weapon test may leave the pairs out.
   Coral (strength and mastery) and the run's stat weights put mastery above crit (6.83 and 5.65);
   and the three item levels are his profile's, read off no tooltip sent here, where Heart of
   Roccor's 51 was (Standing rulings).
+  CLOSED 2026-12-09 (patch 378), reading A. What stood against the second socket was read too
+  narrowly. The forum reports are of September 2024; hotfix notes of 2 October 2024 say the issue
+  that kept the Magnificent Jeweler's Setting from working on Timewalking raid items is fixed, not
+  retroactively (read on wowsaga.com, which gives them as Blizzard's). The setting's tooltip adds
+  one socket to a War Within amulet or ring, with two at most on a piece. So a ring of Black Temple
+  Timewalking or a piece of the anniversary raid, looted since that day, could carry two sockets, as
+  the lists' item-level-33 rings carry two settings; that a level 30 character applies the setting
+  is what those rings already assume. Fate did not answer in words. At 02:14 he sent three more
+  All-Time runs, and every item-level-51 ring and neck on them carries two gems under bonus 1808, as
+  his Unholy profile did. The list is the batch's reading A since patch 378: 3,620, the second
+  socket named on the three lines, no badge (Standing rulings, two sockets on the item-level-51
+  jewellery). Not settled by this: the Timewalking dungeon rings at item level 47 keep their one
+  gem, the hotfix naming raid items (a twink forum's thread says a dungeon of the current season
+  took the setting on its Timewalking drops too, which would be a list to run and not a relabel);
+  and the neck's first gem and the three item levels stay Fate's, as said above.
 - BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
   Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
   samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
@@ -4030,6 +4058,38 @@ runs without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warni
 and gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first
 sentence has 83 characters. Out with Fate after this patch: the ruling on the three sockets and the
 new build (Open rulings, the last two items).
+
+Unholy All-Time to its two-gem reading (2026-12-09, patch 378). Fate applied patch 377 at 01:17 (a
+`git am` left open by an earlier try had to be aborted first) and at 02:14 and 02:15 sent four runs
+of his own page: Retribution 3,535, Windwalker 4,881 and Arms 3,724 on All-Time, Windwalker 4,576 on
+Obtainable, each a run in 31 parts whose report is the first part alone. The three All-Time profiles
+wear the item-level-51 rings (Bloodclot Band, Stormrage Signet Ring, Band of the Abyssal Lord) and,
+on Arms, Embershard Pendant, every one with two gems under bonus 1808, as his Unholy profile had.
+The question of patch 377 was looked at again and what stood against the second socket did not hold:
+hotfix notes of 2 October 2024 fix the Magnificent Jeweler's Setting on Timewalking raid items, a
+fortnight after the forum reports that had been read (Open rulings has the item, closed; Standing
+rulings has the rule). So Unholy All-Time moves to reading A of the batch of patch 377, with no new
+run: the record is that batch's run of record for the reading (3,620.34, plus or minus 1.7, a whole
+run of 20,000 iterations on git 0429222), its three lines naming the second socket
+(`bonus_id=1808/10878`), and the panel is the reading's 15 legs (Total 943 from 915, Skyfury 260
+from 253). 3,620 from 3,507: the list is 17th of 27, past Arms (3,565) and Balance (3,596). The
+three rows show two gems and lose the Socket Proc badge, which rebase_list.js took off; the stat
+panel gains 6 strength and 6 mastery. The stored profile differs from patch 377's by the run's
+header lines, the three gear lines and the two figures the report derives from them. In list/Buff
+worth the summary's folder of record is `A two gems` now, and its README says so. The four new runs
+are not landed by this patch: a batch went to Fate at 02:22 (`records-2026-12-09.zip`, 66 files cut
+from 566b8d4) with each as a whole run of record and its legs, the three All-Time profiles with
+their second sockets named. Four share pages follow. Read back before the patch went out: the 128
+stored records against their own reports and the page (11,783 checks, none disagrees; 127 records on
+d57cd60 and one on 0429222); every Buff worth row from the six stored summaries by the rule (128
+panels, 1,948 rows, none disagrees); the dataset leaf for leaf against patch 377's (39 leaves, all
+of them Unholy's: 2 number leaves, 8 of the three rows, 3 of the stat panel, 26 of the Buff worth
+panel); in a browser, 132 views at 1400, 390 and 320 px without a script error or a sideways
+overflow, the list's Buff worth card against its panel at 1400 and 390 px, and the 127 other cards
+against their text in patch 377's sweep, unchanged. validate.js runs without a warning (1,262 rows),
+lint_profiles.js reads 0 errors and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and
+sharepages.js pass their checks. The changelog entry's first sentence has 88 characters. Out with
+Fate after this patch: the batch of the four runs, and the new build (Open rulings, the last item).
 
 Until 2026-10-22 (Raidbots):
 

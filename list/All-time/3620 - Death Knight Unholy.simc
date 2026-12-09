@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,507 DPS (±1.7 / 0.048%), 20000 iterations
+# Result           : 3,620 DPS (±1.7 / 0.048%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3507 - Death Knight Unholy.html (same folder; /r/ share links expire)
+# Report           : 3620 - Death Knight Unholy.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 55.41 > Str 10.97 > AP 9.29 > Mastery 6.83 > Crit 5.65 > Vers 5.32 > Haste 4.38
+# Stat weights (DPS): Wdps 55.78 > Str 11.23 > AP 9.40 > Mastery 7.01 > Crit 5.84 > Vers 5.52 > Haste 4.43
 # ============================================================================
 
 deathknight="Asimiir"
@@ -122,7 +122,7 @@ actions.variables+=/variable,name=cds_active,value=pet.army_ghoul.active|buff.fo
 actions.variables+=/variable,name=epidemic_prio,value=active_enemies>=3&!buff.forbidden_knowledge.up|active_enemies>=4&buff.forbidden_knowledge.up
 
 head=helm_of_the_faceless,id=45502,bonus_id=9043,ilevel=43,gem_id=76886/213743,enchant=3crit,drop_level=30
-neck=embershard_pendant,id=231455,bonus_id=1808,ilevel=51,gem_id=32217,enchant_id=5890
+neck=embershard_pendant,id=231455,bonus_id=1808/10878,ilevel=51,gem_id=32217/71856,enchant_id=5890
 shoulders=spaulders_of_the_thalassian_savior,id=34193,bonus_id=9037,ilevel=44,gem_id=71856/71856,enchant_id=4194,drop_level=30
 back=titanskin_cloak,id=45496,bonus_id=9043,ilevel=43,gem_id=71856,enchant_id=3243,drop_level=30
 chest=hard_khorium_battleplate,id=34377,bonus_id=9037,ilevel=44,gem_id=71856/71856/71856,enchant_id=6625,drop_level=30
@@ -131,19 +131,19 @@ hands=hard_khorium_battlefists,id=34378,bonus_id=9037,ilevel=44,gem_id=71856/718
 waist=red_belt_of_battle,id=30032,bonus_id=9035,ilevel=40,gem_id=71856/71856/71856,drop_level=30
 legs=felfury_legplates,id=34180,bonus_id=9037,ilevel=44,gem_id=71856/71856/71856,enchant_id=4881,drop_level=30
 feet=dreadboots_of_the_legion,id=32345,bonus_id=9036,ilevel=42,gem_id=71856/71856,enchant_id=1597,drop_level=30
-finger1=bloodclot_band,id=231447,bonus_id=1808,ilevel=51,gem_id=71856,enchant_id=6110
-finger2=stormrage_signet_ring,id=150524,bonus_id=1808,ilevel=51,gem_id=71856,enchant_id=6110
+finger1=bloodclot_band,id=231447,bonus_id=1808/10878,ilevel=51,gem_id=71856/71856,enchant_id=6110
+finger2=stormrage_signet_ring,id=150524,bonus_id=1808/10878,ilevel=51,gem_id=71856/71856,enchant_id=6110
 trinket1=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=51,drop_level=30,content_tuning=181
 trinket2=chaos_talisman,id=137459,ilevel=33
 main_hand=the_jackhammer,id=9423,bonus_id=6710,ilevel=33,enchant_id=3368
 
 # Gear Summary
 # gear_ilvl=43.60
-# gear_strength=142
+# gear_strength=148
 # gear_stamina=89
 # gear_attack_power=3
 # gear_crit_rating=137
 # gear_haste_rating=74
-# gear_mastery_rating=51
+# gear_mastery_rating=57
 # gear_versatility_rating=52
 # gear_armor=170

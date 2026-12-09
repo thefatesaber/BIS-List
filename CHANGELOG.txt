@@ -7,6 +7,17 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [page] Unholy's All-Time list reads 3,620: its item level 51 neck and rings hold two gems each.
+  The list landed earlier in the night with one gem on Embershard Pendant, Bloodclot Band and
+  Stormrage Signet Ring, the reading taken while it was not known whether those pieces take a second
+  socket. For All-Time they do. The Magnificent Jeweler's Setting adds a socket to a War Within neck
+  or ring, two at most on a piece, and hotfix notes of 2 October 2024 fix it on Timewalking raid
+  items; a piece of the anniversary raid or of Black Temple Timewalking looted since could carry a
+  socket proc and a setting, as the lists' item-level-33 rings carry two settings. Fate's own runs
+  of the night have two gems on every such piece.
+  The list is the two-gem run of the same batch: 3,620, from 3,507, and 17th of 27, past Arms and
+  Balance. The three rows show both gems and lose the Socket Proc badge; the profile names the
+  second socket. The Buff worth panel is that reading's 15 legs. Nothing was run again for this.
 - [page] Unholy's All-Time list takes a neck and two rings at item level 51 and reads 3,507.
   Fate ran the list himself on 2026-12-09 with three pieces new to the lists, all at item level 51:
   Embershard Pendant and Bloodclot Band, from the Blackrock Depths anniversary raid, in place of

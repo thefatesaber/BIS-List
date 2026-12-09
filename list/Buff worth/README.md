@@ -148,12 +148,13 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   read). Folders `A two gems`, `B two gems BRD one gem Black Temple` and `C one gem` are three
   readings of the sockets, each a run of record (`- record`, stat weights on) and its 15 legs: two
   gems on the three with the second socket named (3,620), two on the Blackrock Depths neck and ring
-  and one on the Black Temple ring (3,582), one on the three (3,507). Folder `C one gem` is of
-  record since patch 377: its record run is the number of the page and its legs are the rows of
-  record of `AT - Death Knight Unholy`, in place of every row an earlier summary has under that
-  entry. The 33 other rows feed no panel. The three readings carry the same file names in three
-  folders, which Batch Sim takes; it cuts a report's name at 80 characters, so two of folder B's
-  reports came to one name and the second took `-2`.
+  and one on the Black Temple ring (3,582), one on the three (3,507). Folder `A two gems` is of
+  record since patch 378 (`C one gem` was for patch 377, before the second socket was settled): its
+  record run is the number of the page and its legs are the rows of record of `AT - Death Knight
+  Unholy`, in place of every row an earlier summary has under that entry. The 33 other rows feed no
+  panel. The three readings carry the same file names in three folders, which Batch Sim takes; it
+  cuts a report's name at 80 characters, so two of folder B's reports came to one name and the
+  second took `-2`.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
