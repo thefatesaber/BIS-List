@@ -7,6 +7,31 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [page] Windwalker All-Time reads 4,883, Arms 3,722 and Retribution 3,532 on Fate's new gear.
+  Four lists land, each run by Fate on his own page on 2026-12-09 and run again by a batch as a
+  whole record with its legs. Windwalker All-Time: 4,883 from 4,738, 5th of 27 where it was 7th, on
+  Band of the Abyssal Lord and Bloodclot Band at item level 51, Frayed Scoundrel's Cap, Leather
+  Gauntlets of the Sun, a Hissing Rune on the off hand, Winterfall Firewater in place of the flask
+  and Skullfish Soup. Arms All-Time: 3,722 from 3,565, 16th where it was 19th, on Embershard
+  Pendant, Bloodclot Band and Stormrage Signet Ring at item level 51, Vengeful Gladiator's Plate
+  Chestpiece, Apocalypse's Advance, Chaos Talisman and Skullfish Soup. Retribution All-Time: 3,532
+  from 3,433, 20th where it was 21st, on Bloodclot Band and Stormrage Signet Ring at item level 51,
+  Chaos Talisman, and Masterful Onyx in every socket. Windwalker Obtainable: 4,576 from 4,545, still
+  6th, on Frayed Scoundrel's Cap, Loop of Eightfold Eyes, a Hissing Rune on the off hand, and Deft
+  Ametrine in every socket.
+  On the three All-Time lists the item-level-51 necks and rings hold two gems each and wear no
+  Socket Proc badge, by the rule written earlier in the day. Three pieces are new to the page: Band
+  of the Abyssal Lord (Black Temple Timewalking, Supremus), Vengeful Gladiator's Plate Chestpiece
+  (arena season 3, retired) and Apocalypse's Advance (Ruby Sanctum, Halion). The numbers are the
+  batch's whole runs of 20,000 iterations; Fate's own runs, each in 31 parts, read 4,881, 3,724,
+  3,535 and 4,576.
+  Buff worth: the four panels are measured again on the new gear, 62 runs; on Windwalker All-Time
+  the Flask row is an Elixir row now. Five records are on BracketSim's build git 0429222 with these,
+  the 123 others on d57cd60 (PROJECT.md, Open rulings).
+- [tooling] gamedata.json takes the three pieces new to the page.
+  Band of the Abyssal Lord (no socket of its own), Vengeful Gladiator's Plate Chestpiece (three) and
+  Apocalypse's Advance (two), read from SimulationCraft 99d9e8f as the file already was. No other
+  entry changes.
 - [page] Unholy's All-Time list reads 3,620: its item level 51 neck and rings hold two gems each.
   The list landed earlier in the night with one gem on Embershard Pendant, Bloodclot Band and
   Stormrage Signet Ring, the reading taken while it was not known whether those pieces take a second

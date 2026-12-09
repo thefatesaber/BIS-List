@@ -2494,15 +2494,19 @@ are not covered: there such a piece shows the one gem of its socket proc.
 - BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
   Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
   samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
-  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Unholy's All-Time record
-  (patch 377) is the one record on the new build: the 127 others are on d57cd60, and 127 Buff worth
-  panels with them. No profile has been run on both builds, so what this one moves, if anything, is
-  not known: the batch's control reads 3,620.51 where Fate's own run of the same profile read
-  3,620.61, and both are on the new build. A control is stored records run again as they stand; on
-  2026-12-07 one record was read first and all 128 were run again the same evening. Seen with it:
-  Batch Sim's Run button stayed grey on the batch's files at 00:30 and at 00:35, and the batch ran
-  at 00:45 as first sent. The cause was not found. The file names were not it: a second cut that
-  gave every file a name of its own was sent and was not needed.
+  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Five records are on the new
+  build since patch 379, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
+  All-Time, Windwalker Obtainable, all from Fate's runs of 2026-12-09): the 123 others are on
+  d57cd60. A control went to Fate at 01:10 on the 9th (`build-control-2026-12-09.zip`: the baseline
+  leg of the 128 records as they stood at patch 377, about eight minutes) and has not come back;
+  four of its files are of records patch 379 replaced. No profile has been run on both builds, so
+  what this one moves, if anything, is not known: the batch's control reads 3,620.51 where Fate's
+  own run of the same profile read 3,620.61, and both are on the new build. A control is stored
+  records run again as they stand; on 2026-12-07 one record was read first and all 128 were run
+  again the same evening. Seen with it: Batch Sim's Run button stayed grey on the batch's files at
+  00:30 and at 00:35, and the batch ran at 00:45 as first sent. The cause was not found. The file
+  names were not it: a second cut that gave every file a name of its own was sent and was not
+  needed.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4090,6 +4094,50 @@ against their text in patch 377's sweep, unchanged. validate.js runs without a w
 lint_profiles.js reads 0 errors and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and
 sharepages.js pass their checks. The changelog entry's first sentence has 88 characters. Out with
 Fate after this patch: the batch of the four runs, and the new build (Open rulings, the last item).
+
+Four records on Fate's runs of 02:14 (2026-12-09, patch 379). Fate applied patch 378 at 02:30 and
+ran the batch of patch 378's account (`records-2026-12-09.zip`, 66 files) from 02:45 to 03:12; the
+results came back at 06:48. All 66 are whole runs of 20,000 iterations on git 0429222. Each report
+prints the file sent and its mean is the summary's number; a leg's gear is that of its record run
+and its buff tables are its baseline's but for what the leg switches; the weapon buffs are on but on
+the twelve legs that take them off; the four runs of record have the gear, constant buffs and
+talents of the reports Fate sent, the bonus ids of the seven lines whose second socket was named
+apart. No run is flagged. The runs of record read 4,883 for Windwalker All-Time (4,883.23, plus or
+minus 1.9; Fate's page run in 31 parts read 4,881), 3,722 for Arms All-Time (3,722.37, 2.3; 3,724),
+3,532 for Retribution All-Time (3,532.07, 2.1; 3,535) and 4,576 for Windwalker Obtainable (4,575.79,
+1.8; 4,576): his page runs and the whole runs agree within 3. All four land. Windwalker All-Time,
+4,883 from 4,738, is 5th of 27 past Fire Mage and Frost Death Knight (7th before); Arms All-Time,
+3,722 from 3,565, is 16th past Destruction, Unholy and Balance (19th); Retribution All-Time, 3,532
+from 3,433, is 20th past Demonology (21st); Unholy is 18th; Windwalker Obtainable, 4,576 from 4,545,
+stays 6th. On the three All-Time lists the item-level-51 necks and rings hold two gems under
+`bonus_id=1808/10878` and their rows wear no badge (Standing rulings); on the Obtainable list Loop
+of Eightfold Eyes holds the one gem of its socket proc under the badge, as Frayed Scoundrel's Cap
+does on both Windwalker lists. Three pieces were new to the page and to gamedata.json, rebuilt with
+them from SimulationCraft 99d9e8f (no other entry changed): Band of the Abyssal Lord (150459, the
+Black Temple Timewalking ring; Supremus by the original's loot table, read on the web), Vengeful
+Gladiator's Plate Chestpiece (33728, at 44 as the page's two other Vengeful pieces, with their
+source) and Apocalypse's Advance (54578, at 47 with the source of Umbrage Armbands). The item levels
+Fate pinned agree with the page's rows for the same pieces or families. Set by hand, the page tool
+leaving them alone: the three sources; the Consumables panels (Windwalker All-Time takes Winterfall
+Firewater where it had Flask of Endless Rage, the two being 7 attack power each at level 30 by the
+standing ruling, Skullfish Soup, and a Hissing Rune on the off hand; Windwalker Obtainable the rune;
+Arms Skullfish Soup); and the note of the two Vibroblade rows, Puncture Armor being up 92% of the
+fight in both new reports (91% and 90% before). None of the replaced rows carried a note. The four
+Buff worth panels are set from the batch's 62 legs by the rule (Windwalker All-Time's Total 1,413
+from 1,356, with an Elixir row in the Flask row's place; Arms 1,181 from 1,140; Retribution 934 from
+883; Windwalker Obtainable 1,345 from 1,316), and the summary is stored whole in list/Buff worth
+(`2026-12-09 four records - summary.csv`). Twelve share pages follow. Read back before the patch
+went out: the 128 stored records against their own reports and the page (11,783 checks, none
+disagrees; 123 records on d57cd60 and five on 0429222); every Buff worth row from the seven stored
+summaries by the rule (128 panels, 1,948 rows, none disagrees); the dataset leaf for leaf against
+patch 378's (308 leaves, all of the four lists: 7 number leaves, 4 sim dates, 143 of the rows, 40 of
+the stat panels, 14 of the Consumables panels, 100 of the Buff worth panels); in a browser, 132
+views at 1400, 390 and 320 px without a script error or a sideways overflow, the four Buff worth
+cards against their panels at 1400 and 390 px, and the 124 other cards against their text in patch
+378's sweep, unchanged. validate.js runs without a warning (1,262 rows), lint_profiles.js reads 0
+errors and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and sharepages.js pass their
+checks. The changelog entry's first sentence has 85 characters. Out with Fate after this patch: the
+new build and its control batch (Open rulings, the last item).
 
 Until 2026-10-22 (Raidbots):
 

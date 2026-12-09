@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Obtainable — Monk Windwalker
+# Legacy Thirty BiS — All-time — Monk Windwalker
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,545 DPS (±1.9 / 0.041%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 4,883 DPS (±1.9 / 0.039%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4545 - Monk Windwalker.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 4883 - Monk Windwalker.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-09 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,10 +23,10 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 68.77 > Agi 13.70 > AP 13.01 > WOHdps 8.87 > Haste 8.69 > Mastery 8.25 > Crit 7.79 > Vers 7.59
+# Stat weights (DPS): Wdps 74.76 > Agi 14.37 > AP 14.07 > WOHdps 9.54 > Mastery 9.03 > Crit 8.15 > Vers 7.81 > Haste 7.72
 # ============================================================================
 
-monk="Fateruler"
+monk="fateruler"
 source=default
 region=us
 server=thrall
@@ -39,11 +39,11 @@ talents=C0QAQnG51S19isUJoJoTeJ/IKbGAMDmZAAAAAAAAAAAAAgwMgBYGYGAAwEAADAYGAAAAAAAA
 
 # Default consumables
 potion=potion_of_the_tolvir
-flask=flask_of_endless_rage
-elixir=disabled
-food=skewered_eel
+flask=disabled
+elixir=winterfall_firewater
+food=skullfish_soup
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_weightstone
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -191,31 +191,32 @@ actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(var
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(variable.patchwerk&!trinket.1.is.algethar_puzzle_box&!trinket.2.is.algethar_puzzle_box&trinket.2.has_use_buff&(trinket.2.cooldown.ready|cooldown.zenith.full_recharge_time<5))&(talent.flurry_strikes|buff.invoke_xuen_the_white_tiger.remains>10)
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&fight_style.dungeonslice|talent.flurry_strikes&fight_style.dungeonslice&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&time<60&!buff.zenith.up
 
-head=wastewalker_helm,id=28224,bonus_id=6652/7202/8810,ilevel=33,gem_id=213743/76884/71852,drop_level=30
-neck=chain_of_the_green_flight,id=137311,bonus_id=6710/8810,ilevel=33,gem_id=213500,enchant_id=5890,drop_level=30
+head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/213743/71852
+neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/8782/9156/9477,ilevel=33,gem_id=213500/71852/71852,enchant_id=5890,drop_level=30
 shoulders=mantle_of_perenolde,id=27434,bonus_id=42/6710,ilevel=33,gem_id=71852/71852,enchant_id=3808,drop_level=30
 back=drape_of_the_faceless_general,id=46032,bonus_id=9043,ilevel=43,gem_id=71852/71852,enchant_id=3243,drop_level=30
 chest=midnight_chestguard,id=30905,bonus_id=9036,ilevel=42,gem_id=71852/71852/71852,enchant_id=6625,drop_level=30
 wrists=umbrage_armbands,id=54580,bonus_id=9051,ilevel=47,gem_id=71852,enchant_id=3845,drop_level=30
-hands=gloves_of_the_endless_dark,id=46043,bonus_id=9043,ilevel=43,gem_id=71852/71852,enchant_id=5259,drop_level=30
+hands=leather_gauntlets_of_the_sun,id=34372,ilevel=44,gem_id=71852/71852,enchant_id=5259
 waist=souldevouring_cinch,id=46095,bonus_id=9043,ilevel=43,gem_id=71852/71852/71852,enchant_id=6904,drop_level=30
 legs=plaguesoaked_leather_leggings,id=51889,bonus_id=9049,ilevel=45,gem_id=71852/71852/71852,enchant_id=4880
 feet=footpads_of_impending_death,id=49895,bonus_id=9051,ilevel=47,gem_id=71852/71852,enchant_id=1887,drop_level=30
-finger1=scalebane_signet,id=193768,bonus_id=6710/8810,ilevel=33,gem_id=71852,enchant_id=6110,drop_level=30
-finger2=fleshfused_circle,id=178869,bonus_id=6710/8810,ilevel=33,gem_id=71852,enchant_id=6110,drop_level=30
+finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
+finger2=bloodclot_band,id=231447,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38,drop_level=30
 trinket2=chaos_talisman,id=137459,bonus_id=6652/6710,ilevel=33,drop_level=30
 main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
 off_hand=hand_of_the_deceiver,id=34331,bonus_id=9037,ilevel=44,gem_id=71852/71852,enchant_id=4444,drop_level=30
 
 # Gear Summary
-# gear_ilvl=38.94
-# gear_agility=155
-# gear_stamina=95
-# gear_attack_power=10
-# gear_crit_rating=99
-# gear_haste_rating=74
-# gear_mastery_rating=109
+# gear_ilvl=41.25
+# gear_agility=159
+# gear_stamina=98
+# gear_attack_power=9
+# gear_crit_rating=84
+# gear_haste_rating=122
+# gear_mastery_rating=96
+# gear_versatility_rating=17
 # gear_speed_rating=5
 # gear_armor=79
 # gear_dodge_rating=1

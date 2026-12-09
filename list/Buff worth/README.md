@@ -155,6 +155,15 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   panel. The three readings carry the same file names in three folders, which Batch Sim takes; it
   cuts a report's name at 80 characters, so two of folder B's reports came to one name and the
   second took `-2`.
+- `2026-12-09 four records - summary.csv`: 66 files, run from 02:45 to 03:12 on 2026-12-09 on four
+  records as Fate had run them on his own page that night (Retribution, Windwalker and Arms
+  All-Time, Windwalker Obtainable): whole runs of 20,000 iterations on git 0429222, their means the
+  csv's numbers, every run checked against its file, none without its weapon buff. Folder `0 record`
+  holds the four runs of record (stat weights on), the other folders their 62 legs. On the three
+  All-Time profiles the necks and rings at item level 51 run with their second socket named
+  (`bonus_id=1808/10878`), where Fate's own lines wrote 1808 alone under two gems. These rows are
+  the rows of record of the four entries since patch 379, in place of every row an earlier summary
+  has under them; Windwalker All-Time has a `no Elixir` leg where it had `no Flask`.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
