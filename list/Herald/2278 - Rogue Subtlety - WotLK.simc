@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,188 DPS (±0.9 / 0.041%), 20000 iterations
+# Result           : 2,278 DPS (±0.9 / 0.039%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2188 - Rogue Subtlety - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 2278 - Rogue Subtlety - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 30.16 > Agi 6.48 > WOHdps 6.40 > AP 6.12 > Haste 3.80 > Crit 3.74 > Vers 3.55 > Mastery 1.84
+# Stat weights (DPS): Wdps 31.76 > Agi 6.95 > WOHdps 6.65 > AP 6.46 > Haste 4.38 > Crit 3.90 > Vers 3.69 > Mastery 1.92
 # ============================================================================
 
 rogue="Fatesneak"
@@ -44,7 +44,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skullfish_soup
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_weightstone
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_sharpening_stone
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=apply_poison
@@ -127,11 +127,11 @@ finger2=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=40150,encha
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=heartrazor,id=29962,ilevel=40,enchant_id=2673
-off_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=5950
+off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=5950,drop_level=30
 
 # Gear Summary
-# gear_ilvl=33.69
-# gear_agility=142
+# gear_ilvl=33.38
+# gear_agility=140
 # gear_stamina=91
 # gear_attack_power=8
 # gear_crit_rating=97

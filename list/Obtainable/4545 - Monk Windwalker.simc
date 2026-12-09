@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,212 DPS (±1.8 / 0.044%), 20000 iterations
+# Result           : 4,545 DPS (±1.9 / 0.041%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4212 - Monk Windwalker.html (same folder; /r/ share links expire)
+# Report           : 4545 - Monk Windwalker.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 62.99 > Agi 12.31 > AP 11.62 > WOHdps 8.15 > Mastery 7.59 > Haste 7.41 > Crit 7.02 > Vers 6.96
+# Stat weights (DPS): Wdps 68.77 > Agi 13.70 > AP 13.01 > WOHdps 8.87 > Haste 8.69 > Mastery 8.25 > Crit 7.79 > Vers 7.59
 # ============================================================================
 
 monk="Fateruler"
@@ -43,7 +43,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skewered_eel
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_weightstone/off_hand:adamantite_weightstone
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:adamantite_weightstone
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -205,12 +205,12 @@ finger1=scalebane_signet,id=193768,bonus_id=6710/8810,ilevel=33,gem_id=71852,enc
 finger2=fleshfused_circle,id=178869,bonus_id=6710/8810,ilevel=33,gem_id=71852,enchant_id=6110,drop_level=30
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38,drop_level=30
 trinket2=chaos_talisman,id=137459,bonus_id=6652/6710,ilevel=33,drop_level=30
-main_hand=eskhandars_right_claw,id=18203,bonus_id=9029,ilevel=38,enchant_id=4444,drop_level=30
+main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
 off_hand=hand_of_the_deceiver,id=34331,bonus_id=9037,ilevel=44,gem_id=71852/71852,enchant_id=4444,drop_level=30
 
 # Gear Summary
-# gear_ilvl=39.25
-# gear_agility=157
+# gear_ilvl=38.94
+# gear_agility=155
 # gear_stamina=95
 # gear_attack_power=10
 # gear_crit_rating=99

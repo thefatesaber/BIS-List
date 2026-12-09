@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,994 DPS (±1.5 / 0.051%), 20000 iterations
+# Result           : 3,041 DPS (±1.6 / 0.053%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2994 - Shaman Enhancement - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 3041 - Shaman Enhancement - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 37.18 > WOHdps 19.16 > Agi 9.82 > AP 9.31 > Crit 5.08 > Mastery 4.99 > Haste 4.98 > Vers 4.85
+# Stat weights (DPS): Wdps 39.05 > WOHdps 19.87 > Agi 10.46 > AP 9.91 > Haste 5.45 > Crit 5.11 > Vers 4.92 > Mastery 4.86
 # ============================================================================
 
 shaman="Broadcasting"
@@ -190,15 +190,15 @@ finger2=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=71852,encha
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=2673
-off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
+off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
 
 # Gear Summary
 # gear_ilvl=32.94
-# gear_agility=152
+# gear_agility=144
 # gear_stamina=95
-# gear_attack_power=11
+# gear_attack_power=10
 # gear_crit_rating=105
 # gear_haste_rating=87
-# gear_mastery_rating=59
+# gear_mastery_rating=55
 # gear_versatility_rating=5
 # gear_armor=102

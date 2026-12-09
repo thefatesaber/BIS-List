@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,496 DPS (±1.8 / 0.052%), 20000 iterations
+# Result           : 3,565 DPS (±2.1 / 0.059%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3496 - Warrior Arms.html (same folder; /r/ share links expire)
+# Report           : 3565 - Warrior Arms.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 54.30 > Str 9.63 > AP 9.12 > Haste 6.46 > Mastery 5.84 > Vers 5.60 > Crit 4.28
+# Stat weights (DPS): Wdps 55.37 > Str 9.82 > AP 9.30 > Crit 5.97 > Mastery 5.95 > Vers 5.71 > Haste 4.14
 # ============================================================================
 
 warrior="gilgammeshh"
@@ -43,7 +43,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=beerbasted_crocolisk
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone
+temporary_enchant=main_hand:adamantite_weightstone
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -248,14 +248,14 @@ finger1=signet_of_the_false_accuser,id=178824,bonus_id=6652/6710/10386/10396/108
 finger2=footbomb_championship_ring,id=159462,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=71856/71856,enchant_id=6110,drop_level=30
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38
 trinket2=heart_of_roccor,id=231456,bonus_id=7756/12378,ilevel=51,drop_level=30
-main_hand=bonereavers_edge,id=17076,bonus_id=9029,ilevel=38,enchant_id=1900
+main_hand=the_jackhammer,id=9423,bonus_id=6710,ilevel=33,enchant_id=1900
 
 # Gear Summary
-# gear_ilvl=40.80
+# gear_ilvl=40.47
 # gear_strength=154
-# gear_stamina=82
+# gear_stamina=77
 # gear_attack_power=6
-# gear_crit_rating=95
+# gear_crit_rating=89
 # gear_haste_rating=86
 # gear_mastery_rating=94
 # gear_versatility_rating=22

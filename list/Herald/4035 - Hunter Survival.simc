@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Herald — Survival Hunter, WotLK build
+# Legacy Thirty BiS — Herald — Hunter Survival
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,675 DPS (±1.1 / 0.031%), 20000 iterations
+# Result           : 4,035 DPS (±1.8 / 0.044%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3675 - Hunter Survival - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 4035 - Hunter Survival.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 52.29 > Agi 10.71 > AP 9.55 > Mastery 9.03 > Crit 5.97 > Vers 5.93 > Haste 5.28
+# Stat weights (DPS): Wdps 67.50 > Agi 13.93 > AP 12.48 > Mastery 7.11 > Crit 7.02 > Haste 6.90 > Vers 6.64
 # ============================================================================
 
 hunter="Legacythirty"
@@ -42,7 +42,7 @@ talents=C8PAAAAAAAAAAAAAAAAAAAAAAMAAQAACYMzwgBAAAAAgZMMWMgBABAAAAAAAGjBDAAAGYAAA
 potion=potion_of_the_tolvir
 flask=flask_of_endless_rage
 elixir=disabled
-food=skullfish_soup
+food=skewered_eel
 augmentation=disabled
 temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
@@ -121,30 +121,30 @@ actions.sentst+=/kill_command,if=cooldown.takedown.remains
 actions.sentst+=/wildfire_bomb
 actions.sentst+=/takedown
 
-head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=71852/76884/71852
-neck=slashers_amulet,id=35610,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=5890
-shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=71852/71852,enchant_id=3808
+head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=213743/76884/213499
+neck=chain_of_the_green_flight,id=137311,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=5890
+shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=213499/213499,enchant_id=3808
 back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
-chest=rift_stalker_hauberk,id=30139,ilevel=40,gem_id=71852/71852/71852,enchant_id=6625
-wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=71852/71852,enchant_id=4416
-hands=gloves_of_quickening,id=28519,ilevel=38,gem_id=71852/71852,enchant_id=5259
-waist=terror_pit_girdle,id=28778,ilevel=38,gem_id=71852/71852/71852
-legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=71852/71852/71852,enchant_id=4880
-feet=starstrider_boots,id=29951,ilevel=40,gem_id=71852/71852,enchant_id=1887
-finger1=charged_gear,id=9461,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
-finger2=band_of_flesh,id=13373,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
+chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=213499/213499/213499,enchant_id=6625
+wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=213499/213499,enchant_id=3845
+hands=gauntlets_of_desolation,id=27528,ilevel=33,gem_id=213499/213499,enchant_id=5259
+waist=terror_pit_girdle,id=28778,ilevel=38,gem_id=213499/213499/213499
+legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=213499/213499/213499,enchant_id=4880
+feet=starstrider_boots,id=29951,ilevel=40,gem_id=213499/213499,enchant_id=1887
+finger1=scalebane_signet,id=193768,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=6110
+finger2=seal_of_the_city_watch,id=162542,bonus_id=1808,ilevel=33,gem_id=213499,enchant_id=6110
 trinket1=herkuml_war_token,id=50355,ilevel=15
-trinket2=dragonspine_trophy,id=28830,ilevel=38
-main_hand=heartrazor,id=29962,ilevel=40,enchant_id=4444
-off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=38,gem_id=32194/32194/32194,enchant_id=4444,drop_level=30
+trinket2=chaos_talisman,id=137459,ilevel=33
+main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
+off_hand=blade_of_the_unrequited,id=28572,bonus_id=9034,ilevel=38,gem_id=32222/32222/32222,enchant_id=4444,drop_level=30
 
 # Gear Summary
-# gear_ilvl=34.44
-# gear_agility=162
-# gear_stamina=93
-# gear_attack_power=7
-# gear_crit_rating=110
-# gear_haste_rating=90
-# gear_mastery_rating=64
-# gear_versatility_rating=12
-# gear_armor=104
+# gear_ilvl=32.94
+# gear_agility=97
+# gear_stamina=94
+# gear_attack_power=11
+# gear_crit_rating=108
+# gear_haste_rating=76
+# gear_mastery_rating=170
+# gear_versatility_rating=5
+# gear_armor=102

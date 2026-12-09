@@ -60,7 +60,42 @@ record only by a run of record of its own, and its Buff worth rows by legs cut o
 | AT - Death Knight Unholy | MH | The Jackhammer | Bonereaver's Edge | 3,431.90 | 3,445.16 | +13.26 |
 | HE - Demon Hunter Havoc - WotLK | OH | The Bladefist | Claw of the Watcher | 2,748.94 | 2,753.86 | +4.92 |
 
-A second batch went to Fate the same day (`weapons2-2026-12-08.zip`, 274 files): the best candidate
-of each of the fifteen records as a run of record with its Buff worth legs, and the same weapon in
-both hands, which this test left out, as runs to rank on the twenty records of the specs that hold
-or won Vibroblade or The Night Blade in one hand.
+The second batch (`weapons2-2026-12-08.zip`, 274 files, run from 22:33 to 23:00 the same day; its
+summary is `list/Buff worth/2026-12-08 weapon winners - summary.csv`) had the best candidate of each
+of the fifteen records as a run of record with its Buff worth legs. Each confirmed its reading and
+all fifteen are records since patch 376: Vibroblade in the main hand of Windwalker's four records
+and of Survival's Herald list and WotLK build, and in the off hand of Enhancement's Herald list and
+WotLK build and of Subtlety's WotLK build; The Night Blade in the off hand of Assassination's Herald
+list and WotLK build; The Jackhammer on the All-Time records of Retribution, Arms and Unholy; The
+Bladefist in the off hand of Havoc's WotLK build.
+
+It also had the same weapon in both hands, which the test left out, as runs to rank in its folder `5
+pairs`, on the twenty records of the specs that hold or won Vibroblade or The Night Blade in one
+hand. Where the test had no file for the second hand, the line is the record's own for the weapon in
+its other hand, with the hand's enchant and the stone of the weapon's type where the hand has a
+stone. The control is the record with the weapon in one hand: the winner's baseline of the same
+batch, or a control file where the record already held it. Every pair loses, the least by 54 times
+the error of the difference, and no list pairs a weapon with itself:
+
+| Record | Pair | Control (main hand + off hand) | Control | Pair | Difference |
+|---|---|---|---|---|---|
+| AT - Monk Windwalker | Vibroblade | Vibroblade + Hand of the Deceiver | 4,747.12 | 4,531.29 | -215.83 |
+| OB - Monk Windwalker | Vibroblade | Vibroblade + Hand of the Deceiver | 4,541.32 | 4,346.07 | -195.25 |
+| HE - Monk Windwalker | Vibroblade | Vibroblade + Blackout Truncheon | 4,213.88 | 4,058.40 | -155.48 |
+| HE - Monk Windwalker - WotLK | Vibroblade | Vibroblade + Blackout Truncheon | 4,135.78 | 3,974.17 | -161.61 |
+| AT - Hunter Survival | Vibroblade | Vibroblade + Blade of the Unrequited | 4,388.08 | 4,254.15 | -133.93 |
+| OB - Hunter Survival | Vibroblade | Vibroblade + Blade of the Unrequited | 4,229.54 | 4,091.98 | -137.56 |
+| HE - Hunter Survival | Vibroblade | Vibroblade + Blade of the Unrequited | 4,033.02 | 3,895.94 | -137.08 |
+| HE - Hunter Survival - WotLK | Vibroblade | Vibroblade + Blade of the Unrequited | 3,887.49 | 3,770.96 | -116.53 |
+| AT - Shaman Enhancement | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,229.69 | 2,991.20 | -238.49 |
+| OB - Shaman Enhancement | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,099.67 | 2,857.76 | -241.91 |
+| HE - Shaman Enhancement | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,067.22 | 2,821.30 | -245.92 |
+| HE - Shaman Enhancement - WotLK | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,040.60 | 2,802.50 | -238.10 |
+| AT - Rogue Outlaw | Vibroblade | Eskhandar's Right Claw + Vibroblade | 4,088.76 | 3,546.40 | -542.36 |
+| OB - Rogue Outlaw | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,912.72 | 3,394.51 | -518.21 |
+| HE - Rogue Outlaw | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,615.50 | 3,119.96 | -495.54 |
+| HE - Rogue Outlaw - WotLK | Vibroblade | Eskhandar's Right Claw + Vibroblade | 3,491.56 | 3,021.69 | -469.87 |
+| AT - Rogue Assassination | The Night Blade | Heartrazor + The Night Blade | 4,363.85 | 4,201.08 | -162.77 |
+| OB - Rogue Assassination | The Night Blade | Heartrazor + The Night Blade | 4,171.54 | 4,020.36 | -151.18 |
+| HE - Rogue Assassination | The Night Blade | Heartrazor + The Night Blade | 3,883.32 | 3,721.64 | -161.68 |
+| HE - Rogue Assassination - WotLK | The Night Blade | Heartrazor + The Night Blade | 3,807.32 | 3,659.20 | -148.12 |

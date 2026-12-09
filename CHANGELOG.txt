@@ -7,6 +7,33 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] Vibroblade, The Night Blade and The Jackhammer land on 15 records after the weapon test.
+  The weapon test's winners were run as records, and each confirms its reading. Vibroblade (item
+  level 33) goes in the main hand of Windwalker's four records, in place of Eskhandar's Right Claw:
+  All-Time 4,738 (from 4,369), Obtainable 4,545 (4,212), Herald 4,214 (3,918) and WotLK 4,136
+  (3,825); and of Survival's Herald list and WotLK build, in place of Heartrazor: 4,035 (3,859) and
+  3,888 (3,675). It goes in the off hand of Enhancement's Herald list and WotLK build, in place of
+  Blackout Truncheon: 3,068 (3,031) and 3,041 (2,994); and of Subtlety's WotLK build, in place of
+  Eskhandar's Right Claw: 2,278 (2,188). The Night Blade goes in the off hand of Assassination's
+  Herald list and WotLK build, in place of Blade of the Unrequited: 3,883 (3,793) and 3,808 (3,727).
+  The Jackhammer replaces Bonereaver's Edge on the All-Time records of Retribution, 3,433 (3,332),
+  Arms, 3,565 (3,496), and Unholy, 3,445 (3,433). The Bladefist goes in the off hand of Havoc's
+  WotLK build, in place of Claw of the Watcher: 2,752 (2,749).
+  Windwalker is 7th on All-Time and 6th on Obtainable, Herald and among the WotLK builds, from 9th
+  on each. Survival is 8th on Herald and among the WotLK builds, from 11th and 12th. Unholy passes
+  Demonology on All-Time, and Enhancement's WotLK build passes Arms's. Each Herald list stays above
+  its WotLK build.
+  The stone follows the weapon, on the profile and in the Consumables panel: a sharpening stone on
+  Vibroblade, a weightstone on The Jackhammer. The nine new Vibroblade rows carry the note of the
+  page's other Vibroblade rows, with the share of the fight Puncture Armor is up in their own report
+  (69% to 91%).
+  Buff worth: the fifteen panels are measured again, 229 runs. On the nine records that now hold
+  Vibroblade the Annihilator rows fall by more than half (Windwalker All-Time 306 DPS from 1,155):
+  the two armor debuffs do not stack, as those rows' note now says.
+  The same weapon in both hands, which the test had left out, was run on twenty records (two
+  Vibroblades on Windwalker, Survival, Enhancement and Outlaw, two Night Blades on Assassination)
+  and loses on every one, by 117 to 542 DPS: no list pairs a weapon with itself. The batch's summary
+  is stored in list/Buff worth and the reading in list/Weapon test.
 - [page] Twelve records run again under their roster characters: eight numbers move by 1 or 2.
   The last twelve stored records under another name or realm were run again as stored, under the
   roster's character: Arms's Obtainable, Herald and WotLK records and Fury's Herald and WotLK ones

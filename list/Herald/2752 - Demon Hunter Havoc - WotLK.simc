@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,749 DPS (±1.3 / 0.048%), 20000 iterations
+# Result           : 2,752 DPS (±1.3 / 0.049%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2749 - Demon Hunter Havoc - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 2752 - Demon Hunter Havoc - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 39.38 > WOHdps 9.92 > Agi 8.75 > AP 8.29 > Crit 4.74 > Mastery 4.73 > Vers 4.38 > Haste 4.13
+# Stat weights (DPS): Wdps 40.65 > WOHdps 10.20 > Agi 8.60 > AP 8.48 > Crit 4.78 > Mastery 4.75 > Vers 4.38 > Haste 3.80
 # ============================================================================
 
 demonhunter="Fateberserkr"
@@ -112,16 +112,16 @@ finger2=band_of_flesh,id=13373,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=2673
-off_hand=claw_of_the_watcher,id=27846,ilevel=33,gem_id=71852/71852,enchant_id=5950
+off_hand=the_bladefist,id=29348,ilevel=33,enchant_id=5950
 
 # Gear Summary
 # gear_ilvl=33.56
-# gear_agility=146
+# gear_agility=138
 # gear_stamina=82
 # gear_attack_power=13
-# gear_crit_rating=116
+# gear_crit_rating=110
 # gear_haste_rating=57
-# gear_mastery_rating=55
+# gear_mastery_rating=51
 # gear_versatility_rating=20
 # gear_armor=72
 # gear_dodge_rating=1

@@ -316,6 +316,14 @@ wants a dagger in the main hand (Backstab; 0 DPS without), Assassination daggers
 either hand (Stormstrike, Lava Lash), Survival no fist weapon in the main hand (Raptor Strike). A
 weapon test leaves such a candidate out, or reads the report for the line before it counts the run.
 
+**One weapon, one hand.** A list does not pair a weapon with itself. The same weapon in both hands
+was run on 2026-12-08 on the twenty records of the five specs that hold Vibroblade or The Night
+Blade in one hand (Windwalker, Survival, Enhancement, Outlaw, Assassination) and loses on every one:
+by 117 to 216 DPS on Survival, Assassination and Windwalker, by about 240 on Enhancement and by 470
+to 542 on Outlaw. A second Vibroblade adds little to a debuff the first already keeps up, and the
+hand gives up its own weapon. The one pair of the page, The Untamed Blade twice on a Fury build, is
+a build of its own and not a list. A weapon test may leave the pairs out.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark).
@@ -2101,7 +2109,7 @@ weapon test leaves such a candidate out, or reads the report for the line before
   note gives its run of that day at 30 on the list's profile, 2,960 (2,959.71). That run is an
   orc's: an Alliance list of record would be its own run, on an Alliance race.
 - The re-run of 2026-12-06 (every record made before BracketSim's stone update of 2026-12-04,
-  17:47): OPEN, Fate's, on four things it left. (1) The Buff worth panels are measured on the
+  17:47): CLOSED 2026-12-08, on four things it left. (1) The Buff worth panels are measured on the
   numbers of 2026-11-07 and later; six All-Time lists have since moved by more than 1%: Feral
   (3,757 to 4,528, its Weightstone row above all), Outlaw (4,255 to 4,087), Enhancement (3,345 to
   3,230), Havoc (3,237 to 3,130), Windwalker (4,444 to 4,372), and Retribution, whose panel was
@@ -2157,6 +2165,10 @@ weapon test leaves such a candidate out, or reads the report for the line before
   from 20035c4), with one thing the test left out as runs to rank: the same weapon in both hands
   (two Vibroblades on Windwalker, Survival, Enhancement and Outlaw, two Night Blades on
   Assassination, twenty records), which the page shows nowhere and which is his to allow.
+  (4) CLOSED 2026-12-08 (patch 376): the fifteen winners were run as records the same evening, each
+  confirmed its reading and all are landed with their Buff worth legs (the landing below has the
+  numbers). The pairs lose on all twenty records, by 117 to 542 DPS, so nothing was left for Fate to
+  allow (Standing rulings, one weapon, one hand). Nothing of this item is left to rule.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -3880,6 +3892,56 @@ card of each of the 128 list and build views against its panel at 1400 and 390 p
 without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warnings on 128 profiles, and
 gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first sentence
 has 85 characters.
+
+The weapon winners landed (2026-12-08, patch 376). Fate applied patch 375 and sent back the results
+of `weapons2-2026-12-08.zip` at 23:00, without a word on the pairs: 274 whole runs on git d57cd60,
+made from 22:33 to 23:00. Each report was read against its file: the mean is the summary's number,
+the file is printed back (a weapon line's options in the report's own order aside, and on the
+shaman's own Skyfury leg an override line it does not print), a record run has the stored report's
+gear, talents and buffs but for the hand and its procs, a leg's buff tables are its baseline's but
+for what the leg switches, and every stone is on its weapon. Three legs of Arms stand apart and are
+right: without the stone the Mag'har Orc's Ancestral Call never grants its crit buff (Rictus of the
+Laughing Skull), because the racial follows the character's stats and the stone carries crit. The
+fifteen record runs confirm the test's readings, within 2 but on Windwalker, whose four read 3 to 6
+under the test and whose three readings of the All-Time record spread over 9 (4,738.22, 4,744.28 and
+4,747.12 for a printed error of 1.8): the number of record is the record run's, by the rule. Landed:
+Vibroblade in the main hand of Windwalker's All-Time, Obtainable, Herald and WotLK records (4,738,
+4,545, 4,214 and 4,136, from 4,369, 4,212, 3,918 and 3,825) and of Survival's Herald and WotLK ones
+(4,035 and 3,888, from 3,859 and 3,675); Vibroblade in the off hand of Enhancement's Herald and
+WotLK records (3,068 and 3,041, from 3,031 and 2,994) and of Subtlety's WotLK build (2,278, from
+2,188); The Night Blade in the off hand of Assassination's Herald and WotLK records (3,883 and
+3,808, from 3,793 and 3,727); The Jackhammer on the All-Time records of Retribution (3,433, from
+3,332), Arms (3,565, from 3,496) and Unholy (3,445, from 3,433); The Bladefist in the off hand of
+Havoc's WotLK build (2,752, from 2,749). A stored profile differs from the one it replaces by the
+run's header lines, the hand's line, the temporary_enchant line where the stone changes with the
+weapon's type (eight records) and the figures the report derives from the gear. rebase_list.js
+rewrote the fifteen weapon rows (item, level, source, the hand's enchant kept, gems gone where the
+new weapon has no socket); none of the replaced rows carried a note. It does not touch the
+Consumables panel: validate.js refused the eight panels whose stone no longer fitted the weapon, and
+they were set from each profile's temporary_enchant line. The nine new Vibroblade rows take the note
+the page's other Vibroblade rows carry, with the share of the fight Puncture Armor is up in their
+own report (69% and 72% on Survival, 81% on Enhancement, 85% on Subtlety, 90% and 91% on
+Windwalker), and their panels' three armor rows take the note of every list that holds the weapon.
+The fifteen Buff worth panels are set from the batch's 229 legs by the rule; on the nine Vibroblade
+records the Annihilator rows fall by more than half (Windwalker All-Time 306 from 1,155), which is
+the note's point. Places: Windwalker is 7th on All-Time and 6th on Obtainable, Herald and among the
+WotLK builds, from 9th on each; Survival is 8th on Herald and among the WotLK builds, from 11th and
+12th; Unholy passes Demonology on All-Time and Enhancement's WotLK build passes Arms's. Each Herald
+list stays above its WotLK build. Claw of the Watcher is on no row any more. The pairs: the same
+weapon in both hands loses on all twenty records, by 117 to 542 DPS against its control (list/Weapon
+test/README.md has the table), so the question put to Fate with the batch needs no answer and it is
+a standing ruling now. The summary is stored whole in list/Buff worth (`2026-12-08 weapon winners -
+summary.csv`: 244 rows of record, 30 of the pairs). 34 share pages follow. The weapon test's point
+(4) and its item are closed under Open rulings. Read back before the patch went out: the 128 stored
+records against their own reports and the page (11,783 checks, none disagrees); every Buff worth row
+from the five stored summaries by the rule (128 panels, 1,948 rows, none disagrees); the dataset
+leaf for leaf against patch 375's (597 leaves on nine specs: 19 number leaves, 92 of the weapon
+rows, 41 of the stat panels, 11 sim dates, 36 of the Consumables panels, 398 of the Buff worth
+panels, nothing else); in a browser, 132 views at 1400, 390 and 320 px without a script error or a
+sideways overflow, and the Buff worth card of each of the 128 list and build views against its panel
+at 1400 and 390 px. validate.js runs without a warning (1,262 rows), lint_profiles.js reads 0 errors
+and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and sharepages.js pass their checks.
+The changelog entry's first sentence has 88 characters. Nothing is out with Fate after this patch.
 
 Until 2026-10-22 (Raidbots):
 

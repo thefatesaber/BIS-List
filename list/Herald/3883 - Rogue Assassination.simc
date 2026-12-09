@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,793 DPS (±1.0 / 0.027%), 20000 iterations
+# Result           : 3,883 DPS (±1.2 / 0.031%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3793 - Rogue Assassination.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 3883 - Rogue Assassination.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 52.51 > WOHdps 11.24 > Agi 11.17 > AP 10.57 > Crit 6.85 > Haste 6.69 > Vers 5.97 > Mastery 5.19
+# Stat weights (DPS): Wdps 55.59 > WOHdps 11.88 > Agi 11.80 > AP 11.16 > Haste 7.69 > Crit 6.25 > Vers 6.11 > Mastery 5.32
 # ============================================================================
 
 rogue="Fatesneak"
@@ -122,15 +122,15 @@ finger2=ring_of_contempt,id=134490,bonus_id=1808,ilevel=33,gem_id=40150,enchant_
 trinket1=dragonspine_trophy,id=28830,ilevel=38
 trinket2=chaos_talisman,id=137459,ilevel=33
 main_hand=heartrazor,id=29962,ilevel=40,enchant_id=4099
-off_hand=blade_of_the_unrequited,id=28572,ilevel=38,gem_id=40150/40150/40150,enchant_id=5950
+off_hand=the_night_blade,id=31331,bonus_id=6661,ilevel=37,enchant_id=5950,drop_level=26,content_tuning=1694
 
 # Gear Summary
-# gear_ilvl=35.56
-# gear_agility=138
-# gear_stamina=95
-# gear_attack_power=10
-# gear_crit_rating=81
-# gear_haste_rating=175
+# gear_ilvl=35.50
+# gear_agility=128
+# gear_stamina=92
+# gear_attack_power=9
+# gear_crit_rating=78
+# gear_haste_rating=169
 # gear_versatility_rating=16
 # gear_armor=72
 # gear_dodge_rating=1

@@ -129,6 +129,17 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   Herald list on Winterfall Firewater, record runs alone. The three consumables read alike, within a
   run's error: the engine counts a stat buff in whole points, and each of the three is 7 attack
   power at level 30 (PROJECT.md, Standing rulings). Both builds stay as stored.
+- `2026-12-08 weapon winners - summary.csv`: 274 files, run from 22:33 to 23:00 on 2026-12-08, the
+  follow-up of the weapon test of that day (list/Weapon test): whole runs of 20,000 iterations on
+  git d57cd60, their means the csv's numbers, every run checked against its file, none without its
+  weapon buff. Folder `0 record` holds the fifteen records that took a better weapon, stat weights
+  on, and the four folders after it their 229 legs: the record run is the number of the page and the
+  legs are the rows of record, in place of every row an earlier summary has under the same entry
+  (`AT - Monk Windwalker`, `OB - Monk Windwalker`, `HE - Monk Windwalker` and its `- WotLK`, `HE -
+  Hunter Survival`, `HE - Shaman Enhancement`, `HE - Rogue Assassination` and their `- WotLK`, `HE -
+  Rogue Subtlety - WotLK`, `HE - Demon Hunter Havoc - WotLK`, `AT - Paladin Retribution`, `AT -
+  Warrior Arms`, `AT - Death Knight Unholy`). Folder `5 pairs` holds 30 runs that feed no panel: the
+  same weapon in both hands on twenty records and ten controls, read in list/Weapon test/README.md.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

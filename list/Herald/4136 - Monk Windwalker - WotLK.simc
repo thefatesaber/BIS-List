@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,825 DPS (±1.7 / 0.044%), 20000 iterations
+# Result           : 4,136 DPS (±1.7 / 0.042%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3825 - Monk Windwalker - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 4136 - Monk Windwalker - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 60.36 > Agi 12.09 > AP 11.33 > WOHdps 7.81 > Mastery 7.42 > Crit 6.68 > Haste 6.41 > Vers 6.28
+# Stat weights (DPS): Wdps 65.99 > Agi 13.06 > AP 12.27 > WOHdps 8.71 > Mastery 8.02 > Haste 7.72 > Crit 6.87 > Vers 6.70
 # ============================================================================
 
 monk="Fateruler"
@@ -43,7 +43,7 @@ flask=flask_of_endless_rage
 elixir=disabled
 food=skewered_eel
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_weightstone/off_hand:hissing_rune_3
+temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -205,12 +205,12 @@ finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=71852,encha
 finger2=charged_gear,id=9461,bonus_id=1808,ilevel=33,gem_id=213494,enchant_id=6110
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
-main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=4444
+main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
 off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
 
 # Gear Summary
-# gear_ilvl=33.25
-# gear_agility=144
+# gear_ilvl=32.94
+# gear_agility=142
 # gear_stamina=85
 # gear_attack_power=9
 # gear_crit_rating=88
