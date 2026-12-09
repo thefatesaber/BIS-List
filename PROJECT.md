@@ -261,7 +261,10 @@ name. Since the 61 records run under the whole raid set landed (patch 370, 2026-
 five warrior records (Arms's Obtainable, Herald and WotLK ones and Fury's Herald and WotLK ones),
 seven warlock records (Demonology's Obtainable, Herald and WotLK ones, and the Herald and WotLK ones
 of Affliction and Destruction) and Feral's Herald and WotLK records; the stray space is gone.
-Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12.
+Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12. The
+12 were run again as stored under the roster on 2026-12-08 (patch 375), and all 128 stored profiles
+carry the roster's character and realm, case aside; a record takes its lines from the list at every
+run since.
 
 **Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
 its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
@@ -304,6 +307,14 @@ food's 5 Strength count for a point more or less of attack power according to th
 them, and their Buff worth rows move when another item changes that Strength: by 5 to 17 DPS when
 Heart of Roccor went to 51, up on Fury's two builds and down on Arms and Frost Death Knight
 (Unholy's stayed), with no fault in a run.
+
+**Weapons a spec's abilities refuse.** The engine refuses an ability whose weapon the hand does not
+hold, and the report says so ("attempting to use Action ... with invalid main-hand weapon type"):
+the run goes on without the ability, or reads 0 DPS. Read in the weapon test of 2026-12-08: Subtlety
+wants a dagger in the main hand (Backstab; 0 DPS without), Assassination daggers in both hands
+(Mutilate), Outlaw no dagger in the main hand (Dispatch, Blade Rush), Enhancement no dagger in
+either hand (Stormstrike, Lava Lash), Survival no fist weapon in the main hand (Raptor Strike). A
+weapon test leaves such a candidate out, or reads the report for the line before it counts the run.
 
 ## Open rulings
 
@@ -2128,6 +2139,24 @@ Heart of Roccor went to 51, up on Fury's two builds and down on Arms and Frost D
   (4) RULED 2026-12-08: Fate wants the weapon test for every physical spec ("4a. A"), on the weapons
   the page already wears, not on a list of his own or Loot Finder's ("4b. B"). Feral was done on
   2026-12-06; the fourteen others are cut on its model. Open until its batch is run and read.
+  (4) READ 2026-12-08 (patch 375): the batch came back, 635 whole runs, and every report was read
+  against its file and its control (list/Weapon test/README.md has the rules and the table). 173 of
+  the 583 candidates are refused by the spec's abilities; of the 410 others, 25 read above their
+  control, the least by 2.7 times the error, on 15 records. The best of each: Vibroblade in the main
+  hand on Windwalker's All-Time, Obtainable, Herald and WotLK records (4,744, 4,549, 4,218 and
+  4,140, from controls of 4,374, 4,214, 3,916 and 3,830) and on Survival's Herald and WotLK ones
+  (4,035 and 3,888, from 3,858 and 3,675); Vibroblade in the off hand on Enhancement's Herald and
+  WotLK records (3,066 and 3,041, from 3,031 and 2,993) and on Subtlety's WotLK build (2,278, from
+  2,188); The Night Blade in the off hand on Assassination's Herald and WotLK records (3,884 and
+  3,807, from 3,793 and 3,726); The Jackhammer on the All-Time records of Retribution (3,435, from
+  3,330), Arms (3,564, from 3,496) and Unholy (3,445, from 3,432); The Bladefist in the off hand on
+  Havoc's WotLK build (2,754, from 2,749). Each Herald list would stay above its build. The All-Time
+  and Obtainable siblings of the Survival, Enhancement, Subtlety and Assassination records already
+  hold the winning weapon in that hand. OPEN, Fate's: which winners become records. Their runs of
+  record and Buff worth legs went to him the same day (`weapons2-2026-12-08.zip`, 274 files, cut
+  from 20035c4), with one thing the test left out as runs to rank: the same weapon in both hands
+  (two Vibroblades on Windwalker, Survival, Enhancement and Outlaw, two Night Blades on
+  Assassination, twenty records), which the page shows nowhere and which is his to allow.
 - BracketSim's build of 2026-12-03 (git 4db89c4, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED the
   same day, by control run. The three Hunter WotLK builds re-run that day are the first records
   on it; every other record is on 12.1.5.70961 (git 4becfb5 and earlier). Beast Mastery and
@@ -3811,6 +3840,46 @@ runs without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warni
 and gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first
 sentence has 91 characters. Out with Fate after this patch: the batches `names-2026-12-08.zip` (12
 files) and `weapons-2026-12-08.zip` (635 files).
+
+The twelve names and the weapon test (2026-12-08, patch 375). Fate applied patch 374 and sent back
+both batches at 19:05. `names-2026-12-08.zip`: twelve whole runs of record (14:33 to 14:39, git
+d57cd60, stat weights on), each printing the file sent, with the gear, buff tables, stats and
+talents of the stored report it replaces; the new means are within 3 of the stored ones. They land
+as stored under the roster's character: a profile differs from the one it replaces by its result,
+report, sim-date and stat-weight lines and by its actor or server line (Kleaveland to gilgammeshh
+and thrall to moonguard on five, thrall to zuljin on five, FH01 and F16 to Promoting). Eight numbers
+move, by 2 at most (the changelog lists them); no place changes on a board; each Herald list stays
+above its WotLK build. The page takes 25 leaves: eight numbers, twelve sim dates and five Buff worth
+leaves, the shares taken again on the new numbers with the cells left as measured (four shares by
+0.1 point, and Arms's Herald Hunter's Mark, which is computed from the number, 90 from 89). The two
+Obtainable records of the twelve were on the full-raid-set batch, whose legs stay their rows; their
+number is now this run's. All 128 stored profiles carry the roster. 19 share pages follow.
+`weapons-2026-12-08.zip`: 635 whole runs (14:41 to 15:18, git d57cd60), read against file, control
+and stored record; the rules, the reading and the table are in list/Weapon test/README.md beside the
+summary as it came, and the result is under Open rulings, point (4) of Feral's item. 36 rows came
+without a number: Subtlety with no dagger in its main hand reads 0 DPS, and the reports' own lines
+showed 173 candidates refused by a spec's abilities (Standing rulings, weapons a spec's abilities
+refuse); the batch's rule had asked only whether the class can wield the weapon. A report prints a
+weapon line's options in its own order (the enchant before the drop level), which is not a
+difference. 25 candidates read above their control on 15 records; none is a change of the page yet.
+`weapons2-2026-12-08.zip` went to Fate with this patch (274 files, cut from 20035c4, sha256 84a0aca6
+and on): 15 runs of record with stat weights and their 229 Buff worth legs, each the stored record
+with the winning weapon as the test's file had it, and 30 runs to rank in `5 pairs`: the same weapon
+in both hands on twenty records (two Vibroblades on Windwalker, Survival, Enhancement and Outlaw,
+two Night Blades on Assassination) and ten controls, the ten other pairs having theirs in the
+winner's baseline. Where the test had no file for a pair's second hand, the line is the record's own
+for the weapon in its other hand, with the hand's enchant and the stone of the weapon's type where
+the hand has a stone. Each file was read against the generator's file for the stored record: it
+differs by its comment lines, the hand line or lines, the stone where the weapon's type changes it,
+and the stat-weights box on a run of record. Read back before the patch went out: the 128 stored
+records against their own reports and the page (11,783 checks, none disagrees); every Buff worth row
+from the four stored summaries by the rule (128 panels, 1,948 rows, none disagrees); the dataset
+leaf for leaf against patch 374's (the 25 leaves above on six specs, nothing else); in a browser,
+132 views at 1400, 390 and 320 px without a script error or a sideways overflow, and the Buff worth
+card of each of the 128 list and build views against its panel at 1400 and 390 px. validate.js runs
+without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warnings on 128 profiles, and
+gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first sentence
+has 85 characters.
 
 Until 2026-10-22 (Raidbots):
 

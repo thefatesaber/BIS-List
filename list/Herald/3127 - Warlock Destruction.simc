@@ -6,7 +6,7 @@
 # Result           : 3,127 DPS (±0.8 / 0.025%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3127 - Warlock Destruction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,13 +23,13 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.53 > SP 8.53 > Mastery 5.57 > Haste 5.49 > Crit 5.34 > Vers 4.84
+# Stat weights (DPS): Int 9.53 > SP 8.53 > Mastery 5.57 > Haste 5.48 > Crit 5.34 > Vers 4.84
 # ============================================================================
 
 warlock="Fatecastr"
 source=default
 region=us
-server=thrall
+server=zuljin
 spec=destruction
 level=30
 race=orc

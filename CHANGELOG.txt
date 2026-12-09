@@ -7,6 +7,35 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-08
+- [page] Twelve records run again under their roster characters: eight numbers move by 1 or 2.
+  The last twelve stored records under another name or realm were run again as stored, under the
+  roster's character: Arms's Obtainable, Herald and WotLK records and Fury's Herald and WotLK ones
+  as gilgammeshh on Moon Guard; Demonology's Obtainable record and the Herald and WotLK ones of
+  Affliction and Destruction as Fatecastr on Zul'jin; Feral's Herald and WotLK ones as Promoting.
+  Eight numbers move: Feral Herald 3,962 (from 3,961) and WotLK 3,694 (3,695), Arms Herald 3,073
+  (3,072), WotLK 3,025 (3,023) and Obtainable 3,264 (3,265), Fury Herald 4,512 (4,513) and WotLK
+  4,422 (4,421), Demonology Obtainable 3,312 (3,313). The four others keep theirs. No place changes
+  on any board, and no item, gem, enchant or talent changes.
+  Five Buff worth rows follow their record's number: four shares by 0.1 point (Feral's Herald
+  Annihilator row and WotLK Total row, Arms's WotLK Total and Consumables rows) and Arms's Herald
+  Hunter's Mark row, 90 DPS from 89. All 128 stored profiles now carry the roster's character and
+  realm.
+- [repo] The weapon test is read: 25 candidates beat their control, on 15 records.
+  635 runs on the fourteen physical specs other than Feral, one hand changed at a time: 52 controls
+  and 583 candidates. 173 candidates are refused by the spec's own abilities and do not count
+  (Subtlety wants a dagger in the main hand, Assassination daggers in both, Outlaw no dagger in the
+  main hand, Enhancement no dagger at all, Survival no fist weapon in the main hand). Of the 410
+  others, 25 read above their control, each by more than twice the error. The best of each record:
+  Vibroblade in the main hand on Windwalker's four records (302 to 370 DPS) and on Survival's Herald
+  list and WotLK build (177 and 213); Vibroblade in the off hand on Enhancement's Herald list and
+  WotLK build (36 and 48) and on Subtlety's WotLK build (91); The Night Blade in the off hand on
+  Assassination's Herald list and WotLK build (91 and 82); The Jackhammer on the All-Time records of
+  Retribution (104), Arms (68) and Unholy (13); The Bladefist in the off hand on Havoc's WotLK build
+  (5).
+  Nothing of the page changes for it yet: a winner becomes a record by its own run. A second batch
+  is with Fate (weapons2-2026-12-08.zip, 274 files): the fifteen winners as runs of record with
+  their Buff worth legs, and the same weapon in both hands, which the test left out, as runs to rank
+  on twenty records. The test's summary and its reading are stored in list/Weapon test.
 - [page] Heart of Roccor is item level 51 on five All-Time records; two WotLK builds take Flame Cap.
   Fate read the trinket at 51 on a level 30 character, so the five records that wore it at 36 are
   run again at 51, the level Retribution's record already ran: Arms 3,496 (from 3,419), Frost Death

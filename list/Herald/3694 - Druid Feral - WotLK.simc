@@ -3,10 +3,10 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,695 DPS (±1.3 / 0.036%), 20000 iterations
+# Result           : 3,694 DPS (±1.3 / 0.036%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3695 - Druid Feral - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 3694 - Druid Feral - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-08 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,10 +23,10 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 51.75 > Agi 9.11 > AP 8.63 > Haste 7.91 > Crit 6.21 > Vers 6.00 > Mastery 3.51
+# Stat weights (DPS): Wdps 51.74 > Agi 9.11 > AP 8.63 > Haste 7.91 > Crit 6.22 > Vers 6.00 > Mastery 3.51
 # ============================================================================
 
-druid="F16"
+druid="Promoting"
 source=default
 region=us
 server=thrall
