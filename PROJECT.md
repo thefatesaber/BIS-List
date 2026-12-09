@@ -2437,6 +2437,44 @@ a build of its own and not a list. A weapon test may leave the pairs out.
   (1) CLOSED 2026-12-08: asked whether the proc's reading on a druid is meant, Fate answered that it
   is ("c'est voulu"). Feral's All-Time list stands on The Jackhammer at 4,615. (3) asks nothing:
   those runs are of the build before and no list shows them.
+- Unholy All-Time's three pieces at item level 51 (Fate's run of 2026-12-09): OPEN, Fate's. He ran
+  the list himself on BracketSim's own page (3,621; one sim, not Batch Sim) with Embershard Pendant
+  (231455) and Bloodclot Band (231447), of the Blackrock Depths anniversary raid, and Stormrage
+  Signet Ring (150524), the Black Temple Timewalking version, each at `ilevel=51` with
+  `bonus_id=1808` and two gems. Bonus 1808 is one socket, a socket proc; the game data gives none of
+  the three a socket of its own; and the engine counts the gems on a line without looking at its
+  sockets, which is why lint_profiles.js holds a line's socket bonus ids to its gems. So his run has
+  three gems no named socket takes, about 110 DPS by its own stat weights, and the linter refused
+  the profile. Whether these pieces take a second socket at level 30 is not known here. Against it:
+  the lists' Timewalking rings at item level 47 carry one gem where the item-level-33 rings carry
+  two settings (decision of 2026-09-26); players on Blizzard's forums report that the Magnificent
+  Jeweler's Setting refuses Timewalking rings and necks, a Black Temple Timewalking ring among them
+  (read 2026-12-09; not known to be current, nor to hold at level 30); and Embershard Pendant's
+  tooltip is tagged Timewarped. The question went to Fate with a batch that ran three readings as
+  records, each with its 15 Buff worth legs, beside his profile as sent: A, two gems on the three,
+  3,620; B, two on the Blackrock Depths pair and one on the Black Temple ring, 3,582; C, one on the
+  three, 3,507; the profile as sent, 3,621. He was told C would land if he named none, and sent the
+  results back without a letter: reading C is the list since patch 377, one gem a piece under the
+  Socket Proc badge. If he rules A or B, that reading lands from the stored summary and the batch's
+  reports with no new run (the reports are in his results zip of 2026-12-09, 00:56, and are not
+  stored here): the second socket is then named on the line (`bonus_id=1808/10878`, as reading A
+  ran) and the row loses the badge. Also his to say: the neck's one gem is the first his line named,
+  Inscribed Pyrestone (strength and crit), where every other socket of the list holds Skillful Lava
+  Coral (strength and mastery) and the run's stat weights put mastery above crit (6.83 and 5.65);
+  and the three item levels are his profile's, read off no tooltip sent here, where Heart of
+  Roccor's 51 was (Standing rulings).
+- BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
+  Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
+  samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
+  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Unholy's All-Time record
+  (patch 377) is the one record on the new build: the 127 others are on d57cd60, and 127 Buff worth
+  panels with them. No profile has been run on both builds, so what this one moves, if anything, is
+  not known: the batch's control reads 3,620.51 where Fate's own run of the same profile read
+  3,620.61, and both are on the new build. A control is stored records run again as they stand; on
+  2026-12-07 one record was read first and all 128 were run again the same evening. Seen with it:
+  Batch Sim's Run button stayed grey on the batch's files at 00:30 and at 00:35, and the batch ran
+  at 00:45 as first sent. The cause was not found. The file names were not it: a second cut that
+  gave every file a name of its own was sent and was not needed.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -3942,6 +3980,56 @@ sideways overflow, and the Buff worth card of each of the 128 list and build vie
 at 1400 and 390 px. validate.js runs without a warning (1,262 rows), lint_profiles.js reads 0 errors
 and 0 warnings on 128 profiles, and gamedata.js, talentdata.js and sharepages.js pass their checks.
 The changelog entry's first sentence has 88 characters. Nothing is out with Fate after this patch.
+
+Unholy All-Time on Fate's own run (2026-12-09, patch 377). Fate sent a report of his own at 00:04
+("voici all-time Unholy DK"): the list run from BracketSim's page, 3,621 (3,620.61, plus or minus
+1.8), on git 0429222, with the neck, both rings, the second trinket, the food and the rings' enchant
+changed from the record of patch 376 (3,445). It was not landed as sent: lint_profiles.js refused
+the profile, three lines naming one socket under two gems (Open rulings has the item), and an
+exception needs a ruling, not a promise. A batch went out instead with the question
+(`unholy-2026-12-09.zip`, 49 files cut from d1d9484 by the repository's own generator on copies of
+the tree that hold his profile in the record's place): the profile as sent as a control, and three
+readings of the sockets, each a run of record with its 15 legs. Batch Sim's Run button was grey on
+it at 00:30; a second cut that gave every file a name of its own (`unholy2-2026-12-09.zip`, the same
+bytes) was grey too at 00:35; the first ran from 00:45 to 00:55 and its results came back at 00:56,
+with no letter. All 49 are whole runs of 20,000 iterations on git 0429222. Each report prints the
+file sent and its mean is the summary's number; a leg's gear is that of its reading's record run and
+its buff tables are its baseline's but for what the leg switches; the stone is on the weapon but on
+the nine legs that take it off; the four runs that are not legs have the gear, buffs and talents of
+Fate's report but for their reading's bonus ids and gems. The control reads 3,621 (3,620.51), as his
+run did. Reading A, two gems on the three with the second socket named (bonus 10878 beside 1808),
+reads 3,620: the label moves nothing, as the linter's note says. B reads 3,582 and C 3,507, so the
+three second gems are worth 113. Reading C is landed, as he had been told it would be: Embershard
+Pendant, Bloodclot Band and Stormrage Signet Ring at item level 51 with one gem each and the Socket
+Proc badge, which rebase_list.js set; Chaos Talisman for Dragonspine Trophy; Skullfish Soup for
+Beer-Basted Crocolisk; Accord of Mastery for Accord of Haste on both rings. The list reads 3,507
+from 3,445 and stays 19th of 27, between Arms (3,565) and Demonology (3,434); reading A would pass
+Arms and Balance (3,596). The stored profile differs from the one it replaces by the run's header
+lines, the food line, the four gear lines and the figures the report derives from the gear. The
+three pieces were new to the page and to gamedata.json, and the page tool refused their rows until
+the file was rebuilt (`node gamedata.js --fetch`: SimulationCraft 99d9e8f and game build
+12.1.7.71319, from d38855b and 12.1.5.70783; Embershard Pendant, Bloodclot Band, Stormrage Signet
+Ring and Inscribed Pyrestone in, Claw of the Watcher out, no other entry changed). Their sources
+were written by hand: Lord Roccor and Bael'Gar of the anniversary raid, from a loot table of the
+raid read on the web, and Illidan Stormrage of Black Temple Timewalking (150524 is the Timewalking
+version of the ring; the boss is the original's). None of the four replaced rows carried a note. The
+food of the Consumables panel was set by hand, the tool leaving that panel alone. The Buff worth
+panel is set from reading C's 15 legs by the rule (Total 915 from 892, Skyfury 253 from 226,
+Annihilator with Phantom Blade 450 from 421), and the summary is stored whole in list/Buff worth
+(`2026-12-09 unholy sockets - summary.csv`: 16 rows of record, 33 of the control and the two other
+readings). The Buff worth view keeps its date of 8 December: 127 panels are of that day and this one
+of the 9th. Four share pages follow. Read back before the patch went out: the 128 stored records
+against their own reports and the page (11,783 checks, none disagrees; 127 records on d57cd60 and
+one on 0429222); every Buff worth row from the six stored summaries by the rule (128 panels, 1,948
+rows, none disagrees); the dataset leaf for leaf against patch 376's (75 leaves, all of them
+Unholy's: 2 number leaves, the sim date, 33 of the four rows, 10 of the stat panel, 2 of the
+Consumables panel, 27 of the Buff worth panel); in a browser, 132 views at 1400, 390 and 320 px
+without a script error or a sideways overflow, the list's Buff worth card against its panel at 1400
+and 390 px, and the 127 other cards against their text in patch 376's sweep, unchanged. validate.js
+runs without a warning (1,262 rows), lint_profiles.js reads 0 errors and 0 warnings on 128 profiles,
+and gamedata.js, talentdata.js and sharepages.js pass their checks. The changelog entry's first
+sentence has 83 characters. Out with Fate after this patch: the ruling on the three sockets and the
+new build (Open rulings, the last two items).
 
 Until 2026-10-22 (Raidbots):
 

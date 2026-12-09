@@ -1,5 +1,5 @@
 {
-  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"d38855b","build":"12.1.5.70783"},
+  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"99d9e8f","build":"12.1.7.71319"},
   "items": {
     "1156": {"name":"Lavishly Jeweled Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":7},
     "6321": {"name":"Silverlaine's Family Seal","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":8},
@@ -32,7 +32,6 @@
     "27492": {"name":"Moonchild Leggings","quality":3,"class":4,"sub":2,"inv":7,"sockets":3,"bind":1,"reqLevel":27},
     "27528": {"name":"Gauntlets of Desolation","quality":3,"class":4,"sub":3,"inv":10,"sockets":2,"bind":1,"reqLevel":27},
     "27713": {"name":"Pauldrons of Desolation","quality":3,"class":4,"sub":3,"inv":3,"sockets":2,"bind":1,"reqLevel":27},
-    "27846": {"name":"Claw of the Watcher","quality":3,"class":2,"sub":13,"inv":13,"sockets":2,"bind":1,"reqLevel":27},
     "27892": {"name":"Cloak of the Inciter","quality":3,"class":4,"sub":1,"inv":16,"sockets":0,"bind":1,"reqLevel":27},
     "27901": {"name":"Blackout Truncheon","quality":3,"class":2,"sub":4,"inv":13,"sockets":2,"bind":1,"reqLevel":27},
     "28192": {"name":"Helm of Desolation","quality":3,"class":4,"sub":3,"inv":1,"sockets":2,"bind":1,"reqLevel":27},
@@ -86,6 +85,7 @@
     "31982": {"name":"Merciless Gladiator's Felweave Raiment","quality":4,"class":4,"sub":1,"inv":20,"sockets":3,"bind":1,"reqLevel":27,"classes":256},
     "32194": {"name":"Delicate Crimson Spinel","quality":4,"class":3,"sub":1,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
     "32196": {"name":"Brilliant Crimson Spinel","quality":4,"class":3,"sub":0,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
+    "32217": {"name":"Inscribed Pyrestone","quality":4,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
     "32218": {"name":"Potent Pyrestone","quality":4,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
     "32222": {"name":"Deadly Pyrestone","quality":4,"class":3,"sub":10,"inv":0,"sockets":0,"bind":0,"reqLevel":0},
     "32239": {"name":"Slippers of the Seacaller","quality":4,"class":4,"sub":1,"inv":8,"sockets":2,"bind":1,"reqLevel":27},
@@ -219,6 +219,7 @@
     "137459": {"name":"Chaos Talisman","quality":3,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":40},
     "137535": {"name":"Lavadrip Pendant","quality":3,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":40},
     "144220": {"name":"Vithrak, Gaze of the Deadman","quality":4,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":35},
+    "150524": {"name":"Stormrage Signet Ring","quality":4,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":27},
     "158314": {"name":"Seal of Questionable Loyalties","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
     "159459": {"name":"Ritual Binder's Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
     "159461": {"name":"Band of the Ancient Dredger","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":0},
@@ -257,6 +258,8 @@
     "213500": {"name":"Masterful Onyx","quality":3,"class":3,"sub":6,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
     "213743": {"name":"Culminating Blasphemite","quality":4,"class":3,"sub":9,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
     "213746": {"name":"Elusive Blasphemite","quality":4,"class":3,"sub":9,"inv":0,"sockets":0,"bind":0,"reqLevel":1},
+    "231447": {"name":"Bloodclot Band","quality":4,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":20},
+    "231455": {"name":"Embershard Pendant","quality":4,"class":4,"sub":0,"inv":2,"sockets":0,"bind":1,"reqLevel":22},
     "231456": {"name":"Heart of Roccor","quality":4,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":22}
   },
   "enchants": {

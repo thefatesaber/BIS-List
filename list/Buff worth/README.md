@@ -140,6 +140,20 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   Rogue Subtlety - WotLK`, `HE - Demon Hunter Havoc - WotLK`, `AT - Paladin Retribution`, `AT -
   Warrior Arms`, `AT - Death Knight Unholy`). Folder `5 pairs` holds 30 runs that feed no panel: the
   same weapon in both hands on twenty records and ten controls, read in list/Weapon test/README.md.
+- `2026-12-09 unholy sockets - summary.csv`: 49 files, run from 00:45 to 00:55 on 2026-12-09 on
+  Unholy's All-Time list as Fate ran it that night (PROJECT.md, Open rulings): whole runs of 20,000
+  iterations on git 0429222, their means the csv's numbers, every run checked against its file, none
+  without its weapon buff. His profile wears three pieces at item level 51 whose lines name one
+  socket and carry two gems. Folder `0 control` is that profile as sent (3,621, as his own run
+  read). Folders `A two gems`, `B two gems BRD one gem Black Temple` and `C one gem` are three
+  readings of the sockets, each a run of record (`- record`, stat weights on) and its 15 legs: two
+  gems on the three with the second socket named (3,620), two on the Blackrock Depths neck and ring
+  and one on the Black Temple ring (3,582), one on the three (3,507). Folder `C one gem` is of
+  record since patch 377: its record run is the number of the page and its legs are the rows of
+  record of `AT - Death Knight Unholy`, in place of every row an earlier summary has under that
+  entry. The 33 other rows feed no panel. The three readings carry the same file names in three
+  folders, which Batch Sim takes; it cuts a report's name at 80 characters, so two of folder B's
+  reports came to one name and the second took `-2`.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

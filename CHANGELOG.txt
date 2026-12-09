@@ -6,6 +6,30 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-09
+- [page] Unholy's All-Time list takes a neck and two rings at item level 51 and reads 3,507.
+  Fate ran the list himself on 2026-12-09 with three pieces new to the lists, all at item level 51:
+  Embershard Pendant and Bloodclot Band, from the Blackrock Depths anniversary raid, in place of
+  Ukhel Ancestry Beads and Signet of the False Accuser, and Stormrage Signet Ring, from Black Temple
+  Timewalking, in place of Arch-Druid's Tainted Seal. Chaos Talisman replaces Dragonspine Trophy,
+  Skullfish Soup replaces Beer-Basted Crocolisk, and both rings take Accord of Mastery. The list
+  reads 3,507, from 3,445, and stays 19th of 27.
+  Each of the three pieces shows one gem and the Socket Proc badge. His run had two gems on each and
+  read 3,621, but its lines named one socket a piece, the socket proc's, and the engine counts gems
+  without looking at sockets. Until he rules that these pieces take a second socket at level 30, the
+  list is the reading the lists' rules already allow, as on the Timewalking rings at item level 47.
+  The batch that settled the number ran the two other readings as well, each as a record with its
+  legs: 3,620 with two gems on the three, 3,582 with two on the Blackrock Depths pair and one on the
+  Black Temple ring.
+  Buff worth: the list's panel is measured again on the new gear, 15 runs. The record and its legs
+  are runs of BracketSim's build git 0429222, where the 127 other records are on d57cd60; no profile
+  has been run on both yet (PROJECT.md, Open rulings).
+- [tooling] gamedata.json is rebuilt for three pieces and a gem new to the page.
+  From SimulationCraft 99d9e8f (game build 12.1.7.71319; it was d38855b and 12.1.5.70783):
+  Embershard Pendant, Bloodclot Band, Stormrage Signet Ring and Inscribed Pyrestone come in, none of
+  the three pieces with a socket of its own, and Claw of the Watcher, on no row since the weapon
+  test, goes out. No other entry of the file changes.
+
 ## 2026-12-08
 - [page] Vibroblade, The Night Blade and The Jackhammer land on 15 records after the weapon test.
   The weapon test's winners were run as records, and each confirms its reading. Vibroblade (item
