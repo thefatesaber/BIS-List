@@ -1,0 +1,204 @@
+# ============================================================================
+# Legacy Thirty BiS — Herald — Shaman Enhancement, Non-Vibroblade build
+# ----------------------------------------------------------------------------
+# Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
+#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,031 DPS (±1.6 / 0.051%), 20000 iterations
+#                    Patchwerk 300s, fixed length (vary_combat_length=0)
+# Report           : 3031 - Shaman Enhancement - Non-Vibroblade.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-07 by Fate
+#
+# BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
+# buff tables show them; this run carries every raid buff, not only its class's:
+#   Raid buff preset: Optimal Raid Buffs
+#   World buffs:   [ ] Flame Cap  [ ] Fengus' Ferocity  [ ] Slip'kik's Savvy
+#                  [ ] Icecrown Citadel  [ ] Plague Stream
+#                  [ ] Adventurer's Journal
+#   Raid buffs:    [x] Arcane Intellect  [x] Battle Shout
+#                  [x] Mark of the Wild  [x] Skyfury  [x] Drums of Fury
+#                  [x] Hunter's Mark  [x] Blessing of the Bronze
+#                  [x] Power Word: Fortitude  [ ] Chaos Brand
+#                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
+#   Teammate armor reduction: none
+#   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
+#                  [ ] Augmentation Evoker    [x] Stat weights
+#
+# Stat weights (DPS): Wdps 36.74 > WOHdps 18.95 > Agi 9.64 > AP 9.34 > Crit 5.09 > Haste 5.07 > Vers 4.99 > Mastery 4.84
+# ============================================================================
+
+shaman="Broadcasting"
+source=default
+region=us
+server=thrall
+spec=enhancement
+level=30
+race=pandaren
+role=attack
+position=back
+professions=alchemy=4/engineering=100
+talents=CcQAAAAAAAAAAAAAAAAAAAAAAYmZYAGGwYAAAAAAAAAAAAEAgAAwDMGAAzgNjZAAAgBAoBAgBA
+
+# Default consumables
+potion=haste_potion
+flask=flask_of_endless_rage
+elixir=disabled
+food=skewered_eel
+augmentation=disabled
+temporary_enchant=disabled
+
+# Executed before combat begins. Accepts non-harmful actions only.
+actions.precombat=windfury_weapon
+actions.precombat+=/flametongue_weapon
+actions.precombat+=/lightning_shield
+actions.precombat+=/variable,name=trinket1_is_weird,value=trinket.1.is.algethar_puzzle_box|trinket.1.is.unyielding_netherprism|trinket.1.is.font_of_venomous_rage
+actions.precombat+=/variable,name=trinket2_is_weird,value=trinket.2.is.algethar_puzzle_box|trinket.2.is.unyielding_netherprism|trinket.2.is.font_of_venomous_rage
+actions.precombat+=/snapshot_stats
+actions.precombat+=/use_item,name=algethar_puzzle_box
+actions.precombat+=/potion,if=!potion.liquid_luster
+actions.precombat+=/potion,pre_pot_time=12,if=potion.liquid_luster
+
+# Executed every time the actor is available.
+actions=thorn_bloom
+actions+=/variable,name=target_nature_mod,value=(1+debuff.chaos_brand.up*debuff.chaos_brand.value)*(1+(debuff.hunters_mark.up*target.health.pct>=80)*debuff.hunters_mark.value)
+actions+=/variable,name=expected_lb_funnel,value=action.lightning_bolt.damage*(1+debuff.lightning_rod.up*variable.target_nature_mod*(1+active_dot.flame_shock)*debuff.lightning_rod.value)
+actions+=/variable,name=expected_cl_funnel,value=action.chain_lightning.damage*(1+debuff.lightning_rod.up*variable.target_nature_mod*active_enemies*debuff.lightning_rod.value)
+actions+=/variable,name=flame_shock_saturated,value=((active_dot.flame_shock=active_enemies)|(active_dot.flame_shock=6))
+actions+=/auto_attack
+actions+=/call_action_list,name=single_sb,if=active_enemies=1&!talent.surging_totem.enabled
+actions+=/call_action_list,name=single_totemic,if=active_enemies=1&talent.surging_totem.enabled
+actions+=/call_action_list,name=aoe,if=active_enemies>1
+actions+=/bag_of_tricks
+
+actions.aoe=voltaic_blaze,if=talent.surging_totem.enabled&dot.flame_shock.remains=0
+actions.aoe+=/flame_shock,if=!ticking
+actions.aoe+=/surging_totem
+actions.aoe+=/ascendance,if=ti_chain_lightning
+actions.aoe+=/call_action_list,name=cooldowns
+actions.aoe+=/sundering,if=talent.surging_elements.enabled|buff.whirling_earth.up
+actions.aoe+=/lava_lash,if=buff.whirling_fire.up
+actions.aoe+=/doom_winds
+actions.aoe+=/crash_lightning,if=talent.thorims_invocation.enabled&buff.whirling_air.up&(buff.doom_winds.up|buff.ascendance.up)
+actions.aoe+=/windstrike,if=talent.thorims_invocation.enabled&buff.whirling_air.up
+actions.aoe+=/stormstrike,if=talent.thorims_invocation.enabled&buff.doom_winds.up&buff.whirling_air.up
+actions.aoe+=/lava_lash,if=talent.splitstream.enabled&buff.hot_hand.up
+actions.aoe+=/tempest,if=buff.maelstrom_weapon.stack>=10&(!buff.ascendance.up|!buff.doom_winds.up)
+actions.aoe+=/primordial_storm,if=buff.maelstrom_weapon.stack>=10
+actions.aoe+=/crash_lightning,if=talent.thorims_invocation.enabled&(buff.doom_winds.up|buff.ascendance.up)&talent.splitstream.enabled&buff.hot_hand.up
+actions.aoe+=/windstrike,if=talent.thorims_invocation.enabled&talent.splitstream.enabled&buff.hot_hand.up
+actions.aoe+=/stormstrike,if=talent.thorims_invocation.enabled&buff.doom_winds.up&talent.splitstream.enabled&buff.hot_hand.up
+actions.aoe+=/chain_lightning,if=buff.maelstrom_weapon.stack>=(9+1*talent.surging_totem.enabled)&talent.splitstream.enabled&buff.hot_hand.up
+actions.aoe+=/voltaic_blaze,if=talent.fire_nova.enabled|set_bonus.midnight_season_2_2pc
+actions.aoe+=/crash_lightning
+actions.aoe+=/windstrike,if=talent.thorims_invocation.enabled
+actions.aoe+=/stormstrike,if=talent.thorims_invocation.enabled&buff.doom_winds.up
+actions.aoe+=/chain_lightning,if=buff.maelstrom_weapon.stack>=(9+1*talent.surging_totem.enabled)
+actions.aoe+=/sundering,if=talent.feral_spirit.enabled
+actions.aoe+=/voltaic_blaze
+actions.aoe+=/lava_lash,if=pet.searing_totem.active
+actions.aoe+=/windstrike
+actions.aoe+=/stormstrike,if=charges_fractional>=1.8|buff.converging_storms.stack=buff.converging_storms.max_stack
+actions.aoe+=/sundering,if=cooldown.surging_totem.remains>25
+actions.aoe+=/stormstrike,if=!talent.surging_totem.enabled
+actions.aoe+=/lava_lash
+actions.aoe+=/stormstrike
+actions.aoe+=/chain_lightning,if=buff.maelstrom_weapon.stack>=5
+actions.aoe+=/flame_shock
+actions.aoe+=/bag_of_tricks
+
+actions.cooldowns=use_item,name=algethar_puzzle_box,if=(talent.ascendance.enabled&(cooldown.ascendance.remains<2*gcd.max))|(talent.doom_winds.enabled&!talent.ascendance.enabled&(cooldown.doom_winds.remains<2*gcd.max))|(fight_remains%%120<=20)
+actions.cooldowns+=/use_item,name=unyielding_netherprism,if=(talent.ascendance.enabled&(cooldown.ascendance.remains<2*gcd.max))|(talent.doom_winds.enabled&!talent.ascendance.enabled&(cooldown.doom_winds.remains<2*gcd.max))|fight_remains<=20
+actions.cooldowns+=/use_item,slot=trinket1,if=!variable.trinket1_is_weird&((buff.ascendance.up|buff.doom_winds.up|pet.surging_totem.active|(fight_remains<=20)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))|!trinket.1.has_use_buff)
+actions.cooldowns+=/use_item,slot=trinket2,if=!variable.trinket2_is_weird&((buff.ascendance.up|buff.doom_winds.up|pet.surging_totem.active|(fight_remains<=20)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))|!trinket.2.has_use_buff)
+actions.cooldowns+=/use_item,name=font_of_venomous_rage,if=!buff.ascendance.up&((!trinket.1.has_use_buff&!trinket.2.has_use_buff)|time>=20)
+actions.cooldowns+=/potion,if=(buff.ascendance.up|buff.doom_winds.up|pet.surging_totem.active|(fight_remains%%300<=30)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))
+actions.cooldowns+=/blood_fury,if=(buff.ascendance.up|buff.doom_winds.up|(fight_remains%%action.blood_fury.cooldown<=action.blood_fury.duration)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))
+actions.cooldowns+=/berserking,if=(buff.ascendance.up|buff.doom_winds.up|(fight_remains%%action.berserking.cooldown<=action.berserking.duration)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))
+actions.cooldowns+=/fireblood,if=(buff.ascendance.up|buff.doom_winds.up|(fight_remains%%action.fireblood.cooldown<=action.fireblood.duration)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))
+actions.cooldowns+=/ancestral_call,if=(buff.ascendance.up|buff.doom_winds.up|(fight_remains%%action.ancestral_call.cooldown<=action.ancestral_call.duration)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled))
+actions.cooldowns+=/invoke_external_buff,name=power_infusion,if=((talent.deeply_rooted_elements.enabled&buff.ascendance.remains>7.5)|(!talent.deeply_rooted_elements.enabled&(buff.ascendance.up|buff.doom_winds.up))|(fight_remains%%120<=20)|(!talent.ascendance.enabled&!talent.doom_winds.enabled&!talent.surging_totem.enabled)|cooldown.ascendance.remains<gcd.max)
+actions.cooldowns+=/bag_of_tricks
+
+actions.single_sb=primordial_storm,if=(buff.maelstrom_weapon.stack>=9|buff.primordial_storm.remains<=4&buff.maelstrom_weapon.stack>=5)
+actions.single_sb+=/voltaic_blaze,if=dot.flame_shock.remains=0&time<5
+actions.single_sb+=/flame_shock,if=!ticking
+actions.single_sb+=/stormstrike,if=time<1
+actions.single_sb+=/call_action_list,name=cooldowns,if=raid_event.adds.in>=60|fight_remains<=20
+actions.single_sb+=/sundering,if=(talent.surging_elements.enabled|talent.feral_spirit.enabled)&(raid_event.adds.in>=30|fight_remains<=12)
+actions.single_sb+=/doom_winds,if=raid_event.adds.in>=30|fight_remains<=10
+actions.single_sb+=/voltaic_blaze,if=set_bonus.midnight_season_2_2pc&buff.maelstrom_weapon.stack<9
+actions.single_sb+=/crash_lightning,if=!buff.crash_lightning.up|talent.storm_unleashed.enabled
+actions.single_sb+=/voltaic_blaze,if=(buff.doom_winds.up&buff.maelstrom_weapon.stack>=10-(1+2*talent.fire_nova.enabled)&!buff.maelstrom_weapon.stack=10)&talent.thorims_invocation.enabled
+actions.single_sb+=/lava_lash,if=!debuff.lashing_flames.up&time<5
+actions.single_sb+=/windstrike,if=buff.maelstrom_weapon.stack>0&talent.thorims_invocation.enabled
+actions.single_sb+=/ascendance,if=(raid_event.adds.in>=60|fight_remains<=20)&!buff.doom_winds.up
+actions.single_sb+=/windstrike,if=buff.ascendance.up
+actions.single_sb+=/stormstrike,if=buff.doom_winds.up&talent.thorims_invocation.enabled
+actions.single_sb+=/crash_lightning,if=buff.doom_winds.up&talent.thorims_invocation.enabled
+actions.single_sb+=/tempest,if=buff.maelstrom_weapon.stack=10
+actions.single_sb+=/lightning_bolt,if=buff.maelstrom_weapon.stack=10
+actions.single_sb+=/tempest,if=buff.maelstrom_weapon.stack>=8&(cooldown.voltaic_blaze.remains<=gcd.max|cooldown.crash_lightning.remains<=gcd.max)
+actions.single_sb+=/lightning_bolt,if=buff.maelstrom_weapon.stack>=8&(cooldown.voltaic_blaze.remains<=gcd.max|cooldown.crash_lightning.remains<=gcd.max)
+actions.single_sb+=/stormstrike,if=charges_fractional>=1.8
+actions.single_sb+=/lava_lash,if=talent.lashing_flames.enabled
+actions.single_sb+=/stormstrike
+actions.single_sb+=/voltaic_blaze
+actions.single_sb+=/sundering
+actions.single_sb+=/lava_lash
+actions.single_sb+=/lightning_bolt,if=buff.maelstrom_weapon.stack>=8
+actions.single_sb+=/crash_lightning
+actions.single_sb+=/lightning_bolt,if=buff.maelstrom_weapon.stack>=5
+actions.single_sb+=/flame_shock
+actions.single_sb+=/bag_of_tricks
+
+actions.single_totemic=surging_totem,if=raid_event.adds.in>=30|fight_remains<=30
+actions.single_totemic+=/crash_lightning,if=action.voltaic_blaze.ready&!dot.flame_shock.ticking
+actions.single_totemic+=/voltaic_blaze,if=!dot.flame_shock.ticking
+actions.single_totemic+=/flame_shock,if=!ticking
+actions.single_totemic+=/call_action_list,name=cooldowns
+actions.single_totemic+=/sundering,if=(talent.surging_elements.enabled|buff.whirling_earth.up|talent.feral_spirit.enabled)&(raid_event.adds.in>=30|fight_remains<=12)
+actions.single_totemic+=/lava_lash,if=buff.whirling_fire.up|buff.hot_hand.up
+actions.single_totemic+=/voltaic_blaze,if=set_bonus.midnight_season_2_2pc&(!buff.doom_winds.up|buff.maelstrom_weapon.stack<8)
+actions.single_totemic+=/primordial_storm,if=buff.bloodlust.up&buff.maelstrom_weapon.stack>=9
+actions.single_totemic+=/doom_winds,if=raid_event.adds.in>=30|fight_remains<=10
+actions.single_totemic+=/crash_lightning,if=!buff.crash_lightning.up|talent.storm_unleashed.enabled|(talent.thorims_invocation.enabled&(buff.doom_winds.up|buff.ascendance.up))
+actions.single_totemic+=/windstrike,if=talent.thorims_invocation.enabled&buff.ascendance.up
+actions.single_totemic+=/ascendance,if=ti_lightning_bolt
+actions.single_totemic+=/primordial_storm,if=(buff.maelstrom_weapon.stack>=10|buff.primordial_storm.remains<3.5&buff.maelstrom_weapon.stack>=5)
+actions.single_totemic+=/windstrike,if=buff.ascendance.up
+actions.single_totemic+=/stormstrike,if=talent.thorims_invocation.enabled&buff.doom_winds.up
+actions.single_totemic+=/lightning_bolt,if=talent.elemental_tempo.enabled&buff.hot_hand.up&buff.maelstrom_weapon.stack>=9&(cooldown.lava_lash.remains>gcd.max)&(cooldown.lava_lash.remains<=buff.maelstrom_weapon.stack*0.3)
+actions.single_totemic+=/lava_lash
+actions.single_totemic+=/stormstrike
+actions.single_totemic+=/voltaic_blaze
+actions.single_totemic+=/crash_lightning
+actions.single_totemic+=/lightning_bolt,if=buff.maelstrom_weapon.stack>=5
+actions.single_totemic+=/flame_shock
+actions.single_totemic+=/bag_of_tricks
+
+head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=71852/76884/71852
+neck=chain_of_the_underking,id=134495,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=5890
+shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=71852/71852,enchant_id=3808
+back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
+chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=71852/71852/71852,enchant_id=6625
+wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=71852/71852,enchant_id=3845
+hands=gauntlets_of_desolation,id=27528,ilevel=33,gem_id=213743/71852,enchant_id=5259
+waist=belt_of_merciless_cruelty,id=47231,bonus_id=1808,ilevel=33,gem_id=71852/71852/71852
+legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=71852/71852/71852,enchant_id=4880
+feet=starstrider_boots,id=29951,ilevel=40,gem_id=71852/71852,enchant_id=1887
+finger1=band_of_decaying_rubies,id=137438,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6108
+finger2=scalebane_signet,id=193768,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6109
+trinket1=chaos_talisman,id=137459,ilevel=33
+trinket2=dragonspine_trophy,id=28830,ilevel=38
+main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=2673
+off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
+
+# Gear Summary
+# gear_ilvl=34.06
+# gear_agility=148
+# gear_stamina=95
+# gear_attack_power=11
+# gear_crit_rating=108
+# gear_haste_rating=82
+# gear_mastery_rating=75
+# gear_versatility_rating=5
+# gear_armor=102

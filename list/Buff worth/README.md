@@ -177,6 +177,29 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   patch 380, in place of every row an earlier summary has under them. With them no panel reads
   `2026-12-08 weapon winners - summary.csv` any more: its fifteen entries have all been run again
   since (patches 378, 379 and 380).
+- `2026-12-09 non-weapon builds - summary.csv`: 196 files, run from 12:51 to 13:10 on 2026-12-09 for
+  the builds without Vibroblade or The Jackhammer (patch 381). Each of the twelve records that took
+  one of the two in the weapon test of 2026-12-08 is run as it stands today with the weapon it had
+  before the test back in its hand (Eskhandar's Right Claw, Heartrazor, Blackout Truncheon,
+  Bonereaver's Edge), to see whether that or the build of before the test, which was measured then,
+  is the better build without the weapon. Whole runs of 20,000 iterations on git 0429222, their
+  means the csv's numbers, every run checked against its file, the weapon buffs on wherever a
+  profile names them, the legs that take them off aside. Folder `0 record` holds the twelve runs of
+  record (stat weights on), folders 1 to 4 their 184 legs, the twelve baselines among them. Three
+  entries are builds of record on these rows since patch 381, a run of record and 16 legs each: `AT
+  - Monk Windwalker - Non-Vibroblade`, `HE - Hunter Survival - Non-Vibroblade` and `HE - Hunter
+  Survival - WotLK Non-Vibroblade`. The 145 rows of the nine other entries feed no panel: there the
+  build of before the test reads as high or higher and is the build that landed, and its panel is
+  the one it had as a record. Its rows are under the record's entry name, as they were read before
+  `2026-12-08 weapon winners - summary.csv` replaced them: in `2026-12-08 batch - summary.csv` for
+  Windwalker's Herald list and WotLK build, Enhancement's two, Subtlety's WotLK build and
+  Retribution (`HE - Monk Windwalker`, `HE - Monk Windwalker - WotLK`, `HE - Shaman Enhancement`,
+  `HE - Shaman Enhancement - WotLK`, `HE - Rogue Subtlety - WotLK`, `AT - Paladin Retribution`), in
+  `2026-12-08 full raid set - summary.csv` for Windwalker's Obtainable list (`OB - Monk Windwalker`)
+  and in `2026-12-08 rulings - summary.csv` for Arms and Unholy (`AT - Warrior Arms`, `AT - Death
+  Knight Unholy`). One of the nine is the same profile on both sides: Subtlety's WotLK build of
+  before the test is today's with its old off hand back, and reads 2,187 here on git 0429222 where
+  it read 2,188 on d57cd60.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

@@ -32,7 +32,9 @@ const engineOf = (c, L) => {
 // items below that line in the game data, all but two stray entries can be
 // worn at level 30. A Wrath item with a later id (the Ruby Sanctum's are
 // 53xxx to 54xxx) or an Anniversary edition of an old item goes in ERA_ID_OK
-// with the reason it counts.
+// with the reason it counts. A build cut from the WotLK build answers to the
+// same rule: its id begins with "wotlk-" (the WotLK Non-Vibroblade builds of
+// 2026-12-09, id wotlk-non-vibroblade).
 const HERALD_ERA_LAST_ID = 51999;
 const ERA_ID_OK = new Map([
   // [id, "why it counts as Classic, TBC or WotLK"],
@@ -347,7 +349,7 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
         if (r.ilvl > HERALD_ILVL_CAP)
           err(`${at}: ${item} is ilvl ${r.ilvl}, cap is ${HERALD_ILVL_CAP}`);
         // The era rule is the WotLK build's, in every slot; the list itself has none.
-        if (/@wotlk$/.test(c.id) && r.wowhead > HERALD_ERA_LAST_ID && !ERA_ID_OK.has(r.wowhead))
+        if (/@wotlk(-[a-z0-9-]+)?$/.test(c.id) && r.wowhead > HERALD_ERA_LAST_ID && !ERA_ID_OK.has(r.wowhead))
           err(`${at}: ${item} in ${r.slot} is outside Classic/TBC/WotLK by its id (above ${HERALD_ERA_LAST_ID}), and the WotLK build exempts no slot — if it is a Wrath or Anniversary item, add it to ERA_ID_OK with the reason`);
       }
 

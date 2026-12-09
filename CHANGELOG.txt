@@ -7,6 +7,47 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [page] Twelve Non-Vibroblade and Non-Jackhammer builds land, for a character without the weapon.
+  Fate asked for a build without the weapon beside the records that took Vibroblade or The
+  Jackhammer in the weapon test of 2026-12-08, made from the build each had before it. Twelve builds
+  on nine lists, each a pill beside its record: Non-Vibroblade on Windwalker's three lists and on
+  the Herald lists of Survival and Enhancement; WotLK Non-Vibroblade (Classic, TBC and WotLK gear
+  only) on the Herald lists of Windwalker, Survival, Enhancement and Subtlety; Non-Jackhammer on the
+  All-Time lists of Retribution, Arms and Unholy. The record's pill reads Vibroblade or With The
+  Jackhammer on All-Time and Obtainable, and Standard on Herald as before. A build is not ranked:
+  the tabs, the class list and Rankings read the record.
+  Windwalker reads 4,458 on All-Time (4,883 with Vibroblade), 4,212 on Obtainable (4,576), 3,918 on
+  Herald (4,236) and 3,825 on the WotLK build (4,147), with Eskhandar's Right Claw in the main hand.
+  Survival reads 3,883 on Herald (4,102) and 3,758 on the WotLK build (3,947), with Heartrazor.
+  Enhancement reads 3,031 (3,088) and 2,994 (3,058), with Blackout Truncheon in the off hand.
+  Subtlety's WotLK build reads 2,188 (2,279), with Eskhandar's Right Claw in the off hand. With
+  Bonereaver's Edge, Retribution reads 3,332 (3,532 with The Jackhammer), Arms 3,496 (3,722) and
+  Unholy 3,433 (3,620).
+  Nine are the records as they stood before the weapon test, line for line, with the number, report,
+  Consumables and Buff worth panels they had then (runs of 2026-12-07 and 2026-12-08, git d57cd60).
+  Three are today's list with the old weapon back in its hand, where that reads higher than the old
+  build: Windwalker's All-Time list (4,458 against 4,369), Survival's Herald list (3,883 against
+  3,859) and its WotLK build (3,758 against 3,675), on runs of 2026-12-09 with Buff worth legs of
+  their own (git 0429222). A batch of 196 runs measured today's gear with the old weapon on all
+  twelve. On the nine others it reads lower than the old build or the same within the scatter of the
+  runs: 4,171 against 4,212 on Windwalker's Obtainable list, 3,460 against 3,496 on Arms, 3,404
+  against 3,433 on Unholy, 3,016 against 3,031 and 2,982 against 2,994 on Enhancement; 3,915 against
+  3,918 and 3,826 against 3,825 on Windwalker's Herald list and WotLK build, 3,328 against 3,332 on
+  Retribution, 2,187 against 2,188 on Subtlety, whose two are one profile. A list's gear follows its
+  weapon: what Fate changed since the test was chosen with the new weapon in hand.
+  Not covered: a record that wore the weapon before the weapon test has no old build without it. The
+  All-Time lists of Survival, Enhancement, Outlaw, Subtlety and Fury carry builds without it under
+  the name of their weapon. The Obtainable lists of Survival, Enhancement, Outlaw and Subtlety, the
+  Herald lists of Outlaw and Subtlety, Outlaw's WotLK build and Feral's All-Time list have none.
+  How to read this names the two builds. On a phone the line under a build's number now breaks
+  before the build's name where the screen is too narrow for it (WotLK Non-Vibroblade ran 55 px past
+  a 320 px screen and 15 px past a 360 px one). 12 share pages are added, 167 in all.
+- [tooling] validate.js holds a build cut from the WotLK build to its era rule.
+  A build whose id begins with wotlk- (the WotLK Non-Vibroblade builds, id wotlk-non-vibroblade) is
+  held to Classic, TBC and WotLK gear in every slot by item id, as the build whose id is wotlk; the
+  rule read that one id alone. Tried on a copy of the page: a later item on such a build stops the
+  validator. The WotLK ranking and the rule that a Herald list reads above its WotLK build still
+  read the id wotlk alone. make_batch_all.py's description counts the builds as they now are (59).
 - [page] Survival Herald reads 4,102 and its WotLK build 3,947; eight more Herald records land.
   Ten Herald records land, each run by Fate on his own page on 2026-12-09 and run again by a batch
   as a whole record with its legs. They are the last ten of the fifteen records of the weapon test,

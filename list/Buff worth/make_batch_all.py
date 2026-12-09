@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Buff worth batch for every record of the page (27 specs on three lists, 20 All-Time builds, 27
-Herald WotLK builds): one single-actor Batch Sim file an entry and a leg, each the stored profile
-with one thing switched off or on, the option block ticked as the stored header otherwise.
+"""Buff worth batch for every record of the page (27 specs on three lists and every build beside
+them: 59 on 2026-12-09, the 27 Herald WotLK builds among them): one single-actor Batch Sim file an
+entry and a leg, each the stored profile with one thing switched off or on, the option block ticked
+as the stored header otherwise.
 
 The entries are read off index.html (node is needed); the legs are those of README.md. The
 manifest names, for every file, its entry, its leg and what the file switches.

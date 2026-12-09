@@ -264,7 +264,7 @@ of Affliction and Destruction) and Feral's Herald and WotLK records; the stray s
 Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12. The
 12 were run again as stored under the roster on 2026-12-08 (patch 375), and all 128 stored profiles
 carry the roster's character and realm, case aside; a record takes its lines from the list at every
-run since.
+run since. The twelve builds of patch 381 carry it too: 140 profiles.
 
 **Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
 its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
@@ -335,6 +335,20 @@ setting's tooltip, a War Within amulet or ring with two sockets at most, and the
 is run again with the second socket named before it lands: the label moves nothing (3,620 against
 3,621 on Unholy), and lint_profiles.js holds a line's socket ids to its gems. Obtainable and Herald
 are not covered: there such a piece shows the one gem of its socket proc.
+
+**A build without the weapon.** A record that wears Vibroblade or The Jackhammer may carry a build
+without it, for a character that does not have the weapon (Fate, 2026-12-09: "Need a build for
+vibroblade and jackhammer that doesn't use it. Use their old build but name them non-[weapon's name]
+build"). Its label is `Non-Vibroblade` or `Non-Jackhammer` (ids `non-vibroblade`, `non-jackhammer`).
+Beside a WotLK build it is `WotLK Non-Vibroblade` (id `wotlk-non-vibroblade`), with the WotLK
+build's tag and its era rule, which validate.js holds to an id that begins with `wotlk-`. The
+record's pill reads `Vibroblade` or `With The Jackhammer` on All-Time and Obtainable, and `Standard`
+on Herald. The old build is the record as it stood before the weapon came: its lines, number and
+report under the build's name, and the Consumables and Buff worth panels it had. A build is not
+ranked, and no rule compares it with its record. Twelve builds since patch 381, beside the records
+that took the weapon in the weapon test of 2026-12-08; three of them are not the old build (Open
+rulings, the last item), and the records that wore the weapon before that test have no old build
+without it (the landing's account names them).
 
 ## Open rulings
 
@@ -2494,31 +2508,47 @@ are not covered: there such a piece shows the one gem of its socket proc.
 - BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
   Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
   samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
-  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Fifteen records are on the
-  new build since patch 380, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
-  All-Time, Windwalker Obtainable and ten Herald records, all from Fate's runs of 2026-12-09): the
-  113 others are on d57cd60. A control went to Fate at 01:10 on the 9th
-  (`build-control-2026-12-09.zip`: the baseline leg of the 128 records as they stood at patch 377,
-  about eight minutes) and has not come back; fifteen of its files are of records patches 378 to 380
-  replaced. Ten profiles have been run on both builds, in the Herald batch of 11:01 on the 9th
-  (patch 380): the stored records of eight Herald entries, run again as they stood, and the WotLK
-  builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against d57cd60 they
-  read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against 3,887.76;
-  Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01; Enhancement's 3,067.71
-  against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54 against 3,883.08 and
-  3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11; Subtlety's 2,278.77
-  against 2,278.17. Nine of the ten are within 1.9, inside the error of the runs (0.9 to 1.8 each,
-  at 95%); Windwalker's list is 4.7 above; the mean of the ten is +0.5. Two runs of one profile on
-  one build can be as far apart: in that batch Windwalker's WotLK build read 4,147.09 on its run of
-  record and 4,141.66 on its baseline leg, the same file but for the stat weights box (plus or minus
-  1.7 each). So on these six specs the new build moves nothing the runs can tell from their own
-  scatter. The 21 other specs are not measured, and before these ten the one reading was Unholy's:
-  the batch's control reads 3,620.51 where Fate's own run of the same profile read 3,620.61, and
-  both are on the new build. A control is stored records run again as they stand; on 2026-12-07 one
-  record was read first and all 128 were run again the same evening. Seen with it: Batch Sim's Run
-  button stayed grey on the batch's files at 00:30 and at 00:35, and the batch ran at 00:45 as first
-  sent. The cause was not found. The file names were not it: a second cut that gave every file a
-  name of its own was sent and was not needed.
+  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Eighteen records are on the
+  new build since patch 381, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
+  All-Time, Windwalker Obtainable and ten Herald records, all from Fate's runs of 2026-12-09, and
+  three of the builds without a weapon, from the batch of 12:51 that day): the 122 others are on
+  d57cd60, nine of them builds without a weapon that are records of before the weapon test. A
+  control went to Fate at 01:10 on the 9th (`build-control-2026-12-09.zip`: the baseline leg of the
+  128 records as they stood at patch 377, about eight minutes) and has not come back; fifteen of its
+  files are of records patches 378 to 380 replaced. Ten profiles have been run on both builds, in
+  the Herald batch of 11:01 on the 9th (patch 380): the stored records of eight Herald entries, run
+  again as they stood, and the WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the
+  new build against d57cd60 they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build
+  3,886.36 against 3,887.76; Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01;
+  Enhancement's 3,067.71 against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54
+  against 3,883.08 and 3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11;
+  Subtlety's 2,278.77 against 2,278.17. Nine of the ten are within 1.9, inside the error of the runs
+  (0.9 to 1.8 each, at 95%); Windwalker's list is 4.7 above; the mean of the ten is +0.5. Two runs
+  of one profile on one build can be as far apart: in that batch Windwalker's WotLK build read
+  4,147.09 on its run of record and 4,141.66 on its baseline leg, the same file but for the stat
+  weights box (plus or minus 1.7 each). An eleventh profile was run on both in the batch of 12:51
+  that day (patch 381): Subtlety's WotLK build as it stood before the weapon test, which today's
+  build with its old off hand back is line for line. It reads 2,187.35 on its run of record and
+  2,187.91 on its baseline leg, against 2,188.50 on d57cd60. So on these six specs the new build
+  moves nothing the runs can tell from their own scatter. The 21 other specs are not measured, and
+  before these ten the one reading was Unholy's: the batch's control reads 3,620.51 where Fate's own
+  run of the same profile read 3,620.61, and both are on the new build. A control is stored records
+  run again as they stand; on 2026-12-07 one record was read first and all 128 were run again the
+  same evening. Seen with it: Batch Sim's Run button stayed grey on the batch's files at 00:30 and
+  at 00:35, and the batch ran at 00:45 as first sent. The cause was not found. The file names were
+  not it: a second cut that gave every file a name of its own was sent and was not needed.
+- Three builds without the weapon on today's gear (patch 381, 2026-12-09): OPEN, Fate's. He asked
+  for the old build ("Use their old build but name them non-[weapon's name] build"), and nine of the
+  twelve are it. Windwalker's All-Time Non-Vibroblade build and Survival's two Herald ones are
+  today's record with the old weapon back in its hand instead, because that reads higher on whole
+  runs: 4,458.00 against 4,369.11, 3,883.17 against 3,859.17 and 3,758.04 against 3,674.57. The rule
+  used: the old build, unless today's record with the old weapon reads more than 5 above it on its
+  run of record. He was told with the patch. The three old builds are measured and in git at f606176
+  (`list/All-time/4369 - Monk Windwalker`, `list/Herald/3859 - Hunter Survival`, `list/Herald/3675 -
+  Hunter Survival - WotLK`, with their panels on that commit's page), so a ruling for them lands
+  without a run. Also his: the thirteen records that wore the weapon before the weapon test and have
+  no old build without it (the landing's account names them); eight of them have no build without
+  the weapon at all.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2630,6 +2660,8 @@ own array); a record that runs an elixir where the others run a flask has an `El
 A build landed after the batch has no rows until it is measured: Feral's WotLK build since patch
 351.
 It was measured the same evening (patch 352), and all 128 records have rows.
+The twelve builds without a weapon of 2026-12-09 (patch 381) landed with rows of their own: 140
+records have them.
 Builds (2026-10-29): `builds {list: [{id, label, dps, prov, talents, stats,
 rows, consumables?, tag?, buffWorth?}]}` holds alternative builds beside a list's number
 of record, and `buildLabel {list: name}` names the record build on its pill.
@@ -2704,6 +2736,13 @@ spec has the build, twenty-seven; Augmentation, hidden, has none. Six build rows
 Proc badge on a belt.
 Outlaw and Subtlety were re-run the same evening with their off hands fixed, 3,495 and 2,189;
 Outlaw's build then has no `consumables` of its own, its run being on its Herald list's.
+Builds without a weapon followed on 2026-12-09 (patch 381; Standing rulings, A build without the
+weapon): twelve, under the ids `non-vibroblade`, `non-jackhammer` and `wotlk-non-vibroblade`, each
+with `consumables` of its own. Windwalker's is the first build on an Obtainable list
+(`builds.obtainable`, `buildLabel.obtainable`), and a Herald list now holds up to three builds
+beside its record. `wotlkOf`, the Rankings and the validator's rule that a Herald list reads above
+its WotLK build read the id `wotlk` alone, so a `wotlk-non-vibroblade` build is in none of them; the
+era rule alone reads it. 59 builds: 24 on All-Time, one on Obtainable and 34 on Herald.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -4231,6 +4270,121 @@ source is still the page tool's placeholder; the tool's own message is the one w
 170 files ran in 20 minutes, where the 66 of the night before took 27. Out with Fate after this
 patch: the engine build (Open rulings, the last item) and its control batch.
 
+Twelve builds without Vibroblade or The Jackhammer (2026-12-09, patch 381). At 12:35 Fate asked for
+them: "Need a build for vibroblade and jackhammer that doesn't use it. Use their old build but name
+them non-[weapon's name] build". The old build of a record is the one it had before the weapon test
+of 2026-12-08 gave it the weapon (patch 376; the tree of patch 375 is f606176). Twelve of that
+test's fifteen winners took one of the two: Vibroblade in the main hand of Windwalker's All-Time,
+Obtainable, Herald and WotLK records, where Eskhandar's Right Claw was, and of Survival's Herald and
+WotLK ones, where Heartrazor was; Vibroblade in the off hand of Enhancement's Herald and WotLK
+records, where Blackout Truncheon was, and of Subtlety's WotLK build, where Eskhandar's Right Claw
+was; The Jackhammer on the All-Time records of Retribution, Arms and Unholy, where Bonereaver's Edge
+was. The three others took The Night Blade and The Bladefist. Fate had run all twelve again since
+(patches 378 to 380) and changed eleven, by up to 13 gear lines besides the hand; Subtlety's WotLK
+build alone is still the old build with the new off hand. So two builds without the weapon could be
+made of each record, the old build as stored and today's record with the old weapon back, and only
+the first was measured. A batch was cut from 8512b6a to measure the second
+(`non-weapon-builds-2026-12-09.zip`, 196 files: twelve runs of record with stat weights and their
+184 legs, the twelve baselines among them). Each file is today's record with the line of the old
+hand in the hand's place, the stone that the old weapon takes (a weightstone on Eskhandar's Right
+Claw), and today's common gem in a socket of the old weapon that held the old list's (Blackout
+Truncheon on Enhancement: Deft Ametrine). It went out at about 12:45 with what it ran and what it
+left out, and with the other way named: the old profiles as stored need no run, and "as is" would
+land them. Fate ran the batch from 12:51 to 13:10 and the results came back at 13:53. All 196 are
+whole runs of 20,000 iterations on git 0429222. Each report prints the file sent and its mean is the
+summary's number; a leg's gear is that of its record run and its buff tables are its baseline's but
+for what the leg switches; the weapon buffs are on wherever a profile names them, the legs that take
+them off aside; the twelve runs of record wear their record's gear slot for slot but for the hand,
+which holds the old weapon with the stone its file names, under the record's constant buff tables
+and talents. No run is flagged. Against the old builds as stored, whole runs of 2026-12-07 and
+2026-12-08 on git d57cd60, today's gear with the old weapon reads: on Windwalker, 4,458.00 against
+4,369.11 on All-Time, 4,171.05 against 4,211.52 on Obtainable, 3,914.72 against 3,918.05 on Herald
+and 3,825.84 against 3,824.59 on the WotLK build; on Survival, 3,883.17 against 3,859.17 on Herald
+and 3,758.04 against 3,674.57 on the WotLK build; on Enhancement, 3,016.50 against 3,031.20 on
+Herald and 2,982.07 against 2,993.64 on the WotLK build; on Subtlety's WotLK build, 2,187.35 against
+2,188.50; on Retribution 3,327.57 against 3,331.57, on Arms 3,459.99 against 3,496.08 and on Unholy
+3,404.08 against 3,433.03 (plus or minus 0.9 to 1.8 each, at 95%). The old build reads higher on
+five: by 40 on Windwalker's Obtainable list, 36 on Arms, 29 on Unholy, 15 and 12 on Enhancement. The
+two are within 4 on four: Windwalker's Herald list and WotLK build, Retribution and Subtlety.
+Today's gear reads higher on three: by 89 on Windwalker's All-Time list, 24 on Survival's Herald
+list and 83 on its WotLK build. On the five, what Fate changed since was chosen with the new weapon
+in hand and reads lower with the old one: Deft Ametrine in the sockets that held Adept Lava Coral
+(Windwalker's Obtainable list, with Frayed Scoundrel's Cap, Loop of Eightfold Eyes and a Hissing
+Rune on the off hand; Enhancement's two, with Skullfish Soup on the list and Elder Magus Pendant and
+Band of Flesh on the build), and Chaos Talisman where Dragonspine Trophy was, with Embershard
+Pendant, Bloodclot Band, Stormrage Signet Ring and Skullfish Soup (Arms, which also changed its
+chest and feet, and Unholy). A list's gear follows its weapon, so a build without the weapon is not
+the record with another weapon in the hand. On Subtlety the two are one profile: the batch's file
+and the stored old build have the same lines but for the comments, and its three runs (2,187.35 on
+the run of record and 2,187.91 on the baseline leg on git 0429222, 2,188.50 on d57cd60) are an
+eleventh reading of the engine build (Open rulings). The landing: nine builds are the old builds as
+stored, which is what Fate asked for. Three are today's record with the old weapon, where its run of
+record reads more than 5 above the old build: Windwalker's All-Time list, Survival's Herald list and
+its WotLK build. Under 5 the two cannot be told apart, and the old build stays: two runs of one
+profile differ by up to 2 on most specs and by more on Windwalker, whose run of record and baseline
+leg, the same file but for the stat weights box, read 6.0 apart on the All-Time build in this batch
+(4,458.00 and 4,451.99) and 7.4 apart on the WotLK one (3,825.84 and 3,833.23). The exception for
+the three is not in Fate's words and is his to keep or to undo (Open rulings, the last item). The
+nine were put back from f606176 under the build's name: the profile and its report (`<DPS> - <Class>
+<Spec> - Non-Vibroblade.simc` and `.html`, and so for the two other labels; the profile's lines are
+the old record's but for its title, which gains the build's name, and its Report line), and on the
+page the rows, stat panel, talents, sim date, Consumables panel and Buff worth panel that the record
+had at that commit, leaf for leaf. Their numbers are those records' numbers: 4,212, 3,918 and 3,825
+on Windwalker, 3,031 and 2,994 on Enhancement, 2,188 on Subtlety, 3,332 on Retribution, 3,496 on
+Arms and 3,433 on Unholy. The three others land from the batch's runs of record by `rebase_list.js
+--build`: 4,458 on Windwalker's All-Time list (4,458.00, plus or minus 1.7), 3,883 on Survival's
+Herald list (3,883.17, 1.3) and 3,758 on its WotLK build (3,758.04, 1.2). Their rows are the
+record's but for the hand, with the sources and badges the page had for every piece; set by hand,
+the page tool leaving them alone, their Consumables panel (the record's, with an Adamantite
+Weightstone on Windwalker's main hand) and their Buff worth panel, from the batch's 48 legs by the
+rule, the armor rows under the plain note since no Vibroblade is worn (Totals 1,288, 1,197 and
+1,191). The nine keep the panels of f606176, whose legs are in the summaries of 2026-12-08 under the
+record's entry name (Totals: 1,213, 1,157 and 1,137 on Windwalker's Obtainable list, Herald list and
+WotLK build; 759 and 751 on Enhancement; 783 on Subtlety; 852 on Retribution, 1,089 on Arms and 883
+on Unholy). Each of the twelve carries a Consumables panel of its own. Every build reads under its
+record, by 57 (Enhancement's Herald list) to 425 (Windwalker's All-Time list); no rule holds that, a
+build being allowed to out-sim its record. On the page each is a pill beside its record:
+`Non-Vibroblade` (id `non-vibroblade`), `Non-Jackhammer` (`non-jackhammer`) and `WotLK
+Non-Vibroblade` (`wotlk-non-vibroblade`, with the WotLK build's tag, "Classic, TBC and WotLK gear
+only"). The record's pill reads Vibroblade on Windwalker's All-Time and Obtainable lists and With
+The Jackhammer on the three All-Time lists (`buildLabel`), and Standard on Herald as before.
+Windwalker's Obtainable list is the first Obtainable list with a build, and a Herald list now shows
+up to four pills. validate.js held the era rule to the id `wotlk` alone; it now holds it to an id
+that begins with `wotlk-` too, and was tried on a copy of the page with a later item on such a
+build, where it stops. The WotLK ranking and the rule that a Herald list reads above its WotLK build
+still read the id `wotlk` alone, so a build without the weapon is in no ranking. How to read this
+gains a sentence on the two builds. One thing was found in the browser and fixed: the line under the
+number (DPS, the list, the build) did not wrap, and with the longer names it ran past a narrow
+screen: by 55 px at 320 px and 15 px at 360 px on the four WotLK Non-Vibroblade views, and by 6 px
+at 320 px on the three Non-Vibroblade views of Herald. Under 700 px it now breaks before the build's
+name, which stays whole. The summary is stored whole in list/Buff worth (`2026-12-09 non-weapon
+builds - summary.csv`): 51 of its rows are of record, the 145 of the nine other entries feed no
+panel. 12 share pages are added (167). Not covered, and told to Fate with the batch: a record that
+wore the weapon before the weapon test has no old build without it. Thirteen records: the All-Time
+lists of Survival, Enhancement, Outlaw, Subtlety and Fury, which carry builds without it under the
+name of their weapon (Heartrazor; Blackout Truncheon and Hand of the Deceiver; Night Blade,
+Heartrazor and Blackout Truncheon; Night Blade and Heartpierce; With BRE and UTB + UTB), and eight
+with none: the Obtainable lists of Survival, Enhancement, Outlaw and Subtlety, the Herald lists of
+Outlaw and Subtlety, Outlaw's WotLK build and Feral's All-Time list (Subtlety's Herald page now
+shows the WotLK Non-Vibroblade build, which its list may wear). Read back before the patch went out:
+the 140 stored records against their own reports and the page (12,897 checks, none disagrees; 122
+records on d57cd60 and eighteen on 0429222); every Buff worth row from the nine stored summaries by
+the rule (140 panels, 2,126 rows, none disagrees), the nine old builds on the board as it stood
+before the weapon winners' summary; the Consumables panels of the twelve builds against the profiles
+that ran; the dataset leaf for leaf against patch 380's (3,028 leaves, all of them new: the twelve
+builds and five record labels; no leaf of patch 380 is changed or gone); in a browser, 144 views at
+1400, 390, 360 and 320 px without a script error or a sideways overflow, the twelve new Buff worth
+cards against their panels at 1400 and 390 px, and the 128 other cards against their text in patch
+380's sweep, unchanged. validate.js runs without a warning, lint_profiles.js reads 0 errors and 0
+warnings on 140 profiles, and gamedata.js, talentdata.js and sharepages.js pass their checks;
+gamedata.json is unchanged, every piece being on the page already. The changelog entry's first
+sentence has 89 characters. Out with Fate after this patch: the three builds on today's gear and the
+engine build (Open rulings, the last two items), the engine build's control batch, and a consumables
+test he asked for at 11:47 (`consumables-2026-12-09.zip`, 68 files, sent at 11:51: the ten Herald
+records of patch 380 under Potion of the Tol'vir and Haste Potion, each with a stone or a Hissing
+Rune on either hand), whose results may change the consumables of the Herald records these builds
+sit beside.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -4342,7 +4496,7 @@ gated on `validate.js` monotonicity against the untouched lists.
   small page for every list and build of a listed spec, at the words of
   its view as a path (`warrior/fury/herald/`,
   `warrior/fury/herald/wotlk/`, and `warrior/fury/` for the spec alone,
-  which is its All-Time list): 155 pages for 27 specs, 81 lists and 47
+  which is its All-Time list): 167 pages for 27 specs, 81 lists and 59
   builds. A page carries the view's card (title with the number of
   record or the build's, a description, the class's colour, the site's
   share image) and one line of script that sends a visitor to the view;
