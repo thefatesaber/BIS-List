@@ -200,6 +200,17 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   Knight Unholy`). One of the nine is the same profile on both sides: Subtlety's WotLK build of
   before the test is today's with its old off hand back, and reads 2,187 here on git 0429222 where
   it read 2,188 on d57cd60.
+- `2026-12-09 consumables test - summary.csv`: 68 files, run from 21:57 to 22:01 on 2026-12-09: the
+  ten Herald records of patch 380 (Survival's, Windwalker's, Enhancement's and Assassination's lists
+  and WotLK builds, and the WotLK builds of Havoc and Subtlety), each under two potions (Potion of
+  the Tol'vir, Haste Potion) by four pairings of the hands (a stone or a Hissing Rune on each);
+  Enhancement runs no weapon buff and has the two potions alone. Folder `0 baseline` is the record
+  as landed, `1 potion` the other potion, `2 weapon` the three other pairings, `3 both` the other
+  potion under each of them. Whole runs of 20,000 iterations on git 0429222, stat weights off, their
+  means the csv's numbers, every run checked against its file and for the buff of each hand and the
+  potion buff in its report. It feeds no panel. Eight records read highest as landed; Enhancement's
+  two read 9 and 8 higher on Potion of the Tol'vir than on the Haste Potion they run (patch 384's
+  account in PROJECT.md has the cells).
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

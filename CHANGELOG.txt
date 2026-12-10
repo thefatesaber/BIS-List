@@ -7,6 +7,12 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [repo] Consumables test on the ten Herald records: eight keep theirs, Enhancement does not.
+  Each of the ten Herald records of patch 380 was run under two potions and, on each hand, a stone
+  or a Hissing Rune: 68 whole runs. Eight already run their best cell. Enhancement's Herald list and
+  WotLK build read 3,097 against 3,088 and 3,064 against 3,056 on Potion of the Tol'vir in place of
+  Haste Potion; their runs of record on it are out with Fate. Nothing lands from the test. The
+  summary is in list/Buff worth, the cells in PROJECT.md. No page data, profile or number changes.
 - [repo] Fate's answers of the evening of 9 December: the highest build without the weapon.
   Asked which of the two builds without the weapon reads higher on the three lists where they
   differ, Fate ruled: "c'est le plus haut que je veux". The three builds on today's gear stay as

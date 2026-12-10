@@ -2526,11 +2526,13 @@ to be run on the evening of 2026-12-09 (the account of patch 383).
   128 records as they stood at patch 377) and was not run. Asked again that evening he said
   "control" (21:25), and a fresh one went out in the single batch of 21:31
   (`all-in-one-2026-12-09.zip`, folder `C control`): the baseline leg of each of the 122 records
-  still on d57cd60, to be read against the baseline each has in the stored summaries. Only a spec
-  that moves is to be run again. Ten profiles have been run on both builds, in the Herald batch of
-  11:01 on the 9th (patch 380): the stored records of eight Herald entries, run again as they stood,
-  and the WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against
-  d57cd60 they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against
+  still on d57cd60, to be read against the baseline each has in the stored summaries. The batch was
+  cut again at 23:53 without its consumables part, which Fate had run on its own
+  (`all-in-one-v2-2026-12-09.zip`); the control's 122 files are the same. Only a spec that moves is
+  to be run again. Ten profiles have been run on both builds, in the Herald batch of 11:01 on the
+  9th (patch 380): the stored records of eight Herald entries, run again as they stood, and the
+  WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against d57cd60
+  they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against
   3,887.76; Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01; Enhancement's
   3,067.71 against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54 against 3,883.08
   and 3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11; Subtlety's 2,278.77
@@ -2564,6 +2566,18 @@ to be run on the evening of 2026-12-09 (the account of patch 383).
   weapon). Of the thirteen records that wore the weapon before the weapon test, the eight with no
   build without it at all get one from the batch of that evening (`all-in-one-2026-12-09.zip`,
   folders B0 to B4), on his word ("batch").
+- The header's update line and the 4 KB it reads (found 2026-12-09, patch 384): OPEN, for the next
+  patch that changes the page. Two things. (1) The page takes the first 4 KB of CHANGELOG.txt as
+  soon as they hold an entry for visitors, and shows that entry's first sentence. Nothing checks
+  that the sentence is whole: a file whose 4 KB end inside it would show it cut, with no sign that
+  it is. It has not happened: the sentence shown ends at byte 3,433 on patch 383's file and at byte
+  4,021 on patch 384's. (2) Entries tagged repo, tooling or docs that sit above the day's newest
+  entry for visitors push it past the 4 KB, and the page then reads the whole file on every load,
+  over 400 KB, for one sentence; a day that holds only such entries does the same, though the 4 KB
+  hold all of it. The day of 2026-12-09 has thirteen entries in close to 16 KB. The fix to write:
+  the 4 KB count when the sentence to show is followed by more text, or when they hold the day
+  whole; a head of 16 KB is to be weighed with it. Until then an entry that goes above the day's
+  newest for visitors is kept short enough to leave that entry's first line inside the first 4 KB.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4479,6 +4493,61 @@ as it is (his word of 21:08). Read back before the patch went out: the gates on 
 gamedata.js, talentdata.js and sharepages.js passing), and patches 382 and 383 applied in order to
 two fresh clones of ea2028a, one with core.autocrlf on, with every gate on each. No page data,
 profile or number changes.
+
+The consumables test, read (2026-12-09, patch 384). Fate ran the test on its own, from the batch of
+11:51 (`consumables-2026-12-09.zip`, 68 files), from 21:57 to 22:01, and sent the results at 23:46;
+the single batch of 21:31, which held the same 68 files as its first part, had not been run. All 68
+are whole runs of 20,000 iterations on git 0429222. Each report prints the file sent, wears its
+record's gear, shows on each hand the buff its file names (a stone or a Hissing Rune, read in the
+gear table) and the potion buff its file names, and has the stored record's constant buff tables; no
+run is flagged. The grid is two potions (Potion of the Tol'vir, Haste Potion) by four pairings of
+the hands (a stone or a Hissing Rune on each), eight cells a record; Enhancement runs no weapon buff
+and has two. Potion of the Tol'vir reads above Haste Potion on all ten records: by 15.3 and 13.8 on
+Windwalker's Herald list and WotLK build, 9.4 on Havoc's WotLK build, 9.2 and 8.2 on Enhancement's,
+8.4 and 7.9 on Survival's, 2.9 on Subtlety's WotLK build, 2.2 and 2.7 on Assassination's. On the
+main hand a stone reads 165 to 338 above a rune on the eight records that buff their weapons (165 on
+Havoc, 212 on Subtlety, 239 and 258 on Survival, 278 and 268 on Windwalker, 337 and 338 on
+Assassination). On the off hand the rune is ahead on Survival (by 9.2 and 6.6) and on Windwalker's
+list (4.3), the two are level on Windwalker's WotLK build (the stone 1.1 ahead, inside the scatter
+of that spec's runs), and the stone is ahead on Havoc (23.0), Subtlety (29.9) and Assassination
+(50.9 and 53.1). So eight of the ten already run their best cell, as landed in patch 380: 4,100.81
+and 3,945.00 on Survival, 4,235.53 and 4,140.98 on Windwalker, 3,890.20 and 3,819.43 on
+Assassination, 2,752.83 on Havoc's WotLK build and 2,279.14 on Subtlety's (each within 2.5 of its
+run of record but Windwalker's WotLK build, 6.1 under it, as its baseline leg was 5.4 under that
+morning). The two others are Enhancement's, the only two on Haste Potion: on Potion of the Tol'vir
+the list reads 3,097.31 against 3,088.15 and the WotLK build 3,064.29 against 3,056.14, plus or
+minus 1.5 to 1.6 each at 95%. The stat weights of their runs of record had put the gain at 5.4 and
+5.2. Nothing lands from the test itself: a record's number is its run of record, and a Buff worth
+panel is measured on the consumables its record runs. The single batch was cut again at 23:53
+(`all-in-one-v2-2026-12-09.zip`, 317 files) and replaces the first cut. Parts B and C are the first
+cut's, byte for byte (the eight builds without the weapon, 128 files; the control of the 122 records
+on d57cd60). The consumables part is out. Part D is Enhancement's four Herald records and builds on
+Potion of the Tol'vir, each as a run of record with its Buff worth legs (4 and 56 files): the list
+and its WotLK build, which the test has settled, and their two builds without Vibroblade, which were
+not in the test and land on the potion only if it reads higher on them too (their baselines as
+landed are in part C). Part E is one cell for each of the seven other Herald records that run Haste
+Potion (Fury's list and WotLK build, Fire's list, Restoration's WotLK build, Shadow's list,
+Affliction's list and WotLK build), with the potion its spec's All-Time list runs, Golemblood Potion
+on Fury and Volcanic Potion on the casters, to be read against the record's baseline in part C.
+Those seven were not in the test Fate asked for; by the stat weights of their runs of record the
+other potion would read 0 to 8 higher (Fire 8, Restoration, Shadow and Affliction 3 to 6, Fury 0 to
+2), where the same sum gave 5 for Enhancement and the runs gave 8 to 9. A cell that wins needs a run
+of record before anything lands. Read back before the batch went out: all 317 files carry the
+roster's character and realm; the 250 of parts B and C are the first cut's; the 56 legs of part D
+are their record's legs but for the potion; the seven cells of part E are their record's baseline
+with the other potion. The test's summary is stored in list/Buff worth (`2026-12-09 consumables test
+- summary.csv`); it feeds no panel. No page data, profile or number changes. The patch was cut a few
+minutes past midnight. Its changelog entry is filed under 2026-12-09, the day of the test, of its
+reading and of the batch, and is kept to six lines: so the page's date does not move for a patch
+that changes nothing on the page, and the day's newest entry for visitors (patch 381's) keeps its
+first sentence inside the first 4 KB the header reads. A first draft of fifteen lines pushed that
+entry to byte 4,710, and the page then read the whole file, over 400 KB, for the same line. Seen
+with it, and written with the open rulings: the page takes the first 4 KB as soon as they hold an
+entry for visitors, and nothing checks that the entry's first sentence is whole in them. Read back
+before the patch went out: every cell named here against the reading of the 68 reports; the header's
+line as the page computes it from the first 4 KB of the new file (patch 381's sentence, whole); the
+gates on the tree; and patches 383 and 384 applied in order to two fresh clones of dce6d15 (patch
+382 as Fate applied it), one with core.autocrlf on, with every gate on each.
 
 Until 2026-10-22 (Raidbots):
 
