@@ -302,6 +302,18 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
     for (const slot of DEFAULT_SLOTS)
       if (slot !== "Off Hand" && !slots.has(slot)) err(`${at}: missing ${slot}`);
 
+    // A row's source is written (2026-12-09, Fate's word). For an item the
+    // page has never shown, rebase_list.js cannot know where it drops: it
+    // writes "SOURCE?" and says so, and the source is then written by hand
+    // (Deep Fathom Ring, patch 380). Nothing held that step: forgotten, the
+    // page would have shown "SOURCE?" under the item and this gate would have
+    // passed. A row with the placeholder, or with no source at all, fails.
+    for (const r of rows) {
+      const s = String(r.source == null ? "" : r.source);
+      if (!s.trim()) err(`${at}: ${r.slot} (${r.item}) has no source - write where the item comes from`);
+      else if (/SOURCE\?/.test(s)) err(`${at}: ${r.slot} (${r.item}) still carries rebase_list.js's placeholder "${s}" - write where the item comes from`);
+    }
+
     const ids = rows.map((r) => r.wowhead);
     for (const id of new Set(ids)) {
       if (id == null) continue;

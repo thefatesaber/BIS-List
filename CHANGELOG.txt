@@ -7,6 +7,27 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [repo] Fate's answers of the evening of 9 December: the highest build without the weapon.
+  Asked which of the two builds without the weapon reads higher on the three lists where they
+  differ, Fate ruled: "c'est le plus haut que je veux". The three builds on today's gear stay as
+  landed (Windwalker's All-Time Non-Vibroblade build, Survival's two on Herald), and the rule is
+  written down: a build without the weapon is the one that reads highest, the old build where the
+  two cannot be told apart, and the record with its best other weapon where there is no old build.
+  The open ruling is closed.
+  One batch went out for everything that needs a run (318 files): the consumables test of the
+  morning on the ten Herald records, a build without the weapon for the eight records that have none
+  (Survival's, Enhancement's, Outlaw's and Subtlety's Obtainable lists, Outlaw's and Subtlety's
+  Herald lists, Outlaw's WotLK build, Feral's All-Time list), and a control of the 122 records still
+  on BracketSim's build of 7 December. Nothing lands until it is back.
+  Closed on his word: the health-timeline standard and the paladin proc inference, two items of
+  before BracketSim that were still listed open, and gen_profiles.js, planned in October and never
+  started. Augmentation stays a hidden preview. No page data, profile or number changes.
+- [tooling] validate.js fails a row whose source is still the page tool's placeholder.
+  For an item the page has never shown, rebase_list.js writes "SOURCE?" where the source goes and
+  says so; the source is then written by hand (Deep Fathom Ring, patch 380). Nothing held that step:
+  forgotten, the page would have shown "SOURCE?" under the item. A row with the placeholder, or with
+  no source, now fails. The 2,175 rows of the page pass. Tried on four copies of the page with one
+  row changed, each caught on the row. Fate's word of 2026-12-09 ("ok").
 - [tooling] lint_profiles.js fails a record of the page that has no profile or no report.
   Until now a record whose files were gone passed every gate: the linter read the profiles it found
   and nothing asked for the ones it did not find. Tried on the tree of patch 381 with one build's

@@ -17,8 +17,9 @@
 // has for the item, on a list or on a build; a helm, bracers, a neck or a ring
 // one gem over its item's sockets is badged Socket Proc. An item the page has
 // never shown gets "SOURCE?" and the run says so: write the source by hand
-// before landing. A report BracketSim split in parts is held to the number its
-// banner gives for all parts together. Alternates are not carried: a re-run
+// before landing (validate.js fails the row until it is). A report BracketSim
+// split in parts is held to the number its banner gives for all parts
+// together. Alternates are not carried: a re-run
 // list has no sweep of record until one is read on it. Nor does a new build
 // take its record's row notes. A row's note stays with its item: the run
 // names every note it carries, to be read against the new list, and every

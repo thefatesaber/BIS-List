@@ -345,14 +345,20 @@ build's tag and its era rule, which validate.js holds to an id that begins with 
 record's pill reads `Vibroblade` or `With The Jackhammer` on All-Time and Obtainable, and `Standard`
 on Herald. The old build is the record as it stood before the weapon came: its lines, number and
 report under the build's name, and the Consumables and Buff worth panels it had. A build is not
-ranked, and no rule compares it with its record. Twelve builds since patch 381, beside the records
-that took the weapon in the weapon test of 2026-12-08; three of them are not the old build (Open
-rulings, the last item), and the records that wore the weapon before that test have no old build
-without it (the landing's account names them).
+ranked, and no rule compares it with its record. Which build it is: the one that reads highest
+(Fate, 2026-12-09, 21:25: "c'est le plus haut que je veux"). Between the old build and today's
+record with the old weapon back in its hand the higher lands, and the old build where the two cannot
+be told apart (within 5 DPS on whole runs). A record that wore the weapon before the weapon test of
+2026-12-08 has no old build: its build is the record with the best other weapon in the hand. Twelve
+builds since patch 381, beside the records that took the weapon in that test: nine old builds and
+three on today's gear. Eight more, for the records with no build without the weapon at all, went out
+to be run on the evening of 2026-12-09 (the account of patch 383).
 
 ## Open rulings
 
-- Health-timeline standard (which curve, if any, ever becomes benchmark).
+- Health-timeline standard (which curve, if any, ever becomes benchmark): CLOSED 2026-12-09 on
+  Fate's word ("close"). No curve was ever made the benchmark, and since 2026-10-22 the lists are
+  BracketSim runs under its own fight.
 - Balance's inert PI invoke: RESOLVED 2026-09-30. The pool alone did not
   move the number - dreamgrove's buff.ca_inc.up gate assumes CA/Incarnation,
   which the 30-point build lacks, so the invoke never fired (proven by a
@@ -382,6 +388,9 @@ without it (the landing's account names them).
   arms exact. The benchmark is 2763 and the item is closed.
 - Paladin Untamed 19.6 / Crusader 16.2 are warrior-derived inferences —
   a single paladin log (buff applications ÷ minutes) hardens them.
+  CLOSED 2026-12-09 on Fate's word ("close"): since BracketSim became the engine of record
+  (2026-10-22) no profile of record carries a hand-written proc rate, and the two inferred rates are
+  in no file.
 - DK Roccor-vs-Chaos alt sweep (Monk Herald and DH Herald trinket closed by the 2026-10-03 audit).
   ANSWERED 2026-10-11 on the local build: on the All-time lists Heart of Roccor leads Chaos
   Talisman by 61 on Frost (3264 against 3203) and by 56 on Unholy (2545 against 2489). Both
@@ -2514,41 +2523,47 @@ without it (the landing's account names them).
   three of the builds without a weapon, from the batch of 12:51 that day): the 122 others are on
   d57cd60, nine of them builds without a weapon that are records of before the weapon test. A
   control went to Fate at 01:10 on the 9th (`build-control-2026-12-09.zip`: the baseline leg of the
-  128 records as they stood at patch 377, about eight minutes) and has not come back; fifteen of its
-  files are of records patches 378 to 380 replaced. Ten profiles have been run on both builds, in
-  the Herald batch of 11:01 on the 9th (patch 380): the stored records of eight Herald entries, run
-  again as they stood, and the WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the
-  new build against d57cd60 they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build
-  3,886.36 against 3,887.76; Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01;
-  Enhancement's 3,067.71 against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54
-  against 3,883.08 and 3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11;
-  Subtlety's 2,278.77 against 2,278.17. Nine of the ten are within 1.9, inside the error of the runs
-  (0.9 to 1.8 each, at 95%); Windwalker's list is 4.7 above; the mean of the ten is +0.5. Two runs
-  of one profile on one build can be as far apart: in that batch Windwalker's WotLK build read
-  4,147.09 on its run of record and 4,141.66 on its baseline leg, the same file but for the stat
-  weights box (plus or minus 1.7 each). An eleventh profile was run on both in the batch of 12:51
-  that day (patch 381): Subtlety's WotLK build as it stood before the weapon test, which today's
-  build with its old off hand back is line for line. It reads 2,187.35 on its run of record and
-  2,187.91 on its baseline leg, against 2,188.50 on d57cd60. So on these six specs the new build
-  moves nothing the runs can tell from their own scatter. The 21 other specs are not measured, and
-  before these ten the one reading was Unholy's: the batch's control reads 3,620.51 where Fate's own
-  run of the same profile read 3,620.61, and both are on the new build. A control is stored records
-  run again as they stand; on 2026-12-07 one record was read first and all 128 were run again the
-  same evening. Seen with it: Batch Sim's Run button stayed grey on the batch's files at 00:30 and
-  at 00:35, and the batch ran at 00:45 as first sent. The cause was not found. The file names were
-  not it: a second cut that gave every file a name of its own was sent and was not needed.
-- Three builds without the weapon on today's gear (patch 381, 2026-12-09): OPEN, Fate's. He asked
-  for the old build ("Use their old build but name them non-[weapon's name] build"), and nine of the
-  twelve are it. Windwalker's All-Time Non-Vibroblade build and Survival's two Herald ones are
-  today's record with the old weapon back in its hand instead, because that reads higher on whole
-  runs: 4,458.00 against 4,369.11, 3,883.17 against 3,859.17 and 3,758.04 against 3,674.57. The rule
-  used: the old build, unless today's record with the old weapon reads more than 5 above it on its
-  run of record. He was told with the patch. The three old builds are measured and in git at f606176
-  (`list/All-time/4369 - Monk Windwalker`, `list/Herald/3859 - Hunter Survival`, `list/Herald/3675 -
-  Hunter Survival - WotLK`, with their panels on that commit's page), so a ruling for them lands
-  without a run. Also his: the thirteen records that wore the weapon before the weapon test and have
-  no old build without it (the landing's account names them); eight of them have no build without
-  the weapon at all.
+  128 records as they stood at patch 377) and was not run. Asked again that evening he said
+  "control" (21:25), and a fresh one went out in the single batch of 21:31
+  (`all-in-one-2026-12-09.zip`, folder `C control`): the baseline leg of each of the 122 records
+  still on d57cd60, to be read against the baseline each has in the stored summaries. Only a spec
+  that moves is to be run again. Ten profiles have been run on both builds, in the Herald batch of
+  11:01 on the 9th (patch 380): the stored records of eight Herald entries, run again as they stood,
+  and the WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against
+  d57cd60 they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against
+  3,887.76; Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01; Enhancement's
+  3,067.71 against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54 against 3,883.08
+  and 3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11; Subtlety's 2,278.77
+  against 2,278.17. Nine of the ten are within 1.9, inside the error of the runs (0.9 to 1.8 each,
+  at 95%); Windwalker's list is 4.7 above; the mean of the ten is +0.5. Two runs of one profile on
+  one build can be as far apart: in that batch Windwalker's WotLK build read 4,147.09 on its run of
+  record and 4,141.66 on its baseline leg, the same file but for the stat weights box (plus or minus
+  1.7 each). An eleventh profile was run on both in the batch of 12:51 that day (patch 381):
+  Subtlety's WotLK build as it stood before the weapon test, which today's build with its old off
+  hand back is line for line. It reads 2,187.35 on its run of record and 2,187.91 on its baseline
+  leg, against 2,188.50 on d57cd60. So on these six specs the new build moves nothing the runs can
+  tell from their own scatter. The 21 other specs are not measured, and before these ten the one
+  reading was Unholy's: the batch's control reads 3,620.51 where Fate's own run of the same profile
+  read 3,620.61, and both are on the new build. A control is stored records run again as they stand;
+  on 2026-12-07 one record was read first and all 128 were run again the same evening. Seen with it:
+  Batch Sim's Run button stayed grey on the batch's files at 00:30 and at 00:35, and the batch ran
+  at 00:45 as first sent. The cause was not found. The file names were not it: a second cut that
+  gave every file a name of its own was sent and was not needed.
+- Three builds without the weapon on today's gear (patch 381, 2026-12-09): CLOSED the same evening,
+  on Fate's word. He asked for the old build ("Use their old build but name them non-[weapon's name]
+  build"), and nine of the twelve are it. Windwalker's All-Time Non-Vibroblade build and Survival's
+  two Herald ones are today's record with the old weapon back in its hand instead, because that
+  reads higher on whole runs: 4,458.00 against 4,369.11, 3,883.17 against 3,859.17 and 3,758.04
+  against 3,674.57. The rule used: the old build, unless today's record with the old weapon reads
+  more than 5 above it on its run of record. He was told with the patch. The three old builds are
+  measured and in git at f606176 (`list/All-time/4369 - Monk Windwalker`, `list/Herald/3859 - Hunter
+  Survival`, `list/Herald/3675 - Hunter Survival - WotLK`, with their panels on that commit's page),
+  so a ruling for them lands without a run. Asked at 21:08 which of the two reads higher, he was
+  told that today's gear does on all three, and ruled at 21:25: "c'est le plus haut que je veux".
+  The three stay as landed, and the rule is written with the standing ruling (A build without the
+  weapon). Of the thirteen records that wore the weapon before the weapon test, the eight with no
+  build without it at all get one from the batch of that evening (`all-in-one-2026-12-09.zip`,
+  folders B0 to B4), on his word ("batch").
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4421,6 +4436,50 @@ errors and 0 warnings on 140 profiles, gamedata.js, talentdata.js and sharepages
 the patch applied to two fresh clones of ea2028a, one with core.autocrlf on, with every gate on
 each.
 
+Fate's answers of the evening, and one batch for all that needs a run (2026-12-09, patch 383). At
+21:25 he answered the points left open at 21:08. The builds without the weapon: "c'est le plus haut
+que je veux". The three on today's gear stay as landed, the open ruling is closed, and the standing
+ruling now says which build it is: the one that reads highest, the old build where the two cannot be
+told apart, and, for a record with no old build, the record with the best other weapon in the hand.
+The eight records with no build without the weapon, the consumables test and the engine build's
+control: "fait un seul batch avec tout dedans", three times, with "control" on the last. One batch
+went out at 21:31 (`all-in-one-2026-12-09.zip`, 318 files, cut from ea2028a), its three parts kept
+apart by their folders. Folders A0 to A3: the consumables test of 11:51 as it was cut, its 68 files
+byte for byte; patches 381 to 383 change none of its ten records. Folders B0 to B4: a build without
+the weapon for each of the eight, the record as it stands with one line changed, the hand's, cut as
+a run of record with stat weights and its Buff worth legs (8 and 120 files). The weapon is the best
+other one the weapon test of 2026-12-08 read in that hand, on records that have not changed since:
+Heartrazor in the main hand on Survival's Obtainable list (4,004 in the test, against a control of
+4,228); Blackout Truncheon in the off hand on Enhancement's Obtainable list (3,016 against 3,099;
+Hand of the Deceiver read 3,013); The Night Blade in the off hand on Outlaw's Obtainable list,
+Herald list and WotLK build (3,599, 3,326 and 3,220 against 3,915, 3,616 and 3,495) and on
+Subtlety's Obtainable and Herald lists (2,387 and 2,228 against 2,469 and 2,309). Feral was not in
+that test: its All-Time list takes Distant Land, the main hand it wore before 2026-12-06, with its
+three gems and Superior Impact (4,529 on Fate's control run of 2026-12-07, against 4,615). No stone
+changes, each weapon being of the kind of the one it replaces, and each socket of a weapon holds its
+record's common gem. The builds keep their record's other gear, which the landing of patch 381
+showed is not always the best under another weapon; Fate was told, and may send profiles of his own.
+Folder C: the baseline leg of each of the 122 records still on git d57cd60, as the repository's
+generator cuts it, to be read against the baseline each has in the stored summaries. Read back
+before it went out: all 318 files carry the roster's character and realm; the 68 are the consumables
+batch's; the 122 are the stored profiles under the run options, less the trinket line BracketSim
+writes itself; the 120 legs are their record's legs but for the hand's line and two title lines. At
+the return: the consumables part by the plan of the morning (a gain must pass the scatter of two
+runs of one profile); the eight builds landed under the labels Non-Vibroblade (six), WotLK
+Non-Vibroblade (Outlaw's WotLK build) and Non-Jackhammer (Feral); the control read spec by spec, and
+only a spec that moves run again with its legs. Also on his word that evening. validate.js fails a
+row whose source is still the page tool's placeholder ("ok"): for an item the page has never shown,
+rebase_list.js writes "SOURCE?" and says so, the source is written by hand, and nothing held that
+step. The rule was tried on four copies of the page (the placeholder on a list row and on a build
+row, an empty source, no source at all), and each stops the validator on the row; the 2,175 rows of
+the page, builds and the hidden preview counted, have a source and none is the placeholder. The two
+items of before BracketSim are closed and gen_profiles.js is dropped ("close"). Augmentation stays
+as it is (his word of 21:08). Read back before the patch went out: the gates on the tree
+(validate.js without a warning, lint_profiles.js 0 errors and 0 warnings on 140 profiles,
+gamedata.js, talentdata.js and sharepages.js passing), and patches 382 and 383 applied in order to
+two fresh clones of ea2028a, one with core.autocrlf on, with every gate on each. No page data,
+profile or number changes.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -4452,6 +4511,10 @@ gated on `validate.js` monotonicity against the untouched lists.
   outlived what it was written beside: one that says "below" or "these
   numbers" on a row with no alternate, or that quotes a four-digit
   number its list does not show (a date is not one).
+  Since 2026-12-09 it holds a build whose id begins with `wotlk-` to the
+  WotLK build's era rule (patch 381), and fails a row whose source is
+  still `rebase_list.js`'s placeholder, "SOURCE?", or that has no source
+  (patch 383).
 - `node talentdata.js --fetch` — rebuilds assets/talents.js, the talent
   trees the Talents card draws (since 2026-11-24): node order per class
   and, for the rows 11 class and 10 spec points can reach, each talent's
@@ -4555,8 +4618,11 @@ gated on `validate.js` monotonicity against the untouched lists.
   pages carry a mark). The page's Copy link button gives these
   addresses; an address with no page, a build since renamed say, falls
   to 404.html, which sends it to the view by its name.
-- Planned: `gen_profiles.js`, page-to-profile generation, druid pilot
-  first.
+- `gen_profiles.js` (page-to-profile generation, planned in October,
+  druid pilot first) is dropped (Fate, 2026-12-09: "close"). It was
+  never started: the profiles of record are BracketSim's exports of
+  Fate's characters, and `rebase_list.js` goes from the profile to the
+  page.
 
 Every commit that modifies index.html also adds a dated CHANGELOG.txt
 entry stating what changed — the page-facing record of ruling B.
