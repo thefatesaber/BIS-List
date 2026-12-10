@@ -7,6 +7,17 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-09
+- [tooling] lint_profiles.js fails a record of the page that has no profile or no report.
+  Until now a record whose files were gone passed every gate: the linter read the profiles it found
+  and nothing asked for the ones it did not find. Tried on the tree of patch 381 with one build's
+  profile and report removed, validate.js, lint_profiles.js (139 profiles, no error) and
+  sharepages.js all passed. A list folder is now held to the page the other way round: every record
+  the page stamps as a BracketSim run, a list or a build, has one profile in its folder and the
+  report of that run beside it under the same name, and a report with no profile beside it is an
+  error. The 140 records pass. list/old is not held, nor the hidden Augmentation preview, whose
+  profile is there. The rule was tried on eleven copies of the tree with one thing changed, and each
+  came out as meant. Fate's word of 2026-12-09 ("ok"), on a gap found while listing what was left; a
+  rule for it had been proposed in October and never built. No page data, profile or number changes.
 - [page] Twelve Non-Vibroblade and Non-Jackhammer builds land, for a character without the weapon.
   Fate asked for a build without the weapon beside the records that took Vibroblade or The
   Jackhammer in the weapon test of 2026-12-08, made from the build each had before it. Twelve builds

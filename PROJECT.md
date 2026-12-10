@@ -4385,6 +4385,42 @@ records of patch 380 under Potion of the Tol'vir and Haste Potion, each with a s
 Rune on either hand), whose results may change the consumables of the Herald records these builds
 sit beside.
 
+A record must have its files (2026-12-09, patch 382). At 20:59 Fate asked what was left and got nine
+points; he answered at 21:08. One of the nine was a gap found while answering: no gate noticed a
+record without its profile or its report. On the tree of patch 381 (ea2028a), with the two files of
+one build removed (Subtlety's WotLK Non-Vibroblade), validate.js passed, lint_profiles.js read 139
+profiles and no error, and sharepages.js and gamedata.js passed their checks; CI runs the first
+three. The linter read the profiles it found and nothing asked for the ones it did not find. A rule
+for it had been proposed on 2026-10-12 (T14 of the project's list of that month) and never built.
+Fate: "ok". lint_profiles.js now holds a list folder to the page the other way round: every record
+the page stamps as a BracketSim run, a list of an entry or a build of one, has one .simc in its
+folder and the .html report of that run beside it under the same name, and a report with no profile
+beside it is an error too. list/old is not held, no gate running there, nor an entry another engine
+stamped: the hidden Augmentation preview, whose profile is in list/old. A run on one folder holds
+that folder's records alone. The tree passes as it stands: 140 records, 140 profiles each with its
+report, and no other file in the three folders. The rule was tried on eleven copies of the tree with
+one thing changed, and each came out as meant: a build without its two files and a list without its
+two files (one error each, naming the record and the file that belongs there), a profile without its
+report, a report without its profile (two errors), a second profile for one record, a stray report,
+a file under another number (the older rule alone speaks), the Herald folder alone as it stands,
+alone with a build gone, and alone with an All-Time record gone, which it does not read. With
+list/old/All-time passed by hand the linter says what it said before, 332 errors and 12 warnings on
+the Raidbots-era files. No page data, profile or number changes. Fate's other answers, for the
+record. The consumables test: "go"; the batch of 11:51 is his to run, and patches 381 and 382 change
+none of its ten records. The three builds on today's gear: he asked which build reads higher, and
+was told that today's gear does on all three; the item stays open (Open rulings, the last item). The
+eight records with no build without the weapon: "batch", to be cut on his okay ("attends mon okay
+avant de faire le batch"). The engine build and a rule for a source left as the page tool's
+placeholder: he asked for both to be explained again; no word yet. Augmentation: "do nothing for
+now"; the entry stays a hidden preview. The two items of before BracketSim that are still listed
+open (the health-timeline standard and the paladin proc inference) and gen_profiles.js: he asked
+what was wanted of him, which is a word to close them. The project's list of what is left
+(claude/site-todo.md, of 2026-10-13) is replaced on his word by the list of this evening. Read back
+before the patch went out: the gates on the tree (validate.js without a warning, lint_profiles.js 0
+errors and 0 warnings on 140 profiles, gamedata.js, talentdata.js and sharepages.js passing), and
+the patch applied to two fresh clones of ea2028a, one with core.autocrlf on, with every gate on
+each.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -4460,6 +4496,14 @@ gated on `validate.js` monotonicity against the untouched lists.
   picks (15 lines that day, Frost DK's All-Time neck among them, to be
   written as each record is re-run). A run on one folder reads the races
   of that folder alone.
+  Since 2026-12-09 (patch 382) it holds a list folder to the page the
+  other way round: every record the page stamps as a BracketSim run, a
+  list or a build, has one profile in its folder and the report of that
+  run beside it under the same name, and a report with no profile beside
+  it is an error. Until then a record whose two files were gone passed
+  every gate. `list/old` and the hidden Augmentation preview, whose
+  profile is there, are not held, and a run on one folder holds that
+  folder's records alone.
 - `node stale.js --simc <path to simc>` — the staleness screen: runs
   every list profile unchanged on a local SimulationCraft build and lists
   those more than 5 DPS, and three standard errors, from the number on

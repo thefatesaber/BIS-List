@@ -47,6 +47,10 @@
 //  - a BracketSim gear line names its item level; one that does not is
 //    warned, since the engine then picks the level
 //  - shoulders= and wrists= are the shoulder and wrist lines
+//  - a list folder is held to the page the other way round too: every record
+//    the page stamps as a BracketSim run, a list or a build, has one profile
+//    in its folder and the report of that run beside it under the same name;
+//    a report with no profile beside it is an error as well
 
 const fs = require("fs");
 const path = require("path");
@@ -164,6 +168,19 @@ const RACE_OK = new Map([
 ]);
 const racesBySpec = new Map();   // entry id -> [{ key, race, fp }]
 
+// Every record of the page has its files (2026-12-09). The loop below reads
+// the profiles it finds, so until this rule a record whose profile and report
+// were gone passed every gate: tried on the tree of patch 381 with one
+// build's two files removed, this linter read 139 profiles and no error, and
+// validate.js and sharepages.js passed too. A list folder holds, for each
+// record the page stamps as a BracketSim run (a list of an entry, or a build
+// of one), one .simc and the .html report of that run under the same name,
+// and no report without its profile. list/old is not held: no gate runs
+// there. Nor is an entry another engine stamped (the hidden Augmentation
+// preview, whose profile is in list/old).
+const profilesOfRecord = new Map();   // "entry id/list[/build id]" -> [file paths]
+const isOld = p => /(^|[\\/])old([\\/]|$)/.test(p);
+
 const errs = [], warns = [], notes = [];
 let files = 0;
 const seenRates = new Map(); // `${spec}|${sig}` -> Map(rate -> [where])
@@ -231,6 +248,15 @@ for (const dir of DIRS) {
       continue;
     }
     if (!((c.lists || {})[list])) continue; // tier not published for this entry — archived file
+    if (!isOld(fp)) {
+      // the record this file is the profile of, for the rule after the loop
+      const key = `${c.id}/${list}${buildId ? "/" + buildId : ""}`;
+      if (!profilesOfRecord.has(key)) profilesOfRecord.set(key, []);
+      if (!profilesOfRecord.get(key).includes(fp)) profilesOfRecord.get(key).push(fp);
+      const rep = fname.replace(/\.simc$/, ".html");
+      if (fname.endsWith(".simc") && !fs.existsSync(path.join(dir, rep)))
+        E(`no report beside the profile - "${rep}" is the run its number is read from`);
+    }
     const survival = c.cls === "hunter" && /^surv/i.test(specStr(c));
 
     const rows = onPage ? (c.lists || {})[list] || [] : [];
@@ -562,6 +588,31 @@ for (const [k, mm] of seenRates) if (mm.size > 1) {
   const pending = (cal.pending || []).some(p => p.spec === cid);
   (pending ? warns : errs).push(
     `${cid}: ${cal.label} carries different rates across lists (${detail}) — one spec, one calibration${pending ? " (ruling A open)" : ""}`);
+}
+
+// every record of the page has one profile in its folder, and every report
+// its profile (2026-12-09; the reason is with profilesOfRecord above)
+for (const dir of DIRS) {
+  const list = LIST_OF_DIR(dir);
+  if (!list || isOld(dir)) continue;
+  let all;
+  try { all = fs.readdirSync(dir); } catch (e) { continue; }   // the loop above has reported it
+  for (const f of all.filter(f => f.endsWith(".html")).sort())
+    if (!all.includes(f.replace(/\.html$/, ".simc")))
+      errs.push(`${path.join(dir, f)}: a report with no profile beside it - a list folder holds a record's .simc and the report of its run`);
+  const specOf = x => typeof x.spec === "string" ? x.spec : (x.spec && (x.spec[list] || x.spec.alltime || Object.values(x.spec)[0])) || "";
+  const held = [];   // the records of this list the page stamps as BracketSim runs
+  for (const c of CLASSES) {
+    if ((c.lists || {})[list] && /BracketSim/i.test((c.prov || {})[list] || ""))
+      held.push({ key: `${c.id}/${list}`, name: `${(c.dpsByList || {})[list]} - ${c.name} ${specOf(c)}` });
+    for (const b of (c.builds || {})[list] || [])
+      if (/BracketSim/i.test(b.prov || "")) held.push({ key: `${c.id}/${list}/${b.id}`, name: `${b.dps} - ${c.name} ${specOf(c)} - ${b.label}` });
+  }
+  for (const h of held) {
+    const got = profilesOfRecord.get(h.key) || [];
+    if (!got.length) errs.push(`${dir}: no profile for the page's record ${h.key} - "${h.name}.simc" and its report belong here`);
+    else if (got.length > 1) errs.push(`${dir}: ${got.length} profiles for the page's record ${h.key} (${got.map(p => path.basename(p)).join(", ")}) - one record, one profile`);
+  }
 }
 
 // one spec, one race - across every record of the spec read on this run
