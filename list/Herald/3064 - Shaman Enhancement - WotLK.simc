@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Herald — Enhancement Shaman, WotLK Non-Vibroblade build
+# Legacy Thirty BiS — Herald — Enhancement Shaman, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,994 DPS (±1.5 / 0.051%), 20000 iterations
+#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
+# Result           : 3,064 DPS (±1.5 / 0.050%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2994 - Shaman Enhancement - WotLK Non-Vibroblade.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Report           : 3064 - Shaman Enhancement - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-10 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 37.18 > WOHdps 19.16 > Agi 9.82 > AP 9.31 > Crit 5.08 > Mastery 4.99 > Haste 4.98 > Vers 4.85
+# Stat weights (DPS): Wdps 39.46 > WOHdps 20.12 > Agi 10.28 > AP 9.96 > Mastery 5.09 > Crit 5.04 > Vers 4.90 > Haste 4.84
 # ============================================================================
 
 shaman="Broadcasting"
@@ -39,7 +39,7 @@ professions=alchemy=4/engineering=100
 talents=CcQAAAAAAAAAAAAAAAAAAAAAAYmZYAGGwYAAAAAAAAAAAAEAgAAwDMGAAzgNjZAAAgBAoBAgBA
 
 # Default consumables
-potion=haste_potion
+potion=potion_of_the_tolvir
 flask=flask_of_endless_rage
 elixir=disabled
 food=skullfish_soup
@@ -175,30 +175,30 @@ actions.single_totemic+=/lightning_bolt,if=buff.maelstrom_weapon.stack>=5
 actions.single_totemic+=/flame_shock
 actions.single_totemic+=/bag_of_tricks
 
-head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=71852/76884/71852
-neck=slashers_amulet,id=35610,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=5890
-shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=71852/71852,enchant_id=3808
+head=helm_of_desolation,id=28192,bonus_id=1808,ilevel=33,gem_id=40150/76884/40150
+neck=elder_magus_pendant,id=18397,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=5890
+shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=40150/40150,enchant_id=3808
 back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
-chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=71852/71852/71852,enchant_id=6625
-wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=71852/71852,enchant_id=3845
-hands=gauntlets_of_desolation,id=27528,ilevel=33,gem_id=213743/71852,enchant_id=5259
-waist=belt_of_merciless_cruelty,id=47231,bonus_id=1808,ilevel=33,gem_id=71852/71852/71852
-legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=71852/71852/71852,enchant_id=4880
-feet=starstrider_boots,id=29951,ilevel=40,gem_id=71852/71852,enchant_id=1887
-finger1=drakeclaw_band,id=10795,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
-finger2=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
+chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=40150/40150/40150,enchant_id=6625
+wrists=bracers_of_the_forest_stalker,id=34698,bonus_id=1808,ilevel=33,gem_id=40150/40150,enchant_id=3845
+hands=gauntlets_of_desolation,id=27528,ilevel=33,gem_id=213743/40150,enchant_id=5259
+waist=belt_of_merciless_cruelty,id=47231,bonus_id=1808,ilevel=33,gem_id=40150/40150/40150
+legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=40150/40150/40150,enchant_id=4880
+feet=starstrider_boots,id=29951,ilevel=40,gem_id=40150/40150,enchant_id=1887
+finger1=band_of_flesh,id=13373,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=6110
+finger2=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=40150,enchant_id=6110
 trinket1=herkuml_war_token,id=50355,ilevel=15
 trinket2=dragonspine_trophy,id=28830,ilevel=38
 main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=2673
-off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
+off_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
 
 # Gear Summary
 # gear_ilvl=32.94
-# gear_agility=152
+# gear_agility=140
 # gear_stamina=95
-# gear_attack_power=11
-# gear_crit_rating=105
-# gear_haste_rating=87
-# gear_mastery_rating=59
-# gear_versatility_rating=5
+# gear_attack_power=10
+# gear_crit_rating=116
+# gear_haste_rating=120
+# gear_mastery_rating=13
+# gear_versatility_rating=12
 # gear_armor=102

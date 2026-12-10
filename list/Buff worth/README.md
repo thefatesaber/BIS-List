@@ -211,6 +211,29 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   potion buff in its report. It feeds no panel. Eight records read highest as landed; Enhancement's
   two read 9 and 8 higher on Potion of the Tol'vir than on the Haste Potion they run (patch 384's
   account in PROJECT.md has the cells).
+- `2026-12-10 single batch - summary.csv`: 317 files, run from 00:21 to 00:50 on 2026-12-10: the
+  second cut of the single batch Fate asked for on 2026-12-09 (`all-in-one-v2-2026-12-09.zip`).
+  Whole runs of 20,000 iterations on git 0429222, their means the csv's numbers, every run checked
+  against its file, the weapon buffs on wherever a profile names them, the legs that take them off
+  aside. Folder `B0 record` holds the runs of record (stat weights on) of the eight builds without
+  the weapon of patch 385, folders `B1` to `B4` their 120 legs, the eight baselines among them: `AT
+  - Druid Feral - Non-Jackhammer`, `OB - Hunter Survival - Non-Vibroblade`, `OB - Shaman Enhancement
+  - Non-Vibroblade`, `OB - Rogue Outlaw - Non-Vibroblade`, `HE - Rogue Outlaw - Non-Vibroblade`, `HE
+  - Rogue Outlaw - WotLK Non-Vibroblade`, `OB - Rogue Subtlety - Non-Vibroblade` and `HE - Rogue
+  Subtlety - Non-Vibroblade`. Folder `D0 record` holds the runs of record of Enhancement's four
+  Herald entries on Potion of the Tol'vir, folders `D1` to `D4` their 56 legs: `HE - Shaman
+  Enhancement`, `HE - Shaman Enhancement - WotLK`, `HE - Shaman Enhancement - Non-Vibroblade` and
+  `HE - Shaman Enhancement - WotLK Non-Vibroblade`. These 188 rows are the rows of record of the
+  twelve entries since patch 385, in place of every row an earlier summary has under the four of
+  Enhancement (in `2026-12-09 ten herald records - summary.csv` for the list and its WotLK build;
+  for the two builds, the rows `2026-12-08 batch - summary.csv` has under `HE - Shaman Enhancement`
+  and `HE - Shaman Enhancement - WotLK`, which they had read since patch 381). Folder `C control`
+  holds 122 runs that feed no panel: the baseline leg of each record that was still on git d57cd60,
+  run on git 0429222 (PROJECT.md, Open rulings: the new build moves no spec). Folder `E potion test`
+  holds seven runs that feed no panel: the baseline of the seven other Herald records that run Haste
+  Potion, on Golemblood Potion (Fury's two) or Volcanic Potion (Fire, Restoration's WotLK build,
+  Shadow, Affliction's two), each to be read against its record's row in `C control`; none reads
+  higher by more than the runs' error but Fury's list, by 3.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

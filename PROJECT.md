@@ -264,7 +264,7 @@ of Affliction and Destruction) and Feral's Herald and WotLK records; the stray s
 Demonology's Herald and WotLK records took the roster the same day (patch 371), which leaves 12. The
 12 were run again as stored under the roster on 2026-12-08 (patch 375), and all 128 stored profiles
 carry the roster's character and realm, case aside; a record takes its lines from the list at every
-run since. The twelve builds of patch 381 carry it too: 140 profiles.
+run since. The twelve builds of patch 381 carry it too, and the eight of patch 385: 148 profiles.
 
 **Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
 its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
@@ -351,8 +351,9 @@ record with the old weapon back in its hand the higher lands, and the old build 
 be told apart (within 5 DPS on whole runs). A record that wore the weapon before the weapon test of
 2026-12-08 has no old build: its build is the record with the best other weapon in the hand. Twelve
 builds since patch 381, beside the records that took the weapon in that test: nine old builds and
-three on today's gear. Eight more, for the records with no build without the weapon at all, went out
-to be run on the evening of 2026-12-09 (the account of patch 383).
+three on today's gear. Eight more since patch 385 (2026-12-10), for the records that wore the weapon
+before that test: each is its record with the best other weapon measured in the hand. Every record
+and WotLK build that wears one of the two weapons has a build without it since.
 
 ## Open rulings
 
@@ -2514,25 +2515,40 @@ to be run on the evening of 2026-12-09 (the account of patch 383).
   gem, the hotfix naming raid items (a twink forum's thread says a dungeon of the current season
   took the setting on its Timewalking drops too, which would be a list to run and not a relabel);
   and the neck's first gem and the three item levels stay Fate's, as said above.
-- BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): OPEN, Fate's.
-  Fate's own run of 00:02 that night (BracketSim's page: 16 threads, 20,015 iterations for 19,999
-  samples, a UTC stamp, thousands separators in the report) and the 49 Batch Sim runs of 00:45 to
-  00:55 are on it; every run up to 23:00 on 2026-12-08 was on d57cd60. Eighteen records are on the
-  new build since patch 381, with their Buff worth panels (Unholy, Windwalker, Arms and Retribution
-  All-Time, Windwalker Obtainable and ten Herald records, all from Fate's runs of 2026-12-09, and
-  three of the builds without a weapon, from the batch of 12:51 that day): the 122 others are on
-  d57cd60, nine of them builds without a weapon that are records of before the weapon test. A
-  control went to Fate at 01:10 on the 9th (`build-control-2026-12-09.zip`: the baseline leg of the
-  128 records as they stood at patch 377) and was not run. Asked again that evening he said
-  "control" (21:25), and a fresh one went out in the single batch of 21:31
-  (`all-in-one-2026-12-09.zip`, folder `C control`): the baseline leg of each of the 122 records
-  still on d57cd60, to be read against the baseline each has in the stored summaries. The batch was
-  cut again at 23:53 without its consumables part, which Fate had run on its own
-  (`all-in-one-v2-2026-12-09.zip`); the control's 122 files are the same. Only a spec that moves is
-  to be run again. Ten profiles have been run on both builds, in the Herald batch of 11:01 on the
-  9th (patch 380): the stored records of eight Herald entries, run again as they stood, and the
-  WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against d57cd60
-  they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against
+- BracketSim's build of 2026-12-09 (git 0429222, WoW 12.1.7.71263, hotfix 2026-12-02): CLOSED
+  2026-12-10 on the control (patch 385). The new build moves no spec, and nothing is run again for
+  it. Fate ran the control in the single batch's second cut, from 00:29 to 00:38 on 2026-12-10: the
+  baseline leg of each of the 122 records still on d57cd60, 72 lists and 50 builds of all 27 specs,
+  on git 0429222. Each is read against the baseline the record has in the stored summaries, a whole
+  number from a run on d57cd60 with the same boxes, and against the record's own run of record.
+  Against the stored baseline the 122 read 0.1 lower on average, with a standard deviation of 1.3:
+  81 are within 1, 111 within 2 and 118 within 3. The furthest are Windwalker's Obtainable build
+  without Vibroblade, 5.2 above, and Frost Mage's Nibelung build, 4.2 below. Against the run of
+  record they read 0.1 lower on average too (1.3): 114 of the 122 are within the error of the two
+  runs at 95%, where chance alone leaves about six out, and one is beyond twice that error,
+  Windwalker's WotLK build without Vibroblade, 5.1 above, on the spec whose runs scatter by as much
+  on one build. By spec the mean against the stored baseline runs from 1.3 below (Frost Mage, five
+  records) to 1.9 above (Windwalker, the three builds without Vibroblade that were its last records
+  on d57cd60). Since patch 385, 28 records are on the new build and 120 on d57cd60: the eight builds
+  of that patch are runs on it, and Enhancement's two Herald builds without Vibroblade came to it
+  with their potion. The item as it stood follows. Fate's own run of 00:02 that night (BracketSim's
+  page: 16 threads, 20,015 iterations for 19,999 samples, a UTC stamp, thousands separators in the
+  report) and the 49 Batch Sim runs of 00:45 to 00:55 are on it; every run up to 23:00 on 2026-12-08
+  was on d57cd60. Eighteen records are on the new build since patch 381, with their Buff worth
+  panels (Unholy, Windwalker, Arms and Retribution All-Time, Windwalker Obtainable and ten Herald
+  records, all from Fate's runs of 2026-12-09, and three of the builds without a weapon, from the
+  batch of 12:51 that day): the 122 others are on d57cd60, nine of them builds without a weapon that
+  are records of before the weapon test. A control went to Fate at 01:10 on the 9th
+  (`build-control-2026-12-09.zip`: the baseline leg of the 128 records as they stood at patch 377)
+  and was not run. Asked again that evening he said "control" (21:25), and a fresh one went out in
+  the single batch of 21:31 (`all-in-one-2026-12-09.zip`, folder `C control`): the baseline leg of
+  each of the 122 records still on d57cd60, to be read against the baseline each has in the stored
+  summaries. The batch was cut again at 23:53 without its consumables part, which Fate had run on
+  its own (`all-in-one-v2-2026-12-09.zip`); the control's 122 files are the same. Only a spec that
+  moves is to be run again. Ten profiles have been run on both builds, in the Herald batch of 11:01
+  on the 9th (patch 380): the stored records of eight Herald entries, run again as they stood, and
+  the WotLK builds of Havoc and Subtlety, which Fate sent unchanged. On the new build against
+  d57cd60 they read: Survival's list 4,032.75 against 4,034.62 and its WotLK build 3,886.36 against
   3,887.76; Windwalker's 4,219.15 against 4,214.42 and 4,137.70 against 4,136.01; Enhancement's
   3,067.71 against 3,068.28 and 3,040.95 against 3,041.04; Assassination's 3,884.54 against 3,883.08
   and 3,806.60 against 3,807.60; Havoc's WotLK build 2,753.80 against 2,752.11; Subtlety's 2,278.77
@@ -2565,19 +2581,28 @@ to be run on the evening of 2026-12-09 (the account of patch 383).
   The three stay as landed, and the rule is written with the standing ruling (A build without the
   weapon). Of the thirteen records that wore the weapon before the weapon test, the eight with no
   build without it at all get one from the batch of that evening (`all-in-one-2026-12-09.zip`,
-  folders B0 to B4), on his word ("batch").
-- The header's update line and the 4 KB it reads (found 2026-12-09, patch 384): OPEN, for the next
-  patch that changes the page. Two things. (1) The page takes the first 4 KB of CHANGELOG.txt as
-  soon as they hold an entry for visitors, and shows that entry's first sentence. Nothing checks
-  that the sentence is whole: a file whose 4 KB end inside it would show it cut, with no sign that
-  it is. It has not happened: the sentence shown ends at byte 3,433 on patch 383's file and at byte
-  4,021 on patch 384's. (2) Entries tagged repo, tooling or docs that sit above the day's newest
-  entry for visitors push it past the 4 KB, and the page then reads the whole file on every load,
-  over 400 KB, for one sentence; a day that holds only such entries does the same, though the 4 KB
-  hold all of it. The day of 2026-12-09 has thirteen entries in close to 16 KB. The fix to write:
-  the 4 KB count when the sentence to show is followed by more text, or when they hold the day
-  whole; a head of 16 KB is to be weighed with it. Until then an entry that goes above the day's
-  newest for visitors is kept short enough to leave that entry's first line inside the first 4 KB.
+  folders B0 to B4), on his word ("batch"). The eight landed on 2026-12-10 from that batch's second
+  cut (patch 385).
+- The header's update line and the 4 KB it reads (found 2026-12-09, patch 384): CLOSED 2026-12-10
+  (patch 385). Two things. (1) The page takes the first 4 KB of CHANGELOG.txt as soon as they hold
+  an entry for visitors, and shows that entry's first sentence. Nothing checks that the sentence is
+  whole: a file whose 4 KB end inside it would show it cut, with no sign that it is. It has not
+  happened: the sentence shown ends at byte 3,433 on patch 383's file and at byte 4,021 on patch
+  384's. (2) Entries tagged repo, tooling or docs that sit above the day's newest entry for visitors
+  push it past the 4 KB, and the page then reads the whole file on every load, over 400 KB, for one
+  sentence; a day that holds only such entries does the same, though the 4 KB hold all of it. The
+  day of 2026-12-09 has thirteen entries in close to 16 KB. The fix to write: the 4 KB count when
+  the sentence to show is followed by more text, or when they hold the day whole; a head of 16 KB is
+  to be weighed with it. Done in patch 385: parseChangelogTop says whether the text holds the day
+  whole, and headIsEnough takes the 4 KB only then, or when they hold the newest entry for visitors
+  as far as the line reads it (its first sentence with text after it, or more than the 120
+  characters the line shows). On a copy of the changelog padded so that byte 4,096 falls inside that
+  sentence, the page of patch 384 showed "Twelve Non-Vibroblade and Non-J"; the page now reads the
+  whole file and shows the sentence. A day held whole in the 4 KB is no longer read twice. The head
+  stays at 4 KB: the newest entry for visitors is as a rule the day's first, and a larger head would
+  be paid on every load for the few days an entry is pushed out. The rule on an entry's length is
+  lifted: a long entry above the day's newest for visitors costs one read of the whole file a load
+  until the next entry for visitors, and no longer risks a cut line.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -2771,7 +2796,8 @@ with `consumables` of its own. Windwalker's is the first build on an Obtainable 
 (`builds.obtainable`, `buildLabel.obtainable`), and a Herald list now holds up to three builds
 beside its record. `wotlkOf`, the Rankings and the validator's rule that a Herald list reads above
 its WotLK build read the id `wotlk` alone, so a `wotlk-non-vibroblade` build is in none of them; the
-era rule alone reads it. 59 builds: 24 on All-Time, one on Obtainable and 34 on Herald.
+era rule alone reads it. Eight more followed on 2026-12-10 (patch 385), for the records that wore
+the weapon before the weapon test. 67 builds: 25 on All-Time, five on Obtainable and 37 on Herald.
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -4549,6 +4575,116 @@ line as the page computes it from the first 4 KB of the new file (patch 381's se
 gates on the tree; and patches 383 and 384 applied in order to two fresh clones of dce6d15 (patch
 382 as Fate applied it), one with core.autocrlf on, with every gate on each.
 
+The single batch, read and landed (2026-12-10, patch 385). Fate applied patches 383 and 384 (146c8a6
+and 5a82d90), ran the batch's second cut (`all-in-one-v2-2026-12-09.zip`) from 00:21 to 00:50 and
+sent the results at 00:52. All 317 files came back, none with an error: whole runs of 20,000
+iterations on git 0429222. Each report prints the file that was sent. On 97 of them one gear line is
+printed with the same options in another order: the hand's line of six of the eight builds, written
+here with enchant_id last, which SimulationCraft prints before drop_level. The readers now take a
+gear line with the same options as the same line. The eight runs of record of the builds (folder B0,
+stat weights on) wear their record's gear slot for slot but for the hand, which holds the weapon as
+cut with the buff the file names, and have the record's talents, race and constant buff tables.
+Their 120 legs (B1 to B4) wear their build's gear, and each leg's buff tables differ from its
+baseline's by what the leg switches and by nothing else. The 122 control runs (C) wear the stored
+report's gear and have its buff tables. Enhancement's four runs of record on Potion of the Tol'vir
+(D0) are the stored profiles but for the potion line, with the record's gear, talents and constant
+buff tables, and the potion's own buff where Haste Potion's was; their 56 legs (D1 to D4) read as
+legs do. The seven potion cells (E) are the control's files but for the potion line, and their runs
+differ from the control's by the potion's buff alone. No run is flagged. The eight builds.
+Survival's Obtainable list with Heartrazor in the main hand reads 4,004.85 (4,005 on the page; 4,230
+with Vibroblade); Enhancement's with Blackout Truncheon in the off hand 3,015.50 (filed as 3,015,
+the summary's number; 3,099); with The Night Blade in the off hand, Outlaw's Obtainable list
+3,599.02 (3,915), its Herald list 3,324.01 (3,616) and its WotLK build 3,219.77 (3,220; 3,494),
+Subtlety's Obtainable list 2,386.08 (2,468) and its Herald list 2,227.77 (2,228; 2,309); Feral's
+All-Time list with Distant Land 4,526.58 (4,527; 4,615 with The Jackhammer). The reading each weapon
+was chosen on is the weapon test of 2026-12-08 for seven (4,003.97, 3,015.94, 3,599.28, 3,325.50,
+3,219.93, 2,386.53 and 2,228.19, in that order) and Fate's control of 2026-12-07 for Feral (4,529):
+each run of record is within 2.5 of it, across the two engine builds. Each build lands under its run
+of record on its record's header, the title line naming the build: `list/Obtainable/4005 - Hunter
+Survival - Non-Vibroblade`, `list/Obtainable/3015 - Shaman Enhancement - Non-Vibroblade`,
+`list/Obtainable/3599 - Rogue Outlaw - Non-Vibroblade`, `list/Herald/3324 - Rogue Outlaw -
+Non-Vibroblade`, `list/Herald/3220 - Rogue Outlaw - WotLK Non-Vibroblade`, `list/Obtainable/2386 -
+Rogue Subtlety - Non-Vibroblade`, `list/Herald/2228 - Rogue Subtlety - Non-Vibroblade` and
+`list/All-time/4527 - Druid Feral - Non-Jackhammer`. rebase_list.js wrote the eight on the page;
+every item was on it already, so no source was to write. It said one thing, as expected: Outlaw's
+WotLK Non-Vibroblade build eats Skewered Eel, like the WotLK build it is cut from, where the Herald
+list eats Skullfish Soup. Each of the eight carries a Consumables panel of its own, its record's, no
+stone or rune changing with the weapon, and a Buff worth panel from its own legs by the rule, on its
+record's rows, the armor rows with the plain note on the seven that held Vibroblade. The record's
+pill is named on the five lists that had no build: Vibroblade on the four Obtainable lists, With The
+Jackhammer on Feral's All-Time list. Subtlety's Herald builds are put in the order the other specs
+have (WotLK, Non-Vibroblade, WotLK Non-Vibroblade), and the lists of builds stand in the page's
+order on the five specs. A build keeps its record's gear, which was chosen with the weapon in hand:
+Fate was told on 2026-12-09 that a build with gear of its own could read higher, and a profile of
+his would take its place. Enhancement on Potion of the Tol'vir. Runs of record on the potion against
+the runs of record on Haste Potion: the Herald list 3,095.60 against 3,088.48, its WotLK build
+3,064.12 against 3,058.34, its Non-Vibroblade build 3,034.73 against 3,031.20 and its WotLK
+Non-Vibroblade build 2,997.82 against 2,993.64, plus or minus 1.5 to 1.6 each, the last two against
+runs on d57cd60. Like for like, baseline legs on git 0429222: 3,097.63 against the consumables
+test's 3,088.15 and 3,063.89 against its 3,056.14 for the list and the WotLK build; and for the two
+builds without Vibroblade, which the test had not read, 3,035.29 against the control's 3,030.60 and
+2,998.46 against the control's 2,991.89, so 4.7 and 6.6 higher, where the error of two runs allows
+2.2. All four land on the potion: the rule written with patch 384 was that the two builds follow
+only if it reads higher on them too. They are filed under 3096, 3064, 3035 and 2998 (git mv from
+3088, 3058, 3031 and 2994), and on the page nothing moves but the number, the stamp, the potion of
+the four Consumables panels and the Buff worth figures: the gear, the talents and the stat panels
+are the same, the report's stat table being read before the potion is drunk. The four Buff worth
+panels are the new legs on the new numbers: 56 rows, none moving by more than 10, the Potion row
+reading 22, 19, 19 and 20 where Haste Potion's read 13, 14, 15 and 14. The note of the two
+Vibroblade rows stands: Puncture Armor is up 82.11% and 81.93% of the fight in the new reports, and
+the note says 82%. The list stays above its WotLK build, and its ranks do not move (18th of 27 on
+Herald, 16th of the 27 WotLK builds). The seven potion cells, each against its record's control run
+in the same batch, where the error of a difference is 1.1 to 2.5: on Volcanic Potion Fire reads
+4,309.81 against 4,350.45 (40.6 lower), Shadow 4,483.89 against 4,504.67 (20.8 lower), Affliction's
+WotLK build 3,489.64 against 3,496.68 (7.0 lower), Restoration's WotLK build 4,996.57 against
+5,001.33 (4.8 lower) and Affliction 3,571.27 against 3,573.50 (2.2 lower); on Golemblood Potion
+Fury's WotLK build reads 4,418.45 against 4,420.84 (2.4 lower) and Fury's list 4,514.87 against
+4,511.49 (3.4 higher). Nothing changes on the seven. Fury's list is the one cell above its control,
+by a little more than the error of its two runs (2.4), while the WotLK build of the same spec reads
+lower on the same potion: Fate is told, and a run of record with its legs (17 files) would settle it
+if he wants it. The stat weights had put the other potion 0 to 8 higher on these seven (the account
+of patch 384): that sum does not read what a potion is worth, on Fire least of all (8 higher by the
+sum, 41 lower by the run). The engine build's control is read in Open rulings, where its item is
+closed: against the baselines they had, the 122 records read 0.1 lower on average on the new build,
+and no spec moves. 148 records since this patch, 81 lists and 67 builds: 28 are runs on git 0429222
+and 120 on d57cd60; by the day of their run, 44 of 2026-12-07, 76 of 2026-12-08, 16 of 2026-12-09
+and 12 of 2026-12-10. The page's code changes in one place, the update line under the header (Open
+rulings, the item of patch 384, closed): parseChangelogTop says whether the text holds the day
+whole, and headIsEnough takes the first 4 KB of the changelog only when they give the line the whole
+file would give. Tried on every cut from 200 to 24,000 bytes of six changelogs (the files of patches
+383, 384 and 385, and three made for it: a long entry above the day's newest for visitors, a day
+that holds one entry about the repository, and a first sentence astride byte 4,096): of 142,806 cuts
+the new rule takes 125,891 and never shows another line than the whole file's, where the rule it
+replaces took 103,015 and showed another line on 613. In a browser, five cases: on this patch's file
+the line is this patch's sentence from one request of 4 KB, and the list of the day opens on one
+read of the whole file; with the entry pushed out or the sentence astride, the whole file is read at
+once and the sentence is whole (the page of patch 384 showed "Twelve Non-Vibroblade and Non-J" on
+the second); a day held whole in the 4 KB is read once, where it was read twice; a server that
+ignores Range is read once. The changelog entry's first sentence has 87 characters. Drawn by the
+page's own code at every width from 320 to 1,920 px, the header keeps under it the height it has
+under the timeless notice at all but 27 widths (322 to 334 and 459 to 472 px), none a common
+screen's; on real loads at 23 widths from 1,920 to 320 px the page does not move. A first draft of
+115 characters moved the page by 19 px at 169 widths, 360, 375, 390 and 393 px among them, and the
+sentence of patch 381 would move it at 39 under this day's date. Stored: the batch's summary
+(`list/Buff worth/2026-12-10 single batch - summary.csv`, 317 rows, with its entry in that folder's
+README), of which 188 rows are of record. 8 share pages are new and 7 are written again
+(Enhancement's seven, a list's page naming the spec's two other numbers): 175. gamedata.json is
+unchanged. Read back before the patch went out: every record of the tree against its own report (148
+records, 13,644 checks, none disagrees); the 148 Buff worth panels from the ten stored summaries by
+the rule (2,245 rows, none disagrees); the 148 Consumables panels against the profiles that ran,
+every record's where patches 380 and 381 had read 22 (none disagrees); the dataset view by view
+against patch 384's (eight views added; sixteen changed, which are Enhancement's four Herald views
+in the leaves named above, the five lists that take a pill for their record and a first build,
+Outlaw's and Subtlety's Herald lists for their new builds, and the order of the lists of builds on
+the five specs; nothing else); 760 renders, the 148 list and build views and the four overviews at
+320, 360, 390, 768 and 1,400 px, none with a script error or a sideways overflow; the Buff worth
+cards at 1,400 and 390 px (148 cards as their panels; 136 read as in the sweep of patch 381,
+Enhancement's four changed and eight are new); the copy buttons on five views (Enhancement's Herald
+list copies potion=potion_of_the_tolvir); the gates on the tree (validate.js without a warning,
+lint_profiles.js 0 errors and 0 warnings on 148 profiles, gamedata.js, talentdata.js and
+sharepages.js passing); and the patch applied to two fresh clones of 5a82d90 (patch 384 as Fate
+applied it), one with core.autocrlf on, with every gate on each.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -4672,7 +4808,7 @@ gated on `validate.js` monotonicity against the untouched lists.
   small page for every list and build of a listed spec, at the words of
   its view as a path (`warrior/fury/herald/`,
   `warrior/fury/herald/wotlk/`, and `warrior/fury/` for the spec alone,
-  which is its All-Time list): 167 pages for 27 specs, 81 lists and 59
+  which is its All-Time list): 175 pages for 27 specs, 81 lists and 67
   builds. A page carries the view's card (title with the number of
   record or the build's, a description, the class's colour, the site's
   share image) and one line of script that sends a visitor to the view;

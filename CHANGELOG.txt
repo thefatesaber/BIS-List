@@ -6,6 +6,52 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-10
+- [page] Eight more builds without Vibroblade or The Jackhammer land; one Herald potion changes.
+  The eight records that wore Vibroblade or The Jackhammer before the weapon test of 2026-12-08 had
+  no build without it (patch 381, not covered). Each takes one now, a pill beside its record: the
+  list as it stands with the best other weapon in the hand. Non-Vibroblade on the Obtainable lists
+  of Survival, Enhancement, Outlaw and Subtlety and on the Herald lists of Outlaw and Subtlety;
+  WotLK Non-Vibroblade (Classic, TBC and WotLK gear only) on Outlaw's Herald list; Non-Jackhammer on
+  Feral's All-Time list. The record's pill reads Vibroblade on the four Obtainable lists and With
+  The Jackhammer on Feral's All-Time list.
+  Survival reads 4,005 on Obtainable (4,230 with Vibroblade), with Heartrazor in the main hand.
+  Enhancement reads 3,015 (3,099), with Blackout Truncheon in the off hand. With The Night Blade in
+  the off hand, Outlaw reads 3,599 on Obtainable (3,915), 3,324 on Herald (3,616) and 3,220 on the
+  WotLK build (3,494), and Subtlety 2,386 on Obtainable (2,468) and 2,228 on Herald (2,309). Feral
+  reads 4,527 on All-Time (4,615 with The Jackhammer), with Distant Land.
+  Each is a run of 2026-12-10 with Buff worth legs of its own (git 0429222). The weapon is the best
+  other one measured in that hand, and each build reads within 2.5 of the reading it was chosen on.
+  The rest of the gear is the record's, chosen with the weapon in hand, so a build with gear of its
+  own could read higher. With these eight, each of the 25 records and WotLK builds that wear
+  Vibroblade or The Jackhammer has a build without it.
+  Enhancement's Herald list and its three builds move from Haste Potion to Potion of the Tol'vir.
+  The list reads 3,096 (3,088 on Haste Potion), the WotLK build 3,064 (3,058), the Non-Vibroblade
+  build 3,035 (3,031) and the WotLK Non-Vibroblade build 2,998 (2,994). The consumables test of
+  2026-12-09 read the potion 9 and 8 higher on the list and the WotLK build; on the two builds
+  without Vibroblade it reads 5 and 7 higher, baseline against baseline on one engine build. Each
+  has a new run of record and new Buff worth legs, and its Consumables panel names the potion.
+  Enhancement stays 18th of 27 on Herald and 16th of the 27 WotLK builds.
+  The seven other Herald records that run Haste Potion keep it. With the potion their spec's
+  All-Time list runs, Fire reads 41 lower (Volcanic Potion), Shadow 21, Affliction's WotLK build 7,
+  Restoration's WotLK build 5 and Affliction 2. On Golemblood Potion Fury's list reads 3 higher and
+  its WotLK build 2 lower, so the runs do not tell the two potions apart on Fury.
+  The engine build's control is read: the baseline of each of the 122 records still on git d57cd60,
+  run again on git 0429222, reads 0.1 lower on average than the baseline it had, 118 of the 122
+  within 3. The new build moves no spec, and nothing is run again for it.
+  The update line under the header: the page takes the first 4 KB of the changelog only when they
+  give the line the whole file would give. A first sentence cut by the 4 KB would have been shown
+  cut (it had not happened), and on a day with no entry for visitors the whole file was read on
+  every load. 8 share pages are added, 175 in all.
+- [repo] list/ takes the runs of the eight builds and Enhancement's four; the control is read.
+  list/All-time, list/Obtainable and list/Herald gain the profiles and reports of the eight builds;
+  Enhancement's four Herald records are filed under their new numbers (3096, 3064, 3035, 2998). The
+  batch's summary is stored (list/Buff worth/2026-12-10 single batch - summary.csv, 317 rows): 188
+  are the rows of record of those twelve entries, the control's 122 and the seven potion cells feed
+  no panel. 148 records: 81 lists and 67 builds, 28 run on git 0429222 and 120 on git d57cd60.
+  PROJECT.md closes the engine build's item on the control and the header line's item on the fix,
+  and lifts patch 384's rule on the length of a changelog entry.
+
 ## 2026-12-09
 - [repo] Consumables test on the ten Herald records: eight keep theirs, Enhancement does not.
   Each of the ten Herald records of patch 380 was run under two potions and, on each hand, a stone
