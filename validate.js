@@ -11,8 +11,17 @@ const HERALD_ILVL_CAP = 41;
 // Every listed spec carries all three lists, each fully raid-buffed (since
 // 2026-10-22; the self-buffed rail and its Full buffed twin are in list/old).
 // An entry with hidden:true is an unlisted preview (ruling D6) and may carry
-// any of them.
+// any of them. A listed spec that carries fewer than three is named in
+// LISTS_CARRIED with the lists it has and the ruling. Like the other
+// exceptions it is data: printed on every run, and failing when the page
+// shows the spec on a list the line does not name, when the spec lacks a
+// list the line names, when it has all three, and when the reason says
+// something is still to be done.
 const LISTS = ["alltime", "obtainable", "herald"];
+const LISTS_CARRIED = new Map([
+  ["evoker_augmentation", { lists: ["alltime"],
+     why: "Augmentation is listed on All-Time alone, the one list Fate has built it for (his word, 2026-12-11)" }],
+]);
 // Engine of a list's number, off its prov stamp. BracketSim is the engine of
 // record since 2026-10-22; a Raidbots number stands, tagged, until its list
 // is re-run there.
@@ -207,15 +216,20 @@ function socketIssue(r, it, L, id) {
   return null;
 }
 
-// The two tables behind the page's "Professions assumed" line (ruling D2):
-// the shoulder inscriptions only a scribe can wear, and the crafted chests
-// that bind on pickup. Read from the page so the game data can hold them.
+// The three tables behind the page's "Professions assumed" line (ruling D2):
+// the shoulder inscriptions only a scribe can wear, the crafted chests that
+// bind on pickup, and (2026-12-11) the items that ask their wearer for a
+// profession whoever crafted them. Read from the page so the game data can
+// hold them. SKILL_PROF names the profession of a skill line the game data
+// puts on an item: only the lines the lists have met.
 const RUNEFORGING = 960;   // the one skill line on an enchant that is a class's own, not a profession
-let SCRIBE_ENCH = null, BOP_CRAFT = null;
+const SKILL_PROF = { 2505: "Engineering" };   // Outland Engineering: the Sunwell goggles
+let SCRIBE_ENCH = null, BOP_CRAFT = null, PROF_WEAR = null;
 try {
   SCRIBE_ENCH = new Function("return " + html.match(/const SCRIBE_ENCH = (new Set\(\[[^\]]*\]\));/)[1])();
   BOP_CRAFT = new Function("return {" + html.match(/const BOP_CRAFT = \{([\s\S]*?)\};/)[1] + "};")();
-} catch (e) { err("cannot read SCRIBE_ENCH and BOP_CRAFT from the page"); }
+  PROF_WEAR = new Function("return {" + html.match(/const PROF_WEAR = \{([\s\S]*?)\};/)[1] + "};")();
+} catch (e) { err("cannot read SCRIBE_ENCH, BOP_CRAFT and PROF_WEAR from the page"); }
 
 // ---------------------------------------------------------------- config
 if (!CONFIG.updated) err("CONFIG.updated is missing");
@@ -293,7 +307,8 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
     const rows = (c.lists && c.lists[L]) || [];
     const at = `${c.id}/${L}`;
     if (!rows.length) {
-      if (!c.hidden) err(`${at}: list is empty — every listed spec carries all three lists`);
+      const part = LISTS_CARRIED.get(c.id);
+      if (!c.hidden && !(part && !part.lists.includes(L))) err(`${at}: list is empty — every listed spec carries all three lists`);
       continue;
     }
     if ((c.dpsByList || {})[L] == null) err(`${at}: the list has rows but no dpsByList number`);
@@ -385,8 +400,16 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
         for (const why of equipIssues(it, c, r.slot)) err(`${at}: ${item} ${why}`);
         if (it.class === 4 && ARMOR[it.sub] && it.inv !== 16 && it.sub < CLASS_RULES[c.cls].armor)
           warn(`${at}: ${item} is ${ARMOR[it.sub]} on a class that wears ${ARMOR[CLASS_RULES[c.cls].armor]} — wearable, but the armour specialization is lost`);
-        if (it.skill)
-          err(`${at}: ${item} needs a profession to wear (skill line ${it.skill}) and the Professions line does not know it`);
+        // An item that asks its wearer for a profession: the page has to say
+        // so (PROF_WEAR feeds the badge and the Professions line), and the
+        // profession it names is the one of the item's skill line.
+        const wearProf = PROF_WEAR && PROF_WEAR[r.wowhead];
+        if (it.skill && !wearProf)
+          err(`${at}: ${item} needs a profession to wear (skill line ${it.skill}) and the Professions line does not know it — name it in PROF_WEAR`);
+        else if (it.skill && SKILL_PROF[it.skill] !== wearProf)
+          err(`${at}: ${item} is in PROF_WEAR as ${wearProf}, and its skill line in the game data is ${it.skill}${SKILL_PROF[it.skill] ? " (" + SKILL_PROF[it.skill] + ")" : ", which SKILL_PROF does not name"}`);
+        else if (!it.skill && wearProf)
+          err(`${at}: ${item} is in PROF_WEAR and the game data asks its wearer for no profession`);
         const sock = socketIssue(r, it, L, c.id);
         if (sock) err(`${at}: ${item} ${sock}`);
         if (it.icc && r.ilvl != null) {
@@ -407,6 +430,8 @@ for (const c of CLASSES.concat(BUILD_ENTRIES)) {
             err(`${at}: ${item} is in BOP_CRAFT but ${crafted ? "binds on equip in the game data" : `its source is "${r.source}"`}`);
           if (prof && crafted && prof !== crafted[1])
             err(`${at}: ${item} is "${r.source}" but BOP_CRAFT says ${prof}`);
+          if (wearProf && crafted && wearProf !== crafted[1])
+            err(`${at}: ${item} is "${r.source}" but PROF_WEAR says ${wearProf}`);
         }
       }
       for (const g of r.gems || []) {
@@ -590,6 +615,18 @@ for (const [key, why] of BELT_PROC_OK) {
   if (!beltProcSeen.has(key)) err(`BELT_PROC_OK still lists ${key}, which the page no longer shows two gems over its sockets — remove the exception`);
   if (/pending|re-?run|until|to do|todo|tbd|await/i.test(why)) err(`BELT_PROC_OK ${key}: the reason says something is still open ("${why}") — an exception needs a ruling, not a promise`);
   notes.push(`belt socket-proc exception in force: ${why} (${key})`);
+}
+
+for (const [id, ok] of LISTS_CARRIED) {
+  const c = CLASSES.find((x) => x.id === id);
+  if (!c || c.hidden) { err(`LISTS_CARRIED names ${id}, which is not a listed spec — remove the exception`); continue; }
+  const has = LISTS.filter((L) => ((c.lists || {})[L] || []).length);
+  if (!ok.lists.length || ok.lists.some((L) => !LISTS.includes(L))) err(`LISTS_CARRIED ${id}: names no list, or one the page does not have`);
+  const extra = has.filter((L) => !ok.lists.includes(L));
+  if (extra.length) err(`LISTS_CARRIED ${id}: the page shows it on ${extra.join(", ")} too, and the exception names ${ok.lists.join(", ")}`);
+  if (has.length === LISTS.length) err(`LISTS_CARRIED still lists ${id}, which carries all three lists — remove the exception`);
+  if (/pending|re-?run|until|to do|todo|tbd|await/i.test(ok.why)) err(`LISTS_CARRIED ${id}: the reason says something is still open ("${ok.why}") — an exception needs a ruling, not a promise`);
+  notes.push(`list exception in force: ${ok.why} (${id}; ${ok.lists.join(", ")})`);
 }
 
 for (const [key, why] of ONE_HAND_ALONE_OK) {

@@ -1,5 +1,5 @@
 {
-  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"81cc2a0","build":"12.1.7.71319"},
+  "source": {"repo":"simulationcraft/simc","ref":"midnight","commit":"59dceae","build":"12.1.7.71401"},
   "items": {
     "1156": {"name":"Lavishly Jeweled Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":7},
     "6321": {"name":"Silverlaine's Family Seal","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":8},
@@ -102,6 +102,7 @@
     "34331": {"name":"Hand of the Deceiver","quality":4,"class":2,"sub":13,"inv":13,"sockets":2,"bind":1,"reqLevel":27},
     "34342": {"name":"Handguards of the Dawn","quality":4,"class":4,"sub":1,"inv":10,"sockets":2,"bind":1,"reqLevel":27},
     "34343": {"name":"Thalassian Ranger Gauntlets","quality":4,"class":4,"sub":3,"inv":10,"sockets":2,"bind":1,"reqLevel":27},
+    "34355": {"name":"Lightning Etched Specs","quality":4,"class":4,"sub":3,"inv":1,"sockets":2,"bind":2,"reqLevel":27,"skill":2505},
     "34364": {"name":"Sunfire Robe","quality":4,"class":4,"sub":1,"inv":20,"sockets":3,"bind":1,"reqLevel":27},
     "34365": {"name":"Robe of Eternal Light","quality":4,"class":4,"sub":1,"inv":20,"sockets":3,"bind":1,"reqLevel":27},
     "34372": {"name":"Leather Gauntlets of the Sun","quality":4,"class":4,"sub":2,"inv":10,"sockets":2,"bind":2,"reqLevel":27},
@@ -158,6 +159,7 @@
     "45502": {"name":"Helm of the Faceless","quality":4,"class":4,"sub":4,"inv":1,"sockets":2,"bind":1,"reqLevel":30},
     "45537": {"name":"Treads of the False Oracle","quality":4,"class":4,"sub":1,"inv":8,"sockets":2,"bind":1,"reqLevel":30},
     "45553": {"name":"Belt of Dragons","quality":4,"class":4,"sub":3,"inv":6,"sockets":2,"bind":2,"reqLevel":30},
+    "45615": {"name":"Planewalker Treads","quality":4,"class":4,"sub":3,"inv":8,"sockets":2,"bind":1,"reqLevel":30},
     "45665": {"name":"Pharos Gloves","quality":4,"class":4,"sub":1,"inv":10,"sockets":2,"bind":1,"reqLevel":30},
     "45877": {"name":"The Boreal Guard","quality":4,"class":4,"sub":6,"inv":14,"sockets":2,"bind":1,"reqLevel":30},
     "46032": {"name":"Drape of the Faceless General","quality":4,"class":4,"sub":1,"inv":16,"sockets":2,"bind":1,"reqLevel":30},
@@ -237,6 +239,7 @@
     "178736": {"name":"Stitchflesh's Misplaced Signet","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},
     "178781": {"name":"Ritual Commander's Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},
     "178824": {"name":"Signet of the False Accuser","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},
+    "178826": {"name":"Sunblood Amethyst","quality":3,"class":4,"sub":0,"inv":12,"sockets":0,"bind":1,"reqLevel":60},
     "178869": {"name":"Fleshfused Circle","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},
     "178871": {"name":"Bloodoath Signet","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},
     "178933": {"name":"Arachnid Cipher Ring","quality":3,"class":4,"sub":0,"inv":11,"sockets":0,"bind":1,"reqLevel":60},

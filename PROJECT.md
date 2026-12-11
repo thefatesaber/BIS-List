@@ -265,6 +265,7 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
 12 were run again as stored under the roster on 2026-12-08 (patch 375), and all 128 stored profiles
 carry the roster's character and realm, case aside; a record takes its lines from the list at every
 run since. The twelve builds of patch 381 carry it too, and the eight of patch 385: 148 profiles.
+Augmentation's Solo record (patch 386) carries Fatedefile: 149.
 
 **Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
 its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
@@ -354,6 +355,48 @@ builds since patch 381, beside the records that took the weapon in that test: ni
 three on today's gear. Eight more since patch 385 (2026-12-10), for the records that wore the weapon
 before that test: each is its record with the best other weapon measured in the hand. Every record
 and WotLK build that wears one of the two weapons has a build without it since.
+
+**Augmentation, listed on 2026-12-11.** Fate sent two All-Time builds on 2026-12-10, Solo and
+Support, each a run of BracketSim's own page in 31 parts, and had the first published the next day:
+on the All-Time list with the other specs, and ahead of its run in Batch Sim (asked where and which,
+he chose "Dans la liste All-Time" and "Solo seulement"). Augmentation is a listed spec since patch
+386 and carries All-Time alone. validate.js names it in LISTS_CARRIED, the one exception to "every
+listed spec carries all three lists": the line fails when the page shows the spec on another list or
+on all three, so it goes or changes with the lists Fate builds. The Solo build is the Evoker simmed
+alone (BracketSim's solo mode): 2,036, its own damage, without what its buffs add to a group. The
+number is the banner's (Engine of record). Its stamp ends in "page sim", and the page prints
+"provisional" beside a number so stamped, a word "How to read this" explains; lint_profiles.js holds
+the stamp to a stored run in parts, so the word goes when the whole run lands. The build wears
+Nibelung. On the other casters the record is the build without it and the Nibelung build carries
+"RNG ceiling" (ruling of 2026-11-05); here the one Solo build Fate has simmed wears it, the weapon's
+note says the number is a ceiling, and a Solo build without Nibelung would take the record's place
+on his word. The Support build is the Evoker in BracketSim's group mode ("max support": Fury,
+Shadow, Devourer and Marksmanship beside it and a Protection tank), where the Evoker's number is
+what its buffs add to its allies and leaves out its own damage. His run read 1,741 with a socket
+proc on Hail-Strung Belt, which he then refused, so its number waits for a run. He wants one batch
+once every Augmentation build is made (2026-12-11): Solo's run of record and Buff worth legs,
+Support and the builds to come land from it.
+
+**Timewalking pieces of The Vortex Pinnacle and Neltharus (2026-12-11).** Fate: "vortex pinnacle and
+Neltharus are Timewalking dungeon and we have access to them during some timewalking events". A
+piece of those two dungeons at item level 47 is its Timewalking version, legal on All-Time alone, as
+the Legion, Battle for Azeroth and Shadowlands pieces at 47 are (Obtainable keeps the regular
+versions: his ruling of 2026-09-30 on Devourer's rings). The Support build wears three: Scalebane
+Signet and Mammoth-Trainer's Drape (Neltharus) and Choker of Stolen Thunder (The Vortex Pinnacle,
+item 206180). Scalebane Signet stands at 33 on seventeen Obtainable and Herald rows and takes an
+ILVL_SPLIT_OK line under this ruling when the build lands. Sunblood Amethyst on the Solo list is of
+the same kind (Halls of Atonement, Shadowlands Timewalking, the dungeon of Signet of the False
+Accuser).
+
+**No socket proc on Hail-Strung Belt (2026-12-11).** Fate's Support run wore it with three gems: its
+socket, its buckle and a socket proc. Asked, he answered "no on the socket proc". The build takes
+the belt with two gems, and BELT_PROC_ITEMS stays at its three belts.
+
+**An item that takes a profession to wear (2026-12-11).** Lightning Etched Specs bind on equip and
+ask their wearer for Outland Engineering (skill line 2505 in the game data). The page names such an
+item in PROF_WEAR: its list says "Professions assumed: Engineering (to wear the head)" and the row
+wears an "Engineer only" badge. validate.js holds PROF_WEAR to the game data's skill line through
+SKILL_PROF, and fails an item with a skill line that the page does not name.
 
 ## Open rulings
 
@@ -667,7 +710,8 @@ and WotLK build that wears one of the two weapons has a build without it since.
   preview and says so. Any entry with hidden:true now shows a 'Preview, number pending' tag
   beside its DPS badge, and the phone class dropdown lists it as '(preview)' while it is the
   one open. It is still out of the class list and out of bestOf. Giving Augmentation a real
-  entry and a number of record remains its own open ruling.
+  entry and a number of record remained its own open ruling until 2026-12-11 (patch 386):
+  Fate had it listed on All-Time with its Solo build (Standing rulings, "Augmentation").
   D5, display half CLOSED 2026-10-11 (patch 355). Ruling: the sim date goes beside every
   number. The spec header prints 'simmed 7 Oct 2026 - Raidbots' after the DPS badge, from the
   list's prov string; it was hover-only, so a phone never showed it.
@@ -2674,7 +2718,7 @@ primary flip if the per-class ruling changes), stats and talents from
 reports, prov stamped, filenames carrying the simmed DPS. A new visible
 spec also changes the count the page states in three places: the meta
 description, og:description and the share image assets/og.png (27 specs
-at 2026-10-11). The linter
+at 2026-10-11, 28 since 2026-12-11). The linter
 resolves profiles to entries by class name plus spec prefix, so
 multiple specs per class lint without special-casing. Survival entered
 through its gate on 2026-09-02: clean rebuild at current calibrations
@@ -2684,7 +2728,9 @@ comparator inherent (both hunter profiles are Legacythirty), landing at
 non-primary All-time entry. Augmentation
 is the one roster spec the self-buffed rail cannot honestly number —
 its kit buffs other actors — and needs its own ruling before it gets
-an entry.
+an entry. It got that ruling on 2026-12-11 and is listed on All-Time
+with its Solo build, the Evoker simmed alone (Standing rulings,
+"Augmentation").
 
 ## Data shape
 
@@ -2785,9 +2831,9 @@ second build row with the Socket Proc badge on a belt.
 Elemental followed the same morning, 2,656, with `consumables` of its own (Flask of Supreme
 Power, Skullfish Soup): twenty-one specs have the build.
 The last six came on 2026-11-30: Shadow 4,384, Windwalker 3,825, Assassination 3,726, Outlaw
-3,212, Retribution 2,774 and Subtlety 2,178, each with `consumables` of its own. Every visible
-spec has the build, twenty-seven; Augmentation, hidden, has none. Six build rows wear the Socket
-Proc badge on a belt.
+3,212, Retribution 2,774 and Subtlety 2,178, each with `consumables` of its own. Every spec
+with a Herald list has the build, twenty-seven; Augmentation, listed on All-Time alone since
+2026-12-11, has no Herald list. Six build rows wear the Socket Proc badge on a belt.
 Outlaw and Subtlety were re-run the same evening with their off hands fixed, 3,495 and 2,189;
 Outlaw's build then has no `consumables` of its own, its run being on its Herald list's.
 Builds without a weapon followed on 2026-12-09 (patch 381; Standing rulings, A build without the
@@ -2869,7 +2915,10 @@ iterations, and it labels the stat weights "first part". `rebase_list.js` holds 
 the banner's number. The report's stat table and gear table do not depend on the iteration
 count; its stat weights and ability tables do. First recorded this way on 2026-11-27 (the five
 Herald WotLK builds); Demonology Obtainable, landed on 2026-11-25 as a 1,819-iteration run, was
-such a report and its header was corrected the same day.
+such a report and its header was corrected the same day. Since 2026-12-11 a record that stands on
+a run in parts is stamped "page sim" on the page, which prints "provisional" beside its number
+until the list's whole run lands (Standing rulings, "Augmentation"); lint_profiles.js holds the
+report's banner, the header's "in N parts" and the stamp together.
 
 Earlier ruling, 2026-09-02: numbers of record come from Raidbots Advanced —
 Fate's platform throughout the project and the one any reader can
@@ -4685,6 +4734,86 @@ lint_profiles.js 0 errors and 0 warnings on 148 profiles, gamedata.js, talentdat
 sharepages.js passing); and the patch applied to two fresh clones of 5a82d90 (patch 384 as Fate
 applied it), one with core.autocrlf on, with every gate on each.
 
+Augmentation's Solo build, published (2026-12-11, patch 386). Fate sent two All-Time runs of
+Augmentation on 2026-12-10, Solo and Support, each made on BracketSim's own page ("Run on my PC")
+and split in 31 parts, and asked the next day: "est-ce que tu peux publier les deux build?". Asked
+where and which, he chose the All-Time list with the other specs ("Dans la liste All-Time") and the
+first alone for now ("Solo seulement"), Support waiting for the batch (Standing rulings,
+"Augmentation"). The entry evoker_augmentation loses hidden:true and the preview it had been since
+the Raidbots days (2,304, a group sim on Raidbots Advanced, whose profile stays in list/old) and
+takes the Solo run through rebase_list.js: 2,036, the talents, the stat panel (Intellect 306,
+Stamina 1,182, crit 28.87%, haste 31.31%, mastery 2.99%, versatility 9.49%) and 15 rows. The number
+is the banner's, 2,036 from all 31 parts together (19,969 iterations); the stored report is the
+first part alone (2,037.7, error 6.8, 646 iterations), on git 0429222 and WoW 12.1.7.71263. Its
+boxes are the record set with Flame Cap: the report's table of constant buffs is Devastation's, line
+for line. The record is the last of 28 on All-Time (Subtlety, 27th, reads 2,587). Twelve rows carry
+a source the page already had for the item at that level, and three were written by hand: Lightning
+Etched Specs (Crafted, Engineering), Planewalker Treads (Ulduar, Algalon the Observer, HM only as
+every piece of that boss on the page) and Sunblood Amethyst (Halls of Atonement, Halkias, the
+Timewalking version at 47, as Signet of the False Accuser of the same dungeon). The stored profile
+is the one the report prints, 119 lines, but for four things: region=us and server=thrall (the
+roster rule), and the neck and the two rings, which ran as bonus_id=1808 under two gems and are
+written 1808/10878 under a comment that says so. The standing ruling has such a profile run again
+with the second socket named before it lands; this one lands ahead of that run on Fate's word, which
+is what "provisional" says, and the Solo file of the batch names the socket. The page's code changes
+are these. PROF_WEAR names an item that asks its wearer for a profession (Lightning Etched Specs,
+Engineering): profsOf adds "Engineering (to wear the head)" to the Professions line, the row wears
+an "Engineer only" badge with its line in the key, and the text copy says both. pageSimTag prints
+"provisional" beside a number whose stamp says "page sim". An entry draws the tabs of the lists it
+has, where only a hidden entry did: Augmentation shows All-Time alone, and an address of a list it
+lacks opens the class's best spec on that list, as a hidden entry's did (evoker/augmentation/herald
+opens Devastation's Herald list). "How to read this" says what a provisional number is (Numbers) and
+names the new badge (Badges). The two descriptions say 28 specs and the share image is redrawn with
+28 from the project's source (Cinzel and IBM Plex Mono, the source's fonts): the same drawing of the
+27 source is the repository's assets/og.png byte for byte, and the new file differs from it in 338
+pixels, all inside the digit's box; the two image addresses read og.png?v=4 so that a cache takes
+the new file. The rest of the code is as it was: the class list, Rankings, Best per class and the
+share pages already left out a spec with no number on a list. Not on the page yet: a Buff worth
+panel for the record (the Buff worth view reads 27 specs on All-Time, as before) and the Support
+build. Support is BracketSim's group mode, "max support": Fatedefile beside a Fury Warrior, a Shadow
+Priest, a Devourer Demon Hunter and a Marksmanship Hunter with a Protection Warrior tanking, the
+Evoker's number being what its buffs add to the others; Fate's run read 1,741 with the socket proc
+he then refused on Hail-Strung Belt. BracketSim's option block took two lines for it on 2026-12-11:
+Fate asked that morning for a proposal of what the string should carry, and the block he pasted at
+noon ends with the comment lines "Augmentation mode: max support" and "Augmentation group: Fury
+Warrior, Shadow Priest, Devourer Demon Hunter, Marksmanship Hunter", after the consumables, whose
+last line is now "Weapon off hand". Not confirmed on a run yet: that Batch Sim reads the two lines,
+and the word for the solo mode, since Fate pasted the max support block only. A batch of 36 files
+for the two builds was cut and sent to Fate the same day (17 legs a build and the two records; its
+Solo files write "Augmentation mode: solo", a guess), then held on his word: one batch when every
+Augmentation build is made. list/Buff worth/make_batch_all.py does not write these lines yet, so it
+leaves Augmentation's records out and names them; run on this tree it writes the 2,282 files of the
+148 other records, each byte for byte as the tree of patch 385 gives it. Rules new with this patch,
+each tried on deliberate faults: validate.js's LISTS_CARRIED and PROF_WEAR with SKILL_PROF (15
+faults, all caught: the exception removed, naming a list the page lacks, another list, a list that
+does not exist, none, a spec that is not listed or is hidden again, a spec with three lists, a
+reason that promises; the item out of PROF_WEAR, another profession, a skill line SKILL_PROF does
+not name, an item that asks for none, a crafted source of another profession, the table gone), and
+the linter's rule that a stored run in parts, the "in N parts" of its header and the stamp's "page
+sim" go together (4 faults, all caught: the stamp without the words, the header without the parts, a
+whole run's report in the report's place, a whole run stamped "page sim"). gamedata.json is rebuilt
+for three items (34355, 45615 and 178826; simulationcraft/simc 59dceae, 266 items). 149 records
+since this patch, 82 lists and 67 builds: 29 are runs on git 0429222 and 120 on d57cd60; by the day
+of their run, 44 of 2026-12-07, 76 of 2026-12-08, 16 of 2026-12-09 and 13 of 2026-12-10; 148 are
+whole runs of 20,000 iterations and one is the run in parts. 2 share pages are new
+(evoker/augmentation/ and evoker/augmentation/alltime/) and the 175 others are written again for the
+image's address: 177. The changelog entry's first sentence has 90 characters. Drawn by the page's
+own code at every width from 320 to 1,920 px, the header keeps under it the height it has under the
+timeless notice at all but 6 widths (322 to 325 and 457 to 458 px), none a common screen's; on real
+loads at 18 widths from 1,920 to 320 px the page does not move. Read back before the patch went out:
+every record of the tree against its own report (149 records, 13,868 checks, none disagrees), and
+the new profile against the profile its report prints (the four differences named above and no
+other); the dataset view by view against patch 385's (two views changed, the entry and its All-Time
+list, and nothing else); 765 renders, the 149 list and build views and the four overviews at 320,
+360, 390, 768 and 1,400 px, none with a script error or a sideways overflow, with the new view,
+Rankings, the Buff worth view and the opened "How to read this" panel looked at; the four copy
+buttons of the new view (Copy link gives evoker/augmentation/alltime/, Copy SimC the four consumable
+lines of the profile, the text copy the Professions line and "Engineer only"); the gates on the tree
+(validate.js without a warning, with the note of the list exception; lint_profiles.js 0 errors and 0
+warnings on 149 profiles; gamedata.js, talentdata.js and sharepages.js passing); and the patch
+applied to two fresh clones of e91c237 (patch 385 as Fate applied it), one with core.autocrlf on,
+with every gate on each.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -4720,6 +4849,11 @@ gated on `validate.js` monotonicity against the untouched lists.
   WotLK build's era rule (patch 381), and fails a row whose source is
   still `rebase_list.js`'s placeholder, "SOURCE?", or that has no source
   (patch 383).
+  Since 2026-12-11 (patch 386) a listed spec that carries fewer than
+  three lists is an exception by name too (LISTS_CARRIED, with the lists
+  it has), and an item whose wearer needs a profession must be named in
+  the page's PROF_WEAR with the profession of its skill line
+  (SKILL_PROF); until then any such item failed.
 - `node talentdata.js --fetch` — rebuilds assets/talents.js, the talent
   trees the Talents card draws (since 2026-11-24): node order per class
   and, for the rows 11 class and 10 spec points can reach, each talent's
@@ -4769,9 +4903,14 @@ gated on `validate.js` monotonicity against the untouched lists.
   list or a build, has one profile in its folder and the report of that
   run beside it under the same name, and a report with no profile beside
   it is an error. Until then a record whose two files were gone passed
-  every gate. `list/old` and the hidden Augmentation preview, whose
-  profile is there, are not held, and a run on one folder holds that
-  folder's records alone.
+  every gate. `list/old` is not held (the Raidbots-era profile of the
+  Augmentation preview stays there; since 2026-12-11 the entry is a
+  BracketSim record in `list/All-time` and is held like the others),
+  and a run on one folder holds that folder's records alone.
+  Since 2026-12-11 (patch 386) a record whose stored report is the first
+  part of a run in parts must say "in N parts" in its header's Result
+  line and be stamped "page sim" on the page; a whole run carries
+  neither.
 - `node stale.js --simc <path to simc>` — the staleness screen: runs
   every list profile unchanged on a local SimulationCraft build and lists
   those more than 5 DPS, and three standard errors, from the number on
@@ -4808,9 +4947,10 @@ gated on `validate.js` monotonicity against the untouched lists.
   small page for every list and build of a listed spec, at the words of
   its view as a path (`warrior/fury/herald/`,
   `warrior/fury/herald/wotlk/`, and `warrior/fury/` for the spec alone,
-  which is its All-Time list): 175 pages for 27 specs, 81 lists and 67
-  builds. A page carries the view's card (title with the number of
-  record or the build's, a description, the class's colour, the site's
+  which is its All-Time list): 177 pages for 28 specs, 82 lists and 67
+  builds, a spec having a page for each list it carries. A page carries
+  the view's card (title with the number of record or the build's, a
+  description, the class's colour, the site's
   share image) and one line of script that sends a visitor to the view;
   a link preview reads the card and runs no script. Everything a card
   says is read off index.html, the site's address from its rel=canonical

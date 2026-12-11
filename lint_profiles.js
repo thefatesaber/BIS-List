@@ -51,6 +51,10 @@
 //    the page stamps as a BracketSim run, a list or a build, has one profile
 //    in its folder and the report of that run beside it under the same name;
 //    a report with no profile beside it is an error as well
+//  - a record whose stored report is the first part of a run in parts (a run
+//    of BracketSim's own page) says "in N parts" in its header's Result line
+//    and is stamped "page sim" on the page, which prints "provisional" beside
+//    its number; a whole run carries neither
 
 const fs = require("fs");
 const path = require("path");
@@ -266,6 +270,27 @@ for (const dir of DIRS) {
     const prov = ((c.prov || {})[list]) || "";
     if (onPage && BS !== /BracketSim/i.test(prov))
       E(`page prov.${list} reads "${prov}" and the profile is ${BS ? "" : "not "}a BracketSim export`);
+    // A run of BracketSim's own page is split in parts: the stored report is
+    // the first part alone and says so in a banner, the header's Result line
+    // gives the number BracketSim shows "in N parts", and the page's stamp
+    // says "page sim", the words the page prints "provisional" from. The
+    // three go together and a whole run has none of them (2026-12-11, the
+    // Solo record of Augmentation). Tried on that record: the stamp without
+    // the words, the header without "in 31 parts" and a whole run's report
+    // put in the report's place each fail, and so does a whole run stamped
+    // "page sim".
+    if (onPage && BS && !isOld(fp)) {
+      const repPath = path.join(dir, fname.replace(/\.simc$/, ".html"));
+      const banner = fs.existsSync(repPath) && fs.readFileSync(repPath).includes("This detailed report is the first part only");
+      const inParts = lines.some(x => /^#\s*Result\s*:.*\bin \d+ parts\b/.test(x));
+      const pageSim = /page sim/i.test(prov);
+      if (banner !== inParts)
+        E(banner ? `the report is the first part of a run in parts and the header's Result line does not say "in N parts"`
+                 : `the header's Result line says "in N parts" and the report beside the profile is a whole run`);
+      if (banner !== pageSim)
+        E(banner ? `the report is the first part of a run in parts and page prov.${list} ("${prov}") does not say "page sim" - the page prints "provisional" from those words`
+                 : `page prov.${list} says "page sim" and the report beside the profile is a whole run - a whole run is not provisional`);
+    }
     if (BS) {
       // The race the record is simmed as, for the one-race-a-spec rule below.
       const rm = lines.map(x => x.match(/^race=(\S+)/)).find(Boolean);

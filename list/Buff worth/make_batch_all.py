@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Buff worth batch for every record of the page (27 specs on three lists and every build beside
-them: 59 on 2026-12-09, the 27 Herald WotLK builds among them): one single-actor Batch Sim file an
+them: 59 on 2026-12-09, the 27 Herald WotLK builds among them; since 2026-12-11 a spec is read on
+the lists it has, Augmentation being listed on All-Time alone): one single-actor Batch Sim file an
 entry and a leg, each the stored profile with one thing switched off or on, the option block ticked
 as the stored header otherwise.
+
+Augmentation's records are left out and named (NEEDS_MODE): BracketSim sims an Augmentation
+profile in the mode its option block names ("# Augmentation mode: ...", lines it writes since
+2026-12-11), and this script does not write that line yet. Its files are cut with the line by hand
+until a batch has confirmed how Batch Sim reads it (PROJECT.md, the account of patch 386).
 
 The entries are read off index.html (node is needed); the legs are those of README.md. The
 manifest names, for every file, its entry, its leg and what the file switches.
@@ -18,7 +24,7 @@ OUT, MAN = sys.argv[1:3]
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 DUMP = '''const fs=require("fs");const h=fs.readFileSync("index.html","utf8");const S=h.indexOf("const CLASSES = [");const E=h.indexOf("\\n];",S)+3;
 const CONFIG={};const C=eval("("+h.slice(S,E).replace("const CLASSES = ","").replace(/;\\s*$/,"")+")");const out=[];
-for(const c of C){if(c.hidden)continue;for(const L of ["alltime","obtainable","herald"]){out.push({id:c.id,cls:c.cls,name:c.name,spec:c.spec,list:L,build:null,label:null,dps:c.dpsByList[L]});
+for(const c of C){if(c.hidden)continue;for(const L of ["alltime","obtainable","herald"]){if(c.dpsByList[L]==null)continue;out.push({id:c.id,cls:c.cls,name:c.name,spec:c.spec,list:L,build:null,label:null,dps:c.dpsByList[L]});
 for(const b of ((c.builds||{})[L]||[]))out.push({id:c.id,cls:c.cls,name:c.name,spec:c.spec,list:L,build:b.id,label:b.label,dps:b.dps});}}
 console.log(JSON.stringify(out));'''
 spec = importlib.util.spec_from_file_location("make_batch", os.path.join(REPO, "list", "Buff worth", "make_batch.py"))
@@ -29,6 +35,8 @@ OWN = {"mage": "Arcane Intellect", "warrior": "Battle Shout", "shaman": "Skyfury
 OVERRIDE = {"Arcane Intellect": "override.arcane_intellect=0", "Battle Shout": "override.battle_shout=0", "Skyfury": "override.skyfury=0", "Mark of the Wild": "override.mark_of_the_wild=0"}
 # the rotation's own Power Infusion line never fires at 30 on these (list/Buff worth/README.md)
 PI_LINE_OUT = {"druid_balance", "hunter_survival", "monk", "warlock_demonology", "warrior", "evoker"}
+# entries whose option block needs a line this script does not write yet (see the docstring)
+NEEDS_MODE = {"evoker_augmentation"}
 FOLDER = {"raid": "1 raid buffs", "cons": "2 consumables", "total": "3 total and power infusion", "armor": "4 armor"}
 # Fate's characters, as he gave them on 2026-12-07 (class-name-realm; the region is us on all, and case does not matter)
 ROSTER = {"shaman": ("Broadcasting", "us", "thrall"), "demonhunter": ("Fateberserkr", "us", "thrall"), "priest": ("Fateprayer", "us", "thrall"),
@@ -55,6 +63,7 @@ slug = lambda t: re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", t.lower()))
 entries = json.loads(subprocess.run(["node", "-e", DUMP], cwd=REPO, check=True, capture_output=True, text=True).stdout); man = []; counts = {}
 files = {L: [f[:-5] for f in os.listdir(os.path.join(REPO, "list", D)) if f.endswith(".simc")] for L, D in DIR.items()}
 used = set()
+left = [e for e in entries if e["id"] in NEEDS_MODE]; entries = [e for e in entries if e["id"] not in NEEDS_MODE]
 for e in entries:
     L = e["list"]
     # the stored record of this entry
@@ -138,3 +147,4 @@ for e in entries:
         emit("armor", label, base, raid, world, val)
 json.dump(man, open(MAN, "w", encoding="utf-8"), indent=1)
 print(len(man), "files for", len(used), "records"); print(json.dumps(counts, indent=0).replace("\n", " "))
+for e in left: print("left out, its option block needs the Augmentation mode line:", e["id"], e["list"], e["build"] or "", e["dps"])

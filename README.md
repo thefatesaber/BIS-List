@@ -1,7 +1,7 @@
 # Fate — BiS Compendium
 
-Sim-validated best-in-slot lists for World of Warcraft at level 30: 27 specs
-across all 13 classes, three lists each, every list fully raid-buffed.
+Sim-validated best-in-slot lists for World of Warcraft at level 30: 28 specs
+across all 13 classes on three lists, every list fully raid-buffed.
 
 **The site: https://thefatesaber.github.io/BIS-List/**
 

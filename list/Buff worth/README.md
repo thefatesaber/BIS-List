@@ -8,7 +8,10 @@ temporary_enchant), plus a baseline with everything on. `make_batch.py` writes t
 `entries` is the list of (profile, actor name, page id, class, title).
 `make_batch_all.py` (2026-12-06) writes the whole board in one batch, for every record the page
 holds, and a manifest of what each file switches; since 2026-12-07 each file carries the
-character Fate plays in its class (the script's ROSTER; PROJECT.md, Standing rulings).
+character Fate plays in its class (the script's ROSTER; PROJECT.md, Standing rulings). Since
+2026-12-11 it reads a spec on the lists it has, and leaves Augmentation's records out by name:
+BracketSim sims an Augmentation profile in the mode its option block names, a line the script
+does not write yet.
 
 Read the numbers from `summary.csv`, not from the HTML reports: Batch Sim splits the
 20,000 iterations across the machine's cores and builds each report from the first

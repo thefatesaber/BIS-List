@@ -6,6 +6,43 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-11
+- [page] Augmentation Evoker joins the All-Time list with its Solo build at 2,036 DPS, provisional.
+  Augmentation is a listed spec from today, on All-Time alone: the 28th spec of the page, and the
+  last of 28 on that list (Subtlety reads 2,587). Until now it was a preview kept out of the class
+  list, with a number from the Raidbots days (2,304, a group sim). The Solo build is the Evoker
+  simmed alone, like every other spec: the number is its own damage and leaves out what its buffs
+  add to a group. A note under its weapon says so.
+  The number is the one BracketSim's own page showed for Fate's run of 2026-12-10 (19,969 iterations
+  in 31 parts, git 0429222), and the page prints "provisional" beside it: the list is to be run in
+  Batch Sim with the other Augmentation builds, and its Buff worth panel comes with that run. "How
+  to read this" says what the word means.
+  The list wears Nibelung, whose Val'kyr summons are RNG: the number is a ceiling, as on the other
+  casters' Nibelung builds. Lightning Etched Specs take Engineering to wear, so the list says
+  "Professions assumed: Engineering" and the row wears an Engineer only badge, a new one. New to the
+  page with them: Planewalker Treads (Ulduar, Algalon the Observer) and Sunblood Amethyst in its
+  Timewalking version (Halls of Atonement, Halkias). The neck and the two rings are Embershard
+  Pendant, Band of the Abyssal Lord and Bloodclot Band at item level 51, two gems each. Consumables:
+  Volcanic Potion, Flask of Distilled Wisdom, Severed Sagefish Head and Superior Wizard Oil.
+  A Support build, the Evoker in a group with the number being what its buffs add to its allies, is
+  simmed and not shown yet: it comes with the batch.
+  A spec shows the tabs of the lists it has, so Augmentation shows All-Time alone; on Obtainable and
+  Herald the class list leaves it out and its Rankings cells are empty. The page's two descriptions
+  and its share image say 28 specs. 2 share pages are added, 177 in all.
+- [repo] list/All-time takes Augmentation's Solo record; validate.js learns a spec with one list.
+  list/All-time gains 2036 - Evoker Augmentation: the profile Fate's report prints, its neck and two
+  rings written bonus_id=1808/10878 (the run wrote 1808 under two gems; the label moves nothing),
+  and the report of the run's first part. gamedata.json is rebuilt for the three new items
+  (simulationcraft/simc 59dceae). validate.js names a listed spec that carries fewer than three
+  lists (LISTS_CARRIED) and holds an item that takes a profession to wear to the page's PROF_WEAR
+  (SKILL_PROF). lint_profiles.js holds a stored run in parts, its header and the page's "page sim"
+  stamp together. make_batch_all.py reads a spec on the lists it has, and leaves Augmentation out by
+  name until it writes the Augmentation mode line of BracketSim's option block. README.md says 28
+  specs, and assets/og.png is redrawn from its source with 28. PROJECT.md records the day's rulings:
+  Augmentation listed, the Timewalking of The Vortex Pinnacle and Neltharus, no socket proc on
+  Hail-Strung Belt, and the lines BracketSim now writes in its option block for the Augmentation
+  mode.
+
 ## 2026-12-10
 - [page] Eight more builds without Vibroblade or The Jackhammer land; one Herald potion changes.
   The eight records that wore Vibroblade or The Jackhammer before the weapon test of 2026-12-08 had
