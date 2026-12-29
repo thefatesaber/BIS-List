@@ -542,6 +542,37 @@ a.tbtn{text-decoration:none}
 .key[hidden]{display:none}
 .key li{display:flex; align-items:baseline; gap:7px; min-width:0}
 .key .hm, .key .vtag{margin-left:0; flex:none}
+/* ---------- rotation (2026-12-29) ----------
+   Under the gear table: the lines of the action list that the run of record
+   executed, in the list's own order, each with when it is used and how many
+   times a fight. The rows come from assets/rotations.js (rotationdata.js). */
+.rotation{margin:22px 0 0}
+.rotation[hidden]{display:none}
+.rotation .chead h3{color:var(--cc,var(--dust))}
+.rothead, .rot li{display:grid; grid-template-columns:26px minmax(0,230px) minmax(0,1fr) 62px; gap:0 16px; padding:8px 14px; align-items:baseline}
+.rothead{background:var(--void); color:var(--dim); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em;
+  border-bottom:1px solid var(--edge)}
+.rothead span:first-child, .rothead span:last-child{text-align:right}
+.rot{list-style:none; margin:0; padding:0}
+.rot li{border-bottom:1px solid var(--edge); background:var(--slate)}
+.rot li:nth-child(even){background:var(--slate2)}
+.rot li:last-child{border-bottom:0}
+.rot .rn{color:var(--dim); font-family:var(--mono); font-size:12.5px; text-align:right; font-variant-numeric:tabular-nums}
+.rot .rs{min-width:0; font-size:14.5px; font-weight:500; color:var(--parchment)}
+.rot .rs a{color:inherit; text-decoration:none; transition:color .15s ease}
+.rot .rs a:hover{text-decoration:underline}
+.rot .rs a ins, .rot .rs a del, .rot .rs a span[class*="icon"]{display:none !important}
+.rot .rw{min-width:0; color:var(--dust); font-size:13px; line-height:1.4}
+.rot .rw.any{color:var(--dim)}
+.rot .rc{color:var(--parchment); font-family:var(--mono); font-size:13px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.rotnote{margin:10px 2px 0; color:var(--dim); font-size:12px; line-height:1.5}
+@media (max-width:700px){
+  .rothead{display:none}
+  .rot li{grid-template-columns:22px minmax(0,1fr) auto; gap:2px 10px; padding:8px 12px}
+  .rot .rw{grid-column:2 / -1; grid-row:2}
+  .rot .rw.any{display:none}
+  .rot .rc::after{content:" casts"; color:var(--dim); font-family:var(--sans, inherit); font-size:11px}
+}
 .actions{margin-top:16px; display:flex; gap:10px; align-items:center}
 .btn{
   font:inherit; font-size:12.5px; cursor:pointer; border-radius:4px;
@@ -801,6 +832,9 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 <!-- The talent trees, written by talentdata.js. Deferred like the script above:
      the card shows the string at once and draws the build when this arrives. -->
 <script defer src="assets/talents.js" onload="window.drawTalents && drawTalents()"></script>
+<!-- The rotations, written by rotationdata.js from the reports in list/. The
+     file draws the section itself when it arrives after the first list. -->
+<script defer src="assets/rotations.js"></script>
 </head>
 <body>
 <noscript><p class="nojs">This page draws its lists with JavaScript, which is turned off in this browser. Turn it on to read them.</p></noscript>
@@ -827,6 +861,8 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <dd>Every list is simmed fully raid-buffed: BracketSim's Optimal Raid Buffs preset, Drums of Fury and Hunter's Mark on the target, with the consumables its panel lists. No external Power Infusion (a priest's own cast stays in) and no teammate armor debuff.</dd>
     <dt>Builds</dt>
     <dd>A list can carry more than one build. The first pill is the <b>number of record</b>: the one the tabs, the class list and Rankings show. A build tagged <b>RNG ceiling</b> wears Nibelung: its number reads above the number of record, but its Val'kyr summons are pure RNG, so the build without it stays the one of record. On Herald of the Titans, the <b>WotLK</b> build wears Classic, TBC and WotLK gear only. A <b>Non-Vibroblade</b> or <b>Non-Jackhammer</b> build is the list without that weapon, for a character that does not have it.</dd>
+    <dt>Rotation</dt>
+    <dd>Under each list, the priority list its sim played: the lines of SimulationCraft's action list that the run executed, top priority first, with the condition of each in plain words and its casts in the 300-second fight. A line with nothing under <b>When</b> is used whenever it is available. It is the sim's rotation on one target, not a guide to every situation.</dd>
     <dt>Badges</dt>
     <dd>HM only, Socket Proc, Crafter only, Engineer only and Scribe only are explained in the key under each list.</dd>
     <dt>Changes</dt>
@@ -883,6 +919,14 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     </div>
     <div class="ledger" id="ledger"></div>
     <ul class="key" id="key" role="list" aria-label="Key to the badges" hidden></ul>
+    <section class="rotation" id="rotation" aria-labelledby="rothd" hidden>
+      <div class="chead"><h3 id="rothd">Rotation</h3></div>
+      <div class="ledger">
+        <div class="rothead" aria-hidden="true"><span>#</span><span>Ability</span><span>When</span><span title="Casts in the 300-second fight, averaged over the run of record">Casts</span></div>
+        <ol class="rot" id="rotlines"></ol>
+      </div>
+      <p class="rotnote">Single target, in priority order: use the highest line that is available and whose condition is met. These are the lines the sim of record executed, with its casts in the 300-second fight.</p>
+    </section>
     <p class="credit" id="creditline" hidden></p>
     <div class="actions">
       <button class="btn" id="copybtn">Copy list as text</button>
@@ -952,7 +996,7 @@ const CONFIG = {
   patch: "12.1.0 (Midnight)",
   bracket: "Level 30",
   // Bump on every data change — a sim-derived list with no date can't be trusted.
-  updated: "2026-12-11",
+  updated: "2026-12-29",
   // The day the Buff worth rows were measured, every record in one batch; the Buff worth
   // view states it. Move it when the board is measured again.
   buffWorthDate: "2026-12-08",
@@ -3442,6 +3486,28 @@ function renderOverview(){
     + "<p class=\"ovnote\">The small number is the spec's place on that list. "
     + "WotLK is the Herald list's build with Classic, TBC and WotLK gear only.</p>";
 }
+/* Rotation (2026-12-29). window.ROTATIONS, from assets/rotations.js, maps a
+   record (entry | list | build, the build empty for the number of record) to
+   its rows: kind (s spell, i item), Wowhead id, name, when, casts a fight.
+   A record with no rows (a preview, a file not yet read) shows no section.
+   The file is deferred and calls this itself when it lands after the list. */
+function drawRotation(){
+  const box = $("rotation"), R = window.ROTATIONS;
+  const rows = R && !state.ov && R[state.cls + "|" + state.list + "|" + (state.build || "")];
+  box.hidden = !rows || !rows.length;
+  if (box.hidden) { $("rotlines").innerHTML = ""; return; }
+  const c = entryOf(state.cls);
+  if (c) box.style.setProperty("--cc", c.color);
+  $("rotlines").innerHTML = rows.map((r, i) => {
+    const url = r[1] ? "https://www.wowhead.com/" + (r[0] === "i" ? "item=" : "spell=") + r[1] : "";
+    return '<li><span class="rn">'+(i + 1)+'</span>'
+      + '<span class="rs">'+(url ? '<a href="'+url+'" target="_blank" rel="noopener">'+esc(r[2])+'</a>' : esc(r[2]))+'</span>'
+      + '<span class="rw'+(r[3] ? '' : ' any')+'">'+(r[3] ? esc(r[3]) : 'Whenever available')+'</span>'
+      + '<span class="rc">'+(r[4] > 0 ? r[4].toLocaleString("en-US") : "<1")+'</span></li>';
+  }).join("");
+  whRefresh();
+}
+window.drawRotation = drawRotation;
 function whRefresh(){
   if (window.$WowheadPower && window.$WowheadPower.refreshLinks) window.$WowheadPower.refreshLinks();
 }
@@ -3536,6 +3602,7 @@ function renderMain(){
   $("talents").hidden = !tal;
   if (tal) $("talentstr").textContent = tal;
   drawTalents();
+  drawRotation();
   const cons = consumFor(cls, state.list);
   $("consum").hidden = !cons;
   // Every BracketSim list sims its consumables. A Raidbots number carried on

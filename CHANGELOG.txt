@@ -6,6 +6,30 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-29
+- [page] Every list and build now shows its rotation, as its sim played it, under the gear table.
+  A Rotation section sits under the gear table of each list and build. It holds the lines of
+  SimulationCraft's action list that the run of record executed, top priority first: the ability,
+  when it is used, in plain words, and its casts in the 300-second fight. Nothing in it is written
+  from a guide. A line the level-30 character never reaches (a talent it cannot take, a hero tree)
+  has no casts in its report and is not shown; a line with no condition reads "Whenever available".
+  It is the sim's rotation on one target, not a guide to every situation.
+  149 records have one, every list and every build: 1,405 lines, 6 on the shortest (Beast Mastery)
+  and 17 on the longest (Windwalker). The rotation follows the tab and the build pill, since a
+  build's run is its own: Fury's record casts no Raging Blow where its other builds do. An ability
+  links to its Wowhead page, a potion or an on-use trinket to its item. Not shown: auto attack,
+  the pre-combat list, and a line executed less than once in two fights. "How to read this" gains
+  a Rotation line.
+- [tooling] rotationdata.js writes assets/rotations.js from the reports in list/, and CI holds it.
+  `node rotationdata.js` reads each record's report (the action priority list and each line's
+  count, the spell behind a line, the talents taken) and its profile, and writes the page's rows.
+  A line's condition is simplified with what the report says of the character before its sentence
+  is looked up in rotationtext.js, where the sentences are written by hand: 212 of them. A line
+  that fires with no sentence, a sentence no record reads any more, a line that fired under a
+  condition simplified to "never" and a list with executed lines that no call reaches are errors
+  that name the line. `node rotationdata.js --check` is a CI step: a record that lands without a
+  rebuild fails it. PROJECT.md has the tool under Tooling and the rows under Data shape.
+
 ## 2026-12-11
 - [page] Augmentation Evoker joins the All-Time list with its Solo build at 2,036 DPS, provisional.
   Augmentation is a listed spec from today, on All-Time alone: the 28th spec of the page, and the

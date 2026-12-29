@@ -2844,6 +2844,16 @@ beside its record. `wotlkOf`, the Rankings and the validator's rule that a Heral
 its WotLK build read the id `wotlk` alone, so a `wotlk-non-vibroblade` build is in none of them; the
 era rule alone reads it. Eight more followed on 2026-12-10 (patch 385), for the records that wore
 the weapon before the weapon test. 67 builds: 25 on All-Time, five on Obtainable and 37 on Herald.
+Rotation (2026-12-29, patch 387): not in `index.html`. `assets/rotations.js` sets
+`window.ROTATIONS`, a map from a record (`<entry id>|<list>|<build id>`, the build empty for the
+number of record) to its rows `[kind, id, name, when, casts]`: kind `s` for a spell and `i` for an
+item (a potion, an on-use trinket), the Wowhead id (0 for "On-use trinkets", a `use_items` line),
+the sentence that says when (empty: whenever available) and the casts in the 300-second fight,
+rounded. The page draws them under the gear table (`drawRotation`) and shows no section for a
+record with no rows. The file is written by `rotationdata.js` (Tooling) and never by hand. Fate
+asked for the section on 2026-12-29 ("une section pour les prio pour la rotation de DPS") and
+chose its content (a priority list read from the report, one per list and per build) and its
+place (under the gear table, full width, over a card in the panels band).
 Spec level: `rawByList {list: N}` on a spec with effective-DPS lists — the raw
 sim result behind the list's number. The page's "effective" tag reads it, and
 validate.js holds it to the off-hand note and to `dpsByList`.
@@ -4963,6 +4973,29 @@ gated on `validate.js` monotonicity against the untouched lists.
   pages carry a mark). The page's Copy link button gives these
   addresses; an address with no page, a build since renamed say, falls
   to 404.html, which sends it to the view by its name.
+- `node rotationdata.js` writes `assets/rotations.js`, the Rotation section's rows (2026-12-29,
+  patch 387); `--check` exits 1 when the file is not what a rebuild would write and is a CI step;
+  `--dump` prints every record's lines with their conditions as simplified. Run it in every patch
+  that lands or re-runs a record: the rows are read from the record's report, so a new report
+  means new rows, and the check fails until they are rebuilt. For each record it reads the report
+  beside the profile: the action priority list with each line's count, the spell each executed
+  line resolves to, and the talents taken. The rotation is the lines with a count of 0.5 or more,
+  in the list's order, a called list read where it is first called by a line that can be true (a
+  list the report leaves out because none of its own lines executed is read from the profile).
+  Lines that are not a button are left out (variables, list calls, auto attack, pooling, fragment
+  pickup, the external Power Infusion line), and so is the pre-combat list. A condition is
+  simplified before its sentence is looked up: a talent the report does not list is false, there
+  is one enemy, no hero tree, no tier set, no raid event, level 30, and `equipped.` and
+  `trinket.N.is.` are read off the profile. The sentences are in `rotationtext.js`, written by
+  hand, keyed by entry id and by the line as `--dump` prints it (`action|condition`; `action|*`
+  for the action under any condition; `@list` for a list called under a condition, put in front
+  of its lines' own). Four things are errors that name the line and stop the write: a line that
+  fires with no sentence; a sentence no record reads any more; a line that fired although its
+  condition simplifies to "never", which means a rule about the character is wrong; and a list
+  with executed lines that no call can reach. A sentence says what the condition says at level 30
+  and no more: where a condition rests on a talent the build lacks, the sentence is what is left
+  ("On cooldown" for a cooldown held for a talent nobody takes at 30). When a record's talents
+  change, its conditions simplify differently and ask for sentences of their own.
 - `gen_profiles.js` (page-to-profile generation, planned in October,
   druid pilot first) is dropped (Fate, 2026-12-09: "close"). It was
   never started: the profiles of record are BracketSim's exports of

@@ -34,6 +34,7 @@ input of each run and its report are kept in `list/`.
 | `diffdata.js` | Prints what changed in the page's data between two versions |
 | `stats.xlsx` | A scratch sheet for comparing gem budgets |
 | `talentdata.js`, `assets/talents.js` | The talent trees the Talents card draws, and the script that rebuilds them |
+| `rotationdata.js`, `rotationtext.js`, `assets/rotations.js` | The Rotation section under each list: the script that reads it off the reports, the sentences it uses, and the rows the page draws |
 | `assets/` | Icons, the share image and the talent trees |
 | `sharepages.js`, and one folder a class (`warrior/`, `death-knight/`, ...) | A small page for every list and build, at the view's words as a path (`warrior/fury/herald/`), so that a link to it shows its own card; it sends a visitor on to the view. The script writes them from `index.html`; the page's Copy link button gives their addresses |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, with no Jekyll build |

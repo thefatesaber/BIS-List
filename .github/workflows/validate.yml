@@ -14,3 +14,5 @@ jobs:
         run: node lint_profiles.js --page index.html "list/All-time" "list/Obtainable" "list/Herald"
       - name: share pages (gating)
         run: node sharepages.js --check
+      - name: rotations (gating)
+        run: node rotationdata.js --check
