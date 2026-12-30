@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — All-time — Warlock Destruction
+# Legacy Thirty BiS — Herald — Destruction Warlock, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,704 DPS (±0.8 / 0.023%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 3,100 DPS (±0.8 / 0.026%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3704 - Warlock Destruction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3100 - Warlock Destruction - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 11.00 > SP 9.85 > Mastery 6.62 > Crit 6.28 > Vers 5.44 > Haste 5.32
+# Stat weights (DPS): Int 9.99 > SP 8.93 > Mastery 5.98 > Haste 5.45 > Crit 5.07 > Vers 4.62
 # ============================================================================
 
 warlock="Fatecastr"
@@ -42,7 +42,7 @@ talents=CsQAMrNP5kak+EBqLfUa3dMm+iBDBwMDAgZAAAwAjZ2AAAAAAAAAAzAAAAGMAAAMYAAgB
 potion=volcanic_potion
 flask=flask_of_distilled_wisdom
 elixir=disabled
-food=severed_sagefish_head
+food=skullfish_soup
 augmentation=disabled
 temporary_enchant=main_hand:superior_wizard_oil
 
@@ -64,7 +64,8 @@ actions.precombat+=/immolate,if=active_enemies>=2&talent.roaring_blaze
 actions.precombat+=/incinerate
 
 # Executed every time the actor is available.
-actions=call_action_list,name=variables
+actions=use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
+actions+=/call_action_list,name=variables
 actions+=/call_action_list,name=ogcd
 actions+=/call_action_list,name=items
 actions+=/call_action_list,name=aoe_hc,if=active_enemies>=2&talent.wither
@@ -135,31 +136,31 @@ actions.variables+=/variable,name=ritual_length,value=buff.diabolic_ritual_mothe
 actions.variables+=/variable,name=trinket_1_will_lose_cast,value=((floor((fight_remains%trinket.1.cooldown.duration)+1)!=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(floor((fight_remains%trinket.1.cooldown.duration)+1))!=(floor(((fight_remains-cooldown.summon_infernal.remains)%trinket.1.cooldown.duration)+1))|((floor((fight_remains%trinket.1.cooldown.duration)+1)=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(((fight_remains-cooldown.summon_infernal.remains%%trinket.1.cooldown.duration)-cooldown.summon_infernal.remains-variable.trinket_1_buff_duration)>0)))&cooldown.summon_infernal.remains>20
 actions.variables+=/variable,name=trinket_2_will_lose_cast,value=((floor((fight_remains%trinket.2.cooldown.duration)+1)!=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(floor((fight_remains%trinket.2.cooldown.duration)+1))!=(floor(((fight_remains-cooldown.summon_infernal.remains)%trinket.2.cooldown.duration)+1))|((floor((fight_remains%trinket.2.cooldown.duration)+1)=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(((fight_remains-cooldown.summon_infernal.remains%%trinket.2.cooldown.duration)-cooldown.summon_infernal.remains-variable.trinket_2_buff_duration)>0)))&cooldown.summon_infernal.remains>20
 
-head=merciless_gladiators_felweave_cowl,id=31980,bonus_id=9357,ilevel=45,gem_id=25893/213743,drop_level=30,content_tuning=2659
-neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/7975/7978/8782/9477,ilevel=33,gem_id=213500/71854/71854,enchant_id=5890,drop_level=30
-shoulders=hatefury_mantle,id=30884,bonus_id=9036,ilevel=42,gem_id=71854/71854,enchant_id=3838,drop_level=30
-back=drape_of_the_messenger,id=46042,bonus_id=9043,ilevel=43,gem_id=71854,enchant_id=3243,drop_level=30
-chest=merciless_gladiators_felweave_raiment,id=31982,bonus_id=9357,ilevel=45,gem_id=71854/71854/71854,enchant_id=6625,drop_level=30,content_tuning=2659
-wrists=bracers_of_the_malefic,id=34436,bonus_id=9037,ilevel=44,gem_id=71854,enchant_id=2332,drop_level=30
-hands=pharos_gloves,id=45665,bonus_id=9043,ilevel=43,gem_id=71854/71854,enchant_id=2937,drop_level=30
-waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=71854/71854/71854,drop_level=30
-legs=leggings_of_calamity,id=34181,bonus_id=9037,ilevel=44,gem_id=71854/71854/71854,enchant_id=6541,drop_level=30
-feet=treads_of_the_false_oracle,id=45537,bonus_id=9043,ilevel=43,gem_id=71854/71854,enchant_id=4092,drop_level=30
-finger1=signet_of_the_false_accuser,id=178824,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=71854/71854,enchant_id=6110,drop_level=30
-finger2=archdruids_tainted_seal,id=134487,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=71854,enchant_id=6110,drop_level=30
-trinket1=solace_of_the_fallen,id=47432,bonus_id=9047,ilevel=45
-trinket2=gale_of_shadows,id=56462,bonus_id=6652/6710,ilevel=33,drop_level=30
-main_hand=abracadaver,id=51887,bonus_id=9051,ilevel=45,gem_id=71854/71854/71854,enchant_id=2669
+head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/71854/71854
+neck=elder_magus_pendant,id=18397,bonus_id=1808,ilevel=33,gem_id=71854,enchant_id=5890
+shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=213743/71854,enchant_id=3838
+back=pennant_cloak,id=44005,ilevel=39,gem_id=71854,enchant_id=3243
+chest=vestments_of_the_seawitch,id=30107,ilevel=40,gem_id=71854/71854/71854,enchant_id=6625
+wrists=verdisas_cuffs_of_dreaming,id=36945,bonus_id=1808,ilevel=33,gem_id=71854/71854,enchant_id=2326
+hands=manaspark_gloves,id=24450,ilevel=33,gem_id=71854/71854,enchant_id=2322
+waist=belt_of_blasting,id=30038,ilevel=40,gem_id=71854/71854/71854
+legs=arans_sorcerous_slacks,id=28212,ilevel=33,gem_id=71854/71854/71854,enchant_id=6541
+feet=soulstrider_boots,id=30100,ilevel=40,gem_id=71854/71854,enchant_id=4092
+finger1=band_of_flesh,id=13373,bonus_id=1808,ilevel=33,gem_id=213500,enchant_id=6110
+finger2=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=213500,enchant_id=6110
+trinket1=dying_curse,id=40255,ilevel=39
+trinket2=pendant_of_the_violet_eye,id=28727,ilevel=38
+main_hand=greatstaff_of_the_nexus,id=40489,ilevel=38,enchant_id=2669
 
 # Gear Summary
-# gear_ilvl=41.67
-# gear_stamina=101
-# gear_intellect=198
-# gear_spell_power=30
-# gear_crit_rating=70
-# gear_haste_rating=92
-# gear_mastery_rating=117
-# gear_versatility_rating=50
-# gear_armor=48
+# gear_ilvl=35.87
+# gear_stamina=103
+# gear_intellect=180
+# gear_spell_power=32
+# gear_crit_rating=112
+# gear_haste_rating=57
+# gear_mastery_rating=63
+# gear_versatility_rating=32
+# gear_armor=44
 warlock.soul_shards=0
 warlock.default_pet=imp

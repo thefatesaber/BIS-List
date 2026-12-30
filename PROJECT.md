@@ -266,6 +266,18 @@ Demonology's Herald and WotLK records took the roster the same day (patch 371), 
 carry the roster's character and realm, case aside; a record takes its lines from the list at every
 run since. The twelve builds of patch 381 carry it too, and the eight of patch 385: 148 profiles.
 Augmentation's Solo record (patch 386) carries Fatedefile: 149.
+Held by a gate since patch 390 (2026-12-30). Fate, with the results of a batch that put the gear of
+three of server58's links on his characters (two of the links were runs of other players'
+characters, Serverman and Maksapostej): "make sure that all the names, realm and region are mine in
+all the reports". Read that day: the 146 stored profiles carry the list's character, region and
+realm, case aside on eleven (fateberserkr on four, fatesneak on four, fateruler on two, legacythirty
+on one), each of the 146 stored reports is a run of the name its profile writes, and the 245 runs of
+the batch are Fatecastr's, Promoting's and Fateruler's. lint_profiles.js now reads the actor line,
+`region=` and `server=` of every profile of record against the list (ROSTER, the same table as
+make_batch_all.py's) and the report beside the profile against the profile: the name in its heading
+and in the profile it prints. A record run from then on writes the list's own spelling (Windwalker's
+lot of that day writes Fateruler on all eight). The three runs with The Jackhammer left the tree
+with patch 388: 146.
 
 **Quest rewards and faction.** A quest reward stands on a list as the quest gives it for sure, at
 its base quality and level: a rare or an epic turn-in is luck on a quest a character does once, and
@@ -2667,8 +2679,8 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   lifted: a long entry above the day's newest for visitors costs one read of the whole file a load
   until the next entry for visitors, and no longer risks a cut line.
 - BracketSim's build git e0781a7 (WoW 12.1.7.71586, hotfix 2026-12-18): OPEN since 2026-12-30 for
-  Affliction and Destruction, whose ten records read higher on it and are still the runs of
-  2026-12-08, and for Fate's word on Outlaw. Found on a share link Fate sent that day for Demonology
+  Fate's word on Outlaw alone, since Affliction's and Destruction's ten records, which read higher
+  on it, landed with patch 390. Found on a share link Fate sent that day for Demonology
   (bracketsim.gg/r/qiLXrzbAnD, kept until 28 January: his Obtainable record as stored, line for
   line, at 3,344.3 where the record read 3,312, a run of 2026-12-29 at 20:43 UTC), with the request
   to check it and update the site directly. The report could be read in a browser but its file could
@@ -2698,15 +2710,56 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   no number: Devourer's four reports print a talent string without two nodes the stored string marks
   as granted and not bought (places 182 and 208 of the class's order, on no row a level-30 character
   reaches; the 21 bought talents are the same), and Enhancement's nine list Flametongue Weapon among
-  the constant buffs. Landed: Demonology's five records and panels on the new build (patch 389). To
-  do: Affliction's and Destruction's ten records as runs of record with their legs
-  (`affliction-destruction-2026-12-30.zip`, 170 files, cut on patch 389's tree and handed to Fate
-  with it: ten runs of record with stat weights and 160 legs, 16 a record; its ten baselines are
-  byte for byte the control's files). On the board Affliction would pass Devastation on All-Time and
-  Obtainable (13th from 14th) and Outlaw on Herald (14th from 15th), and Destruction would pass
-  Balance on Herald (16th from 17th). Outlaw: nothing is run again for it unless Fate asks, 5 DPS
-  being the margin within which the rulings do not tell two whole runs apart (Standing rulings, A
-  build without the weapon).
+  the constant buffs. Landed: Demonology's five records and panels on the new build (patch 389),
+  then Affliction's five and Destruction's five with their panels (patch 390; Wave workflow), from
+  the lot handed with patch 389, which Fate ran in one archive with the lot of server58's links
+  (`all-in-one-2026-12-30.zip`). The nine run as stored read what the control read, within 2
+  (Affliction 4,276, 4,485, 4,138, 3,682 and 3,594 where the control had 4,277, 4,486, 4,136, 3,683
+  and 3,595; Destruction 3,923, 3,669, 3,165 and 3,100 where it had 3,923, 3,668, 3,165 and 3,100),
+  and Destruction's All-Time list landed on a fix that reads 16 above the 3,795 of the list as it
+  was. The boards moved as foreseen: Affliction 13th on All-Time and Obtainable and 14th on Herald,
+  Destruction 16th on Herald. Outlaw: nothing is run again for it unless Fate asks, 5 DPS being the
+  margin within which the rulings do not tell two whole runs apart (Standing rulings, A build
+  without the weapon).
+- Windwalker's rotation and talent (2026-12-30): OPEN until the lot `windwalker-2026-12-30.zip` is
+  back. server58's message of that day's batch carried a third All-Time link, "WW All time after
+  rotation fix from Druidman" (bracketsim.gg/r/jsJWS6XiXq, kept until 28 January: a run of
+  2026-12-29 on git e0781a7, 4,764.3, on a Tauren named Maksapostej). It is not the site's list:
+  Eskhandar's Right Claw and Hand of the Deceiver and no Vibroblade, Wastewalker Helm, Gloves of the
+  Endless Dark, Fleshfused Circle (33) and Arch-Druid's Tainted Seal (47) where the All-Time list
+  has Frayed Scoundrel's Cap, Leather Gauntlets of the Sun and the two rings at 51, a flask and
+  Skewered Eel where it has Winterfall Firewater and Skullfish Soup, and Crane Vortex where it has
+  Rising Star. What moved is the rotation: the list BracketSim plays by default on that build (146
+  lines) sends a single target to `crane_st`, Fists of Fury, Tiger Palm, Blackout Kick and Spinning
+  Crane Kick as a Chi spender, and never casts Rising Sun Kick. The site's eight Windwalker profiles
+  write the older list out (134 lines), which is why the afternoon's control did not move them.
+  Tried in the batch of 16:29 (`all-in-one-2026-12-30.zip`, folder `6 windwalker new rotation`):
+  each of the eight records with its action lines taken out reads 200 to 252 above its number, 5,105
+  on All-Time (4,883), 4,669 on its Non-Vibroblade build (4,458), 4,785 (4,576) and 4,464 (4,212) on
+  Obtainable, 4,468 (4,236), 4,365 (4,147), 4,149 (3,918) and 4,025 (3,825) on Herald; the nine
+  reports print the same 146 lines, show no Rising Sun Kick (no Mortal Wounds on the target) and
+  Spinning Crane Kick at 16 to 19% of the damage. The link's gear, talents and consumables on
+  Fateruler, an Orc, with the record's raid boxes read 4,743: 362 under the All-Time list on the
+  same rotation, and 74 over its Non-Vibroblade build, which that run meets with Crane Vortex
+  against Rising Star. So no gear is taken from the link. The talent is. Rising Star is the one pick
+  of the 22 that differs: by SimulationCraft's spell data (SpellDataDump/monk.txt at 2b8e9c6) it
+  adds 15% damage and 12% critical strike damage to Rising Sun Kick, Glory of the Dawn and Rushing
+  Wind Kick, none of which a run of the nine casts, and Crane Vortex adds 15% to Spinning Crane
+  Kick, which is 652 to 858 DPS on the eight test runs. Each record should then read about 100 to
+  130 above its test run, and the All-Time Non-Vibroblade build (761 DPS of Spinning Crane Kick)
+  about 40 above the link's run. Handed to Fate with patch 390: `windwalker-2026-12-30.zip`, 136
+  files, the eight runs of record with stat weights and their 128 legs (16 a record), each the
+  stored profile with three kinds of line changed: the 134 action lines for the 146 its own test run
+  prints (so the leg with Power Infusion and the rotation's line out can be cut, the list still
+  naming `invoke_external_buff`), Rising Star for Crane Vortex (the link's string), and
+  `monk="fateruler"` for the roster's spelling on the two profiles that wrote it so. Each file but
+  its action, talents and actor lines is the file the generator writes on the published tree. To do
+  when it returns: each record against its test run (above it, by about 15% of its Spinning Crane
+  Kick); the All-Time Non-Vibroblade build against the link's 4,743 (the higher lands; the old build
+  where the two are within 5); sentences in rotationtext.js for the conditions of `crane_st` and of
+  the `zenith` line that fire; the talents on the page and its talent data; and the eight panels.
+  Not looked at: the link's consumables on the site's gear, and whether another pick should move
+  with the rotation.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4981,6 +5034,109 @@ overflow, the Rankings row reading 19th at 3,467, 18th at 3,345, 20th at 2,979 a
 goes out by a push from the working session on Fate's go, as patch 388 did. Affliction's and
 Destruction's lot (`affliction-destruction-2026-12-30.zip`) is handed to him with it.
 
+Affliction, Destruction and two All-Time fixes on git e0781a7 (2026-12-30, patch 390). Fate passed a
+message of server58's that afternoon, a screenshot dated 11 December that listed eleven Obtainable
+links and four All-Time items (the Bonereaver's Edge revert of patch 388, and links for Feral,
+Destruction and Windwalker), with "Now do those. Don't do demo lock since it's the same link and
+don't do the revert because they are already done". The fourteen links were read in a browser, each
+a run of 20,015 iterations on git e0781a7 kept until 28 January. The eleven Obtainable links are the
+page's Obtainable lists: the same item, item level, bonus ids, enchant and gems on every slot (Beast
+Mastery's Herkuml War Token aside, bonus 6710 on the link and no bonus_id on the stored line) and
+the number within 1 (Assassination 4,172, Balance 3,462 against 3,461, Retribution 3,056, Arcane
+2,731, Unholy 3,165 against 3,166, Subtlety 2,469 against 2,468, Elemental 2,943 against 2,944,
+Enhancement 3,100 against 3,099, Arms 3,264, Beast Mastery 2,584 against 2,583, Havoc 3,028); their
+talents and action lists were not read, and nothing lands from them. The three All-Time links differ
+from their records: Feral's (NFi2vnivf8, a run of a character named Serverman, 4,623) by the neck's
+first gem and both rings' enchant; Destruction's (gqes3hBdqU, a run of Fatecastr, 3,810) by the
+boots and both rings; Windwalker's by more than gear (Open rulings, Windwalker's rotation and
+talent). A link's report cannot be brought into the tree, so each change was written on Fate's
+stored profile and run: a lot of 75 files (the two fixes as runs of record with their legs, each
+also on the build beside its record, and nine Windwalker test runs), which he asked to have in one
+archive with the lot of patch 389 ("make everything in one zip please"), 245 files run from 16:29 to
+16:39 (`all-in-one-2026-12-30.zip`; list/Buff worth/README.md). All 245 are whole runs of 20,000
+iterations on git e0781a7 and each mean is the summary's number (four print at a half and are a
+finer figure in the csv: Affliction's All-Time record, 4,276.50, is 4,276). Each run was read
+against the file that ran: the talents, consumables and gear lines its report prints are the file's
+on all 245, no weapon buff is missing, each of the 28 record runs and baselines shows the buff
+tables of its stored report and each leg its baseline's but for what it switches (Feral's two bare
+runs keep `bleeding` on the target, the druid's own). The eleven records: Affliction's All-Time list
+4,276 (4,276.50, plus or minus 1.0; it read 4,142), its Nibelung build 4,485 (4,484.60, 2.1; 4,349),
+Obtainable 4,138 (4,137.51, 0.9; 4,005), Herald 3,682 (3,682.39, 0.8; 3,573) and its WotLK build
+3,594 (3,594.00, 0.8; 3,497); Destruction's All-Time list 3,811 (3,811.06, 0.9; 3,704), its Nibelung
+build 3,923 (3,923.29, 1.7; 3,850), Obtainable 3,669 (3,668.80, 0.9; 3,592), Herald 3,165 (3,165.42,
+0.8; 3,127) and its WotLK build 3,100 (3,100.09, 0.8; 3,048); Feral's All-Time list 4,623 (4,622.61,
+2.5; 4,615). On the nine run as stored the imp's Firebolt carries the gain: all of it on
+Affliction's five (100.0 to 104.4 casts from 79.0, no other line moving by 3), and 33 to 67 of it on
+Destruction's four (86.6 to 93.7 casts), where Lake of Fire adds 3 to 7 and no other line moves by
+more than 4. A record run and its baseline leg, two runs of one file, are 0 to 3 apart. The two
+fixes, each read against the list as it was on the same build. Destruction's All-Time list: 3,811.06
+with the three pieces against 3,794.87 as it was (a run of record of the same batch; 3,795.67 in the
+afternoon's control), 16 apart on errors under 1; Lake of Fire, Chaos Bolt and Cataclysm gain 19
+(11, 5 and 3) and Incinerate loses 7, on 73 haste rating where the list had 92, 87 crit from 70 and
+55 versatility from 50. On the Nibelung build the three pieces read 3,908.03 against 3,923.29, so
+that build keeps its boots and rings (the higher lands: Standing rulings, A build without the
+weapon). Feral's All-Time list: 4,622.61 with the gem and the enchants (4,620.56 on its baseline
+leg) against 4,614.81 as it was (the control), 6 to 8 apart on errors of 2.5, over the 5 that tells
+two whole runs apart; on the Non-Jackhammer build the change reads 4,521.57 (4,521.87) against
+4,529.02 in the control and 4,527 on the page, so that build stays. The Jackhammer's line keeps
+`bonus_id=6710` as stored where the link writes 9051 at the same item level 33. Signet of the
+Highborne Magi (134537) is new to the page: at 47 it is the Timewalking version of a Darkheart
+Thicket ring, legal on All-Time alone as Arch-Druid's Tainted Seal of the same dungeon is (Standing
+rulings, Timewalking pieces), with one gem and the Socket Proc badge. Its source reads "Darkheart
+Thicket — Shade of Xavius (Timewalking)": Wowhead's item page, the Warcraft Wiki and WoWDB name that
+boss (read 2026-12-30; the ring of the same name that The War Within added is another id, 246201).
+gamedata.json was rebuilt for it and for Versatile Ruby (213461) by `node gamedata.js --fetch`, at
+the head of SimulationCraft's midnight branch (2b8e9c6, WoW 12.1.7.71586, the build of BracketSim's
+git e0781a7; it was 59dceae, 12.1.7.71401): two ids in, four out that only the three runs with The
+Jackhammer had named (150524, 32217, 33728, 54578), and no entry that stays changed, at that commit
+or at 59dceae. A profile of record is the stored file with five header lines written again (the
+engine build, the result, the report's name, the sim date and the stat weights) on the nine, and
+with three gear lines changed as well on the two fixes; each report prints its profile line for line
+(region= and server= aside). The reports' CRLF pairs (43 on Destruction's, 50 on Affliction's, 72 on
+Feral's) are stored as LF, and so are the summary's 246. rebase_list.js changes 58 values on the
+page: the eleven numbers (with each entry's own copy of All-Time's) and stamps, and on the two fixed
+lists the stat panel and three rows; it warns of nothing once the ring's source is written, and
+names two notes it carries on Affliction's Obtainable and Herald lists, both still true of them. The
+eleven Buff worth panels are written from the batch's rows by the rule: 161 of the 175 cells change,
+Power Infusion by 16 to 23 and Drums by 10 to 18 on the ten warlock panels, where no other row but
+Total and Consumables moves by more than 8, and Feral's by 8 at most. rotationdata.js writes two
+lines anew (Incinerate at 110 casts from 115 on Destruction's All-Time list, Shred at 157 from 159
+on Feral's) and sharepages.js seventeen pages. 146 records since this patch, 82 lists and 64 builds:
+16 are runs on git e0781a7, 26 on 0429222 and 104 on d57cd60; by the day of their run, 44 of
+2026-12-07, 60 of 2026-12-08, 13 of 2026-12-09, 13 of 2026-12-10 and 16 of 2026-12-30. On the boards
+Affliction is 13th on All-Time and on Obtainable (from 14th, passing Devastation) and 14th on Herald
+(from 15th, passing Outlaw), Destruction 16th on Herald (from 17th, passing Balance) and still 16th
+on the two others, Feral still 8th on All-Time; among the WotLK builds Affliction is 13th (from
+14th) and Destruction 16th (from 18th). During the work Fate wrote "make sure that all the names,
+realm and region are mine in all the reports": the tree and the batch were read against his list and
+lint_profiles.js holds it from this patch on (Standing rulings, Characters). The rule was tried on
+Fury's All-Time record, one change at a time: another name, another region, another realm, no
+server= line, a second actor line, another class's actor line, a report of another character and a
+report whose heading alone names another each fail, and the name in another case passes the roster
+and fails on the report. The changelog entry's first sentence has 85 characters and was measured
+with the page's own fonts: at every width from 320 to 1,920 px the header keeps the height it has
+under the timeless notice but at 432 to 435 px, where it is one line shorter, and on real loads at
+24 widths the page moves at 433 px alone. Read back before it went out: rebase_list.js, run again on
+each of the eleven records against the page as changed, writes the same page byte for byte; the
+dataset against the tree before (25 entries are identical, the page outside the dataset is the same
+file, and on the three entries only the numbers, stamps and panel cells of the eleven runs move,
+with the stat panel and three rows of each fixed list, each of those rows read field by field); each
+record's number against the summary, its report's mean and its file name, and its stamp against the
+day of its run; each profile against its file in the tree before (lines 5, 6, 8, 9 and 26 differ,
+and the three gear lines of a fix) and against the profile its report prints; each profile and
+report against Fate's list; each stored report and the stored summary against the batch's file (the
+same bytes but for the line endings); each panel against the stored summary by the rule, its Total
+against baseline minus bare and each share against its cell; the order of the lists and of each
+WotLK build under its Herald list; the gates on the tree (validate.js, lint_profiles.js with 0
+errors and 0 warnings on 146 profiles, sharepages.js, rotationdata.js, gamedata.js and
+talentdata.js) and on a fresh clone, with and without core.autocrlf; the generator on the tree
+(2,237 files for 145 records, as before); and 85 renders in Chrome, the eleven views of the records,
+Feral's Non-Jackhammer build, Rankings, the Buff worth view on All-Time and on Herald, the home view
+and the opened "How to read this" panel at 1,400, 1,024, 768, 390 and 320 px, none with a script
+error or a sideways overflow, the Rankings rows reading as above. It goes out by a push from the
+working session on Fate's go. Windwalker's lot (`windwalker-2026-12-30.zip`) is handed to him with
+it.
+
 Until 2026-10-22 (Raidbots):
 
 Fix set is cut per list directory and linted to zero. Sims run at 50k
@@ -5078,6 +5234,11 @@ gated on `validate.js` monotonicity against the untouched lists.
   part of a run in parts must say "in N parts" in its header's Result
   line and be stamped "page sim" on the page; a whole run carries
   neither.
+  Since 2026-12-30 (patch 390) it holds a profile of record to Fate's
+  character of its class (Standing rulings, Characters): the actor line's
+  name, case aside, `region=` and `server=` against ROSTER, and the report
+  beside the profile to the name the profile writes, in its heading and in
+  the profile it prints.
 - `node stale.js --simc <path to simc>` — the staleness screen: runs
   every list profile unchanged on a local SimulationCraft build and lists
   those more than 5 DPS, and three standard errors, from the number on

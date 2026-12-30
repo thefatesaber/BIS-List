@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Obtainable — Warlock Destruction
+# Legacy Thirty BiS — All-time — Warlock Destruction
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,592 DPS (±0.8 / 0.024%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 3,811 DPS (±0.9 / 0.023%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3592 - Warlock Destruction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3811 - Warlock Destruction.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 10.88 > SP 9.74 > Mastery 6.52 > Crit 5.81 > Vers 5.23 > Haste 5.12
+# Stat weights (DPS): Int 11.26 > SP 10.13 > Mastery 6.69 > Crit 6.25 > Haste 5.91 > Vers 5.55
 # ============================================================================
 
 warlock="Fatecastr"
@@ -136,7 +136,7 @@ actions.variables+=/variable,name=trinket_1_will_lose_cast,value=((floor((fight_
 actions.variables+=/variable,name=trinket_2_will_lose_cast,value=((floor((fight_remains%trinket.2.cooldown.duration)+1)!=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(floor((fight_remains%trinket.2.cooldown.duration)+1))!=(floor(((fight_remains-cooldown.summon_infernal.remains)%trinket.2.cooldown.duration)+1))|((floor((fight_remains%trinket.2.cooldown.duration)+1)=floor((fight_remains+(cooldown.summon_infernal.duration-cooldown.summon_infernal.remains))%cooldown.summon_infernal.duration))&(((fight_remains-cooldown.summon_infernal.remains%%trinket.2.cooldown.duration)-cooldown.summon_infernal.remains-variable.trinket_2_buff_duration)>0)))&cooldown.summon_infernal.remains>20
 
 head=merciless_gladiators_felweave_cowl,id=31980,bonus_id=9357,ilevel=45,gem_id=25893/213743,drop_level=30,content_tuning=2659
-neck=chain_of_the_green_flight,id=137311,bonus_id=6710/8810,ilevel=33,gem_id=213500,enchant_id=5890,drop_level=30
+neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/7975/7978/8782/9477,ilevel=33,gem_id=213500/71854/71854,enchant_id=5890,drop_level=30
 shoulders=hatefury_mantle,id=30884,bonus_id=9036,ilevel=42,gem_id=71854/71854,enchant_id=3838,drop_level=30
 back=drape_of_the_messenger,id=46042,bonus_id=9043,ilevel=43,gem_id=71854,enchant_id=3243,drop_level=30
 chest=merciless_gladiators_felweave_raiment,id=31982,bonus_id=9357,ilevel=45,gem_id=71854/71854/71854,enchant_id=6625,drop_level=30,content_tuning=2659
@@ -145,21 +145,21 @@ hands=pharos_gloves,id=45665,bonus_id=9043,ilevel=43,gem_id=71854/71854,enchant_
 waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=71854/71854/71854,drop_level=30
 legs=leggings_of_calamity,id=34181,bonus_id=9037,ilevel=44,gem_id=71854/71854/71854,enchant_id=6541,drop_level=30
 feet=slippers_of_the_seacaller,id=32239,bonus_id=9036,ilevel=42,gem_id=71854/71854,enchant_id=4092,drop_level=30
-finger1=scalebane_signet,id=193768,bonus_id=6710/8810,ilevel=33,gem_id=71854,enchant_id=6110,drop_level=30
-finger2=fleshfused_circle,id=178869,bonus_id=6710/8810,ilevel=33,gem_id=71854,enchant_id=6110,drop_level=30
+finger1=fleshfused_circle,id=178869,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=71854/71854,enchant_id=6110,drop_level=30
+finger2=signet_of_the_highborne_magi,id=134537,bonus_id=6652/6710/8810/10386,ilevel=47,gem_id=71854,enchant_id=6110,drop_level=30
 trinket1=solace_of_the_fallen,id=47432,bonus_id=9047,ilevel=45
 trinket2=gale_of_shadows,id=56462,bonus_id=6652/6710,ilevel=33,drop_level=30
 main_hand=abracadaver,id=51887,bonus_id=9051,ilevel=45,gem_id=71854/71854/71854,enchant_id=2669
 
 # Gear Summary
-# gear_ilvl=40.67
-# gear_stamina=96
-# gear_intellect=191
-# gear_spell_power=31
-# gear_crit_rating=91
-# gear_haste_rating=66
-# gear_mastery_rating=107
-# gear_versatility_rating=55
+# gear_ilvl=41.67
+# gear_stamina=101
+# gear_intellect=198
+# gear_spell_power=30
+# gear_crit_rating=70
+# gear_haste_rating=92
+# gear_mastery_rating=117
+# gear_versatility_rating=50
 # gear_armor=48
 warlock.soul_shards=0
 warlock.default_pet=imp

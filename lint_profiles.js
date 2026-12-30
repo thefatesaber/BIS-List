@@ -55,6 +55,9 @@
 //    of BracketSim's own page) says "in N parts" in its header's Result line
 //    and is stamped "page sim" on the page, which prints "provisional" beside
 //    its number; a whole run carries neither
+//  - a record is run on the character Fate plays in its class: the profile
+//    names it, with its region and realm, and the report beside the profile is
+//    a run of that same character (ROSTER)
 
 const fs = require("fs");
 const path = require("path");
@@ -171,6 +174,35 @@ const RACE_OK = new Map([
   ["shaman/alltime", { race: "pandaren", why: "Restoration's All-Time record is simmed as a Pandaren and its four other records as Orcs; ruled as intended by Fate on 2026-12-07 (\"Pandaren est voulu\")" }],
 ]);
 const racesBySpec = new Map();   // entry id -> [{ key, race, fp }]
+
+// A record is a run of Fate's own character (PROJECT.md, Standing rulings,
+// Characters; his list of 2026-12-07, "whenever I submit to you a simc file,
+// here are the infos I want to be saved", and his word of 2026-12-30: "make
+// sure that all the names, realm and region are mine in all the reports").
+// A list reaches the site from other hands too: a share link shows the gear
+// on its owner's character (Serverman and Maksapostej on the three links of
+// 2026-12-30), and a profile taken from one would land under that name with
+// every gate passing. So a profile of record names the character of its class
+// (case aside: a name that is the list's but for its case stays as written),
+// with its region and realm, and the report beside it is a run of the name
+// the profile writes, in its heading and in the profile it prints. The same
+// table is make_batch_all.py's, which writes the three lines into every file
+// of a batch. Tried on the tree of patch 390, one change at a time on Fury's
+// All-Time record: another name, another region, another realm, no server=
+// line, a second actor line, another class's actor line, a report of another
+// character and a report whose heading alone names another each fail. The
+// name in another case passes the roster and fails on the report, which is
+// the run of the other spelling: a profile and its report are one run. The
+// 146 profiles pass as they stand.
+//   class -> [name, region, realm]
+const ROSTER = {
+  shaman: ["Broadcasting", "us", "thrall"], demonhunter: ["Fateberserkr", "us", "thrall"], priest: ["Fateprayer", "us", "thrall"],
+  warrior: ["gilgammeshh", "us", "moonguard"], mage: ["fateccaster", "us", "thrall"], deathknight: ["Asimiir", "us", "thrall"],
+  druid: ["Promoting", "us", "thrall"], hunter: ["Legacythirty", "us", "thrall"], monk: ["Fateruler", "us", "thrall"],
+  rogue: ["Fatesneak", "us", "thrall"], evoker: ["Fatedefile", "us", "thrall"], warlock: ["Fatecastr", "us", "zuljin"],
+  paladin: ["Exhibiting", "us", "thrall"],
+};
+const REALM_NAME = { thrall: "Thrall", moonguard: "Moon Guard", zuljin: "Zul'jin" };
 
 // Every record of the page has its files (2026-12-09). The loop below reads
 // the profiles it finds, so until this rule a record whose profile and report
@@ -298,6 +330,35 @@ for (const dir of DIRS) {
       else {
         if (!racesBySpec.has(c.id)) racesBySpec.set(c.id, []);
         racesBySpec.get(c.id).push({ key: `${c.id}/${list}${buildId ? "/" + buildId : ""}`, race: rm[1], fp });
+      }
+      // The character: the profile's actor line, region= and server= against
+      // the roster, and the report beside the profile against the profile.
+      if (!isOld(fp)) {
+        const who = ROSTER[c.cls];
+        const actors = lines.map(x => x.match(/^([a-z]+)="?([^"]*)"?$/)).filter(x => x && ROSTER[x[1]]);
+        const val = k => { const x = lines.filter(l => l.startsWith(k + "=")); return x.length === 1 ? x[0].slice(k.length + 1).trim() : null; };
+        if (!who) E(`no character on file for the class "${c.cls}" - ROSTER names Fate's character of each class`);
+        else if (actors.length !== 1) E(`${actors.length} actor lines - a profile of record names one character, ${c.cls}="${who[0]}"`);
+        else {
+          const [, kind, name] = actors[0];
+          if (kind !== c.cls) E(`the actor line is ${kind}="${name}" and the page's entry is a ${c.cls}`);
+          else if (name.toLowerCase() !== who[0].toLowerCase())
+            E(`the character is "${name}" - a record is run on Fate's own ${c.cls}, ${who[0]} (${who[1].toUpperCase()}, ${REALM_NAME[who[2]]}); gear read on another player's link goes on that character before it is run`);
+          if (val("region") !== who[1]) E(`region=${val("region")} - ${who[0]} is on region=${who[1]} (one region= line, the roster's)`);
+          if (val("server") !== who[2]) E(`server=${val("server")} - ${who[0]} is on server=${who[2]} (${REALM_NAME[who[2]]}; one server= line, the roster's)`);
+          const repPath = path.join(dir, fname.replace(/\.simc$/, ".html"));
+          if (fs.existsSync(repPath)) {
+            const rep = fs.readFileSync(repPath, "utf8");
+            const unesc = t => t.replace(/&#160;|&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
+            const hm = rep.match(/<div id="player1"[^>]*>\s*<h2[^>]*>([^<]*)<\/h2>/);
+            const head = hm ? unesc(hm[1]).replace(/\s*:\s*[\d,.]+\s*dps\s*$/i, "").trim() : null;
+            const pm = rep.match(/<div class="player-section profile">[\s\S]*?<p>([a-z]+)=(?:"|&quot;)([^"&<]*)(?:"|&quot;)<br/);
+            if (head == null) E(`the report beside the profile has no player heading to read the character from`);
+            else if (head !== name) E(`the report beside the profile is a run of "${head}" and the profile names "${name}" - the report of record is the run of the profile`);
+            if (!pm) E(`the report beside the profile prints no profile to read the character from`);
+            else if (pm[1] !== kind || unesc(pm[2]) !== name) E(`the report beside the profile prints the profile of ${pm[1]}="${unesc(pm[2])}" and the profile names ${kind}="${name}"`);
+          }
+        }
       }
       // A BracketSim profile: the page agreement checks below apply, the
       // Raidbots house-style rulings do not.

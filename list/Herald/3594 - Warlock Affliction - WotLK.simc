@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — Herald — Warlock Affliction
+# Legacy Thirty BiS — Herald — Affliction Warlock, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,573 DPS (±0.8 / 0.023%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 3,594 DPS (±0.8 / 0.023%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3573 - Warlock Affliction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3594 - Warlock Affliction - WotLK.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 10.82 > SP 10.10 > Crit 6.00 > Vers 5.26 > Mastery 4.75 > Haste 4.73
+# Stat weights (DPS): Int 11.45 > SP 10.24 > Haste 6.74 > Crit 6.04 > Vers 5.19 > Mastery 4.61
 # ============================================================================
 
 warlock="Fatecastr"
@@ -40,9 +40,9 @@ talents=CkQAMrNP5kak+EBqLfUa3dMm+uBMEAzMAAAwALmZWGAAAAAAAAAAAAAAAgBDAYmBYwAAAA
 
 # Default consumables
 potion=haste_potion
-flask=flask_of_distilled_wisdom
+flask=flask_of_supreme_power
 elixir=disabled
-food=skullfish_soup
+food=severed_sagefish_head
 augmentation=disabled
 temporary_enchant=main_hand:superior_wizard_oil
 
@@ -57,7 +57,7 @@ actions.precombat+=/haunt,if=active_enemies<2|(hero_tree.hellcaller&active_enemi
 actions.precombat+=/potion,if=potion.liquid_luster
 
 # Executed every time the actor is available.
-actions=use_item,slot=trinket1,if=bracketsim_trinket_fallback.1
+actions=use_item,slot=trinket2,if=bracketsim_trinket_fallback.2
 actions+=/call_action_list,name=variables
 actions+=/call_action_list,name=end_of_fight
 actions+=/call_action_list,name=ogcd
@@ -170,31 +170,31 @@ actions.variables+=/cycling_variable,name=min_agony,op=min,value=dot.agony.remai
 actions.variables+=/variable,name=malevolence_from_cast,value=0,op=set,if=buff.malevolence.up=0
 actions.variables+=/variable,name=malevolence_from_cast,value=1,op=set,if=prev_gcd.1.malevolence
 
-head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/213743/40155
-neck=glowing_eye_of_mordresh,id=10769,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=5890
-shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=40155/40155,enchant_id=3836
+head=forgotten_shadow_hood,id=37684,bonus_id=1808,ilevel=33,gem_id=68780/40155/40155
+neck=gemshard_heart,id=17707,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=5890
+shoulders=duskhallow_mantle,id=34788,ilevel=33,gem_id=40155/40155,enchant_id=3838
 back=pennant_cloak,id=44005,ilevel=39,gem_id=40155,enchant_id=3243
 chest=vestments_of_the_seawitch,id=30107,ilevel=40,gem_id=40155/40155/40155,enchant_id=6625
 wrists=bindings_of_raging_fire,id=34697,bonus_id=1808,ilevel=33,gem_id=40155/40155,enchant_id=2326
 hands=manaspark_gloves,id=24450,ilevel=33,gem_id=40155/40155,enchant_id=2322
 waist=belt_of_blasting,id=30038,ilevel=40,gem_id=40155/40155/40155
-legs=arans_sorcerous_slacks,id=28212,ilevel=33,gem_id=40155/40155/40155,enchant_id=6541
-feet=sigillaced_boots,id=28406,ilevel=33,gem_id=40155/40155,enchant_id=4069
-finger1=diamondglow_circle,id=109763,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
-finger2=band_of_decaying_rubies,id=137438,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6109
-trinket1=pendant_of_the_violet_eye,id=28727,ilevel=38
-trinket2=gale_of_shadows,id=56462,ilevel=33
+legs=leggings_of_sapphiron,id=39408,ilevel=38,gem_id=40155/40155,enchant_id=6541
+feet=sigillaced_boots,id=28406,ilevel=33,gem_id=40155/40155,enchant_id=4092
+finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=40155,enchant_id=6108
+finger2=agamaggans_clutch,id=6693,bonus_id=1808,ilevel=33,gem_id=213743,enchant_id=6108
+trinket1=dying_curse,id=40255,ilevel=39
+trinket2=pendant_of_the_violet_eye,id=28727,ilevel=38
 main_hand=rod_of_the_blazing_light,id=34608,ilevel=33,gem_id=40155/40155/40155,enchant_id=2669
 
 # Gear Summary
-# gear_ilvl=34.67
-# gear_stamina=104
-# gear_intellect=193
-# gear_spell_power=27
-# gear_crit_rating=84
-# gear_haste_rating=138
+# gear_ilvl=35.40
+# gear_stamina=103
+# gear_intellect=187
+# gear_spell_power=30
+# gear_crit_rating=90
+# gear_haste_rating=120
 # gear_mastery_rating=5
-# gear_versatility_rating=25
+# gear_versatility_rating=41
 # gear_armor=43
 warlock.soul_shards=0
 warlock.default_pet=imp

@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — All-time — Warlock Affliction
+# Legacy Thirty BiS — All-time — Affliction Warlock, Nibelung build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,142 DPS (±0.9 / 0.023%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 4,485 DPS (±2.1 / 0.047%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4142 - Warlock Affliction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 4485 - Warlock Affliction - Nibelung.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 12.32 > SP 11.03 > Crit 6.29 > Haste 6.12 > Vers 6.00 > Mastery 5.53
+# Stat weights (DPS): Int 12.53 > SP 11.22 > Haste 7.04 > Crit 6.80 > Vers 6.19 > Mastery 5.41
 # ============================================================================
 
 warlock="Fatecastr"
@@ -170,29 +170,29 @@ actions.variables+=/variable,name=malevolence_from_cast,value=0,op=set,if=buff.m
 actions.variables+=/variable,name=malevolence_from_cast,value=1,op=set,if=prev_gcd.1.malevolence
 
 head=merciless_gladiators_felweave_cowl,id=31980,bonus_id=9357,ilevel=45,gem_id=25893/213743,drop_level=30,content_tuning=2659
-neck=tuskarr_bone_necklace,id=193666,bonus_id=6652/7975/7978/8782/9477,ilevel=33,gem_id=213488/32196/32196,enchant_id=5437,drop_level=30
-shoulders=hatefury_mantle,id=30884,bonus_id=9036,ilevel=42,gem_id=32196/32218,enchant_id=3838,drop_level=30
+neck=amnesia,id=200210,bonus_id=6652/7975/7978/8782/9477,ilevel=33,gem_id=213488/32218/32218,enchant_id=5437,drop_level=30
+shoulders=merciless_gladiators_felweave_amice,id=31979,bonus_id=9357,ilevel=45,gem_id=32218/32218,enchant_id=3838,drop_level=30,content_tuning=2659
 back=drape_of_the_messenger,id=46042,bonus_id=9043,ilevel=43,gem_id=32218,enchant_id=3243,drop_level=30
 chest=merciless_gladiators_felweave_raiment,id=31982,bonus_id=9357,ilevel=45,gem_id=32218/32218/32218,enchant_id=6625,drop_level=30,content_tuning=2659
-wrists=bracers_of_the_malefic,id=34436,bonus_id=9037,ilevel=44,gem_id=32218,enchant_id=2332,drop_level=30
-hands=pharos_gloves,id=45665,bonus_id=9043,ilevel=43,gem_id=40155/40155,enchant_id=2937,drop_level=30
-waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=40155/40155/40155,drop_level=30
-legs=leggings_of_calamity,id=34181,bonus_id=9037,ilevel=44,gem_id=40155/40155/40155,enchant_id=6541,drop_level=30
-feet=treads_of_the_false_oracle,id=45537,bonus_id=9043,ilevel=43,gem_id=40155/40155,enchant_id=4092,drop_level=30
-finger1=bloodoath_signet,id=178871,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=40155/40155,enchant_id=6108,drop_level=30
-finger2=band_of_the_ancient_dredger,id=159461,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=40155/32196,enchant_id=6108,drop_level=30
+wrists=vindicators_silk_cuffs,id=33913,bonus_id=9357,ilevel=44,gem_id=35760,enchant_id=2326,drop_level=30
+hands=pharos_gloves,id=45665,bonus_id=9043,ilevel=43,gem_id=35760/35760,enchant_id=2937,drop_level=30
+waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=35760/35760/35760,drop_level=30
+legs=leggings_of_calamity,id=34181,bonus_id=9037,ilevel=44,gem_id=35760/35760/35760,enchant_id=6541,drop_level=30
+feet=treads_of_the_false_oracle,id=45537,bonus_id=9043,ilevel=43,gem_id=35760/35760,enchant_id=4069,drop_level=30
+finger1=bloodoath_signet,id=178871,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=35760/35760,enchant_id=6109,drop_level=30
+finger2=stitchfleshs_misplaced_signet,id=178736,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=35760/35760,enchant_id=6109,drop_level=30
 trinket1=gale_of_shadows,id=56462,bonus_id=6652/6710,ilevel=33,drop_level=30
 trinket2=solace_of_the_fallen,id=47432,bonus_id=9047,ilevel=45
-main_hand=abracadaver,id=51887,bonus_id=9049,ilevel=45,gem_id=40155/40155/40155,enchant_id=2669
+main_hand=nibelung,id=50648,bonus_id=9051,ilevel=47,gem_id=35760/35760/35760,enchant_id=2669,drop_level=30
 
 # Gear Summary
-# gear_ilvl=40.73
-# gear_stamina=99
-# gear_intellect=204
-# gear_spell_power=30
-# gear_crit_rating=123
-# gear_haste_rating=130
-# gear_versatility_rating=59
-# gear_armor=48
+# gear_ilvl=41.07
+# gear_stamina=98
+# gear_intellect=199
+# gear_spell_power=32
+# gear_crit_rating=82
+# gear_haste_rating=131
+# gear_versatility_rating=93
+# gear_armor=49
 warlock.soul_shards=0
 warlock.default_pet=imp

@@ -259,6 +259,38 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   read 98 to 137 above their records and Destruction's five 38 to 92 above (on this build a
   warlock's pet gets its energy back faster with its master's haste); Outlaw's ten read 4 to 8 under
   theirs; of the 120 others 116 are within 3 and the four beyond are Windwalker's.
+- `2026-12-30 all in one - summary.csv`: 245 files, run from 16:29 to 16:39 on 2026-12-30
+  (`all-in-one-2026-12-30.zip`: the lot `affliction-destruction-2026-12-30.zip`, 170 files, and the
+  lot `feral-destruction-windwalker-2026-12-30.zip`, 75 files, in one archive on Fate's word, each
+  file as it was cut), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations, their
+  means the csv's numbers (four means a report prints at a half are finer figures the csv has
+  rounded, three down and one up: Affliction's All-Time record, 4,276.50, is 4,276 there and on the
+  page), every run checked against its file, the weapon buffs on wherever a profile names them, the
+  legs that take them off aside; every run is on Fate's own character (Fatecastr, Promoting,
+  Fateruler); the csv came with 246 CRLF pairs and is stored with LF. Folder `0 record` holds
+  fourteen runs with stat weights on, and folders `1 raid buffs`, `2 consumables`, `3 total and
+  power infusion` and `4 armor` their 222 legs, the fourteen baselines among them. Eleven entries
+  are the page's since patch 390, their 175 legs the rows of record of their panels in place of the
+  rows `2026-12-08 full raid set - summary.csv` and `2026-12-08 batch - summary.csv` have under
+  them: `AT - Warlock Affliction`, `AT - Warlock Affliction - Nibelung`, `OB - Warlock Affliction`,
+  `HE - Warlock Affliction`, `HE - Warlock Affliction - WotLK`, `AT - Warlock Destruction -
+  Nibelung`, `OB - Warlock Destruction`, `HE - Warlock Destruction`, `HE - Warlock Destruction -
+  WotLK`, each the stored profile line for line, and `AT - Warlock Destruction fix` and `AT - Druid
+  Feral fix`, each the stored profile with three gear lines changed (the boots and both rings of
+  server58's link gqes3hBdqU; the neck's first gem and both rings' enchant of his link NFi2vnivf8).
+  Three entries feed no panel: `AT - Warlock Destruction` (the list as it was, 3,795, which the fix
+  passes by 16), `AT - Warlock Destruction - Nibelung fix` (the three pieces on that build, 3,908
+  against 3,923) and `AT - Druid Feral - Non-Jackhammer fix` (the gem and enchants on that build,
+  4,522 against 4,527). Each of the 28 record runs and baselines shows the buff tables of its stored
+  report, and each leg its baseline's but for what the leg switches; Feral's two `bare` runs show
+  `bleeding` on the target with the Bleeding box unticked (its own bleeds), and the warlocks' twelve
+  do not. Folder `6 windwalker new rotation` holds nine test runs without stat weights that feed no
+  panel: Windwalker's eight records with their action lines taken out, so that BracketSim plays its
+  list of the day (Druidman's rotation fix: 146 lines, the same on all nine, Spinning Crane Kick 16
+  to 19% of the damage and no Rising Sun Kick), which read 200 to 252 above their numbers (5,105 on
+  All-Time, 4,669 on its Non-Vibroblade build, 4,785 and 4,464 on Obtainable, 4,468, 4,365, 4,149
+  and 4,025 on Herald), and the gear, talents and consumables of server58's link jsJWS6XiXq on the
+  All-Time record's character (4,743).
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

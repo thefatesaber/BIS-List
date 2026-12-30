@@ -7,6 +7,77 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Affliction and Destruction are run again on the new build; two All-Time lists change.
+  Fate ran Affliction's and Destruction's ten records again on 2026-12-30 on BracketSim's build git
+  e0781a7 (WoW 12.1.7.71586, hotfix 2026-12-18), the build Demonology went to earlier in the day.
+  Affliction's five are run as they are stored, line for line: All-Time reads 4,276 (it read 4,142)
+  and its Nibelung build 4,485 (4,349), Obtainable 4,138 (4,005), Herald 3,682 (3,573) and its WotLK
+  build 3,594 (3,497). The whole gain is the imp's Firebolt, 100.0 to 104.4 casts a fight where the
+  five stored reports had 79.0: on this build a warlock's pet gets its energy back faster with its
+  master's haste. No other line of the five reports moves by 3 DPS.
+  Destruction's Obtainable list reads 3,669 (3,592), its Herald list 3,165 (3,127), its WotLK build
+  3,100 (3,048) and the Nibelung build of All-Time 3,923 (3,850), each as stored too. The imp casts
+  86.6 to 93.7 Firebolts on them and carries 33 to 67 of the gain, Lake of Fire 3 to 7; no other
+  line moves by more than 4.
+  Destruction's All-Time list changes three pieces, a fix from a list of server58's that Fate passed
+  the same day (bracketsim.gg/r/gqes3hBdqU), run on his warlock: Slippers of the Seacaller (Black
+  Temple, High Warlord Naj'entus, item level 42) in place of Treads of the False Oracle, Fleshfused
+  Circle (Theater of Pain, Gorechop, 33, two gems) in place of Signet of the False Accuser, and
+  Signet of the Highborne Magi (Darkheart Thicket, Shade of Xavius, its Timewalking version at 47,
+  one gem; new to the page) in place of Arch-Druid's Tainted Seal. Gems and enchants stay: Artful
+  Lava Coral, Precision on the boots, Accord of Mastery on both rings. The list reads 3,811 (it read
+  3,704). As it was, it reads 3,795 on the new build, in the same batch: the three pieces are worth
+  16 and the imp the rest. It gives up haste for critical strike, 15.31% haste from 19.29%, 24.45%
+  crit from 21.04% and 12.40% versatility from 11.54%, and its rotation shows Incinerate at 110
+  casts where it showed 115. On the Nibelung build the same three pieces read 3,908 against 3,923,
+  so that build keeps its boots and rings.
+  Feral's All-Time list takes a fix from the same list (bracketsim.gg/r/NFi2vnivf8), run on Fate's
+  druid: Versatile Ruby in the first socket of Amnesia where Quick Emerald was, and Accord of
+  Critical Strike on both rings where Accord of Haste was. It reads 4,623 (it read 4,615, and reads
+  4,615 as it was on the new build): 33.87% crit from 31.46%, 25.37% haste from 28.10%. Its rotation
+  shows Shred at 157 casts where it showed 159. On the Non-Jackhammer build the same change reads
+  4,522 against 4,527, so that build stays as it is.
+  The eleven Buff worth panels are measured again in the same batch, 175 runs. On the ten warlock
+  panels what speeds the imp up is worth more: Power Infusion 16 to 23 more, Drums 10 to 18, Total
+  17 to 37 and Consumables 4 to 15; no other row moves by more than 8. Feral's fifteen rows move by
+  8 at most.
+  On the boards Affliction passes Devastation on All-Time and on Obtainable, 13th (from 14th), and
+  Outlaw on Herald, 14th (from 15th). Destruction passes Balance on Herald, 16th (from 17th), and
+  stays 16th on All-Time and Obtainable; Feral stays 8th on All-Time. Among the WotLK builds
+  Affliction is 13th (from 14th, passing Frost Mage) and Destruction 16th (from 18th, passing
+  Enhancement and Balance).
+  The same batch tried Windwalker's eight records on the rotation BracketSim now plays by default
+  (Druidman's fix: Spinning Crane Kick as a Chi spender, and no Rising Sun Kick). They read 200 to
+  252 above the page, All-Time 5,105 where the page shows 4,883. The page keeps Windwalker's numbers
+  until its runs of record are back. They are cut with Crane Vortex (15% more Spinning Crane Kick
+  damage) in place of Rising Star (a bonus to Rising Sun Kick), as server58's own Windwalker list
+  has it (bracketsim.gg/r/jsJWS6XiXq). That list, which wears no Vibroblade, reads 4,743 on Fate's
+  monk with the same rotation, under his All-Time list at 5,105.
+- [repo] list: the eleven runs of record on git e0781a7 and the batch's summary are filed.
+  Profile and report of each of the eleven take their new number in the name (All-time: 4276 -
+  Warlock Affliction, 4485 - Warlock Affliction - Nibelung, 3811 - Warlock Destruction, 3923 -
+  Warlock Destruction - Nibelung, 4623 - Druid Feral; Obtainable: 4138 - Warlock Affliction, 3669 -
+  Warlock Destruction; Herald: 3682 - Warlock Affliction, 3594 - Warlock Affliction - WotLK, 3165 -
+  Warlock Destruction, 3100 - Warlock Destruction - WotLK). Nine profiles are the stored ones with
+  five header lines written again; Destruction's and Feral's All-Time profiles change three gear
+  lines as well. `list/Buff worth/2026-12-30 all in one - summary.csv` is the batch's summary, 245
+  runs: 186 of them are the page's since this entry, and 59 feed nothing (the old gear of
+  Destruction's All-Time list, the two builds tried on a fix that reads lower, nine Windwalker test
+  runs). 146 records, 82 lists and 64 builds: 16 are runs on git e0781a7, 26 on 0429222 and 104 on
+  d57cd60.
+- [repo] lint_profiles.js holds a record to Fate's own character, in the profile and in its report.
+  A profile of record names the character Fate plays in its class (case aside), with its region and
+  realm, and the report beside it is a run of the name the profile writes, in its heading and in the
+  profile it prints (ROSTER, the same table as make_batch_all.py's). Fate, 2026-12-30: "make sure
+  that all the names, realm and region are mine in all the reports". The 146 profiles and reports
+  pass as they stand; eleven write the name without its capital (fateberserkr on four, fatesneak on
+  four, fateruler on two, legacythirty on one), which the rule lets be.
+- [repo] gamedata.json is rebuilt on SimulationCraft's midnight branch, 2b8e9c6 (WoW 12.1.7.71586).
+  Two ids come in with the fixes: Signet of the Highborne Magi (134537) and Versatile Ruby (213461).
+  Four go, named by no row or profile since the three runs with The Jackhammer left the tree:
+  Stormrage Signet Ring (150524), Inscribed Pyrestone (32217), Vengeful Gladiator's Plate Chestpiece
+  (33728) and Apocalypse's Advance (54578). No entry that stays changes between the two commits (it
+  was 59dceae, WoW 12.1.7.71401).
 - [page] Demonology is run again on BracketSim's new build: 33 to 35 higher on its three lists.
   Fate ran Demonology's five records again on 2026-12-30 on BracketSim's build git e0781a7 (WoW
   12.1.7.71586, hotfix 2026-12-18), each as it is stored, line for line: All-Time reads 3,467 (it
