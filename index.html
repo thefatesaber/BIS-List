@@ -542,35 +542,52 @@ a.tbtn{text-decoration:none}
 .key[hidden]{display:none}
 .key li{display:flex; align-items:baseline; gap:7px; min-width:0}
 .key .hm, .key .vtag{margin-left:0; flex:none}
-/* ---------- rotation (2026-12-29) ----------
+/* ---------- rotation (2026-12-29; two blocks, icons and shares 2026-12-30) ----------
    Under the gear table: the lines of the action list that the run of record
-   executed, in the list's own order, each with when it is used and how many
-   times a fight. The rows come from assets/rotations.js (rotationdata.js). */
+   executed. Two tables: Cooldowns (potion, on-use items, racials, an ability
+   cast fewer than 10 times a fight), unnumbered, then Priority, numbered in
+   the list's own order. A row: icon, ability, when, the ability's share of
+   the damage as a bar and a number, casts a fight. The rows come from
+   assets/rotations.js (rotationdata.js). */
 .rotation{margin:22px 0 0}
 .rotation[hidden]{display:none}
 .rotation .chead h3{color:var(--cc,var(--dust))}
-.rothead, .rot li{display:grid; grid-template-columns:26px minmax(0,230px) minmax(0,1fr) 62px; gap:0 16px; padding:8px 14px; align-items:baseline}
+.rotation .ledger + .ledger{margin-top:12px}
+.rothead, .rot li{display:grid; grid-template-columns:22px 28px minmax(0,220px) minmax(0,1fr) 168px 44px; gap:0 14px; padding:7px 14px; align-items:center}
 .rothead{background:var(--void); color:var(--dim); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em;
-  border-bottom:1px solid var(--edge)}
+  border-bottom:1px solid var(--edge); padding-top:8px; padding-bottom:8px}
 .rothead span:first-child, .rothead span:last-child{text-align:right}
 .rot{list-style:none; margin:0; padding:0}
 .rot li{border-bottom:1px solid var(--edge); background:var(--slate)}
 .rot li:nth-child(even){background:var(--slate2)}
 .rot li:last-child{border-bottom:0}
 .rot .rn{color:var(--dim); font-family:var(--mono); font-size:12.5px; text-align:right; font-variant-numeric:tabular-nums}
+.rot .ri{width:28px; height:28px; border-radius:4px; border:1px solid var(--edge); background:var(--void); overflow:hidden; box-sizing:border-box}
+.rot .ri img{display:block; width:100%; height:100%}
 .rot .rs{min-width:0; font-size:14.5px; font-weight:500; color:var(--parchment)}
 .rot .rs a{color:inherit; text-decoration:none; transition:color .15s ease}
 .rot .rs a:hover{text-decoration:underline}
 .rot .rs a ins, .rot .rs a del, .rot .rs a span[class*="icon"]{display:none !important}
 .rot .rw{min-width:0; color:var(--dust); font-size:13px; line-height:1.4}
 .rot .rw.any{color:var(--dim)}
+.rot .rd{display:flex; align-items:center; gap:8px; min-width:0}
+.rot .rd i{flex:1; height:6px; border-radius:3px; background:var(--void); overflow:hidden}
+.rot .rd i b{display:block; height:100%; border-radius:3px; background:var(--cc,var(--dust))}
+.rot .rd span{width:46px; text-align:right; color:var(--parchment); font-family:var(--mono); font-size:12.5px; font-variant-numeric:tabular-nums}
 .rot .rc{color:var(--parchment); font-family:var(--mono); font-size:13px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
 .rotnote{margin:10px 2px 0; color:var(--dim); font-size:12px; line-height:1.5}
+@media (max-width:1180px){
+  .rothead, .rot li{grid-template-columns:22px 28px minmax(0,190px) minmax(0,1fr) 112px 40px; gap:0 12px}
+}
 @media (max-width:700px){
-  .rothead{display:none}
-  .rot li{grid-template-columns:22px minmax(0,1fr) auto; gap:2px 10px; padding:8px 12px}
-  .rot .rw{grid-column:2 / -1; grid-row:2}
+  .rothead{display:block; padding:8px 12px}
+  .rothead span:not(.rk){display:none}
+  .rot li{grid-template-columns:18px 28px minmax(0,1fr) auto; gap:3px 10px; padding:8px 12px}
+  .rot .rw{grid-column:3 / -1; grid-row:2}
   .rot .rw.any{display:none}
+  .rot .rd{grid-column:3 / -1; grid-row:3}
+  .rot .rd:empty{display:none}
+  .rot .rc{grid-column:4; grid-row:1}
   .rot .rc::after{content:" casts"; color:var(--dim); font-family:var(--sans, inherit); font-size:11px}
 }
 .actions{margin-top:16px; display:flex; gap:10px; align-items:center}
@@ -862,7 +879,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <dt>Builds</dt>
     <dd>A list can carry more than one build. The first pill is the <b>number of record</b>: the one the tabs, the class list and Rankings show. A build tagged <b>RNG ceiling</b> wears Nibelung: its number reads above the number of record, but its Val'kyr summons are pure RNG, so the build without it stays the one of record. On Herald of the Titans, the <b>WotLK</b> build wears Classic, TBC and WotLK gear only. A <b>Non-Vibroblade</b> or <b>Non-Jackhammer</b> build is the list without that weapon, for a character that does not have it.</dd>
     <dt>Rotation</dt>
-    <dd>Under each list, the priority list its sim played: the lines of SimulationCraft's action list that the run executed, top priority first, with the condition of each in plain words and its casts in the 300-second fight. A line with nothing under <b>When</b> is used whenever it is available. It is the sim's rotation on one target, not a guide to every situation.</dd>
+    <dd>Under each list, what its sim played: the lines of SimulationCraft's action list that the run executed, each with its condition in plain words. <b>Cooldowns</b> holds the potion, on-use items, racials and any ability cast fewer than 10 times in the 300-second fight; <b>Priority</b> holds the rest, top priority first. A line with nothing under <b>When</b> is used whenever it is available. <b>Share of damage</b> is the part of the run's damage the ability did, a pet's part included, and the line under the tables names the damage that has no button (auto attacks, pets, procs). It is the sim's rotation on one target, not a guide to every situation.</dd>
     <dt>Badges</dt>
     <dd>HM only, Socket Proc, Crafter only, Engineer only and Scribe only are explained in the key under each list.</dd>
     <dt>Changes</dt>
@@ -921,11 +938,8 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <ul class="key" id="key" role="list" aria-label="Key to the badges" hidden></ul>
     <section class="rotation" id="rotation" aria-labelledby="rothd" hidden>
       <div class="chead"><h3 id="rothd">Rotation</h3></div>
-      <div class="ledger">
-        <div class="rothead" aria-hidden="true"><span>#</span><span>Ability</span><span>When</span><span title="Casts in the 300-second fight, averaged over the run of record">Casts</span></div>
-        <ol class="rot" id="rotlines"></ol>
-      </div>
-      <p class="rotnote">Single target, in priority order: use the highest line that is available and whose condition is met. These are the lines the sim of record executed, with its casts in the 300-second fight.</p>
+      <div id="rotblocks"></div>
+      <p class="rotnote" id="rotnote"></p>
     </section>
     <p class="credit" id="creditline" hidden></p>
     <div class="actions">
@@ -3486,25 +3500,41 @@ function renderOverview(){
     + "<p class=\"ovnote\">The small number is the spec's place on that list. "
     + "WotLK is the Herald list's build with Classic, TBC and WotLK gear only.</p>";
 }
-/* Rotation (2026-12-29). window.ROTATIONS, from assets/rotations.js, maps a
-   record (entry | list | build, the build empty for the number of record) to
-   its rows: kind (s spell, i item), Wowhead id, name, when, casts a fight.
-   A record with no rows (a preview, a file not yet read) shows no section.
-   The file is deferred and calls this itself when it lands after the list. */
+/* Rotation (2026-12-29; two blocks, icons and shares 2026-12-30).
+   window.ROTATIONS, from assets/rotations.js, maps a record (entry | list |
+   build, the build empty for the number of record) to { rows, rest, other }.
+   A row: kind (s spell, i item), Wowhead id, name, when, casts a fight, block
+   (1 Cooldowns, 0 Priority), icon name, share of the damage in % (0: none of
+   its own). rest: the largest sources of damage no row shows, [name, %];
+   other: what is left. A record with no rows (a preview, a file not yet
+   read) shows no section. The file is deferred and calls this itself when it
+   lands after the list. */
 function drawRotation(){
   const box = $("rotation"), R = window.ROTATIONS;
-  const rows = R && !state.ov && R[state.cls + "|" + state.list + "|" + (state.build || "")];
-  box.hidden = !rows || !rows.length;
-  if (box.hidden) { $("rotlines").innerHTML = ""; return; }
+  const d = R && !state.ov && R[state.cls + "|" + state.list + "|" + (state.build || "")];
+  box.hidden = !d || !d.rows.length;
+  if (box.hidden) { $("rotblocks").innerHTML = ""; return; }
   const c = entryOf(state.cls);
   if (c) box.style.setProperty("--cc", c.color);
-  $("rotlines").innerHTML = rows.map((r, i) => {
+  const top = Math.max(1, ...d.rows.map(r => r[7]));
+  const pc = v => v.toFixed(1) + "%";
+  const row = (r, n) => {
     const url = r[1] ? "https://www.wowhead.com/" + (r[0] === "i" ? "item=" : "spell=") + r[1] : "";
-    return '<li><span class="rn">'+(i + 1)+'</span>'
+    return '<li><span class="rn">'+n+'</span>'
+      + '<span class="ri">'+(r[6] ? '<img src="https://wow.zamimg.com/images/wow/icons/medium/'+esc(r[6])+'.jpg" alt="" loading="lazy" onerror="this.remove()">' : '')+'</span>'
       + '<span class="rs">'+(url ? '<a href="'+url+'" target="_blank" rel="noopener">'+esc(r[2])+'</a>' : esc(r[2]))+'</span>'
       + '<span class="rw'+(r[3] ? '' : ' any')+'">'+(r[3] ? esc(r[3]) : 'Whenever available')+'</span>'
-      + '<span class="rc">'+(r[4] > 0 ? r[4].toLocaleString("en-US") : "<1")+'</span></li>';
-  }).join("");
+      + '<span class="rd">'+(r[7] ? '<i><b style="width:'+(r[7] / top * 100).toFixed(1)+'%"></b></i><span>'+pc(r[7])+'</span>' : '')+'</span>'
+      + '<span class="rc">'+(r[4] > 0 ? r[4] : "<1")+'</span></li>';
+  };
+  const block = (title, rows, numbered) => !rows.length ? "" :
+    '<div class="ledger"><div class="rothead" aria-hidden="true"><span>'+(numbered ? "#" : "")+'</span><span></span><span class="rk">'+title+'</span><span>When</span>'
+    + '<span>Share of damage</span><span title="Casts in the 300-second fight, averaged over the run of record">Casts</span></div>'
+    + '<ol class="rot" aria-label="'+title+'">'+rows.map((r, i) => row(r, numbered ? i + 1 : "")).join("")+'</ol></div>';
+  $("rotblocks").innerHTML = block("Cooldowns", d.rows.filter(r => r[5]), false) + block("Priority", d.rows.filter(r => !r[5]), true);
+  const rest = d.rest.map(x => esc(x[0]) + " " + pc(x[1])).concat(d.other >= 0.1 ? [(d.rest.length ? "other " : "") + pc(d.other)] : []);
+  $("rotnote").innerHTML = (rest.length ? "Damage with no button of its own: " + rest.join(", ") + ". " : "")
+    + "Single target. Priority is in order: use the highest line that is available and whose condition is met; cooldowns go out as their line says. These are the lines the sim of record executed, with its casts in the 300-second fight.";
   whRefresh();
 }
 window.drawRotation = drawRotation;

@@ -7,6 +7,25 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] The Rotation section splits cooldowns from priority and adds icons and damage shares.
+  Fate asked how the section could be better and took three of the answers together. Each rotation
+  is now two tables. Cooldowns holds the potion, on-use items, racials and any ability the run casts
+  fewer than 10 times in the 300-second fight (about once in 30 seconds), unnumbered; Priority holds
+  the rest, numbered from 1 in the sim's order. Each line has its ability's icon, and a Share of
+  damage column: the part of the run's damage the ability did, as a bar and a number, a pet's part
+  included (Beast Mastery's Kill Command is its pets' 23.2%). An ability on two lines has its share
+  on the line that casts it most. The line under the tables names the damage with no button of its
+  own, such as auto attacks, pets and procs, so a rotation adds up to 100%. The casts stay.
+  The rule moves a few abilities a reader may expect in the priority list: Fury's Wrecking Throw
+  (7 casts) and Shadow's Shadow Word: Death (6) are in Cooldowns.
+- [tooling] rotationdata.js reads the damage table and writes each row's block, icon and share.
+  The shares come from the report's damage table, a row with rows under it at its bracketed total.
+  A pet that is not out all fight (Nibelung's Val'kyr) is printed at its damage while out, so where
+  the table adds up to more than 100% the pets' rows are scaled to what the character's own rows
+  leave; a table that still does not add up to 100% within 1.5 is an error. Icon names are in
+  rotationicons.json (171 spells from WoWAnalyzer's tables, Glacial Spike and 7 items from Wowhead);
+  an ability with no icon there is an error that names it. assets/rotations.js changes shape: a
+  record is { rows, rest, other }.
 - [page] Windwalker moves to the new rotation and Crane Vortex: 326 to 349 higher on its lists.
   Fate ran Windwalker's eight records again on 2026-12-30 with the rotation BracketSim plays by
   default on its build git e0781a7, the fix of Druidman's that server58's Windwalker list was posted

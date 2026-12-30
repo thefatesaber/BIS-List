@@ -2961,6 +2961,16 @@ lists' records again and the runs with The Jackhammer left the page (Standing ru
 Jackhammer is off Retribution, Arms and Unholy): the three entries have no `builds.alltime` and no
 `buildLabel.alltime`. 64 builds: 22 on All-Time, five on Obtainable and 37 on Herald.
 `non-jackhammer` is left on Feral's All-Time list alone.
+Rotation since patch 392 (2026-12-30): a record of `window.ROTATIONS` is `{ rows, rest, other }`.
+A row is `[kind, id, name, when, casts, block, icon, share]`: block 1 is the Cooldowns table and
+0 the Priority table, icon is the icon's file name (empty for "On-use trinkets"), share is the
+ability's part of the run's damage in % (0 when it has none of its own). `rest` is the three
+largest sources of damage that no row shows, `[name, %]`, and `other` what is left of 100. Fate's
+rule for the Cooldowns table (2026-12-30, "this is perfect"): a potion, an on-use item, a racial,
+and an ability cast fewer than 10 times in the fight over all its lines. He took the three changes
+together from a list of eight (the other five, not done: an opener line, marking what differs on
+a build, folding rare lines, the rotation in "Copy list as text", his review of the sentences).
+The paragraph below is the section as patch 387 made it; its row shape is superseded.
 Rotation (2026-12-29, patch 387): not in `index.html`. `assets/rotations.js` sets
 `window.ROTATIONS`, a map from a record (`<entry id>|<list>|<build id>`, the build empty for the
 number of record) to its rows `[kind, id, name, when, casts]`: kind `s` for a spell and `i` for an
@@ -5361,6 +5371,15 @@ gated on `validate.js` monotonicity against the untouched lists.
   pages carry a mark). The page's Copy link button gives these
   addresses; an address with no page, a build since renamed say, falls
   to 404.html, which sends it to the view by its name.
+- `rotationdata.js` since patch 392 (2026-12-30) also reads each report's damage table for the
+  shares (a row with rows under it at its bracketed total; pets' rows added to the button of the
+  same name; pets scaled when a pet that is not out all fight makes the table pass 100%), sorts
+  rows into Cooldowns and Priority (`RACIALS`, `CD_CASTS`), and takes each icon from
+  `rotationicons.json`. That file is written by hand: spell icons from WoWAnalyzer's
+  `src/common/SPELLS` and `TALENTS` (by id, by name where the id differs), item icons from
+  Wowhead's tooltip data. A new ability or item with no icon stops the tool, which names it; add
+  the icon name Wowhead shows on its page. Two more errors: a damage table that does not add up to
+  100% within 1.5, and an id with no icon.
 - `node rotationdata.js` writes `assets/rotations.js`, the Rotation section's rows (2026-12-29,
   patch 387); `--check` exits 1 when the file is not what a rebuild would write and is a CI step;
   `--dump` prints every record's lines with their conditions as simplified. Run it in every patch

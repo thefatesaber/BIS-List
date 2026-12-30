@@ -117,7 +117,33 @@ function readReport(fp) {
   const talents = new Set();
   const tt = s.match(/<table class="sc talents">[\s\S]*?<\/table>/g) || [];
   for (const t of tt) { const are = /<a href="[^"]*spell=\d+">([\s\S]*?)<\/a>/g; let a; while ((a = are.exec(t))) talents.add(tok(unesc(a[1]))); }
-  return { lists, spellOf, byName, talents };
+  // the damage table: a source's share of the character's damage, pets' rows
+  // included (a pet's Kill Command is the button's damage). A row that has
+  // rows under it carries their total in brackets, and those rows are skipped.
+  // A pet that is not out all fight (Nibelung's Val'kyr) is printed at its
+  // damage while out, so the pets' rows can add up to more than their part:
+  // they are then scaled to what the character's own rows leave of 100%.
+  const dmg = new Map(), own = new Map(), pets = new Map();
+  let inPet = false;
+  const d0 = s.indexOf(">Damage Stats<"), d1 = s.indexOf("Simple Action Stats", d0);
+  if (d0 > 0) {
+    // row by row: a details row holds a table of its own
+    for (const row of s.slice(d0, d1 > 0 ? d1 : undefined).split(/<tr(?=[\s>])/)) {
+      const cl = (row.match(/^\s+class="([^"]*)"/) || [])[1] || "";
+      if (!cl && /<t[dh][^>]*>\s*(?:<[^>]+>\s*)*pet - /.test(row.slice(0, 600))) inPet = true;
+      if (!/\btoprow\b/.test(cl) || /\bchildrow\b/.test(cl)) continue;
+      const cells = (row.match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/g) || []).slice(0, 3).map(c => unesc(c.replace(/<[^>]+>/g, "")).trim());
+      if (cells.length < 3) continue;
+      const nm = cells[0].replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const pc = cells[2].match(/\(([\d.]+)%\)/) || cells[2].match(/^()([\d.]+)%/);
+      if (nm && pc) { const m = inPet ? pets : own; m.set(nm, (m.get(nm) || 0) + +(pc[1] || pc[2])); }
+    }
+    const sum = m => [...m.values()].reduce((a, v) => a + v, 0);
+    const k = sum(own) + sum(pets) > 100.5 && sum(pets) > 0 ? Math.max(0, 100 - sum(own)) / sum(pets) : 1;
+    for (const [n, v] of own) dmg.set(n, v);
+    for (const [n, v] of pets) dmg.set(n, (dmg.get(n) || 0) + v * k);
+  }
+  return { lists, spellOf, byName, talents, dmg };
 }
 
 function readProfile(fp) {
@@ -299,11 +325,23 @@ const TEXT = require("./rotationtext.js");
 // a sentence that follows a list's own loses its capital, unless it opens on a name
 const LOWER = /^(At|When|Whenever|With|During|Out|Outside|In|On|Below|Above|From|Once|Under|Just|Right|Within|Not|No|Its|About|Filler|Off|For|Fewer|Every|Between|Target) /;
 const NAMES = { use_items: "On-use trinkets", potion: "Potion" };
+// The Cooldowns block (2026-12-30, Fate's rule): a potion, an on-use item, a
+// racial, and an ability the run casts fewer than 10 times in the 300-second
+// fight over all of its lines (about once in 30 seconds). The rest is the
+// priority list.
+const RACIALS = new Set(["blood_fury", "berserking", "fireblood", "ancestral_call", "arcane_torrent", "lights_judgment",
+  "bag_of_tricks", "shadowmeld", "arcane_pulse", "haymaker", "rocket_barrage", "war_stomp", "stoneform", "quaking_palm"]);
+const CD_CASTS = 10;
+const ICONS = JSON.parse(fs.readFileSync(path.join(ROOT, "rotationicons.json"), "utf8"));
+// what a damage row that is no button is called under the table
+const restName = n => /^(auto_attack.*|melee_(main|off)_hand|cat_melee|main_hand|off_?hand|auto attack)$/i.test(n) ? "Auto attack"
+  : n === "melee" ? "Pet melee" : n === "smite" ? "Nibelung's Val'kyr"
+  : /^[a-z_]+$/.test(n) ? n.split("_").map((w, i) => i ? w : w[0].toUpperCase() + w.slice(1)).join(" ") : n;
 const title = t => t.split("_").map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
 
 // ---------------------------------------------------------------------- main
 const CLASSES = loadPage();
-const errs = [], data = {}, missing = new Map(), used = new Set();
+const errs = [], data = {}, missing = new Map(), used = new Set(), noIcon = new Map();
 let nrec = 0, nlines = 0;
 for (const r of records(CLASSES)) {
   if (r.files.length !== 1) { errs.push(`${r.key}: ${r.files.length} reports in ${path.relative(ROOT, r.dir)} for this record`); continue; }
@@ -340,20 +378,41 @@ for (const r of records(CLASSES)) {
       const p = r.cons.potion; kind = "i"; id = p ? p.wowhead : 0; name = p ? p.item : "Potion";
     } else if (sp) { id = sp.id; name = sp.name; }
     else { name = NAMES[ln.action] || title(ln.action); }
-    rows.push([kind, id, name, txt, Math.round(ln.count)]);
+    const icon = id ? (ICONS[kind === "i" ? "item" : "spell"][id] || "") : "";
+    if (id && !icon) noIcon.set(`${kind === "i" ? "item" : "spell"} ${id}`, name);
+    rows.push([kind, id, name, txt, Math.round(ln.count), kind === "i" || ln.action === "use_items" || RACIALS.has(ln.action) ? 1 : 0, icon, 0]);
     nlines++;
   }
   // the same button on two lines running with the same sentence is one row
   const merged = [];
   for (const x of rows) { const p = merged[merged.length - 1]; if (p && p[1] === x[1] && p[2] === x[2] && p[3] === x[3]) p[4] += x[4]; else merged.push(x); }
-  data[r.key] = merged;
+  // the block of each row, by its button's casts over all of its lines
+  const casts = new Map();
+  for (const x of merged) casts.set(x[2], (casts.get(x[2]) || 0) + x[4]);
+  for (const x of merged) if (casts.get(x[2]) < CD_CASTS) x[5] = 1;
+  // a button's share of damage goes on the line that casts it most
+  const taken = new Set();
+  for (const x of [...merged].sort((a, b) => b[4] - a[4])) {
+    if (x[0] !== "s" || taken.has(x[2]) || !rep.dmg.has(x[2])) continue;
+    taken.add(x[2]); x[7] = +rep.dmg.get(x[2]).toFixed(1);
+  }
+  // the damage no row shows: the three largest sources by name, and the rest
+  const rest = new Map();
+  for (const [n, v] of rep.dmg) if (!taken.has(n)) rest.set(restName(n), (rest.get(restName(n)) || 0) + v);
+  const top = [...rest].filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => [x[0], +x[1].toFixed(1)]);
+  const shown = merged.reduce((a, x) => a + x[7], 0) + top.reduce((a, x) => a + x[1], 0);
+  const all = [...rep.dmg.values()].reduce((a, v) => a + v, 0);
+  if (Math.abs(all - 100) > 1.5) errs.push(`${path.relative(ROOT, fp)}: the damage table adds up to ${all.toFixed(1)}%`);
+  data[r.key] = { rows: merged, rest: top, other: Math.max(0, +(all - shown).toFixed(1)) };
 }
 for (const [k, v] of missing) errs.push(`no text for ${k.replace("\t", ": ")}\n      ${v}`);
+for (const [k, v] of noIcon) errs.push(`rotationicons.json has no icon for ${k} (${v})`);
 // a sentence no record reads has outlived its line
 for (const sp of Object.keys(TEXT)) for (const k of Object.keys(TEXT[sp])) if (!used.has(`${sp}\t${k}`)) errs.push(`rotationtext.js: ${sp}: "${k}" is the sentence of a line no record has any more`);
 
 const body = "// Written by rotationdata.js from the reports in list/. Do not edit by hand.\n"
-  + "// A record (spec|list|build) -> its rows: kind (s spell, i item), id, name, when, casts a fight.\n"
+  + "// A record (spec|list|build) -> rows: kind (s spell, i item), id, name, when, casts a fight, block\n"
+  + "// (1 cooldowns, 0 priority), icon, share of damage in %; rest: the largest sources no row shows; other.\n"
   + "window.ROTATIONS = {\n" + Object.keys(data).map(k => JSON.stringify(k) + ":" + JSON.stringify(data[k])).join(",\n") + "\n};\n"
   + "window.drawRotation && window.drawRotation();\n";
 if (MODE === "dump") { console.log(`\n${nrec} records, ${nlines} lines, ${missing.size} without text`); for (const e of errs) console.error("ERROR " + e); process.exit(0); }
