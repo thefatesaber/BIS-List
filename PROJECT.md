@@ -2721,10 +2721,10 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   Destruction 16th on Herald. Outlaw: nothing is run again for it unless Fate asks, 5 DPS being the
   margin within which the rulings do not tell two whole runs apart (Standing rulings, A build
   without the weapon).
-- Windwalker's rotation and talent (2026-12-30): OPEN until the lot `windwalker-2026-12-30.zip` is
-  back. server58's message of that day's batch carried a third All-Time link, "WW All time after
-  rotation fix from Druidman" (bracketsim.gg/r/jsJWS6XiXq, kept until 28 January: a run of
-  2026-12-29 on git e0781a7, 4,764.3, on a Tauren named Maksapostej). It is not the site's list:
+- Windwalker's rotation and talent (2026-12-30): CLOSED the same day by patch 391, on the lot
+  `windwalker-2026-12-30.zip`. server58's message of that day carried a third All-Time link, "WW All
+  time after rotation fix from Druidman" (bracketsim.gg/r/jsJWS6XiXq, kept until 28 January: a run
+  of 2026-12-29 on git e0781a7, 4,764.3, on a Tauren named Maksapostej). It is not the site's list:
   Eskhandar's Right Claw and Hand of the Deceiver and no Vibroblade, Wastewalker Helm, Gloves of the
   Endless Dark, Fleshfused Circle (33) and Arch-Druid's Tainted Seal (47) where the All-Time list
   has Frayed Scoundrel's Cap, Leather Gauntlets of the Sun and the two rings at 51, a flask and
@@ -2753,13 +2753,12 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   prints (so the leg with Power Infusion and the rotation's line out can be cut, the list still
   naming `invoke_external_buff`), Rising Star for Crane Vortex (the link's string), and
   `monk="fateruler"` for the roster's spelling on the two profiles that wrote it so. Each file but
-  its action, talents and actor lines is the file the generator writes on the published tree. To do
-  when it returns: each record against its test run (above it, by about 15% of its Spinning Crane
-  Kick); the All-Time Non-Vibroblade build against the link's 4,743 (the higher lands; the old build
-  where the two are within 5); sentences in rotationtext.js for the conditions of `crane_st` and of
-  the `zenith` line that fire; the talents on the page and its talent data; and the eight panels.
-  Not looked at: the link's consumables on the site's gear, and whether another pick should move
-  with the rotation.
+  its action, talents and actor lines is the file the generator writes on the published tree. It
+  came back at 17:38 and landed (Wave workflow, patch 391): each record reads 98 to 128 above its
+  test run, where 15% of its Spinning Crane Kick came to 98 to 129, and the All-Time Non-Vibroblade
+  build reads 4,775, 32 above the link's 4,743, so the build keeps its gear. Not looked at, and
+  left: the link's consumables on the site's gear, its helm and gloves beside the site's rings, and
+  whether another pick should move with the rotation.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -5136,6 +5135,77 @@ and the opened "How to read this" panel at 1,400, 1,024, 768, 390 and 320 px, no
 error or a sideways overflow, the Rankings rows reading as above. It goes out by a push from the
 working session on Fate's go. Windwalker's lot (`windwalker-2026-12-30.zip`) is handed to him with
 it.
+
+Windwalker on the rotation fix and Crane Vortex (2026-12-30, patch 391). Fate ran the lot handed
+with patch 390 from 17:22 to 17:35 (`windwalker-2026-12-30.zip`; Open rulings, Windwalker's rotation
+and talent; list/Buff worth/README.md): the eight runs of record with stat weights and their 128
+legs. All 136 are whole runs of 20,000 iterations on git e0781a7, all Fateruler's, and each mean is
+the summary's number (three legs print a mean at a half). Each run was read against the file that
+ran: the talents, consumables and gear lines its report prints are the file's on all 136, no weapon
+buff is missing, each of the 16 record runs and baselines shows the buff tables of its stored report
+but for Mortal Wounds on the target (no Rising Sun Kick is cast), and each leg its baseline's but
+for what it switches; the leg with Power Infusion and the list's own line in shows no Power
+Infusion, as on the old list. The eight records: All-Time 5,232 (5,232.40, plus or minus 1.7; it
+read 4,883), its Non-Vibroblade build 4,775 (4,774.75, 1.7; 4,458), Obtainable 4,902 (4,902.47, 1.6;
+4,576), its Non-Vibroblade build 4,580 (4,579.68, 1.6; 4,212), Herald 4,573 (4,572.78, 1.6; 4,236),
+its WotLK build 4,472 (4,471.83, 1.6; 4,147), its Non-Vibroblade build 4,254 (4,254.24, 1.6; 3,918)
+and its WotLK Non-Vibroblade build 4,124 (4,123.58, 1.6; 3,825). Against its test run of 16:29 on
+the same list with Rising Star, each reads 98 to 128 higher, what 15% of its Spinning Crane Kick
+came to (98 to 129); Spinning Crane Kick is 750 to 986 DPS on the eight, 18.2 to 19.1% of the
+damage. A record run and its baseline leg, two runs of one file, are 2.6 to 7.3 apart, beyond their
+stated error, as Windwalker's runs were before (the four beyond 3 in the afternoon's control were
+its own). The All-Time Non-Vibroblade build reads 32 above the link's 4,743 and keeps its gear. A
+profile of record is the file of the lot under its header: the stored profile with five header lines
+written again, its 134 action lines replaced by the 146 of the new list, the talents line, and the
+actor line on the two that wrote fateruler; each report prints it line for line (region= and server=
+aside). The reports' CRLF pairs (107 on the two WotLK builds, 109 on the six others) are stored as
+LF, and so are the summary's 137. rebase_list.js changes 25 values on the page, the eight numbers
+(with the entry's own copy of All-Time's), stamps and talent strings, and names the four notes it
+carries on the Vibroblade rows. Those quoted Puncture Armor's time on the target from the old
+reports and are written again by hand from the new ones: 94.66% and 94.71% on All-Time and
+Obtainable, "95%" where the notes said 92, and 94.13% and 94.11% on Herald and its WotLK build,
+"94%" where they said 91. Stat panels and rows stay. The eight Buff worth panels are written from
+the batch's rows by the rule, the Power Infusion cell from the leg with the rotation's line out: all
+120 cells change, Total by 35 to 71 more, Drums by 18 to 48 less on seven (the old list cast Zenith
+under Bloodlust), a teammate's Annihilator with Phantom Blade by 101 to 128 more on the four builds
+without Vibroblade. rotationdata.js asked for six sentences and named twelve that no record reads:
+rotationtext.js has them (Zenith when it is down and Fists of Fury is less than 3 seconds away;
+Tiger Palm below 3 Chi with Fists of Fury less than a global cooldown away, and below 5 Chi when
+Energy is about to cap; Blackout Kick and Spinning Crane Kick during Zenith; Spinning Crane Kick at
+3 Chi or more). Each of the eight sections shows 13 lines where it showed 16 or 17: Spinning Crane
+Kick 32 to 35 casts from 4 to 6, Blackout Kick 66 or 67 from 49 or 50, Fists of Fury 19 to 21 from
+16 to 18, Zenith 5 as before, and Rising Sun Kick, 39 to 42 before, gone. assets/rotations.js holds
+1,347 lines for 146 records (1,377 before). The new talent string is a legal level-30 build by
+talentdata.js, and the page draws Crane Vortex taken and Rising Star not. sharepages.js writes nine
+pages. 146 records since this patch: 24 are runs on git e0781a7, 21 on 0429222 and 101 on d57cd60;
+by the day of their run, 42 of 2026-12-07, 59 of 2026-12-08, 8 of 2026-12-09, 13 of 2026-12-10 and
+24 of 2026-12-30. On the boards Windwalker is 4th on Obtainable (from 6th, passing Fury and Fire),
+3rd on Herald (from 6th, passing Fury, Shadow and Fire) and 3rd among the WotLK builds (from 6th),
+and stays 5th on All-Time. The changelog entry's first sentence has 86 characters and was measured
+with the page's own fonts: at every width from 320 to 1,920 px the header keeps the height it has
+under the timeless notice but at 435 px, where it is one line shorter, and on real loads at 24
+widths the page does not move. Read back before it went out: rebase_list.js, run again on each of
+the eight records against the page as changed, writes the same page byte for byte; the dataset
+against the tree before (27 entries are identical, the page outside the dataset is the same file,
+and on Windwalker only the numbers, stamps, talent strings, panel cells and the four notes move);
+each record's number against the summary, its report's mean and its file name, and its stamp against
+the day of its run; each profile against its file in the tree before (lines 5, 6, 8, 9 and 26 of the
+header, the action lines, the talents line and the actor line differ, and no other), against the
+list its own test run printed and against the profile its report prints; each profile and report
+against Fate's list; each note on Vibroblade against the report it quotes; each stored report and
+the stored summary against the batch's file (the same bytes but for the line endings); each panel
+against the stored summary by the rule, its Power Infusion cell against the leg with the rotation's
+line out, its Total against baseline minus bare and each share against its cell; the order of the
+lists and of the WotLK build under its Herald list; the gates on the tree (validate.js,
+lint_profiles.js with 0 errors and 0 warnings on 146 profiles, sharepages.js, rotationdata.js,
+gamedata.js and talentdata.js) and on a fresh clone, with and without core.autocrlf; the generator
+on the tree (2,237 files for 145 records, as before); and 65 renders in Chrome, Windwalker's eight
+views, Rankings, the Buff worth view on All-Time and on Herald, the home view and the opened "How to
+read this" panel at 1,400, 1,024, 768, 390 and 320 px, none with a script error or a sideways
+overflow, the Rankings row reading 5th at 5,232, 4th at 4,902, 3rd at 4,573 and 3rd at 4,472. It
+goes out by a push from the working session on Fate's go. With it, every item of server58's message
+is on the site or answered: the eleven Obtainable links matched the page, the revert was patch 388,
+Demonology patch 389, Feral and Destruction patch 390, Windwalker this one.
 
 Until 2026-10-22 (Raidbots):
 

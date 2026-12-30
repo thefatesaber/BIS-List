@@ -291,6 +291,31 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   All-Time, 4,669 on its Non-Vibroblade build, 4,785 and 4,464 on Obtainable, 4,468, 4,365, 4,149
   and 4,025 on Herald), and the gear, talents and consumables of server58's link jsJWS6XiXq on the
   All-Time record's character (4,743).
+- `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
+  (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
+  their means the csv's numbers (three means a report prints at a half are finer figures the csv has
+  rounded, one down and two up), every run checked against its file, the weapon buffs on wherever a
+  profile names them, the legs that take them off aside; every run is Fateruler's; the csv came with
+  137 CRLF pairs and is stored with LF. Folder `0 record` holds Windwalker's eight runs of record
+  (stat weights on) and folders `1 raid buffs`, `2 consumables`, `3 total and power infusion` and `4
+  armor` their 128 legs, 16 a record, the eight baselines among them: `AT - Monk Windwalker`, `AT -
+  Monk Windwalker - Non-Vibroblade`, `OB - Monk Windwalker`, `OB - Monk Windwalker -
+  Non-Vibroblade`, `HE - Monk Windwalker`, `HE - Monk Windwalker - WotLK`, `HE - Monk Windwalker -
+  Non-Vibroblade` and `HE - Monk Windwalker - WotLK Non-Vibroblade`. Each file is the stored profile
+  with three kinds of line changed: its 134 action lines for the 146 of the list BracketSim played
+  by default that day (as the entry's own test run printed it in the batch of 16:29), Rising Star
+  for Crane Vortex, and the actor written `monk="Fateruler"`; a report prints its file line for
+  line. These 128 rows are the rows of record of the eight entries since patch 391, in place of
+  every row an earlier summary has under them. Each record run and baseline shows the buff tables of
+  its stored report but for Mortal Wounds on the target, which Rising Sun Kick put there, and each
+  leg its baseline's but for what the leg switches. The leg `with Power Infusion` shows no Power
+  Infusion and reads its baseline (the list's own line asks for Invoke Xuen or Flurry Strikes, and
+  no run shows the buff from it); the panel's cell is the leg with the rotation's line out, as
+  before. A `bare` run still shows `bleeding` on the target with the Bleeding box unticked (noted,
+  not looked into). Four pairs of report names meet at 80 characters, the two Power Infusion legs of
+  each build without Vibroblade: Batch Sim wrote `-2` on the second, and the csv names each file's
+  report. A record run and its baseline leg, two runs of one file, are 2.6 to 7.3 apart:
+  Windwalker's runs scatter by as much.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

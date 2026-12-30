@@ -398,30 +398,18 @@ module.exports = {
       "Below 4 Chi",
     "blood_fury|buff.invoke_xuen_the_white_tiger.remains>15|buff.zenith.remains>14|fight_remains<20":
       "With more than 14 seconds of Zenith left",
-    "zenith|buff.bloodlust.remains>10&(cooldown.rising_sun_kick.remains|buff.rushing_wind_kick.up)&(!buff.zenith.up|!cooldown.fists_of_fury.remains&!buff.heart_of_the_jade_serpent.up&!buff.heart_of_the_jade_serpent_unity_within.up)":
-      "Under Bloodlust, with Rising Sun Kick on cooldown",
-    "zenith|variable.patchwerk&!buff.zenith.up&cooldown.fists_of_fury.remains<10&(cooldown.whirling_dragon.remains<10|cooldown.strike_of_the_windlord.remains<10)&(cooldown.rising_sun_kick.remains|chi<2&energy<50)&cooldown.zenith.full_recharge_time<30&(!trinket.1.has_use_buff&!trinket.2.has_use_buff|trinket.1.has_use_buff&trinket.1.cooldown.remains>30|trinket.2.has_use_buff&trinket.2.cooldown.remains>30)&(fight_remains>120|fight_remains<50&fight_remains>cooldown.zenith.full_recharge_time)":
-      "Just before Fists of Fury, with Rising Sun Kick on cooldown and the next charge under 30 seconds away",
-    "zenith|fight_remains<=23&cooldown.rising_sun_kick.remains":
-      "In the last 23 seconds",
-    "tiger_palm|combo_strike&!buff.zenith.up&chi<5&energy.time_to_max<=gcd.max*3&(!buff.bloodlust.up|chi<1)&buff.combo_breaker.stack<2":
-      "Outside Zenith, below 5 Chi, when Energy is about to cap",
-    "fists_of_fury|cooldown.zenith.full_recharge_time>2":
-      "On cooldown",
-    "tiger_palm|combo_strike&chi<3&!cooldown.fists_of_fury.remains":
-      "Below 3 Chi with Fists of Fury ready",
-    "rising_sun_kick|combo_strike&!cooldown.whirling_dragon_punch.remains&(!buff.dance_of_chiji.up|!buff.unbroken_rhythm.up)":
-      "On cooldown",
-    "spinning_crane_kick|combo_strike&buff.zenith.up&(buff.dance_of_chiji.up|chi>3)":
-      "During Zenith, above 3 Chi",
-    "tiger_palm|combo_strike&chi<2":
-      "Below 2 Chi",
-    "blackout_kick|combo_strike&buff.zenith.up&chi>3":
-      "During Zenith, above 3 Chi",
-    "tiger_palm|combo_strike&chi<5":
-      "Below 5 Chi",
-    "spinning_crane_kick|chi>4&combo_strike":
-      "At 5 Chi or more",
+    "zenith|!buff.zenith.up&cooldown.fists_of_fury.remains<3":
+      "Not already up, with Fists of Fury less than 3 seconds away",
+    "tiger_palm|combo_strike&chi<3&cooldown.fists_of_fury.remains<gcd.max":
+      "Below 3 Chi with Fists of Fury less than a global cooldown away",
+    "tiger_palm|combo_strike&chi<5&energy.time_to_max<=gcd.max*3":
+      "Below 5 Chi, when Energy is about to cap",
+    "blackout_kick|combo_strike&buff.zenith.up":
+      "During Zenith",
+    "spinning_crane_kick|combo_strike&buff.zenith.up":
+      "During Zenith",
+    "spinning_crane_kick|combo_strike&chi>2":
+      "At 3 Chi or more",
     "blackout_kick|combo_strike":
       "Filler. Never the same ability twice in a row (Combo Strikes)",
   },

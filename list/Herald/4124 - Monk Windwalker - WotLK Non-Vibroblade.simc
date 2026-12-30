@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — All-time — Monk Windwalker
+# Legacy Thirty BiS — Herald — Windwalker Monk, WotLK Non-Vibroblade build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,883 DPS (±1.9 / 0.039%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 4,124 DPS (±1.6 / 0.038%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 4883 - Monk Windwalker.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-09 by Fate
+# Report           : 4124 - Monk Windwalker - WotLK Non-Vibroblade.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,10 +23,10 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 74.76 > Agi 14.37 > AP 14.07 > WOHdps 9.54 > Mastery 9.03 > Crit 8.15 > Vers 7.81 > Haste 7.72
+# Stat weights (DPS): Wdps 61.15 > Agi 13.13 > WOHdps 12.99 > AP 12.33 > Mastery 8.15 > Crit 6.85 > Vers 6.65 > Haste 5.93
 # ============================================================================
 
-monk="fateruler"
+monk="Fateruler"
 source=default
 region=us
 server=thrall
@@ -35,15 +35,15 @@ level=30
 race=orc
 role=attack
 position=back
-talents=C0QAQnG51S19isUJoJoTeJ/IKbGAMDmZAAAAAAAAAAAAAgwMgBYGYGAAwEAADAYGAAAAAAAAAAMAGA
+talents=C0QAQnG51S19isUJoJoTeJ/IKbGAMDmZAAAAAAAAAAAAAgwMgBYGYGAAwEAAADYGAAAAAAAAAAMAGA
 
 # Default consumables
 potion=potion_of_the_tolvir
-flask=disabled
-elixir=winterfall_firewater
-food=skullfish_soup
+flask=flask_of_endless_rage
+elixir=disabled
+food=skewered_eel
 augmentation=disabled
-temporary_enchant=main_hand:adamantite_sharpening_stone/off_hand:hissing_rune_3
+temporary_enchant=main_hand:adamantite_weightstone/off_hand:hissing_rune_3
 
 # Executed before combat begins. Accepts non-harmful actions only.
 actions.precombat=snapshot_stats
@@ -63,7 +63,8 @@ actions+=/call_action_list,name=racials
 actions+=/invoke_external_buff,name=power_infusion,if=buff.zenith.up&(buff.invoke_xuen_the_white_tiger.up|talent.flurry_strikes)
 actions+=/call_action_list,name=big_coc,if=talent.celestial_conduit
 actions+=/call_action_list,name=zenith
-actions+=/call_action_list,name=default_st,if=active_enemies=1
+actions+=/call_action_list,name=crane_st,if=active_enemies=1&!raid_event.adds.exists
+actions+=/call_action_list,name=default_st,if=active_enemies=1&raid_event.adds.exists
 actions+=/call_action_list,name=multitarget,if=active_enemies>1
 actions+=/call_action_list,name=fallback
 actions+=/arcane_torrent,if=chi<chi.max&energy<55
@@ -82,6 +83,17 @@ actions.big_coc+=/zenith_stomp,target_if=max:target.time_to_die,if=combo_strike&
 actions.big_coc+=/tiger_palm,,target_if=max:target.time_to_die,if=buff.zenith.up&!buff.heart_of_the_jade_serpent.remains&!buff.heart_of_the_jade_serpent_yulons_avatar.remains&active_enemies=1&!talent.harmonic_combo&chi<2&combo_strike
 actions.big_coc+=/celestial_conduit,target_if=max:target.time_to_die,if=buff.zenith.up&!buff.heart_of_the_jade_serpent.remains&!buff.heart_of_the_jade_serpent_yulons_avatar.remains&(!buff.whirling_dragon_punch.up|cooldown.whirling_dragon_punch.remains|cooldown.strike_of_the_windlord.remains&talent.strike_of_the_windlord)|fight_remains<4|active_enemies>1+1*talent.drinking_horn_cover&(fight_style.dungeonslice|buff.bloodlust.up),cancel_if=(!cooldown.rising_sun_kick.remains|!cooldown.fists_of_fury.remains|!buff.heart_of_the_jade_serpent.up)&(!talent.zenith_stomp|!buff.bloodlust.up|buff.zenith_stomp.stack=0|chi>4)
 actions.big_coc+=/whirling_dragon_punch,if=buff.power_infusion.up&(!buff.heart_of_the_jade_serpent_unity_within.up|buff.heart_of_the_jade_serpent_unity_within.remains<2)
+
+actions.crane_st=fists_of_fury
+actions.crane_st+=/tiger_palm,if=combo_strike&chi<3&cooldown.fists_of_fury.remains<gcd.max
+actions.crane_st+=/touch_of_death,if=fight_remains<10|!buff.zenith.up
+actions.crane_st+=/tiger_palm,if=combo_strike&chi<5&energy.time_to_max<=gcd.max*3
+actions.crane_st+=/blackout_kick,if=combo_strike&buff.zenith.up
+actions.crane_st+=/spinning_crane_kick,if=combo_strike&buff.zenith.up
+actions.crane_st+=/spinning_crane_kick,if=combo_strike&chi>2
+actions.crane_st+=/blackout_kick,if=combo_strike
+actions.crane_st+=/tiger_palm,if=combo_strike&chi<4
+actions.crane_st+=/spinning_crane_kick,if=combo_strike
 
 actions.default_st=whirling_dragon_punch,if=(talent.flurry_strikes|buff.heart_of_the_jade_serpent_unity_within.remains<2)&(!cooldown.rising_sun_kick.remains|!cooldown.fists_of_fury.remains)&(talent.echo_technique&buff.combo_breaker.stack<2|talent.revolving_whirl&buff.dance_of_chiji.stack<2|!talent.revolving_whirl&!talent.echo_technique)&(cooldown.invoke_xuen_the_white_tiger.remains>9|talent.flurry_strikes)
 actions.default_st+=/celestial_conduit,target_if=max:target.time_to_die,if=!buff.heart_of_the_jade_serpent.remains&!buff.heart_of_the_jade_serpent_yulons_avatar.remains&(!buff.whirling_dragon_punch.up|cooldown.whirling_dragon_punch.remains|cooldown.strike_of_the_windlord.remains&talent.strike_of_the_windlord)|fight_remains<4|active_enemies>1+1*talent.drinking_horn_cover&(fight_style.dungeonslice|buff.bloodlust.up),cancel_if=(!cooldown.rising_sun_kick.remains|!cooldown.fists_of_fury.remains|!buff.heart_of_the_jade_serpent.up)&(!talent.zenith_stomp|!buff.bloodlust.up|buff.zenith_stomp.stack=0|chi>4)
@@ -172,7 +184,8 @@ actions.trinket+=/use_item,slot=trinket2,if=!trinket.2.has_use_buff&trinket.1.ha
 actions.trinket+=/use_item,slot=trinket1,if=!trinket.1.has_use_buff&!trinket.2.has_use_buff
 actions.trinket+=/use_item,slot=trinket2,if=!trinket.1.has_use_buff&!trinket.2.has_use_buff
 
-actions.zenith=zenith,target_if=max:target.time_to_die,if=buff.invoke_xuen_the_white_tiger.remains>10&(!buff.zenith.up|talent.flurry_strikes)
+actions.zenith=zenith,if=active_enemies=1&!raid_event.adds.exists&!buff.zenith.up&cooldown.fists_of_fury.remains<3
+actions.zenith+=/zenith,target_if=max:target.time_to_die,if=buff.invoke_xuen_the_white_tiger.remains>10&(!buff.zenith.up|talent.flurry_strikes)
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=buff.bloodlust.remains>10&(active_enemies>2|cooldown.rising_sun_kick.remains|buff.rushing_wind_kick.up)&(!buff.zenith.up|!cooldown.fists_of_fury.remains&!buff.heart_of_the_jade_serpent.up&!buff.heart_of_the_jade_serpent_unity_within.up)
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(buff.bloodlust.up&cooldown.celestial_conduit.remains&(cooldown.rising_sun_kick.remains|active_enemies>2)&!buff.zenith.up&talent.celestial_conduit)
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=(target.time_to_die>30&fight_style.dungeonroute|target.time_to_die>25&!fight_style.dungeonroute)&(talent.flurry_strikes&(buff.bloodlust.up|cooldown.potion.remains>295))&!buff.zenith.up&(buff.bloodlust.remains>30|talent.spiritual_focus)
@@ -191,32 +204,31 @@ actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(var
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&(variable.patchwerk&!trinket.1.is.algethar_puzzle_box&!trinket.2.is.algethar_puzzle_box&trinket.2.has_use_buff&(trinket.2.cooldown.ready|cooldown.zenith.full_recharge_time<5))&(talent.flurry_strikes|buff.invoke_xuen_the_white_tiger.remains>10)
 actions.zenith+=/zenith,target_if=max:target.time_to_die,if=!buff.zenith.up&talent.celestial_conduit&cooldown.zenith.full_recharge_time<30&active_enemies>4&fight_style.dungeonslice|talent.flurry_strikes&fight_style.dungeonslice&cooldown.zenith.full_recharge_time<20&cooldown.rising_sun_kick.remains&cooldown.fists_of_fury.remains<10&time<60&!buff.zenith.up
 
-head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/213743/71852
-neck=ukhel_ancestry_beads,id=193676,bonus_id=6652/8782/9156/9477,ilevel=33,gem_id=213500/71852/71852,enchant_id=5890,drop_level=30
-shoulders=mantle_of_perenolde,id=27434,bonus_id=42/6710,ilevel=33,gem_id=71852/71852,enchant_id=3808,drop_level=30
-back=drape_of_the_faceless_general,id=46032,bonus_id=9043,ilevel=43,gem_id=71852/71852,enchant_id=3243,drop_level=30
-chest=midnight_chestguard,id=30905,bonus_id=9036,ilevel=42,gem_id=71852/71852/71852,enchant_id=6625,drop_level=30
-wrists=umbrage_armbands,id=54580,bonus_id=9051,ilevel=47,gem_id=71852,enchant_id=3845,drop_level=30
-hands=leather_gauntlets_of_the_sun,id=34372,ilevel=44,gem_id=71852/71852,enchant_id=5259
-waist=souldevouring_cinch,id=46095,bonus_id=9043,ilevel=43,gem_id=71852/71852/71852,enchant_id=6904,drop_level=30
-legs=plaguesoaked_leather_leggings,id=51889,bonus_id=9049,ilevel=45,gem_id=71852/71852/71852,enchant_id=4880
-feet=footpads_of_impending_death,id=49895,bonus_id=9051,ilevel=47,gem_id=71852/71852,enchant_id=1887,drop_level=30
-finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
-finger2=bloodclot_band,id=231447,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
-trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38,drop_level=30
-trinket2=chaos_talisman,id=137459,bonus_id=6652/6710,ilevel=33,drop_level=30
-main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
-off_hand=hand_of_the_deceiver,id=34331,bonus_id=9037,ilevel=44,gem_id=71852/71852,enchant_id=4444,drop_level=30
+head=frayed_scoundrels_cap,id=50206,bonus_id=1808,ilevel=33,gem_id=76884/213500/71852
+neck=slashers_amulet,id=35610,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=5890
+shoulders=mantle_of_perenolde,id=27434,ilevel=33,gem_id=71852/71852,enchant_id=3808
+back=cloak_of_the_inciter,id=27892,ilevel=33,enchant_id=3243
+chest=bloodsea_brigands_vest,id=30101,ilevel=40,gem_id=71852/71852/71852,enchant_id=6625
+wrists=bracers_of_finesse,id=24023,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=3845
+hands=liars_tongue_gloves,id=28776,ilevel=38,gem_id=71852/71852,enchant_id=5259
+waist=binding_of_the_tranquil_glade,id=47174,bonus_id=1808,ilevel=33,gem_id=71852/71852/71852
+legs=moonchild_leggings,id=27492,ilevel=33,gem_id=213743/71852/71852,enchant_id=4880
+feet=boots_of_the_shifting_sands,id=28339,ilevel=33,gem_id=71852/71852,enchant_id=1887
+finger1=lavishly_jeweled_ring,id=1156,bonus_id=1808,ilevel=33,gem_id=71852,enchant_id=6110
+finger2=charged_gear,id=9461,bonus_id=1808,ilevel=33,gem_id=213494,enchant_id=6110
+trinket1=herkuml_war_token,id=50355,ilevel=15
+trinket2=dragonspine_trophy,id=28830,ilevel=38
+main_hand=eskhandars_right_claw,id=18203,ilevel=38,enchant_id=4444
+off_hand=blackout_truncheon,id=27901,ilevel=33,gem_id=71852/71852,enchant_id=4444
 
 # Gear Summary
-# gear_ilvl=41.25
-# gear_agility=159
-# gear_stamina=98
+# gear_ilvl=33.25
+# gear_agility=144
+# gear_stamina=85
 # gear_attack_power=9
-# gear_crit_rating=84
-# gear_haste_rating=122
-# gear_mastery_rating=96
-# gear_versatility_rating=17
-# gear_speed_rating=5
-# gear_armor=79
+# gear_crit_rating=88
+# gear_haste_rating=79
+# gear_mastery_rating=77
+# gear_versatility_rating=12
+# gear_armor=71
 # gear_dodge_rating=1

@@ -7,6 +7,50 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Windwalker moves to the new rotation and Crane Vortex: 326 to 349 higher on its lists.
+  Fate ran Windwalker's eight records again on 2026-12-30 with the rotation BracketSim plays by
+  default on its build git e0781a7, the fix of Druidman's that server58's Windwalker list was posted
+  for (bracketsim.gg/r/jsJWS6XiXq), and with one talent changed. All-Time reads 5,232 (it read
+  4,883) and its Non-Vibroblade build 4,775 (4,458); Obtainable 4,902 (4,576) and its Non-Vibroblade
+  build 4,580 (4,212); Herald 4,573 (4,236), its WotLK build 4,472 (4,147), its Non-Vibroblade build
+  4,254 (3,918) and its WotLK Non-Vibroblade build 4,124 (3,825). No item, gem, enchant or
+  consumable changes.
+  The rotation: on one target the list now spends Chi on Spinning Crane Kick beside Blackout Kick
+  (32 to 35 casts a fight, from 4 to 6) and no longer casts Rising Sun Kick (39 to 42 before). Fists
+  of Fury goes out whenever it is ready (19 to 21 casts, from 16 to 18), and Zenith as soon as it is
+  down with Fists of Fury less than 3 seconds away, 5 casts as before. Spinning Crane Kick is 18 to
+  19% of the damage, 750 to 986 DPS. The Rotation section of the eight shows 13 lines where it
+  showed 16 or 17.
+  The talent: Crane Vortex in place of Rising Star, as server58's list has it. Rising Star adds to
+  Rising Sun Kick (15% damage and 12% critical strike damage), which the rotation no longer casts;
+  Crane Vortex adds 15% to Spinning Crane Kick. Of the gain, 200 to 252 is the rotation, read in the
+  batch of 16:29 on the eight records with Rising Star still in, and 98 to 128 the talent.
+  No gear is taken from server58's list. With its own talents and consumables on Fate's monk it
+  reads 4,743: under the All-Time list, and under its Non-Vibroblade build (4,775), which holds the
+  same two weapons.
+  The eight Buff worth panels are measured again, 128 runs, and all 120 cells change. Total is worth
+  35 to 71 more. Drums is worth 18 to 48 less on seven of the eight (the old list cast Zenith under
+  Bloodlust, the new one does not wait for it). A teammate's Annihilator with Phantom Blade is worth
+  101 to 128 more on the four builds without Vibroblade.
+  On the boards Windwalker is 4th on Obtainable (from 6th, passing Fury and Fire) and 3rd on Herald
+  (from 6th, passing Fury, Shadow and Fire); it stays 5th on All-Time. Among the WotLK builds it is
+  3rd (from 6th). The note on Vibroblade now quotes the new reports: Puncture Armor is on the target
+  95% of the fight on All-Time and Obtainable (it was 92%) and 94% on Herald and its WotLK build
+  (91%).
+- [repo] list: Windwalker's eight runs of record and the batch's summary are filed.
+  Profile and report of each take their new number in the name: 5232 and 4775 in All-time, 4902 and
+  4580 in Obtainable, and 4573, 4472, 4254 and 4124 in Herald. Each profile is the stored one with
+  its header written again, its 134 action lines replaced by the 146 of the new list, the talents
+  line, and `monk="Fateruler"` where two of them wrote the name without its capital; no gear or
+  consumable line changes. `list/Buff worth/2026-12-30 windwalker - summary.csv` is the batch's
+  summary, 136 runs, all the page's. 146 records, 82 lists and 64 builds: 24 are runs on git
+  e0781a7, 21 on 0429222 and 101 on d57cd60.
+- [repo] rotationtext.js: six sentences for Windwalker's new lines; twelve no record reads go.
+  rotationdata.js names a line that fires without a sentence and a sentence no record reads any
+  more. The six: Zenith (down, with Fists of Fury less than 3 seconds away), Tiger Palm (below 3 Chi
+  with Fists of Fury less than a global cooldown away; below 5 Chi when Energy is about to cap),
+  Blackout Kick and Spinning Crane Kick during Zenith, and Spinning Crane Kick at 3 Chi or more.
+  assets/rotations.js: 146 records, 1,347 lines (1,377 before).
 - [page] Affliction and Destruction are run again on the new build; two All-Time lists change.
   Fate ran Affliction's and Destruction's ten records again on 2026-12-30 on BracketSim's build git
   e0781a7 (WoW 12.1.7.71586, hotfix 2026-12-18), the build Demonology went to earlier in the day.
