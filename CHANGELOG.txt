@@ -7,6 +7,30 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Demonology is run again on BracketSim's new build: 33 to 35 higher on its three lists.
+  Fate ran Demonology's five records again on 2026-12-30 on BracketSim's build git e0781a7 (WoW
+  12.1.7.71586, hotfix 2026-12-18), each as it is stored, line for line: All-Time reads 3,467 (it
+  read 3,434) and its Nibelung build 3,706 (3,673), Obtainable 3,345 (3,312), Herald 2,979 (2,944)
+  and its WotLK build 2,974 (2,941). No item, gem, enchant, talent or consumable changes. The whole
+  gain is the Felguard's Legion Strike, 54.9 to 57.0 casts a fight where the five stored reports had
+  42.0: on this build a warlock's pet gets its energy back faster with its master's haste (the
+  Felguard regenerates 3,766 energy on the Obtainable list where it regenerated 2,979), and on the
+  builds before it the energy came back at one rate whatever the haste. No other line of the five
+  reports moves by more than 3 DPS.
+  The five Buff worth panels are measured again on the same build, 85 runs. With the Felguard
+  striking more often, what speeds it up or softens the target's armor is worth a little more: Power
+  Infusion 5 to 9 more, Drums 2 to 4, a teammate's Annihilator 8 to 10, Annihilator with Phantom
+  Blade 10 to 16, and Total 8 to 10. No other row moves by more than 5.
+  On the Herald board Demonology passes Unholy and is 20th (from 21st); it stays 19th on All-Time
+  and 18th on Obtainable. Its Obtainable rotation shows Shadow Bolt at 93 casts where it showed 94;
+  no other rotation line changes.
+  The same batch ran every other record once on the new build, 140 control runs. Affliction's five
+  read 98 to 137 above the page and Destruction's five 38 to 92 above, for the same reason: the imp
+  casts 86.6 to 104.4 Firebolts a fight where it cast 79.0 in every stored report. The page keeps
+  their numbers of 8 December until their own runs of record come back. Outlaw's ten read 4 to 8
+  under the page. The other 120 read as they did, 116 of them within 3 DPS; the four beyond are
+  Windwalker's, whose runs scatter by as much.
+- [repo] list: Demonology's five runs of record on git e0781a7 and the batch's summary are filed.
 - [page] Retribution, Arms and Unholy go back to Bonereaver's Edge on All-Time: 3,332, 3,496 and 3,433.
   The three All-Time lists that took The Jackhammer in the weapon test of 2026-12-08 are on
   Bonereaver's Edge again, and their build with The Jackhammer is off the page: Retribution reads

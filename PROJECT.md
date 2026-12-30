@@ -2666,6 +2666,47 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   be paid on every load for the few days an entry is pushed out. The rule on an entry's length is
   lifted: a long entry above the day's newest for visitors costs one read of the whole file a load
   until the next entry for visitors, and no longer risks a cut line.
+- BracketSim's build git e0781a7 (WoW 12.1.7.71586, hotfix 2026-12-18): OPEN since 2026-12-30 for
+  Affliction and Destruction, whose ten records read higher on it and are still the runs of
+  2026-12-08, and for Fate's word on Outlaw. Found on a share link Fate sent that day for Demonology
+  (bracketsim.gg/r/qiLXrzbAnD, kept until 28 January: his Obtainable record as stored, line for
+  line, at 3,344.3 where the record read 3,312, a run of 2026-12-29 at 20:43 UTC), with the request
+  to check it and update the site directly. The report could be read in a browser but its file could
+  not be brought into the tree (the working session's network does not reach bracketsim.gg), so he
+  was offered a batch and took it: Demonology's five records with their legs, and the baseline leg
+  of every other record as a control (`demonology-control-2026-12-30.zip`, 230 files, run from 14:12
+  to 14:25; list/Buff worth/README.md). What the control shows, each baseline read against its
+  record's number on the page: (1) The three warlocks read higher. On this build a warlock's pet
+  gets its energy back faster with its master's haste, where on d57cd60 and 0429222 it came back at
+  one rate: the imp cast 79.0 Firebolts a fight in each of the ten stored reports of Affliction and
+  Destruction, whatever the list's haste, and casts 86.6 (Destruction's Herald list, 8.39% haste on
+  its panel) to 104.4 (Affliction's Obtainable list, 27.68%) here, its energy regenerated going from
+  2,974 to 3,993 on Affliction's All-Time list; the Felguard's Legion Strike goes from 42.0 casts to
+  54.9 to 57.0, its energy regenerated from 2,979 to 3,766 on the Obtainable list. Affliction reads
+  4,277 on All-Time (4,142 on the page), 4,486 on its Nibelung build (4,349), 4,136 on Obtainable
+  (4,005), 3,683 on Herald (3,573) and 3,595 on its WotLK build (3,497); Destruction 3,796 (3,704),
+  3,923 (3,850), 3,668 (3,592), 3,165 (3,127) and 3,100 (3,048). The pet's line carries the gain on
+  each, to within 4 on Affliction and 10 on Destruction. The hotfix lists the two builds print are
+  the same 20 rows, so no report names the change. (2) Outlaw's ten records read 4 to 8 under their
+  numbers, 5.2 on average, with Roll the Bones' outcomes shifted alike on all ten (Double Trouble is
+  up 27.8 to 28.1% of the fight where it was up 29.6 to 30.0%, Triple Threat 11.8 to 12.1% from 9.9
+  to 10.1%, Jackpot 3.9 to 4.1% from 4.9 to 5.1%) and no single line moving by 3. (3) The 120 other
+  records do not move: 0.1 under on average (standard deviation 1.7), 116 within 3, the four beyond
+  Windwalker's (10, 5 and 4 under, 6 over), the spec whose runs scatter by as much; without its
+  eight the 112 are all within 3 (standard deviation 1.2). The hunters' sixteen records and Unholy's
+  four, the other specs with a pet, are among them. Two things change in what a report prints and in
+  no number: Devourer's four reports print a talent string without two nodes the stored string marks
+  as granted and not bought (places 182 and 208 of the class's order, on no row a level-30 character
+  reaches; the 21 bought talents are the same), and Enhancement's nine list Flametongue Weapon among
+  the constant buffs. Landed: Demonology's five records and panels on the new build (patch 389). To
+  do: Affliction's and Destruction's ten records as runs of record with their legs
+  (`affliction-destruction-2026-12-30.zip`, 170 files, cut on patch 389's tree and handed to Fate
+  with it: ten runs of record with stat weights and 160 legs, 16 a record; its ten baselines are
+  byte for byte the control's files). On the board Affliction would pass Devastation on All-Time and
+  Obtainable (13th from 14th) and Outlaw on Herald (14th from 15th), and Destruction would pass
+  Balance on Herald (16th from 17th). Outlaw: nothing is run again for it unless Fate asks, 5 DPS
+  being the margin within which the rulings do not tell two whole runs apart (Standing rulings, A
+  build without the weapon).
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -4881,6 +4922,64 @@ lists, Best per class, Rankings, Buff worth and the opened "How to read this" pa
 three builds, as a path through 404.html and in its "#" form, opens its list. Landed by a push from
 the working session on Fate's go, with no patch file for him to apply: he had asked the same morning
 whether reports could be checked and the site updated directly.
+
+Demonology on BracketSim's build git e0781a7 (2026-12-30, patch 389). Fate sent a share link for his
+Demonology Obtainable list that afternoon and asked for the checks and a direct update (Open
+rulings, BracketSim's build git e0781a7). The link's run could be read and not filed, so the records
+come from the batch he ran from 14:12 to 14:25 (`demonology-control-2026-12-30.zip`): Demonology's
+five runs of record with stat weights, their 85 legs and 140 control runs. All 230 are whole runs of
+20,000 iterations on git e0781a7 and each mean is the summary's number. Each run was read against
+the file that ran: the talents, consumables and gear lines its report prints are the file's on 226
+(the four others are Devourer's control runs, whose printed talent string lacks two granted nodes),
+no weapon buff is missing, each of the 150 record runs, baselines and control runs shows the buff
+tables of its stored report (Enhancement's nine list Flametongue Weapon as well) and each leg its
+baseline's tables but for what it switches. The five records: All-Time 3,467 (3,466.62, plus or
+minus 0.9; it read 3,434), its Nibelung build 3,706 (3,705.75, 2.2; 3,673), Obtainable 3,345
+(3,344.79, 0.9; 3,312), Herald 2,979 (2,978.71, 0.8; 2,944) and its WotLK build 2,974 (2,974.44,
+0.8; 2,941). The link's run of the day before read 3,344.3 on the same build. In each report the
+Felguard's Legion Strike carries the gain (32 or 33 DPS, 54.9 to 57.0 casts from 42.0) and no other
+line moves by more than 3. Each report prints the stored profile line for line (region= and server=
+aside, which a report never prints), so a profile of record is the stored file with five header
+lines written again: the engine build, the result, the report's name, the sim date and the stat
+weights. Haste gains 0.12 to 0.31 in the weights of the five and now reads above versatility on
+All-Time and Obtainable and above crit on the Nibelung build and the Herald list. The reports' 42
+CRLF pairs each are stored as LF, and so are the summary's 231. rebase_list.js changes eleven values
+on the page, the five numbers with the entry's own copy of All-Time's and the five stamps, and warns
+of nothing; talents, stat panels and rows stay as they were. The five Buff worth panels are written
+from the batch's rows by the rule (a cell is the baseline minus the leg, or the leg minus the
+baseline for Power Infusion with the rotation's line out and for the armor debuffs; Hunter's Mark is
+the number times 3/103): 73 of the 80 cells change, by 16 at most. The same reading of the stored
+summaries gives the five panels the page had, cell for cell (the two All-Time panels from
+`2026-12-08 full raid set`, the three others from `2026-12-08 batch`), and twelve other panels of
+the page from `2026-12-10 single batch`. rotationdata.js writes one line anew (Shadow Bolt on the
+Obtainable list, 93 casts from 94; the section shows the warlock's own lines, not the pet's) and
+sharepages.js six pages. 146 records since this patch, 82 lists and 64 builds: 5 are runs on git
+e0781a7, 26 on 0429222 and 115 on d57cd60; by the day of their run, 44 of 2026-12-07, 71 of
+2026-12-08, 13 of 2026-12-09, 13 of 2026-12-10 and 5 of 2026-12-30. On the Herald board Demonology
+is 20th (from 21st, passing Unholy); it stays 19th on All-Time, 18th on Obtainable and 20th among
+the WotLK builds. The changelog entry's first sentence has 86 characters and was measured with the
+page's own fonts (Cinzel and IBM Plex, served from their npm copies; the session's network reaches
+neither Google's fonts nor the live site): at every width from 320 to 1,920 px the header keeps the
+height it has under the timeless notice but at 431 to 435 px, where it is one line shorter, and on
+real loads at 24 widths from 1,920 to 320 px the page moves at 433 px alone. The sentence of patch
+388 (94 characters) went out unmeasured: by the same measure it made the header one line taller at
+320 to 325 and 436 to 498 px, which ends with this entry taking its place as the day's first. Read
+back before it went out: rebase_list.js, run again on each of the five records against the page as
+changed, writes the same page byte for byte; the dataset against the tree before (Demonology alone
+moves, and on it the numbers, the stamps and the panels' cells alone; outside the dataset the page
+is the same file); each record's number against the summary, its report's mean and its file name,
+and its stamp against the day of its run; each profile against its file in the tree before (lines 5,
+6, 8, 9 and 26 differ and no other) and against the profile its report prints; each stored report
+and the stored summary against the batch's file (the same bytes but for the line endings); each
+panel against the stored summary by the rule, its Total against baseline minus bare and each share
+against its cell; the gates on the tree (validate.js, lint_profiles.js with 0 errors and 0 warnings
+on 146 profiles, sharepages.js, rotationdata.js, gamedata.js and talentdata.js); the generator on
+the tree (2,237 files for 145 records, as before); and 50 renders in Chrome, Demonology's five
+views, Rankings, the Buff worth view on All-Time and on Herald, the home view and the opened "How to
+read this" panel at 1,400, 1,024, 768, 390 and 320 px, none with a script error or a sideways
+overflow, the Rankings row reading 19th at 3,467, 18th at 3,345, 20th at 2,979 and 20th at 2,974. It
+goes out by a push from the working session on Fate's go, as patch 388 did. Affliction's and
+Destruction's lot (`affliction-destruction-2026-12-30.zip`) is handed to him with it.
 
 Until 2026-10-22 (Raidbots):
 

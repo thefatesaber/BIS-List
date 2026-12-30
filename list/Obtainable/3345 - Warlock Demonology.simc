@@ -1,12 +1,12 @@
 # ============================================================================
-# Legacy Thirty BiS — All-time — Warlock Demonology
+# Legacy Thirty BiS — Obtainable — Warlock Demonology
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,434 DPS (±0.9 / 0.027%), 20000 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 3,345 DPS (±0.9 / 0.027%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 3434 - Warlock Demonology.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Report           : 3345 - Warlock Demonology.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.69 > SP 8.61 > Crit 5.24 > Vers 4.78 > Haste 4.70 > Mastery 3.11
+# Stat weights (DPS): Int 9.85 > SP 8.77 > Crit 5.11 > Haste 4.74 > Vers 4.65 > Mastery 3.07
 # ============================================================================
 
 warlock="Fatecastr"
@@ -123,7 +123,7 @@ actions.soulharvest+=/shadow_bolt
 actions.soulharvest+=/thorn_bloom
 
 head=merciless_gladiators_felweave_cowl,id=31980,bonus_id=9357,ilevel=45,gem_id=25893/213743,drop_level=30
-neck=tuskarr_bone_necklace,id=193666,bonus_id=6652/7975/7978/8782/9477,ilevel=33,gem_id=213479/32196/32196,enchant_id=5437,drop_level=30
+neck=tuskarr_bone_necklace,id=193666,bonus_id=6710/8810,ilevel=33,gem_id=213479,enchant_id=5437,drop_level=30
 shoulders=hatefury_mantle,id=30884,bonus_id=9036,ilevel=42,gem_id=32196/32196,enchant_id=3838,drop_level=30
 back=drape_of_the_messenger,id=46042,bonus_id=9043,ilevel=43,gem_id=32196,enchant_id=3243,drop_level=30
 chest=merciless_gladiators_felweave_raiment,id=31982,bonus_id=9357,ilevel=45,gem_id=32196/32196/32196,enchant_id=6625,drop_level=30
@@ -132,19 +132,19 @@ hands=pharos_gloves,id=45665,bonus_id=9043,ilevel=43,gem_id=32196/32196,enchant_
 waist=belt_of_blasting,id=30038,bonus_id=9035,ilevel=40,gem_id=32196/32196/32196,drop_level=30
 legs=leggings_of_calamity,id=34181,bonus_id=9037,ilevel=44,gem_id=32196/32196/32196,enchant_id=6541,drop_level=30
 feet=treads_of_the_false_oracle,id=45537,bonus_id=9043,ilevel=43,gem_id=32196/32196,enchant_id=4092,drop_level=30
-finger1=bloodoath_signet,id=178871,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=32196/32196,enchant_id=6108,drop_level=30
-finger2=band_of_the_ancient_dredger,id=159461,bonus_id=6652/6710/10386/10396/10879,ilevel=33,gem_id=32196/32196,enchant_id=6109,drop_level=30
+finger1=bloodoath_signet,id=178871,bonus_id=6710/8810,ilevel=33,gem_id=32196,enchant_id=6108,drop_level=30
+finger2=band_of_vigor,id=18302,bonus_id=6710/8810,ilevel=33,gem_id=32196,enchant_id=6109,drop_level=30
 trinket1=solace_of_the_fallen,id=47271,bonus_id=9047,ilevel=44
 trinket2=solace_of_the_fallen,id=47432,bonus_id=9047,ilevel=45
-main_hand=abracadaver,id=51887,bonus_id=9051,ilevel=45,gem_id=32196/32196/32196,enchant_id=2669
+main_hand=abracadaver,id=51887,bonus_id=9050,ilevel=45,gem_id=32196/32196/32196,enchant_id=2669
 
 # Gear Summary
 # gear_ilvl=41.47
 # gear_stamina=99
-# gear_intellect=235
+# gear_intellect=223
 # gear_spell_power=30
-# gear_crit_rating=108
-# gear_haste_rating=90
+# gear_crit_rating=106
+# gear_haste_rating=92
 # gear_versatility_rating=59
 # gear_armor=48
 warlock.soul_shards=0

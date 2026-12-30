@@ -237,6 +237,28 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   Potion, on Golemblood Potion (Fury's two) or Volcanic Potion (Fire, Restoration's WotLK build,
   Shadow, Affliction's two), each to be read against its record's row in `C control`; none reads
   higher by more than the runs' error but Fury's list, by 3.
+- `2026-12-30 demonology and control - summary.csv`: 230 files, run from 14:12 to 14:25 on
+  2026-12-30 (`demonology-control-2026-12-30.zip`), the first batch on BracketSim's build git
+  e0781a7 (WoW 12.1.7.71586, hotfix 2026-12-18). Whole runs of 20,000 iterations, their means the
+  csv's numbers, every run checked against its file, the weapon buffs on wherever a profile names
+  them, the legs that take them off aside; the csv came with 231 CRLF pairs and is stored with LF.
+  Folder `0 record` holds Demonology's five runs of record (stat weights on), each the stored
+  profile line for line, and folders `1 raid buffs`, `2 consumables`, `3 total and power infusion`
+  and `4 armor` their 85 legs, the five baselines among them: `AT - Warlock Demonology`, `AT -
+  Warlock Demonology - Nibelung`, `OB - Warlock Demonology`, `HE - Warlock Demonology` and `HE -
+  Warlock Demonology - WotLK`. These 85 rows are the rows of record of the five entries since patch
+  389, in place of the rows `2026-12-08 full raid set - summary.csv` has under the first two and
+  `2026-12-08 batch - summary.csv` under the three others. Each leg's buff tables are its baseline's
+  but for what the leg switches; a `bare` run still shows `bleeding` on the target with the Bleeding
+  box unticked (noted, not looked into). Folder `5 build control` holds 140 runs that feed no panel:
+  the baseline leg of every other record the generator writes (47 on All-Time, 31 on Obtainable, 62
+  on Herald; Augmentation aside), each to be read against its record's number (PROJECT.md, Open
+  rulings: BracketSim's build git e0781a7). Each of the 150 record runs, baselines and control runs
+  shows the buff tables of its stored report, but Enhancement's nine, which list Flametongue Weapon
+  among the constant buffs where the builds before did not, their numbers unmoved. Affliction's five
+  read 98 to 137 above their records and Destruction's five 38 to 92 above (on this build a
+  warlock's pet gets its energy back faster with its master's haste); Outlaw's ten read 4 to 8 under
+  theirs; of the 120 others 116 are within 3 and the four beyond are Windwalker's.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch
