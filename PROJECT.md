@@ -356,6 +356,25 @@ three on today's gear. Eight more since patch 385 (2026-12-10), for the records 
 before that test: each is its record with the best other weapon measured in the hand. Every record
 and WotLK build that wears one of the two weapons has a build without it since.
 
+**The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
+on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
+build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour
+laisser place au build sans jackhammer", on a note he passed the same morning ("Revert UH, Ret and
+Arms to BRE because Jackhammer oversimming, Druidman doesn't have uptime data for those specs, the
+same reason why Feral was oversimming"). A first draft kept the run with The Jackhammer as a build
+beside the record, in the form of a Nibelung build, and he ruled it out with those words. The runs
+taken off went with the note as far as a report can: the weapon's haste proc was up 58.4% of the
+fight on Retribution, 53.2% on Arms and 57.8% on Unholy, where Feral reads 32.7% since BracketSim's
+build of 2026-12-07 and read 51.1% before it (Fury, with the weapon in the off hand, reads 81.2%).
+Each list is its old build, the list before the weapon test of 2026-12-08, which had stood beside
+the record as Non-Jackhammer since patch 381, and the highest reading on file with Bonereaver's
+Edge: today's gear with the old weapon back read 3,328, 3,460 and 3,404 on 2026-12-09, against
+3,332, 3,496 and 3,433. With no build left, the three lists show no pill on All-Time. Fury and Feral
+keep The Jackhammer on their records, and Feral its Non-Jackhammer build. The weapon comes back to
+one of the three on Fate's word and on a new run: once BracketSim holds the proc to uptime data on a
+spec, the run taken off is no longer what the engine reads. Those three runs are in the tree of
+2026-12-29 (3bb30b9), under list/All-time.
+
 **Augmentation, listed on 2026-12-11.** Fate sent two All-Time builds on 2026-12-10, Solo and
 Support, each a run of BracketSim's own page in 31 parts, and had the first published the next day:
 on the All-Time list with the other specs, and ahead of its run in Batch Sim (asked where and which,
@@ -2844,6 +2863,11 @@ beside its record. `wotlkOf`, the Rankings and the validator's rule that a Heral
 its WotLK build read the id `wotlk` alone, so a `wotlk-non-vibroblade` build is in none of them; the
 era rule alone reads it. Eight more followed on 2026-12-10 (patch 385), for the records that wore
 the weapon before the weapon test. 67 builds: 25 on All-Time, five on Obtainable and 37 on Herald.
+On 2026-12-30 (patch 388) the `non-jackhammer` builds of Retribution, Arms and Unholy became their
+lists' records again and the runs with The Jackhammer left the page (Standing rulings, The
+Jackhammer is off Retribution, Arms and Unholy): the three entries have no `builds.alltime` and no
+`buildLabel.alltime`. 64 builds: 22 on All-Time, five on Obtainable and 37 on Herald.
+`non-jackhammer` is left on Feral's All-Time list alone.
 Rotation (2026-12-29, patch 387): not in `index.html`. `assets/rotations.js` sets
 `window.ROTATIONS`, a map from a record (`<entry id>|<list>|<build id>`, the build empty for the
 number of record) to its rows `[kind, id, name, when, casts]`: kind `s` for a spell and `i` for an
@@ -4823,6 +4847,40 @@ lines of the profile, the text copy the Professions line and "Engineer only"); t
 warnings on 149 profiles; gamedata.js, talentdata.js and sharepages.js passing); and the patch
 applied to two fresh clones of e91c237 (patch 385 as Fate applied it), one with core.autocrlf on,
 with every gate on each.
+
+Retribution, Arms and Unholy back on Bonereaver's Edge (2026-12-30, patch 388). Fate passed a note
+that morning ("Revert UH, Ret and Arms to BRE because Jackhammer oversimming, Druidman doesn't have
+uptime data for those specs, the same reason why Feral was oversimming") and asked whether it could
+be done as asked. It took no run: each list's Non-Jackhammer build is its record of before the
+weapon test, with its report and its panels. A first draft, shown to him and not published, made
+that build the record and kept the run with The Jackhammer beside it as a build tagged "Uncalibrated
+proc"; he ruled the build out (Standing rulings, The Jackhammer is off Retribution, Arms and
+Unholy). On the three entries the All-Time record takes the build's whole field set as the page held
+it (number, stamp, talents, stat panel, rows, Consumables and Buff worth panels) and
+`builds.alltime` and `buildLabel.alltime` go: the lists read 3,332, 3,496 and 3,433. In
+list/All-time the three runs with The Jackhammer are removed and the three others take the record's
+name, each profile's title and Report lines with it. rotationdata.js and sharepages.js write their
+files again: 146 records and 1,377 lines, the 143 other records' rows unchanged; 174 pages, the
+three build pages removed and twelve written again for the lists' numbers. CONFIG.updated moves; no
+other line of the page outside the dataset changes. 146 records since this patch, 82 lists and 64
+builds: 26 are runs on git 0429222 and 120 on d57cd60; by the day of their run, 44 of 2026-12-07, 76
+of 2026-12-08, 13 of 2026-12-09 and 13 of 2026-12-10. On the All-Time board Arms is 18th (from
+16th), Unholy 20th (from 18th) and Retribution 21st (from 20th); each still reads above its
+Obtainable list. The changelog entry's first sentence has 94 characters. Read back before it went
+out: rebase_list.js, run on each of the three records against the page as changed, writes the same
+page byte for byte and warns of nothing (number, date, talents, stats and rows, from the profile and
+its report); the three reports are byte for byte the files of the tree before, and each profile
+differs from its file there in the two header lines alone; the dataset against the tree before (on
+the three entries the All-Time record is the old build's field set and the list has no build; no
+other entry and no other list moves; outside the dataset the date alone); each Buff worth Total
+against the number it is a share of; validate.js prints the same notes as on the tree before; the
+gates on the tree (validate.js, lint_profiles.js with 0 errors and 0 warnings on 146 profiles,
+sharepages.js, rotationdata.js, gamedata.js and talentdata.js); and 35 renders in Chrome, the three
+lists, Best per class, Rankings, Buff worth and the opened "How to read this" panel at 1,400, 1,024,
+768, 390 and 320 px, none with a script error or a sideways overflow. The old address of each of the
+three builds, as a path through 404.html and in its "#" form, opens its list. Landed by a push from
+the working session on Fate's go, with no patch file for him to apply: he had asked the same morning
+whether reports could be checked and the site updated directly.
 
 Until 2026-10-22 (Raidbots):
 

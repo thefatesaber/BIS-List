@@ -6,6 +6,37 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-30
+- [page] Retribution, Arms and Unholy go back to Bonereaver's Edge on All-Time: 3,332, 3,496 and 3,433.
+  The three All-Time lists that took The Jackhammer in the weapon test of 2026-12-08 are on
+  Bonereaver's Edge again, and their build with The Jackhammer is off the page: Retribution reads
+  3,332 (it read 3,532), Arms 3,496 (3,722) and Unholy 3,433 (3,620). Fate's word of 2026-12-30, on
+  a note he passed the same day: The Jackhammer oversims on these three specs, BracketSim having no
+  uptime data for its haste proc on them, which is why Feral read too high until BracketSim's build
+  of 7 December. In the runs taken off, the proc was up 58.4% of the fight on Retribution, 53.2% on
+  Arms and 57.8% on Unholy; on Feral it is up 32.7% since that build and was up 51.1% before it.
+  Each list is the build it carried as Non-Jackhammer: the list as it stood before the weapon test,
+  line for line, with its report and its Consumables and Buff worth panels (runs of 2026-12-07 and
+  2026-12-08, git d57cd60). It is the highest reading on file with Bonereaver's Edge: the gear
+  chosen since with The Jackhammer in hand read 3,328, 3,460 and 3,404 with the old weapon back in
+  it (batch of 2026-12-09). The three lists carry no build on All-Time any more, so no pill shows
+  there.
+  On the All-Time board Arms is 18th (from 16th), Unholy 20th (from 18th) and Retribution 21st (from
+  20th); Destruction, Balance and Demonology move up to 16th, 17th and 19th. Each of the three still
+  reads above its Obtainable list: Retribution 3,056, Arms 3,264, Unholy 3,166. Fury and Feral keep
+  The Jackhammer, and Feral its Non-Jackhammer build.
+  No run is new. Three rotations and three share pages go with the builds: 146 records, 174 pages. A
+  link to one of the three Non-Jackhammer builds opens its list, which is that build.
+- [repo] list/All-time: the three Jackhammer runs leave the tree and the three others are renamed.
+  The profiles and reports of the three runs with The Jackhammer are removed (3532 - Paladin
+  Retribution, 3722 - Warrior Arms, 3620 - Death Knight Unholy); the tree of 2026-12-29 (3bb30b9)
+  has them. The three Bonereaver's Edge runs lose "- Non-Jackhammer" from their names (3332 -
+  Paladin Retribution, 3496 - Warrior Arms, 3433 - Death Knight Unholy), profile and report, and
+  each profile's title and Report lines follow; no other line of a profile changes and no report is
+  touched. 146 records, 82 lists and 64 builds: 26 are runs on git 0429222 and 120 on d57cd60.
+  PROJECT.md has the ruling (Standing rulings, The Jackhammer is off Retribution, Arms and Unholy)
+  and the record of the change.
+
 ## 2026-12-29
 - [page] Every list and build now shows its rotation, as its sim played it, under the gear table.
   A Rotation section sits under the gear table of each list and build. It holds the lines of
