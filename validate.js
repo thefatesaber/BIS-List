@@ -182,6 +182,15 @@ const BELT_PROC_ITEMS = new Map([
 const BELT_PROC_OK = new Map([
 ]);
 const beltProcSeen = new Set();
+// Timewalking raid rings that drop with a socket of their own, on Fate's word
+// (2026-12-30: "elles viennent d'emblée avec un socket"). The game data gives
+// them none, so their first gem reads as one over; it is the item's own
+// socket and not a socket proc, and the row wears no Socket Proc badge. A
+// piece joins the list on his word, not on a run.
+const DROPS_WITH_SOCKET = new Map([
+  [150459, "Band of the Abyssal Lord"],
+  [231447, "Bloodclot Band"],
+]);
 // A list simmed with a one-handed main hand and nothing in the off hand. The
 // hands rule wants the off hand filled, so such a list is an exception, named
 // here by entry and list with what was simmed, and held like the others: it
@@ -206,6 +215,8 @@ function socketIssue(r, it, L, id) {
     if (extra > 1) return `shows ${gems} gems on ${it.sockets} socket(s) — the buckle adds one`;
     return badge ? `wears the Socket Proc badge; a belt's extra socket is the buckle` : null;
   }
+  if (extra === 1 && DROPS_WITH_SOCKET.has(r.wowhead))
+    return badge ? `wears the Socket Proc badge; ${it.name} drops with its socket (DROPS_WITH_SOCKET)` : null;
   if (extra === 1) {
     if (!SOCKET_PROC_SLOTS.has(r.slot)) return `shows ${gems} gem(s) on ${it.sockets} socket(s) — no socket to put it in`;
     return badge ? null : `shows one gem more than its ${it.sockets} socket(s) and has no Socket Proc badge (hm:"socket")`;

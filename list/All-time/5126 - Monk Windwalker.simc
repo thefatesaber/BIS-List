@@ -3,9 +3,9 @@
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
 #                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
-# Result           : 5,232 DPS (±1.7 / 0.033%), 20000 iterations
+# Result           : 5,126 DPS (±1.7 / 0.033%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 5232 - Monk Windwalker.html (same folder; /r/ share links expire)
+# Report           : 5126 - Monk Windwalker.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -21,9 +21,8 @@
 #                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
-#                  [ ] Augmentation Evoker    [x] Stat weights
+#                  [ ] Augmentation Evoker    [ ] Stat weights
 #
-# Stat weights (DPS): Wdps 75.16 > WOHdps 16.21 > Agi 15.52 > AP 15.34 > Mastery 10.23 > Crit 8.91 > Haste 8.41 > Vers 8.39
 # ============================================================================
 
 monk="Fateruler"
@@ -214,8 +213,8 @@ hands=leather_gauntlets_of_the_sun,id=34372,ilevel=44,gem_id=71852/71852,enchant
 waist=souldevouring_cinch,id=46095,bonus_id=9043,ilevel=43,gem_id=71852/71852/71852,enchant_id=6904,drop_level=30
 legs=plaguesoaked_leather_leggings,id=51889,bonus_id=9049,ilevel=45,gem_id=71852/71852/71852,enchant_id=4880
 feet=footpads_of_impending_death,id=49895,bonus_id=9051,ilevel=47,gem_id=71852/71852,enchant_id=1887,drop_level=30
-finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
-finger2=bloodclot_band,id=231447,bonus_id=1808/10878,ilevel=51,gem_id=71852/71852,enchant_id=6110
+finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808,ilevel=51,gem_id=71852,enchant_id=6110
+finger2=bloodclot_band,id=231447,bonus_id=1808,ilevel=51,gem_id=71852,enchant_id=6110
 trinket1=dragonspine_trophy,id=28830,bonus_id=9034,ilevel=38,drop_level=30
 trinket2=chaos_talisman,id=137459,bonus_id=6652/6710,ilevel=33,drop_level=30
 main_hand=vibroblade,id=9485,bonus_id=6710,ilevel=33,enchant_id=4444,drop_level=30
@@ -223,12 +222,12 @@ off_hand=hand_of_the_deceiver,id=34331,bonus_id=9037,ilevel=44,gem_id=71852/7185
 
 # Gear Summary
 # gear_ilvl=41.25
-# gear_agility=159
+# gear_agility=155
 # gear_stamina=98
 # gear_attack_power=9
 # gear_crit_rating=84
 # gear_haste_rating=122
-# gear_mastery_rating=96
+# gear_mastery_rating=92
 # gear_versatility_rating=17
 # gear_speed_rating=5
 # gear_armor=79

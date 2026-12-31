@@ -349,6 +349,8 @@ is run again with the second socket named before it lands: the label moves nothi
 3,621 on Unholy), and lint_profiles.js holds a line's socket ids to its gems. Obtainable and Herald
 are not covered: there such a piece shows the one gem of its socket proc.
 
+**Windwalker All-Time holds one gem on its two item-level-51 rings (Fate, 2026-12-30).** The rule above stands: asked whether one gem becomes the rule, he said it does not ("c'est pas la règle parce qu'il y a eu des neck à 3 socket et des rings à 2 sockets"), and asked that Windwalker alone change for now. Band of the Abyssal Lord and Bloodclot Band are written `bonus_id=1808` with one gem each and wear no Socket Proc badge: the two rings drop with a socket of their own ("elles viennent d'emblée avec un socket", the same evening), which the game data does not give them, so validate.js names them (DROPS_WITH_SOCKET) and refuses the badge on their first gem; the record is 5,126 (5,237 with two gems in the same batch, 5,232 stored). Its Non-Vibroblade build keeps two gems (4,775; 4,684 with one in the batch) until he says otherwise. The batch, 647 files, tried every neck and ring of Black Temple Timewalking and of the Blackrock Depths anniversary raid with one gem on the 27 All-Time records: `list/Buff worth/2026-12-30 timewalking jewellery one socket - summary.csv`. No neck gains anywhere; a ring gains 36 at most.
+
 **A build without the weapon.** A record that wears Vibroblade or The Jackhammer may carry a build
 without it, for a character that does not have the weapon (Fate, 2026-12-09: "Need a build for
 vibroblade and jackhammer that doesn't use it. Use their old build but name them non-[weapon's name]

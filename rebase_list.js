@@ -141,6 +141,7 @@ if (BUILD && !BUILD_LABEL && !prevBuild) { console.error("--build needs --label 
 const problems = [];
 const notes = [];
 const PROC_SLOTS = ["Head", "Wrist", "Neck", "Ring 1", "Ring 2"];   // validate.js, SOCKET_PROC_SLOTS
+const DROPS_WITH_SOCKET = new Set([150459, 231447]);                // validate.js, DROPS_WITH_SOCKET
 const rows = [];
 for (const g of gear) {
   const it = GD.items[g.id];
@@ -192,7 +193,9 @@ for (const g of gear) {
   if (anyRow && anyRow.hm && (anyRow.hm !== "socket" || gemsOf(anyRow) === g.gems.length)) row.hm = anyRow.hm;
   // One gem over the item's sockets on a helm, bracers, a neck or a ring is a
   // socket proc, and validate.js asks for the badge: written here.
-  if (!row.hm && PROC_SLOTS.includes(g.slot) && g.gems.length - it.sockets === 1) { row.hm = "socket"; notes.push(`${g.slot}: ${it.name} shows one gem more than its ${it.sockets} socket(s) - badged Socket Proc`); }
+  // Not on a piece that drops with its socket (validate.js, DROPS_WITH_SOCKET).
+  if (row.hm === "socket" && DROPS_WITH_SOCKET.has(g.id)) delete row.hm;
+  if (!row.hm && !DROPS_WITH_SOCKET.has(g.id) && PROC_SLOTS.includes(g.slot) && g.gems.length - it.sockets === 1) { row.hm = "socket"; notes.push(`${g.slot}: ${it.name} shows one gem more than its ${it.sockets} socket(s) - badged Socket Proc`); }
   // A note stays with the list or the build it was written on: a new build
   // is read against the record's rows for sources and badges, not its notes.
   if (prev && prev.why && !(BUILD && !prevBuild)) row.why = prev.why;

@@ -7,6 +7,17 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Windwalker All-Time reads 5,126 (it read 5,232): its two rings hold one gem each.
+  On Fate's word of 2026-12-30, Band of the Abyssal Lord and Bloodclot Band go from two Adept Lava
+  Coral to one, with no Socket Proc badge: the two rings drop with a socket of their own (his word
+  the same evening; validate.js, DROPS_WITH_SOCKET). The run is the baseline of that evening's batch
+  (20,000 iterations, the build of the record it replaces, git e0781a7); the same batch reads 5,237
+  with the two gems. No other item, gem, enchant, talent or consumable changes, and Windwalker stays
+  5th on All-Time. Only this list changes: the two-gem rule for the item-level-51 necks and rings
+  stands, and the Non-Vibroblade build beside the record keeps its two gems (4,775). The Buff worth
+  panel of the list is the one measured on the two-gem record.
+- [repo] list: the batch that tried every Timewalking raid neck and ring with one gem on the 27
+  All-Time records is filed (647 runs). No neck gains on any spec; the best ring gains 36.
 - [page] Rotations gain an opener, a copy button, and what a build changes against its record.
   Fate saw the four on two examples and took them all. The opener is a strip over the tables: the
   first eight steps of one fight of the run, a step the buttons pressed at the same instant, what is
