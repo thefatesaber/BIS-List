@@ -332,6 +332,9 @@ const NAMES = { use_items: "On-use trinkets", potion: "Potion" };
 const RACIALS = new Set(["blood_fury", "berserking", "fireblood", "ancestral_call", "arcane_torrent", "lights_judgment",
   "bag_of_tricks", "shadowmeld", "arcane_pulse", "haymaker", "rocket_barrage", "war_stomp", "stoneform", "quaking_palm"]);
 const CD_CASTS = 10;
+// Fate, 2026-12-30: "Wrecking throw va dans les priorités". An ability named
+// here stays in the priority list whatever its casts.
+const PRIORITY_ALWAYS = new Set(["Wrecking Throw"]);
 const ICONS = JSON.parse(fs.readFileSync(path.join(ROOT, "rotationicons.json"), "utf8"));
 // what a damage row that is no button is called under the table
 const restName = n => /^(auto_attack.*|melee_(main|off)_hand|cat_melee|main_hand|off_?hand|auto attack)$/i.test(n) ? "Auto attack"
@@ -389,7 +392,7 @@ for (const r of records(CLASSES)) {
   // the block of each row, by its button's casts over all of its lines
   const casts = new Map();
   for (const x of merged) casts.set(x[2], (casts.get(x[2]) || 0) + x[4]);
-  for (const x of merged) if (casts.get(x[2]) < CD_CASTS) x[5] = 1;
+  for (const x of merged) if (casts.get(x[2]) < CD_CASTS && !PRIORITY_ALWAYS.has(x[2])) x[5] = 1;
   // a button's share of damage goes on the line that casts it most
   const taken = new Set();
   for (const x of [...merged].sort((a, b) => b[4] - a[4])) {

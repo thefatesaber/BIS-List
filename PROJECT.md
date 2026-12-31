@@ -2970,6 +2970,10 @@ rule for the Cooldowns table (2026-12-30, "this is perfect"): a potion, an on-us
 and an ability cast fewer than 10 times in the fight over all its lines. He took the three changes
 together from a list of eight (the other five, not done: an opener line, marking what differs on
 a build, folding rare lines, the rotation in "Copy list as text", his review of the sentences).
+Patch 393, the same evening: "Wrecking throw va dans les priorités". `PRIORITY_ALWAYS` in
+`rotationdata.js` names the abilities that stay in the Priority table whatever their casts;
+Wrecking Throw is the only one. He was asked about Shadow Word: Death in the same message and did
+not name it: it stays in Cooldowns.
 The paragraph below is the section as patch 387 made it; its row shape is superseded.
 Rotation (2026-12-29, patch 387): not in `index.html`. `assets/rotations.js` sets
 `window.ROTATIONS`, a map from a record (`<entry id>|<list>|<build id>`, the build empty for the

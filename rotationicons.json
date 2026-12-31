@@ -1,5 +1,5 @@
 {
- "_": "Icon names for the Rotation section, read by rotationdata.js. Spells: WoWAnalyzer (src/common/SPELLS and TALENTS, by id, by name where the id differs), 2026-12-30; 37 of them, the newest spells among them, read again on Wowhead's tooltip data, which corrected Voidform and Void Volley. Items and Glacial Spike: Wowhead tooltip data. An id with no icon here stops rotationdata.js, which names it: add the icon name Wowhead shows for it.",
+ "_": "Icon names for the Rotation section, read by rotationdata.js. Spells: WoWAnalyzer (src/common/SPELLS and TALENTS, by id, by name where the id differs), 2026-12-30; 40 of them, the newest spells among them, read again on Wowhead's tooltip data, which corrected Voidform and Void Volley. Items and Glacial Spike: Wowhead tooltip data. An id with no icon here stops rotationdata.js, which names it: add the icon name Wowhead shows for it.",
  "spell": {
   "53": "ability_backstab",
   "100": "ability_warrior_charge",
