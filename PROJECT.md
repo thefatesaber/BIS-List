@@ -409,6 +409,17 @@ rows; Survival Obtainable and Outlaw's WotLK build had none). No list wears Phan
 row for one of the three weapons takes the sentences by hand: rebase_list.js carries a row's note
 with its item on a re-run, and gives a new build none.
 
+**Fury All-Time's record is the Armor reduction build (Fate, 2026-12-31, 11:55).** Asked whether it
+should be the best All-Time Fury build, with the case put to him (the rule of the Vibroblade lists,
+whose own debuff is in their number; the cost, that a teammate's Annihilator puts the old record
+1,015 above it, 6,689 to 5,674; Fury going from 4th to 1st), he said yes. The build's run is the
+list's record (`list/All-time/5648 - Warrior Fury`), its pill reads `Armor reduction`, and the list
+as it stood is the build `UTB + Jackhammer` (id `utb-jackhammer`, 5,369, tag "for a raid that
+already has Annihilator"; the name is mine, he gave none). A swap of data, nothing re-run and
+nothing re-read: checked field for field against the page before it. Its other two builds stand.
+Not done, offered: the old record's weapons on the new record's gear and consumables, one run that
+would say how much of the 279 is Annihilator and give the best build for a raid that has the debuff.
+
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
 build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour

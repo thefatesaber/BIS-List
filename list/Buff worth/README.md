@@ -328,7 +328,9 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   rune on the main hand and the stone on the off hand in each run that keeps them. The build wears
   Annihilator itself, so the leg `armor Annihilator` adds 25 where it adds 1,169 to 1,320 on the
   list's other three records, and `armor Phantom Blade` 311. The csv came with CRLF and one file
-  name holding a comma in quotes; it is stored with LF.
+  name holding a comma in quotes; it is stored with LF. The same day the build became the list's
+  record: these rows are the rows of record of `AT - Warrior Fury` since, and the rows earlier
+  summaries have under `AT - Warrior Fury` are those of its build `UTB + Jackhammer` (5,369).
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

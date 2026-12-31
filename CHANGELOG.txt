@@ -7,6 +7,15 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-31
+- [page] Fury All-Time's record is the Armor reduction build: 5,648, first on All-Time.
+  On Fate's word the build with The Jackhammer and Annihilator takes the list, as the Vibroblade
+  specs carry their own armor debuff in their number of record. The list as it stood (The Untamed
+  Blade with The Jackhammer in the off hand, 5,369) stays beside it as the build UTB + Jackhammer,
+  tagged for a raid that already has Annihilator: the debuff does not stack with itself, so with a
+  teammate's Annihilator that build reads 6,689 and the record 5,674; with nobody's, 5,369 and
+  5,648. The note under the record's Annihilator says so. Nothing is re-run: each of the two keeps
+  its run, rows, stat panel, Consumables and Buff worth panels and rotation, and their stored files
+  swap names. Fury passes Restoration (5,559), Devourer (5,445) and Shadow (5,416) on All-Time.
 - [page] Every armor reduction weapon on the lists says which of them stack.
   The note of Fury's Armor reduction build is now under each of the 20 Vibroblade rows too
   (Survival, Enhancement, Outlaw, Subtlety and Windwalker, lists and builds), after the row's own
