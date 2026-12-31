@@ -302,6 +302,15 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   Non-Vibroblade` on their one-gem records. These 32 rows are the rows of record of the two entries,
   in place of those of the summary below. The csv came with CRLF and two file names holding a comma
   in quotes; it is stored with LF.
+- `2026-12-30 windwalker server58 and augmentation - summary.csv`: 24 files, run on 2026-12-30
+  about 20:38 (git e0781a7). No panel is fed by it. Folder `1 windwalker vs server58`: `AT - Monk
+  Windwalker` and its Non-Vibroblade build, each a baseline and ten variants that take from
+  server58's link jsJWS6XiXq its helm, gloves, ring 1, ring 2, both rings, flask, food, off-hand
+  stone, the four pieces, and the four pieces with the three consumables (4,745 on the build, 64
+  over its baseline; 5,166 on the record, 48 over). Folder `2 augmentation one gem`: Augmentation's
+  record as stored (2,038) and with one gem on its three item-level-51 pieces (1,985, the run of
+  record since). Both files end with the option block's line "Augmentation mode: solo", which Batch
+  Sim read: the control reproduces the record of BracketSim's own page.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

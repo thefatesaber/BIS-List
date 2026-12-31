@@ -2,12 +2,11 @@
 # Legacy Thirty BiS — All-time — Evoker Augmentation
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 2,036 DPS, 19,969 iterations in 31 parts (the number BracketSim shows)
-#                    stored report: the first part alone, 2,037.7 DPS (±6.8 / 0.336%), 646 iterations
+#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 1,985 DPS (±1.2 / 0.060%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 2036 - Evoker Augmentation.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-10 by Fate
+# Report           : 1985 - Evoker Augmentation.html (same folder; /r/ share links expire)
+# Simmed           : 2026-12-30 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -22,9 +21,8 @@
 #                  [ ] Mystic Touch  [x] Bleeding  [ ] Power Infusion
 #   Teammate armor reduction: none
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
-#                  [ ] Augmentation Evoker    [x] Stat weights
+#                  [ ] Augmentation Evoker    [ ] Stat weights
 #
-# Stat weights (DPS, first part): Int 5.52 > SP 5.16 > Haste 2.95 > Crit 2.93 > Vers 2.85 > Mastery 0.77
 # ============================================================================
 
 evoker="Fatedefile"
@@ -124,7 +122,7 @@ actions.items+=/use_item,slot=main_hand,use_off_gcd=1,if=gcd.remains>=gcd.max*0.
 # The neck and the two rings ran as bonus_id=1808 under two gems (Fate's run of 2026-12-10 on BracketSim's page).
 # They are written 1808/10878 here, the second socket named: the label moves nothing (PROJECT.md, Standing rulings).
 head=lightning_etched_specs,id=34355,bonus_id=9037,ilevel=44,gem_id=25893/213743,drop_level=30
-neck=embershard_pendant,id=231455,bonus_id=1808/10878,ilevel=51,gem_id=40155/40155,enchant_id=5437
+neck=embershard_pendant,id=231455,bonus_id=1808,ilevel=51,gem_id=40155,enchant_id=5437
 shoulders=pauldrons_of_desolation,id=27713,ilevel=33,gem_id=40155/40155,enchant_id=3810
 back=drape_of_the_messenger,id=46042,bonus_id=9043,ilevel=43,gem_id=40155,enchant_id=3243,drop_level=30
 chest=hauberk_of_desolation,id=28401,ilevel=33,gem_id=40155/40155/40155,enchant_id=6625
@@ -133,8 +131,8 @@ hands=thalassian_ranger_gauntlets,id=34343,bonus_id=9037,ilevel=44,gem_id=40155/
 waist=terror_pit_girdle,id=28778,bonus_id=9034,ilevel=38,gem_id=40155/40155/40155,drop_level=30
 legs=wyrmscale_greaves,id=30534,ilevel=33,gem_id=40155/40155/40155,enchant_id=6541
 feet=planewalker_treads,id=45615,ilevel=43,gem_id=40155/40155,enchant_id=4092
-finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808/10878,ilevel=51,gem_id=40155/40155,enchant_id=6108
-finger2=bloodclot_band,id=231447,bonus_id=1808/10878,ilevel=51,gem_id=40155/40155,enchant_id=6108
+finger1=band_of_the_abyssal_lord,id=150459,bonus_id=1808,ilevel=51,gem_id=40155,enchant_id=6108
+finger2=bloodclot_band,id=231447,bonus_id=1808,ilevel=51,gem_id=40155,enchant_id=6108
 trinket1=pendant_of_the_violet_eye,id=28727,ilevel=38
 trinket2=sunblood_amethyst,id=178826,ilevel=47
 main_hand=nibelung,id=50648,ilevel=47,gem_id=40155/40155/40155,enchant_id=2669
@@ -143,10 +141,10 @@ main_hand=nibelung,id=50648,ilevel=47,gem_id=40155/40155/40155,enchant_id=2669
 # gear_ilvl=41.93
 # gear_agility=1
 # gear_stamina=104
-# gear_intellect=200
+# gear_intellect=194
 # gear_spell_power=29
 # gear_attack_power=2
 # gear_crit_rating=119
-# gear_haste_rating=150
+# gear_haste_rating=144
 # gear_versatility_rating=38
 # gear_armor=105

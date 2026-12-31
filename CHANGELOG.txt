@@ -7,6 +7,14 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Augmentation All-Time reads 1,985 (it read 2,036): one gem on its neck and two rings.
+  On Fate's yes, Embershard Pendant, Band of the Abyssal Lord and Bloodclot Band go from two
+  Reckless Ametrine to one. The pendant wears the Socket Proc badge; the two rings, which drop with
+  a socket, wear none. The run is a whole one of 20,000 iterations on git e0781a7, so the list's
+  stamp no longer says "page sim"; beside it the record as it was stored reads 2,038 on the same
+  build, against the 2,036 it showed. Nothing else on the list changes and it stays 28th.
+- [repo] list: the batch of those two runs and of 22 that hold Windwalker's All-Time record and
+  Non-Vibroblade build against the helm, gloves, rings and consumables of server58's list is filed.
 - [page] Windwalker All-Time's two Buff worth panels are measured on the one-gem rings.
   32 runs, 16 for the record (5,126) and 16 for its Non-Vibroblade build (4,684). No row moves by
   more than 0.3 of a point. On the record, Total is worth 1,426 (it was 1,467), Consumables 676
