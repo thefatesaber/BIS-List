@@ -7,6 +7,12 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Windwalker All-Time's Non-Vibroblade build reads 4,684 (it read 4,775): one gem on each ring.
+  The build follows its record, on Fate's yes: Band of the Abyssal Lord and Bloodclot Band hold one
+  Adept Lava Coral each, with no Socket Proc badge. The run is the build's baseline in the evening's
+  batch (20,000 iterations, git e0781a7); the same batch reads 4,784 with the two gems. Nothing else
+  on the build changes. Its Buff worth panel, like the record's, is still the one measured with two
+  gems.
 - [page] Windwalker All-Time reads 5,126 (it read 5,232): its two rings hold one gem each.
   On Fate's word of 2026-12-30, Band of the Abyssal Lord and Bloodclot Band go from two Adept Lava
   Coral to one, with no Socket Proc badge: the two rings drop with a socket of their own (his word
