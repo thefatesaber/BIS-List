@@ -311,6 +311,16 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   record as stored (2,038) and with one gem on its three item-level-51 pieces (1,985, the run of
   record since). Both files end with the option block's line "Augmentation mode: solo", which Batch
   Sim read: the control reproduces the record of BracketSim's own page.
+- `2026-12-30 windwalker server58 every combination - summary.csv`: 272 files, run on 2026-12-30
+  from about 20:45 (git e0781a7). No panel is fed by it. Folders `1 non-vibroblade build` and `2
+  record`: the 128 combinations of the seven differences between the site's Windwalker All-Time
+  lists and server58's link jsJWS6XiXq, the letters of a file's name saying which are taken (H
+  Wastewalker Helm, G Gloves of the Endless Dark, A Fleshfused Circle in ring 1, B Arch-Druid's
+  Tainted Seal in ring 2, F Flask of Endless Rage, E Skewered Eel, W Adamantite Weightstone on the
+  off hand; `c000 - none` is the list as it stood). Folder `3 baseline repeats`: each list as it
+  stood, eight identical files (4,677 to 4,688 and 5,117 to 5,127 with c000). `WW NV - c121 -
+  HGABW` (4,750) and `WW record - c057 - GABW` (5,174) are the runs of record of the build and of
+  the list since.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

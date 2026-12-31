@@ -7,6 +7,23 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Windwalker All-Time takes four things from server58's list: 5,174 (5,126), build 4,750 (4,684).
+  A batch of 272 runs tried every combination of the seven differences between the site's list and
+  server58's (bracketsim.gg/r/jsJWS6XiXq) on the record and on its Non-Vibroblade build, 128 runs
+  each, with the list as it stood run nine times to measure the noise: two runs of one file sit up
+  to 11 apart. Averaged over 64 pairs of runs each (plus or minus 0.8), on the build and on the
+  record: Fleshfused Circle in ring 1 is worth 27 and 12, an Adamantite Weightstone on the off hand
+  15 and 18, Gloves of the Endless Dark 11 and 7, Wastewalker Helm 6 and nothing, Arch-Druid's
+  Tainted Seal in ring 2 5 and 4, his flask nothing, and his Skewered Eel loses 8 and 7.
+  On Fate's word the record takes the gloves, the two rings and the off-hand stone and keeps Frayed
+  Scoundrel's Cap; the build takes those and the helm. Both keep Winterfall Firewater and Skullfish
+  Soup. Band of the Abyssal Lord and Bloodclot Band leave the list: with one gem each they lose to
+  a ring at 33 with two and a Timewalking ring at 47. The two numbers are the batch's own runs of
+  those combinations, 20,000 iterations each. server58's list whole reads 5,163 and 4,738, 11 and
+  12 under them. Windwalker stays 5th on All-Time, and the build is back above server58's list on
+  Fate's monk (4,743). Puncture Armor is on the target 94% of the fight on the record (it was 95%).
+  The two Buff worth panels are those of the lists as they stood until their batch is run.
+- [repo] list: the summary of the 272 runs is filed.
 - [page] Augmentation All-Time reads 1,985 (it read 2,036): one gem on its neck and two rings.
   On Fate's yes, Embershard Pendant, Band of the Abyssal Lord and Bloodclot Band go from two
   Reckless Ametrine to one. The pendant wears the Socket Proc badge; the two rings, which drop with
