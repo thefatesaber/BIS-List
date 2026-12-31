@@ -6,6 +6,22 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2026-12-31
+- [page] Fury All-Time gains an Armor reduction build: 5,648 with The Jackhammer and Annihilator.
+  Fate's build, from his Loot Finder run (bracketsim.gg/r/QxHbW3cqRY, 5,644) and his Sim run of the
+  set (r/5gqZsbiSH4, 5,647): The Jackhammer in the main hand and Annihilator in the off hand, both
+  with Crusader, Vengeful Gladiator's Plate Chestpiece, Bloodclot Band (51, one gem) and Jeweled
+  Signet of Melandrus (47, Timewalking), Chaos Talisman and Heart of Roccor, Skillful Lava Coral in
+  the legs, feet and rings. Consumables are his: Ghost Elixir, Skullfish Soup, Golemblood Potion,
+  Hissing Rune on the main hand and Adamantite Sharpening Stone on the off hand. The number is a
+  whole run of 20,000 iterations with stat weights (5,647.5, plus or minus 2.2, git e8455ad); the
+  record of the list stays 5,369 and the build sits beside With BRE and UTB + UTB. The build's own
+  Annihilator is in its number, so in its Buff worth panel a teammate's Annihilator adds 25 (1,320
+  on the record) and Phantom Blade 311; the panel is from a batch of 16 legs run the same day.
+  Two items are new to the page, with their sources: the chestpiece (Arena Season 3) and Annihilator
+  (Blacksmithing). gamedata.json is rebuilt for them (simc d4ffca7), the Rotation rows and the share
+  page of the build are written. 147 records, 175 share pages.
+
 ## 2026-12-30
 - [page] Windwalker All-Time takes four things from server58's list: 5,174 (5,126), build 4,750 (4,684).
   A batch of 272 runs tried every combination of the seven differences between the site's list and

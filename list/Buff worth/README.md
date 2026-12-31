@@ -321,6 +321,14 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   stood, eight identical files (4,677 to 4,688 and 5,117 to 5,127 with c000). `WW NV - c121 -
   HGABW` (4,750) and `WW record - c057 - GABW` (5,174) are the runs of record of the build and of
   the list since.
+- `2026-12-31 fury armor reduction - summary.csv`: 17 files, run on 2026-12-31 about 11:29 (git
+  e8455ad, whole runs of 20,000 iterations): the run of record of `AT - Warrior Fury - Armor
+  reduction` (5,648, stat weights on) in folder `0 record` and its 16 legs in folders 1 to 4, on a
+  baseline of 5,649. These rows are the build's Buff worth panel. Every report prints its file, the
+  rune on the main hand and the stone on the off hand in each run that keeps them. The build wears
+  Annihilator itself, so the leg `armor Annihilator` adds 25 where it adds 1,169 to 1,320 on the
+  list's other three records, and `armor Phantom Blade` 311. The csv came with CRLF and one file
+  name holding a comma in quotes; it is stored with LF.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

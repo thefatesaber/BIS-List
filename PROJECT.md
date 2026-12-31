@@ -372,6 +372,30 @@ three on today's gear. Eight more since patch 385 (2026-12-10), for the records 
 before that test: each is its record with the best other weapon measured in the hand. Every record
 and WotLK build that wears one of the two weapons has a build without it since.
 
+**Fury All-Time's Armor reduction build (Fate, 2026-12-31).** "I want you to add this build to the
+All-time Fury as Armor reduction", with a Loot Finder link (bracketsim.gg/r/QxHbW3cqRY, Best in
+Slot over every raid, 5,644), then a Sim run of the same set (r/5gqZsbiSH4, 5,647 at 14,331
+iterations in 31 parts), then the results of the batch cut for it. Build id `armor-reduction`, label
+`Armor reduction`: The Jackhammer in the main hand and Annihilator in the off hand, Vengeful
+Gladiator's Plate Chestpiece, Bloodclot Band and Jeweled Signet of Melandrus, Chaos Talisman and
+Heart of Roccor, the record's talents and rotation. Record: the batch's `0 record` run, 5,648
+(5,647.5, 2.2), a whole run of 20,000 iterations on git e8455ad, stat weights on; its baseline leg
+reads 5,649. A share link carries no report file: a Loot Finder link holds the set and a number, a
+Sim link a summary and the first part of a run in parts, so the record of a build still comes from
+a run that leaves its report (Batch Sim or Advanced). The consumables are those of his Sim run, not
+the record's: Ghost Elixir for the flask, Skullfish Soup, Hissing Rune on the main hand and
+Adamantite Sharpening Stone on the off hand (the Loot Finder link's profile text still wrote the
+record's food and stones; its options and buff list named these). Written by hand after
+rebase_list.js: the build's Consumables panel, the two new sources (the chestpiece as the page's
+other Vengeful Gladiator pieces, Annihilator as crafted by Blacksmithing) and the Buff worth panel,
+from the 16 legs (`list/Buff worth/2026-12-31 fury armor reduction - summary.csv`), its three armor
+rows noted as on the Vibroblade lists: the build keeps its own Annihilator up (98% of the fight in
+his Sim run, 2.9 stacks on average), so a teammate's adds 25. The build reads 279 above the list's
+record and stays a build on his word; no rule compares the two (above, A build without the
+weapon). Bloodclot Band holds one gem here (`bonus_id=1808`), where the All-Time rule gives the Blackrock
+Depths ring two (above, Two sockets on the item-level-51 jewellery): put to Fate before the push,
+he kept it ("one gem only"), so this build is the second place the one-gem reading shows.
+
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
 build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour
