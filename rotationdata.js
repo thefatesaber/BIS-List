@@ -143,7 +143,20 @@ function readReport(fp) {
     for (const [n, v] of own) dmg.set(n, v);
     for (const [n, v] of pets) dmg.set(n, (dmg.get(n) || 0) + v * k);
   }
-  return { lists, spellOf, byName, talents, dmg };
+  // the sample sequence: one fight of the run, cast by cast (time, the line's
+  // marker, "action[list]"). The opener is read from its first casts.
+  const seq = [];
+  const q0 = s.indexOf("Sample Sequence Table");
+  if (q0 > 0) {
+    const qre = /<tr[^>]*>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g;
+    const t = s.slice(q0, q0 + 60000); let q;
+    while ((q = qre.exec(t)) && seq.length < 80) {
+      const c = [q[1], q[2], q[3]].map(x => unesc(x.replace(/<[^>]+>/g, "")).trim());
+      const m = c[2].match(/^([a-z0-9_]+)\[([A-Za-z0-9_]+)\]$/);
+      if (m) seq.push({ pre: c[0] === "Pre", time: c[0], mark: c[1], action: m[1], list: m[2] });
+    }
+  }
+  return { lists, spellOf, byName, talents, dmg, seq };
 }
 
 function readProfile(fp) {
@@ -332,6 +345,8 @@ const NAMES = { use_items: "On-use trinkets", potion: "Potion" };
 const RACIALS = new Set(["blood_fury", "berserking", "fireblood", "ancestral_call", "arcane_torrent", "lights_judgment",
   "bag_of_tricks", "shadowmeld", "arcane_pulse", "haymaker", "rocket_barrage", "war_stomp", "stoneform", "quaking_palm"]);
 const CD_CASTS = 10;
+const OPEN_STEPS = 8;
+const PREPULL = new Set(["stealth", "prowl"]);
 // Fate, 2026-12-30: "Wrecking throw va dans les priorités". An ability named
 // here stays in the priority list whatever its casts.
 const PRIORITY_ALWAYS = new Set(["Wrecking Throw"]);
@@ -355,6 +370,24 @@ for (const r of records(CLASSES)) {
   for (const e of rot.errs) errs.push(`${path.relative(ROOT, fp)}: ${e}`);
   nrec++;
   const texts = TEXT[r.c.id] || {};
+  // what a line shows: its kind (s spell, i item), Wowhead id, name and icon
+  const show1 = (action, opt, list, mark) => {
+    let kind = "s", id = 0, name;
+    const sp = rep.spellOf.get(`${list}|${mark}`) || rep.byName.get(action);
+    // the sample sequence writes an item's line as use_item_<item name>
+    const itemName = action.startsWith("use_item_") ? action.slice(9) : opt.name;
+    if (action === "use_item" || action.startsWith("use_item_")) {
+      const g = opt.slot && !action.startsWith("use_item_") ? prof.gear[opt.slot] : Object.values(prof.gear).find(x => x.name === itemName);
+      const row = g && [...(r.build ? r.build.rows : r.c.lists[r.list])].find(x => x.wowhead === g.id);
+      kind = "i"; id = g ? g.id : 0; name = row ? row.item : g ? title(g.name) : "On-use item";
+    } else if (action === "potion") {
+      const p = r.cons.potion; kind = "i"; id = p ? p.wowhead : 0; name = p ? p.item : "Potion";
+    } else if (sp) { id = sp.id; name = sp.name; }
+    else { name = NAMES[action] || title(action); }
+    const icon = id ? (ICONS[kind === "i" ? "item" : "spell"][id] || "") : "";
+    if (id && !icon) noIcon.set(`${kind === "i" ? "item" : "spell"} ${id}`, name);
+    return [kind, id, name, icon];
+  };
   if (MODE === "dump") console.log(`\n## ${r.key}  (${r.files[0]})`);
   const rows = [];
   for (const ln of rot.lines) {
@@ -371,18 +404,7 @@ for (const r of records(CLASSES)) {
     }
     if (MODE === "dump") console.log(`  ${String(ln.count.toFixed(1)).padStart(6)}  ${ln.id}${txt === undefined ? "    <- NO TEXT" : ""}`);
     if (txt === undefined) { const k = `${r.c.id}\t${ln.id}`; if (!missing.has(k)) missing.set(k, `${ln.raw}   (${r.files[0]})`); txt = ""; }
-    let kind = "s", id = 0, name;
-    const sp = rep.spellOf.get(`${ln.list}|${ln.mark}`) || rep.byName.get(ln.action);
-    if (ln.action === "use_item") {
-      const g = ln.opt.slot ? prof.gear[ln.opt.slot] : Object.values(prof.gear).find(x => x.name === ln.opt.name);
-      const row = g && [...(r.build ? r.build.rows : r.c.lists[r.list])].find(x => x.wowhead === g.id);
-      kind = "i"; id = g ? g.id : 0; name = row ? row.item : g ? title(g.name) : "On-use item";
-    } else if (ln.action === "potion") {
-      const p = r.cons.potion; kind = "i"; id = p ? p.wowhead : 0; name = p ? p.item : "Potion";
-    } else if (sp) { id = sp.id; name = sp.name; }
-    else { name = NAMES[ln.action] || title(ln.action); }
-    const icon = id ? (ICONS[kind === "i" ? "item" : "spell"][id] || "") : "";
-    if (id && !icon) noIcon.set(`${kind === "i" ? "item" : "spell"} ${id}`, name);
+    const [kind, id, name, icon] = show1(ln.action, ln.opt, ln.list, ln.mark);
     rows.push([kind, id, name, txt, Math.round(ln.count), kind === "i" || ln.action === "use_items" || RACIALS.has(ln.action) ? 1 : 0, icon, 0]);
     nlines++;
   }
@@ -406,7 +428,25 @@ for (const r of records(CLASSES)) {
   const shown = merged.reduce((a, x) => a + x[7], 0) + top.reduce((a, x) => a + x[1], 0);
   const all = [...rep.dmg.values()].reduce((a, v) => a + v, 0);
   if (Math.abs(all - 100) > 1.5) errs.push(`${path.relative(ROOT, fp)}: the damage table adds up to ${all.toFixed(1)}%`);
-  data[r.key] = { rows: merged, rest: top, other: Math.max(0, +(all - shown).toFixed(1)) };
+  // The opener: the first OPEN_STEPS steps of the sample fight, a step the
+  // buttons pressed at one instant. Before the pull, only a button the rotation
+  // shows or one of PREPULL is kept (not a stance, a poison, a pet, a flask).
+  const optOf = new Map();
+  for (const L of rep.lists) for (const row of L.rows) optOf.set(`${L.name}|${row.mark}`, readLine(row.text).opt);
+  const shownActions = new Set(rot.lines.map(l => l.action));
+  const open = [];
+  for (const q of rep.seq) {
+    if (SKIP.has(q.action)) continue;
+    const list = q.list === "default" ? "default" : q.list;
+    if (q.pre && !shownActions.has(q.action) && !PREPULL.has(q.action) && !q.action.startsWith("use_item_")) continue;
+    const cell = show1(q.action, optOf.get(`${list}|${q.mark}`) || {}, list, q.mark);
+    const last = open[open.length - 1];
+    // one step for all that is done before the pull, and one for an instant
+    if (last && (q.pre ? last.pre : !last.pre && last.time === q.time)) { if (!last.cells.some(c => c[2] === cell[2])) last.cells.push(cell); }
+    else { if (open.length === OPEN_STEPS) break; open.push({ time: q.time, pre: q.pre ? 1 : 0, cells: [cell] }); }
+  }
+  if (!open.length) errs.push(`${path.relative(ROOT, fp)}: no sample sequence to read an opener from`);
+  data[r.key] = { rows: merged, rest: top, other: Math.max(0, +(all - shown).toFixed(1)), open: open.map(o => [o.pre, o.cells]) };
 }
 for (const [k, v] of missing) errs.push(`no text for ${k.replace("\t", ": ")}\n      ${v}`);
 for (const [k, v] of noIcon) errs.push(`rotationicons.json has no icon for ${k} (${v})`);
@@ -415,7 +455,8 @@ for (const sp of Object.keys(TEXT)) for (const k of Object.keys(TEXT[sp])) if (!
 
 const body = "// Written by rotationdata.js from the reports in list/. Do not edit by hand.\n"
   + "// A record (spec|list|build) -> rows: kind (s spell, i item), id, name, when, casts a fight, block\n"
-  + "// (1 cooldowns, 0 priority), icon, share of damage in %; rest: the largest sources no row shows; other.\n"
+  + "// (1 cooldowns, 0 priority), icon, share of damage in %; rest: the largest sources no row shows; other;\n"
+  + "// open: the opener's steps, [before the pull (1) or not, the buttons pressed together as kind, id, name, icon].\n"
   + "window.ROTATIONS = {\n" + Object.keys(data).map(k => JSON.stringify(k) + ":" + JSON.stringify(data[k])).join(",\n") + "\n};\n"
   + "window.drawRotation && window.drawRotation();\n";
 if (MODE === "dump") { console.log(`\n${nrec} records, ${nlines} lines, ${missing.size} without text`); for (const e of errs) console.error("ERROR " + e); process.exit(0); }

@@ -7,6 +7,22 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Rotations gain an opener, a copy button, and what a build changes against its record.
+  Fate saw the four on two examples and took them all. The opener is a strip over the tables: the
+  first eight steps of one fight of the run, a step the buttons pressed at the same instant, what is
+  done before the pull first (a pre-cast, Stealth, the potion). It is one fight, so a proc can move a
+  cast. On a build, the rotation is read against the number of record beside it: a line the record
+  does not have wears "this build only" (Raging Blow on Fury's builds without The Jackhammer, which
+  changes the priority), a small number beside the casts is the difference from the record, and a
+  line under the tables names what the record has and the build lacks. The priority lines cast once
+  or twice a fight are folded behind one row that names them, and a click shows them where they
+  rank; the numbers keep each line's rank. "Copy rotation" copies the opener, the cooldowns and the
+  priority list with each share of damage as plain text, to paste in a chat.
+- [tooling] rotationdata.js reads each report's sample sequence for the opener.
+  A record of assets/rotations.js gains `open`: the steps, each with whether it is before the pull
+  and its buttons (kind, id, name, icon). Before the pull only a button the rotation shows, Stealth
+  or Prowl is kept. A report with no sample sequence is an error. rotationicons.json gains Stealth
+  and Prowl, read on Wowhead.
 - [tooling] Wrecking Throw is read in the priority list, on Fate's word.
   Its 7 casts a fight put it in the Cooldowns table by the rule of patch 392. Fate, the same
   evening: "Wrecking throw va dans les priorités". rotationdata.js keeps an ability named in

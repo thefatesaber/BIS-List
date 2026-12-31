@@ -576,8 +576,35 @@ a.tbtn{text-decoration:none}
 .rot .rd span{width:46px; text-align:right; color:var(--parchment); font-family:var(--mono); font-size:12.5px; font-variant-numeric:tabular-nums}
 .rot .rc{color:var(--parchment); font-family:var(--mono); font-size:13px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
 .rotnote{margin:10px 2px 0; color:var(--dim); font-size:12px; line-height:1.5}
+.rotnote.gone{color:var(--dust)}
+.rotnote[hidden]{display:none}
+/* the opener (2026-12-30): the first casts of one fight of the run, a step the
+   buttons pressed at one instant */
+.opener{display:flex; flex-wrap:wrap; align-items:center; gap:8px 8px; padding:9px 14px; margin:0 0 12px; border:1px solid var(--edge);
+  border-radius:6px; background:var(--slate); font-size:13px; color:var(--parchment)}
+.opener[hidden]{display:none}
+.opener .ol{color:var(--dim); font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; margin-right:4px}
+.opener .og{display:contents}
+.opener .os{display:inline-flex; align-items:center; gap:6px; min-width:0}
+.opener .og small{color:var(--dim); font-size:11px}
+.opener .oi{flex:none; width:22px; height:22px; border-radius:4px; border:1px solid var(--edge); background:var(--void); overflow:hidden; box-sizing:border-box}
+.opener .oi img{display:block; width:100%; height:100%}
+.opener .ar, .opener .pl{color:var(--dim)}
+/* a build beside its number of record: a line the record's rotation has not,
+   and the casts' difference from the record */
+.rot li.new{box-shadow:inset 3px 0 0 var(--cc,var(--dust))}
+.rot .tag{display:inline-block; margin-left:8px; padding:1px 6px; border-radius:3px; background:var(--cc,var(--dust)); color:var(--void);
+  font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; vertical-align:1px; white-space:nowrap}
+.rotation.vs .rothead, .rotation.vs .rot li{grid-template-columns:22px 28px minmax(0,220px) minmax(0,1fr) 168px 84px}
+.rot .rc small{display:inline-block; min-width:32px; margin-left:6px; color:var(--dim); font-size:11px}
+/* the lines cast once or twice a fight, behind one row */
+.rot li.fold{display:block; background:var(--void); padding:8px 14px 8px 78px}
+.rot li.fold button{background:none; border:0; padding:0; color:var(--dim); font:inherit; font-size:12.5px; text-align:left; cursor:pointer}
+.rot li.fold button u{color:var(--dust); text-underline-offset:3px; margin-left:6px}
+.rot li.fold button:hover u{color:var(--parchment)}
 @media (max-width:1180px){
   .rothead, .rot li{grid-template-columns:22px 28px minmax(0,190px) minmax(0,1fr) 112px 40px; gap:0 12px}
+  .rotation.vs .rothead, .rotation.vs .rot li{grid-template-columns:22px 28px minmax(0,190px) minmax(0,1fr) 100px 78px}
 }
 @media (max-width:700px){
   .rothead{display:block; padding:8px 12px}
@@ -589,6 +616,11 @@ a.tbtn{text-decoration:none}
   .rot .rd:empty{display:none}
   .rot .rc{grid-column:4; grid-row:1}
   .rot .rc::after{content:" casts"; color:var(--dim); font-family:var(--sans, inherit); font-size:11px}
+  .rotation.vs .rot li{grid-template-columns:18px 28px minmax(0,1fr) auto}
+  .rot .rc small{min-width:0}
+  .rot li.fold{padding-left:58px}
+  .rot .tag{margin-left:0; margin-top:3px; display:table}
+  .opener{padding:9px 12px}
 }
 .actions{margin-top:16px; display:flex; gap:10px; align-items:center}
 .btn{
@@ -879,7 +911,7 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <dt>Builds</dt>
     <dd>A list can carry more than one build. The first pill is the <b>number of record</b>: the one the tabs, the class list and Rankings show. A build tagged <b>RNG ceiling</b> wears Nibelung: its number reads above the number of record, but its Val'kyr summons are pure RNG, so the build without it stays the one of record. On Herald of the Titans, the <b>WotLK</b> build wears Classic, TBC and WotLK gear only. A <b>Non-Vibroblade</b> or <b>Non-Jackhammer</b> build is the list without that weapon, for a character that does not have it.</dd>
     <dt>Rotation</dt>
-    <dd>Under each list, what its sim played: the lines of SimulationCraft's action list that the run executed, each with its condition in plain words. <b>Cooldowns</b> holds the potion, on-use items, racials and any ability cast fewer than 10 times in the 300-second fight; <b>Priority</b> holds the rest, top priority first. A line with nothing under <b>When</b> is used whenever it is available. <b>Share of damage</b> is the part of the run's damage the ability did, a pet's part included, and the line under the tables names the damage that has no button (auto attacks, pets, procs). It is the sim's rotation on one target, not a guide to every situation.</dd>
+    <dd>Under each list, what its sim played: the lines of SimulationCraft's action list that the run executed, each with its condition in plain words. <b>Opener</b> is the first casts of one fight of the run, the buttons pressed together joined by a plus; a proc can move a cast. <b>Cooldowns</b> holds the potion, on-use items, racials and any ability cast fewer than 10 times in the 300-second fight; <b>Priority</b> holds the rest, top priority first, the lines cast once or twice a fight folded behind one row. A line with nothing under <b>When</b> is used whenever it is available. <b>Share of damage</b> is the part of the run's damage the ability did, a pet's part included, and the line under the tables names the damage that has no button (auto attacks, pets, procs). On a build, <b>this build only</b> marks a line the number of record does not have, and the small number beside the casts is the difference from the record. It is the sim's rotation on one target, not a guide to every situation.</dd>
     <dt>Badges</dt>
     <dd>HM only, Socket Proc, Crafter only, Engineer only and Scribe only are explained in the key under each list.</dd>
     <dt>Changes</dt>
@@ -937,8 +969,10 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
     <div class="ledger" id="ledger"></div>
     <ul class="key" id="key" role="list" aria-label="Key to the badges" hidden></ul>
     <section class="rotation" id="rotation" aria-labelledby="rothd" hidden>
-      <div class="chead"><h3 id="rothd">Rotation</h3></div>
+      <div class="chead"><h3 id="rothd">Rotation</h3><button class="tbtn" id="rotcopy" title="Copy this rotation as plain text, to paste in a chat">Copy rotation</button></div>
+      <div class="opener" id="rotopen" hidden></div>
       <div id="rotblocks"></div>
+      <p class="rotnote gone" id="rotgone" hidden></p>
       <p class="rotnote" id="rotnote"></p>
     </section>
     <p class="credit" id="creditline" hidden></p>
@@ -3509,34 +3543,89 @@ function renderOverview(){
    other: what is left. A record with no rows (a preview, a file not yet
    read) shows no section. The file is deferred and calls this itself when it
    lands after the list. */
+// the record whose rare lines are unfolded, and the one last drawn
+let rotAll = "", rotKey = "";
+const rotRare = r => !r[5] && r[4] <= 2;
+function rotOf(build){ const R = window.ROTATIONS; return R && R[state.cls + "|" + state.list + "|" + (build || "")]; }
 function drawRotation(){
-  const box = $("rotation"), R = window.ROTATIONS;
-  const d = R && !state.ov && R[state.cls + "|" + state.list + "|" + (state.build || "")];
+  const box = $("rotation");
+  const d = !state.ov && rotOf(state.build);
   box.hidden = !d || !d.rows.length;
   if (box.hidden) { $("rotblocks").innerHTML = ""; return; }
+  rotKey = state.cls + "|" + state.list + "|" + (state.build || "");
   const c = entryOf(state.cls);
   if (c) box.style.setProperty("--cc", c.color);
+  // a build is read against the number of record beside it: by ability and
+  // condition, the lines it alone has, the lines it lacks, the casts' difference
+  const rec = state.build ? rotOf("") : null;
+  const sig = r => r[2] + "|" + r[3];
+  const recBy = rec ? new Map(rec.rows.map(r => [sig(r), r])) : null;
+  const gone = rec ? rec.rows.filter(r => !d.rows.some(x => sig(x) === sig(r))).map(r => r[2]) : [];
+  const differs = !!rec && (gone.length > 0 || d.rows.some(r => !recBy.has(sig(r)) || recBy.get(sig(r))[4] !== r[4]));
+  box.classList.toggle("vs", differs);
   const top = Math.max(1, ...d.rows.map(r => r[7]));
   const pc = v => v.toFixed(1) + "%";
+  const img = (n, cl) => '<span class="'+cl+'">'+(n ? '<img src="https://wow.zamimg.com/images/wow/icons/medium/'+esc(n)+'.jpg" alt="" loading="lazy" onerror="this.remove()">' : '')+'</span>';
   const row = (r, n) => {
     const url = r[1] ? "https://www.wowhead.com/" + (r[0] === "i" ? "item=" : "spell=") + r[1] : "";
-    return '<li><span class="rn">'+n+'</span>'
-      + '<span class="ri">'+(r[6] ? '<img src="https://wow.zamimg.com/images/wow/icons/medium/'+esc(r[6])+'.jpg" alt="" loading="lazy" onerror="this.remove()">' : '')+'</span>'
-      + '<span class="rs">'+(url ? '<a href="'+url+'" target="_blank" rel="noopener">'+esc(r[2])+'</a>' : esc(r[2]))+'</span>'
+    const base = recBy && recBy.get(sig(r)), isNew = !!recBy && !base, dc = base ? r[4] - base[4] : 0;
+    return '<li'+(isNew ? ' class="new"' : '')+'><span class="rn">'+n+'</span>' + img(r[6], "ri")
+      + '<span class="rs">'+(url ? '<a href="'+url+'" target="_blank" rel="noopener">'+esc(r[2])+'</a>' : esc(r[2]))
+      + (isNew ? '<span class="tag" title="The rotation of this list\'s number of record does not have this line">this build only</span>' : '')+'</span>'
       + '<span class="rw'+(r[3] ? '' : ' any')+'">'+(r[3] ? esc(r[3]) : 'Whenever available')+'</span>'
       + '<span class="rd">'+(r[7] ? '<i><b style="width:'+(r[7] / top * 100).toFixed(1)+'%"></b></i><span>'+pc(r[7])+'</span>' : '')+'</span>'
-      + '<span class="rc">'+(r[4] > 0 ? r[4] : "<1")+'</span></li>';
+      + '<span class="rc">'+(r[4] > 0 ? r[4] : "<1")+(differs ? '<small title="Casts on this build, less the casts of the number of record">'+(dc ? (dc > 0 ? "+" : "\u2212")+Math.abs(dc) : "")+'</small>' : '')+'</span></li>';
   };
-  const block = (title, rows, numbered) => !rows.length ? "" :
-    '<div class="ledger"><div class="rothead" aria-hidden="true"><span>'+(numbered ? "#" : "")+'</span><span></span><span class="rk">'+title+'</span><span>When</span>'
-    + '<span>Share of damage</span><span title="Casts in the 300-second fight, averaged over the run of record">Casts</span></div>'
-    + '<ol class="rot" aria-label="'+title+'">'+rows.map((r, i) => row(r, numbered ? i + 1 : "")).join("")+'</ol></div>';
+  const block = (title, rows, numbered) => {
+    if (!rows.length) return "";
+    const open = rotAll === rotKey, rare = numbered ? rows.filter(rotRare) : [];
+    const names = [...new Set(rare.map(r => r[2]))].join(", ");
+    const lis = rows.map((r, i) => !open && numbered && rotRare(r) ? "" : row(r, numbered ? i + 1 : "")).join("")
+      + (rare.length ? '<li class="fold"><button type="button" id="rotmore" aria-expanded="'+open+'">'
+        + (open ? 'The lines cast once or twice a fight are shown <u>hide</u>'
+                : rare.length+' more line'+(rare.length > 1 ? 's' : '')+', cast once or twice a fight: '+esc(names)+' <u>show</u>')+'</button></li>' : '');
+    return '<div class="ledger"><div class="rothead" aria-hidden="true"><span>'+(numbered ? "#" : "")+'</span><span></span><span class="rk">'+title+'</span><span>When</span>'
+      + '<span>Share of damage</span><span title="Casts in the 300-second fight, averaged over the run of record">Casts</span></div>'
+      + '<ol class="rot" aria-label="'+title+'">'+lis+'</ol></div>';
+  };
   $("rotblocks").innerHTML = block("Cooldowns", d.rows.filter(r => r[5]), false) + block("Priority", d.rows.filter(r => !r[5]), true);
+  const more = $("rotmore");
+  if (more) more.addEventListener("click", () => { rotAll = rotAll === rotKey ? "" : rotKey; drawRotation(); const m = $("rotmore"); if (m) m.focus({ preventScroll: true }); });
+  // the opener
+  const op = $("rotopen");
+  op.hidden = !(d.open && d.open.length);
+  if (!op.hidden) op.innerHTML = '<span class="ol" title="The first casts of one fight of the run. A proc can move a cast.">Opener</span>'
+    + d.open.map((g, i) => (i ? '<span class="ar">\u203a</span>' : '') + '<span class="og">'+(g[0] ? '<small>before the pull</small>' : '')
+      + g[1].map(x => '<span class="os">'+img(x[3], "oi")+esc(x[2])+'</span>').join('<span class="pl">+</span>')+'</span>').join("");
+  const gn = $("rotgone");
+  gn.hidden = !gone.length;
+  if (gone.length) gn.textContent = "In the rotation of the number of record and not on this build: " + [...new Set(gone)].join(", ") + ".";
   const rest = d.rest.map(x => esc(x[0]) + " " + pc(x[1])).concat(d.other >= 0.1 ? [(d.rest.length ? "other " : "") + pc(d.other)] : []);
   $("rotnote").innerHTML = (rest.length ? "Damage with no button of its own: " + rest.join(", ") + ". " : "")
-    + "Single target. Priority is in order: use the highest line that is available and whose condition is met; cooldowns go out as their line says. These are the lines the sim of record executed, with its casts in the 300-second fight.";
+    + (differs ? "The small number beside the casts is the difference from the number of record. " : "")
+    + "Single target. Priority is in order: use the highest line that is available and whose condition is met; cooldowns go out as their line says. The opener is the first casts of one fight of the run. These are the lines the sim of record executed, with its casts in the 300-second fight.";
   whRefresh();
 }
+// The rotation as plain text, for a chat: the opener, the cooldowns, the
+// priority list with each share of damage. Every line, the rare ones too.
+function rotText(){
+  const d = rotOf(state.build); if (!d) return "";
+  const c = shown(), lt = LIST_TYPES.find(t => t.id === state.list);
+  const dps = (c.dpsByList || {})[state.list];
+  const out = [specOf(c, state.list) + " " + c.name + ", " + (lt ? lt.label : state.list) + (c.build ? ", " + c.build.label : "") + (dps ? " (" + dps.toLocaleString("en-US") + " DPS)" : "") + ": rotation"];
+  if (d.open && d.open.length) out.push("Opener: " + d.open.map(g => (g[0] ? "(before the pull) " : "") + g[1].map(x => x[2]).join(" + ")).join(" > "));
+  const line = r => r[2] + ": " + (r[3] || "whenever available") + (r[7] ? " (" + r[7].toFixed(1) + "% of damage)" : "");
+  const cd = d.rows.filter(r => r[5]), pr = d.rows.filter(r => !r[5]);
+  if (cd.length) { out.push("Cooldowns:"); cd.forEach(r => out.push("- " + line(r))); }
+  if (pr.length) { out.push("Priority:"); pr.forEach((r, i) => out.push((i + 1) + ". " + line(r))); }
+  return out.join("\n");
+}
+$("rotcopy").addEventListener("click", () => {
+  const t = rotText(), b = $("rotcopy"); if (!t) return;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy rotation", 1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(()=>{});
+  else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); done(); }
+});
 window.drawRotation = drawRotation;
 function whRefresh(){
   if (window.$WowheadPower && window.$WowheadPower.refreshLinks) window.$WowheadPower.refreshLinks();

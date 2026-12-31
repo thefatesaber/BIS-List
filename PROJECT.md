@@ -2974,6 +2974,16 @@ Patch 393, the same evening: "Wrecking throw va dans les priorités". `PRIORITY_
 `rotationdata.js` names the abilities that stay in the Priority table whatever their casts;
 Wrecking Throw is the only one. He was asked about Shadow Word: Death in the same message and did
 not name it: it stays in Cooldowns.
+Patch 394, the same evening: the opener, the differences on a build, the folded rare lines and
+"Copy rotation" (Fate, shown the four on two examples: "je prends tout"; of the Jackhammer rule
+that keeps Raging Blow out of Fury's record: "C'est normal parce que un Jackhammer change la
+priorité"). A record gains `open`, the opener's steps `[before the pull (1 or 0), [[kind, id,
+name, icon], ...]]`, read by `rotationdata.js` from the report's sample sequence (`OPEN_STEPS`
+steps, a step one instant; `PREPULL` names the buttons kept before the pull besides those the
+rotation shows). The rest is drawn by the page from the rows: a build is compared to the record
+of its list by ability and condition (`drawRotation`), a priority line of 2 casts or fewer is
+folded (`rotRare`), and `rotText` writes the plain text. No toggle for the differences: they
+show on every build that differs from its record.
 The paragraph below is the section as patch 387 made it; its row shape is superseded.
 Rotation (2026-12-29, patch 387): not in `index.html`. `assets/rotations.js` sets
 `window.ROTATIONS`, a map from a record (`<entry id>|<list>|<build id>`, the build empty for the
