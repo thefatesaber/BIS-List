@@ -2,10 +2,10 @@
 # Legacy Thirty BiS — All-time — Warrior Fury
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git e8455ad, WoW 12.1.7.71586 hotfix 2026-12-18
-# Result           : 5,648 DPS (±2.2 / 0.040%), 20000 iterations
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 5,595 DPS (±2.2 / 0.040%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
-# Report           : 5648 - Warrior Fury.html (same folder; /r/ share links expire)
+# Report           : 5595 - Warrior Fury.html (same folder; /r/ share links expire)
 # Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 68.83 > WOHdps 22.55 > Str 15.58 > AP 15.36 > Mastery 10.01 > Crit 9.15 > Vers 8.72 > Haste 5.80
+# Stat weights (DPS): Wdps 68.85 > WOHdps 22.56 > Str 15.59 > AP 15.36 > Mastery 9.92 > Crit 9.05 > Vers 8.64 > Haste 5.60
 # ============================================================================
 
 warrior="gilgammeshh"
@@ -193,10 +193,10 @@ finger2=jeweled_signet_of_melandrus,id=134542,bonus_id=1808,ilevel=47,gem_id=718
 trinket1=chaos_talisman,id=137459,ilevel=33
 trinket2=heart_of_roccor,id=231456,ilevel=51
 main_hand=the_jackhammer,id=9423,bonus_id=6710,ilevel=33,enchant_id=1900,drop_level=30
-off_hand=annihilator,id=12798,bonus_id=6710,ilevel=33,enchant_id=1900,drop_level=30
+off_hand=annihilator,id=12798,bonus_id=6710,ilevel=13,enchant_id=1900,drop_level=30
 
 # Gear Summary
-# gear_ilvl=41.69
+# gear_ilvl=40.44
 # gear_strength=108
 # gear_stamina=88
 # gear_attack_power=6

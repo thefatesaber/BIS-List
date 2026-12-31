@@ -331,6 +331,20 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   name holding a comma in quotes; it is stored with LF. The same day the build became the list's
   record: these rows are the rows of record of `AT - Warrior Fury` since, and the rows earlier
   summaries have under `AT - Warrior Fury` are those of its build `UTB + Jackhammer` (5,369).
+- `2026-12-31 full run - means from reports.csv`: 2,416 files, run on 2026-12-31 from about 15:20
+  (`full-run-2026-12-31.zip`, cut of `d637e74`: every one of the 147 records with stat weights on in
+  folder `0 record`, and its legs in folders 1 to 4), on BracketSim's build git b7d043b, whole runs
+  of 20,000 iterations. Not BracketSim's csv, which did not come back with the reports: a table
+  written here from the 2,416 reports, a file, its report, the mean and the mean rounded. Batch Sim
+  cuts a report's name at 80 characters, so 83 reports were matched to their files by the profile
+  they print, and the two Power Infusion legs of a record by the rotation's Power Infusion line.
+  Every report prints its file's gear, consumables, talents and rotation, the trinket lines
+  BracketSim adds aside; the four Devourer records print another talent string than their files
+  (the same but for its last twelve characters) and read within 5 of their numbers. 142 of the 147
+  records read within 5 of the page, and a record's two runs within 10 of each other. One entry
+  feeds the page: `AT - Warrior Fury fix`, the stored record with Annihilator at item level 13 on
+  Fate's word (5,595; its 16 legs are the rows of record of the list's panel, on a baseline of
+  5,595). Nothing else is landed from this run.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

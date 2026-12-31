@@ -7,6 +7,14 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-31
+- [page] Fury All-Time reads 5,595: Annihilator is item level 13, not 33.
+  Fate's correction. The record's off hand was written and simmed at 33; run again at 13 in his
+  full run of the site (20,000 iterations, stat weights, git b7d043b) the list loses 53, from 5,648.
+  It stays the list's record (UTB + Jackhammer reads 5,369) and first on All-Time, above
+  Restoration (5,559). The Buff worth panel is from the 16 legs of the same run, each row within 14
+  of what it read. With a teammate's Annihilator the record reads 5,622 and UTB + Jackhammer 6,695.
+  The rest of that run changes nothing on the page: of the 147 records, 142 read within 5 of their
+  numbers and the others within 8, Fury aside.
 - [page] Fury All-Time's record is the Armor reduction build: 5,648, first on All-Time.
   On Fate's word the build with The Jackhammer and Annihilator takes the list, as the Vibroblade
   specs carry their own armor debuff in their number of record. The list as it stood (The Untamed

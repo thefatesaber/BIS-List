@@ -420,6 +420,24 @@ nothing re-read: checked field for field against the page before it. Its other t
 Not done, offered: the old record's weapons on the new record's gear and consumables, one run that
 would say how much of the 279 is Annihilator and give the best build for a raid that has the debuff.
 
+**Annihilator is item level 13 (Fate, 2026-12-31, 14:17).** "Annihilator is 13 ilvl and not 33."
+The Loot Finder link and his Sim run wrote the off hand `bonus_id=6710,ilevel=33`, and the record
+was simmed so (5,648). The stored line is now `ilevel=13`, re-run in the full run of that day:
+5,595 (5,595.3, 2.2), git b7d043b, stat weights on; record and panel landed from the entry
+`AT - Warrior Fury fix`. An Annihilator row on any list is item level 13.
+
+**The full run of 2026-12-31 (Fate, 13:59).** "A full run of all the builds and all the numbers of
+the site in one single zip": `full-run-2026-12-31.zip`, 2,416 files, every record with stat weights
+on and every leg, Augmentation with its mode line. The generator of the repo does not write the
+`0 record` folder or Augmentation yet; the lot came from a copy of it, and its 2,253 legs for the
+other 146 records are the generator's own, byte for byte. Read on its return (the table and its
+account: `list/Buff worth/README.md`): BracketSim's build is b7d043b, and it reproduces the page,
+142 records of 147 within 5 and none but Fury beyond 8. Landed from it: Fury All-Time alone. Not
+landed, and put to Fate: the other 146 records and their panels on the new build (their numbers
+would move by 0 to 8), and the 147 sets of stat weights. Open from it: the four Devourer reports
+print a talent string that differs from their files in its last twelve characters, which the
+stored reports of build d57cd60 did not do; the numbers do not move.
+
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
 build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour
