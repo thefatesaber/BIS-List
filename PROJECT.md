@@ -403,6 +403,11 @@ BracketSim's own, read off its Teammate Armor Reduction options that day: Annihi
 3 stacks, Vibroblade -90, Phantom Blade -23; Vibroblade and Annihilator do not stack (the bigger one
 counts), Phantom Blade stacks with either. The two sums (-133, -113) are added here. The note quotes
 Armor Shatter's uptime from the build's report (98.17%): read it again when the build is re-run.
+The same hour, on his word ("add a note to every armor reduction weapon"), the stacking sentences
+went under each of the 20 Vibroblade rows, after the row's Puncture Armor note where it has one (18
+rows; Survival Obtainable and Outlaw's WotLK build had none). No list wears Phantom Blade. A new
+row for one of the three weapons takes the sentences by hand: rebase_list.js carries a row's note
+with its item on a re-run, and gives a new build none.
 
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les

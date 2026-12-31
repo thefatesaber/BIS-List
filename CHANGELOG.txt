@@ -7,6 +7,11 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-31
+- [page] Every armor reduction weapon on the lists says which of them stack.
+  The note of Fury's Armor reduction build is now under each of the 20 Vibroblade rows too
+  (Survival, Enhancement, Outlaw, Subtlety and Windwalker, lists and builds), after the row's own
+  note where it has one: Annihilator and Vibroblade do not stack with each other, Phantom Blade
+  stacks with either, and the two combinations that stack. No list wears Phantom Blade.
 - [page] Fury's Armor reduction build says which armor reduction weapons stack.
   A note under its Annihilator, on Fate's asking: Annihilator (-110 armor at 3 stacks) and
   Vibroblade (-90) do not stack with each other, the bigger one counts; Phantom Blade (-23) stacks
