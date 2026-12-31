@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Obtainable — Shaman Enhancement, Non-Vibroblade build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git 0429222, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 3,015 DPS (±1.4 / 0.047%), 20000 iterations
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 3,015 DPS (±1.4 / 0.046%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3015 - Shaman Enhancement - Non-Vibroblade.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-10 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 35.73 > WOHdps 18.17 > Agi 9.56 > AP 9.06 > Mastery 5.37 > Crit 5.07 > Haste 4.91 > Vers 4.89
+# Stat weights (DPS): Wdps 35.74 > WOHdps 18.16 > Agi 9.56 > AP 9.06 > Mastery 5.36 > Crit 5.02 > Haste 4.91 > Vers 4.89
 # ============================================================================
 
 shaman="Broadcasting"

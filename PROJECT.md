@@ -432,11 +432,18 @@ on and every leg, Augmentation with its mode line. The generator of the repo doe
 `0 record` folder or Augmentation yet; the lot came from a copy of it, and its 2,253 legs for the
 other 146 records are the generator's own, byte for byte. Read on its return (the table and its
 account: `list/Buff worth/README.md`): BracketSim's build is b7d043b, and it reproduces the page,
-142 records of 147 within 5 and none but Fury beyond 8. Landed from it: Fury All-Time alone. Not
-landed, and put to Fate: the other 146 records and their panels on the new build (their numbers
-would move by 0 to 8), and the 147 sets of stat weights. Open from it: the four Devourer reports
-print a talent string that differs from their files in its last twelve characters, which the
-stored reports of build d57cd60 did not do; the numbers do not move.
+142 records of 147 within 5 and none but Fury beyond 8. Landed from it: Fury All-Time first, then, on his word
+of 18:47 ("re-land everything"), the other 146 records, their reports, stat weights and panels:
+every record and every panel row of the page is of this one run since (96 numbers move, by 1 to
+8; no rank, row or stat panel changes). How it was done, for the next time: the stored header
+re-stamped line by line and the stored body kept, but for what the report prints otherwise;
+rebase_list.js once a record; the panel rows recomputed in place from the legs, label by label;
+every row note that quotes an uptime read again in its new report (one moved, Outlaw Herald). What build b7d043b does that the earlier ones did not: it rewrites a talent string whose picks
+reach above level 30 and prints the string it was given in a comment ("talents as given (picks
+above dropped for level 30)"): the four Devourer records, whose stored profiles and page strings
+are now the rewritten one, numbers unmoved; and its talent tables name every node, so
+rotationdata.js reads Shadow Blades as taken on Subtlety (it always was: four casts a fight) and
+keys the Shadow Dance line on its fuller condition.
 
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les

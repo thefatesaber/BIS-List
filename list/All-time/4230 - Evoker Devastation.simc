@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — All-time — Evoker Devastation
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
-# Result           : 4,230 DPS (±1.4 / 0.034%), 20000 iterations
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
+# Result           : 4,230 DPS (±1.4 / 0.033%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 4230 - Evoker Devastation.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 12.12 > SP 10.89 > Haste 6.52 > Mastery 6.50 > Crit 6.46 > Vers 6.35
+# Stat weights (DPS): Int 12.12 > SP 10.89 > Haste 6.71 > Mastery 6.50 > Crit 6.46 > Vers 6.35
 # ============================================================================
 
 evoker="Fatedefile"

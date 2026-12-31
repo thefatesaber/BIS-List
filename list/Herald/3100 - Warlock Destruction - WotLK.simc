@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Destruction Warlock, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
 # Result           : 3,100 DPS (±0.8 / 0.026%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3100 - Warlock Destruction - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-30 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.99 > SP 8.93 > Mastery 5.98 > Haste 5.45 > Crit 5.07 > Vers 4.62
+# Stat weights (DPS): Int 9.98 > SP 8.93 > Mastery 5.98 > Haste 5.51 > Crit 5.13 > Vers 4.62
 # ============================================================================
 
 warlock="Fatecastr"

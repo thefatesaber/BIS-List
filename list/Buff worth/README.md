@@ -344,7 +344,12 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   records read within 5 of the page, and a record's two runs within 10 of each other. One entry
   feeds the page: `AT - Warrior Fury fix`, the stored record with Annihilator at item level 13 on
   Fate's word (5,595; its 16 legs are the rows of record of the list's panel, on a baseline of
-  5,595). Nothing else is landed from this run.
+  5,595). On his word of 18:47 ("re-land everything") the other 146 records are landed from it too:
+  since then every record of the page is a run of folder `0 record`, and every panel row of the 146
+  panels (Augmentation has none) is read off this table, each from its baseline in folder `1 raid
+  buffs` as the rows before it were: a leg off its baseline, Power Infusion from the leg with the
+  rotation line out where a record has one, Hunter's Mark computed. The rows of every summary
+  above are the history of the panels, no longer their rows of record.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has

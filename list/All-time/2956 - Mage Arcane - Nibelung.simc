@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — All-time — Arcane Mage, Nibelung build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
 # Result           : 2,956 DPS (±1.8 / 0.060%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 2956 - Mage Arcane - Nibelung.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-08 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 9.36 > SP 8.38 > Mastery 5.86 > Crit 4.53 > Vers 3.97 > Haste 3.19
+# Stat weights (DPS): Int 9.36 > SP 8.38 > Mastery 5.72 > Crit 4.40 > Vers 3.97 > Haste 3.34
 # ============================================================================
 
 mage="Fateccaster"

@@ -373,7 +373,7 @@ module.exports = {
       "On cooldown, out of stealth with Slice and Dice up",
     "shadow_dance|fight_remains<=10|target.time_to_die-remains<=9":
       "In the last 10 seconds",
-    "shadow_dance|variable.dance_condition&cooldown.secret_technique.ready|(fight_remains<=10|target.time_to_die-remains<=9)":
+    "shadow_dance|variable.dance_condition&(cooldown.secret_technique.ready&cooldown.shadow_blades.remains>=25-cooldown.secret_technique.duration)|(fight_remains<=10|target.time_to_die-remains<=9)":
       "With Secret Technique ready, out of stealth with Slice and Dice up",
     "vanish|!variable.stealth&energy>=50&!buff.subterfuge.up&combo_points<=2":
       "Out of stealth, at 50 Energy or more and 2 combo points or fewer",

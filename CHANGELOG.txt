@@ -7,6 +7,18 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-31
+- [page] Every record and every Buff worth panel is re-run: one run of the whole site, on one build.
+  Fate's full run of 31 December (2,416 files, 20,000 iterations each, BracketSim build b7d043b),
+  landed whole on his word. The 146 records besides Fury All-Time take the number, the report and
+  the stat weights of their new run: 50 keep their number, 90 move by 1 to 4 and six by 5 to 8
+  (Windwalker Herald 4,573 to 4,581 the most). No rank changes on any list, no item, gem, enchant or
+  stat panel changes. All 146 panels are read off the same run (2,215 rows, nine in ten within 3 of
+  what they read; Windwalker All-Time's Total the most, 1,426 to 1,452), and the Buff worth view
+  is dated 31 December. Three things the new build shows: Devourer's four records carry the talent
+  string BracketSim now writes for level 30 (it drops picks the old string made above 30; the
+  numbers hold); Outlaw Herald's Vibroblade note reads 84% for Puncture Armor, from 85; Subtlety's
+  Shadow Dance line is keyed on its fuller condition, same sentence. Three headers gain their stat
+  weights (they had none); two stale comment lines leave Augmentation's profile.
 - [page] Fury All-Time reads 5,595: Annihilator is item level 13, not 33.
   Fate's correction. The record's off hand was written and simmed at 33; run again at 13 in his
   full run of the site (20,000 iterations, stat weights, git b7d043b) the list loses 53, from 5,648.

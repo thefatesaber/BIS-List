@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — Herald — Beast Mastery Hunter, WotLK build
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git d57cd60, WoW 12.1.7.71263 hotfix 2026-12-02
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
 # Result           : 2,476 DPS (±0.6 / 0.024%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 2476 - Hunter Beast Mastery - WotLK.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-07 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Wdps 45.05 > Agi 8.19 > AP 7.62 > Haste 4.53 > Mastery 4.12 > Crit 4.03 > Vers 3.98
+# Stat weights (DPS): Wdps 45.04 > Agi 8.19 > AP 7.62 > Haste 4.56 > Mastery 4.12 > Crit 4.03 > Vers 3.98
 # ============================================================================
 
 hunter="Legacythirty"

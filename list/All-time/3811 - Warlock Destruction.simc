@@ -2,11 +2,11 @@
 # Legacy Thirty BiS — All-time — Warlock Destruction
 # ----------------------------------------------------------------------------
 # Engine of record : BracketSim (https://bracketsim.gg) — SimulationCraft 1210-01
-#                    git e0781a7, WoW 12.1.7.71586 hotfix 2026-12-18
+#                    git b7d043b, WoW 12.1.7.71586 hotfix 2026-12-18
 # Result           : 3,811 DPS (±0.9 / 0.023%), 20000 iterations
 #                    Patchwerk 300s, fixed length (vary_combat_length=0)
 # Report           : 3811 - Warlock Destruction.html (same folder; /r/ share links expire)
-# Simmed           : 2026-12-30 by Fate
+# Simmed           : 2026-12-31 by Fate
 #
 # BracketSim options (the full-buffed set of PROJECT.md), ticked as the report's
 # buff tables show them; this run carries every raid buff, not only its class's:
@@ -23,7 +23,7 @@
 #   Misc:          [x] Detailed SimC Report   [ ] Vary fight length
 #                  [ ] Augmentation Evoker    [x] Stat weights
 #
-# Stat weights (DPS): Int 11.26 > SP 10.13 > Mastery 6.69 > Crit 6.25 > Haste 5.91 > Vers 5.55
+# Stat weights (DPS): Int 11.26 > SP 10.13 > Mastery 6.69 > Crit 6.22 > Haste 5.87 > Vers 5.55
 # ============================================================================
 
 warlock="Fatecastr"
@@ -152,14 +152,14 @@ trinket2=gale_of_shadows,id=56462,bonus_id=6652/6710,ilevel=33,drop_level=30
 main_hand=abracadaver,id=51887,bonus_id=9051,ilevel=45,gem_id=71854/71854/71854,enchant_id=2669
 
 # Gear Summary
-# gear_ilvl=41.67
-# gear_stamina=101
-# gear_intellect=198
-# gear_spell_power=30
-# gear_crit_rating=70
-# gear_haste_rating=92
-# gear_mastery_rating=117
-# gear_versatility_rating=50
+# gear_ilvl=41.60
+# gear_stamina=98
+# gear_intellect=197
+# gear_spell_power=31
+# gear_crit_rating=87
+# gear_haste_rating=73
+# gear_mastery_rating=115
+# gear_versatility_rating=55
 # gear_armor=48
 warlock.soul_shards=0
 warlock.default_pet=imp
