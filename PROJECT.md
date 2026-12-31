@@ -396,6 +396,14 @@ weapon). Bloodclot Band holds one gem here (`bonus_id=1808`), where the All-Time
 Depths ring two (above, Two sockets on the item-level-51 jewellery): put to Fate before the push,
 he kept it ("one gem only"), so this build is the second place the one-gem reading shows.
 
+**Which armor reduction weapons stack (Fate, 2026-12-31).** "I need you to add a note that not
+every armor reduction weapons stacks and show the possible combination that stacks." The note is the
+`why` of the Annihilator row of Fury All-Time's Armor reduction build. Its rule and figures are
+BracketSim's own, read off its Teammate Armor Reduction options that day: Annihilator -110 armor at
+3 stacks, Vibroblade -90, Phantom Blade -23; Vibroblade and Annihilator do not stack (the bigger one
+counts), Phantom Blade stacks with either. The two sums (-133, -113) are added here. The note quotes
+Armor Shatter's uptime from the build's report (98.17%): read it again when the build is re-run.
+
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
 build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour

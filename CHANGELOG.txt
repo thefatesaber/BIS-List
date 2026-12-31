@@ -7,6 +7,13 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-31
+- [page] Fury's Armor reduction build says which armor reduction weapons stack.
+  A note under its Annihilator, on Fate's asking: Annihilator (-110 armor at 3 stacks) and
+  Vibroblade (-90) do not stack with each other, the bigger one counts; Phantom Blade (-23) stacks
+  with either. The combinations that stack are Annihilator + Phantom Blade (-133) and Vibroblade +
+  Phantom Blade (-113). The figures and the rule are BracketSim's (its Teammate Armor Reduction
+  options); the build's batch agrees: on its own Annihilator a teammate's adds 25 and Phantom Blade
+  311. The note also gives Armor Shatter's time on the target in the build's report, 98%.
 - [page] Fury All-Time gains an Armor reduction build: 5,648 with The Jackhammer and Annihilator.
   Fate's build, from his Loot Finder run (bracketsim.gg/r/QxHbW3cqRY, 5,644) and his Sim run of the
   set (r/5gqZsbiSH4, 5,647): The Jackhammer in the main hand and Annihilator in the off hand, both
