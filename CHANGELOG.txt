@@ -7,6 +7,12 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2026-12-30
+- [page] Windwalker All-Time's two Buff worth panels are measured on the one-gem rings.
+  32 runs, 16 for the record (5,126) and 16 for its Non-Vibroblade build (4,684). No row moves by
+  more than 0.3 of a point. On the record, Total is worth 1,426 (it was 1,467), Consumables 676
+  (684), Skyfury 320 (332) and Power Infusion 177 (174); on the build, Total 1,325 (1,339),
+  Consumables 615 (610), Skyfury 307 (301) and Annihilator with Phantom Blade 1,571 (1,608).
+- [repo] list: the summary of those 32 runs is filed.
 - [page] Windwalker All-Time's Non-Vibroblade build reads 4,684 (it read 4,775): one gem on each ring.
   The build follows its record, on Fate's yes: Band of the Abyssal Lord and Bloodclot Band hold one
   Adept Lava Coral each, with no Socket Proc badge. The run is the build's baseline in the evening's

@@ -291,6 +291,17 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   All-Time, 4,669 on its Non-Vibroblade build, 4,785 and 4,464 on Obtainable, 4,468, 4,365, 4,149
   and 4,025 on Herald), and the gear, talents and consumables of server58's link jsJWS6XiXq on the
   All-Time record's character (4,743).
+- `2026-12-30 timewalking jewellery one socket - summary.csv`: 647 files, run on 2026-12-30 from
+  19:05 (git e0781a7). No panel is fed by it. Every neck and ring of Black Temple Timewalking and of
+  the Blackrock Depths anniversary raid, at item level 51 with one gem, tried one at a time in ring
+  1, ring 2 and the neck of the 27 All-Time records (Augmentation aside), each against a baseline
+  of its record; the two Windwalker baselines, their rings cut to one gem, are the runs of record
+  of `AT - Monk Windwalker` (5,126) and its Non-Vibroblade build (4,684).
+- `2026-12-30 windwalker all-time one gem - summary.csv`: 32 files, run on 2026-12-30 about 20:20
+  (git e0781a7), the 16 legs of `AT - Monk Windwalker` and of `AT - Monk Windwalker -
+  Non-Vibroblade` on their one-gem records. These 32 rows are the rows of record of the two entries,
+  in place of those of the summary below. The csv came with CRLF and two file names holding a comma
+  in quotes; it is stored with LF.
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has
