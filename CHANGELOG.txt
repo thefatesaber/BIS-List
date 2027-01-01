@@ -6,6 +6,19 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2027-01-01
+- [page] Buff worth gains "With max armor reduction": every physical record and build, ranked.
+  Asked by Fate. A full-width chart in the Buff worth view, before the three armor charts and in
+  its Jump to row: each record and build a teammate's Annihilator and Phantom Blade move by 1% or
+  more, with its number, what it reads with both on the boss (-133 armor) and the gain, sorted by
+  the second number. It lists the builds, which the other charts do not: with the debuffs brought
+  by teammates the build without its own armor weapon passes its record on Fury, Windwalker,
+  Outlaw, Survival and Enhancement (Fury UTB + Jackhammer 5,370 to 7,062, first of 30 on
+  All-Time). A set that wears Vibroblade or Annihilator says so. It follows the List and Sort
+  controls; the WotLK view lists the WotLK builds. Nothing is simmed for it: the second number
+  is the number of record plus the row "Armor: Annihilator + Phantom Blade" of the same panel,
+  from the full run of 31 December.
+
 ## 2026-12-31
 - [page] Every record and every Buff worth panel is re-run: one run of the whole site, on one build.
   Fate's full run of 31 December (2,416 files, 20,000 iterations each, BracketSim build b7d043b),

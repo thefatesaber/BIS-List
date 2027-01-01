@@ -717,6 +717,17 @@ main.ov > :not(#overview):not(#buffs){display:none !important}
 .bwrow .v{font-size:12px; color:var(--parchment); font-family:var(--mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
 .bwrow.missing .bar{background:transparent}
 .bwrow.missing .v{color:var(--dim)}
+.bwchart.wide{grid-column:1 / -1}
+.bwchart.wide .bwrows{--lab:250px}
+.bwrow.ar{grid-template-columns:var(--lab) 6ch minmax(0,1fr) 9ch 15ch}
+.bwrow.arh{color:var(--dim); font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:2px}
+.bwrow.arh span{text-align:right; white-space:nowrap} .bwrow.arh span:first-child, .bwrow.arh span.mid{text-align:left}
+.bwrow.ar .n0{font-size:12px; color:var(--dust); font-family:var(--mono); font-variant-numeric:tabular-nums; text-align:right}
+.bwrow.ar .g{font-size:12px; color:var(--dust); font-family:var(--mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.bwrow.ar .bar i.base{opacity:.85}
+.bwrow.ar .bar i.gain{left:var(--w0); width:var(--wg); opacity:.4}
+.bwrow.ar .nm small.own{color:var(--dim)}
+@media (max-width:720px){ .bwchart.wide .bwrows{--lab:172px} .bwrow.ar{grid-template-columns:var(--lab) minmax(0,1fr) 9ch 6ch} .bwrow.ar .n0, .bwrow.arh .h0{display:none} .bwrow.ar .g .d{display:none} .bwrow.ar .nm small{display:inline} .bwrow.ar .nm small.own{display:none} }
 .bwkeyall{display:flex; flex-wrap:wrap; gap:6px 16px; color:var(--dim); font-size:12px; margin:14px 2px 0}
 .bwkeyall i{display:inline-block; width:14px; height:9px; vertical-align:middle; margin-right:6px; background:repeating-linear-gradient(135deg, var(--dust) 0 4px, transparent 4px 6px)}
 @media (max-width:520px){ .bwrows{--lab:112px} .bwrow .nm small{display:none} .bwrow .nm b .cl{display:inline} }
@@ -1044,7 +1055,7 @@ const CONFIG = {
   patch: "12.1.0 (Midnight)",
   bracket: "Level 30",
   // Bump on every data change — a sim-derived list with no date can't be trusted.
-  updated: "2026-12-31",
+  updated: "2027-01-01",
   // The day the Buff worth rows were measured, every record in one batch; the Buff worth
   // view states it. Move it when the board is measured again.
   buffWorthDate: "2026-12-31",
@@ -3453,6 +3464,48 @@ const BW_CHARTS = [
   ["Weapon Oil", "weapon oil, casters"],
   ["Potion", ""], ["Flask", ""], ["Food", ""]
 ];
+/* With max armor reduction (Fate, 2027-01-01): every record and build of the
+   list in view that a teammate's Annihilator and Phantom Blade move by 1% or
+   more, as its number and as what it reads with both on the boss. The second
+   number is the number of record plus its own row "Armor: Annihilator +
+   Phantom Blade"; a caster's row reads 0 and is left out. Unlike the charts
+   around it, it lists the builds too: the build without its own armor weapon
+   is the one a raid that brings the debuffs wants. The WotLK view lists the
+   Herald lists' WotLK builds.                                              */
+const AR_BUFF = "Armor: Annihilator + Phantom Blade";
+const AR_OWN = { 9485: "Vibroblade", 12798: "Annihilator" };
+function armorRanking(K, L, sort){
+  const out = [];
+  for(const c of CLASSES){
+    if(c.hidden) continue;
+    const add = (b, dps, rows, bw) => {
+      const r = (bw || []).find(x => x.buff === AR_BUFF); if(!r || !dps || r.pct < 1) return;
+      const own = (rows || []).map(x => AR_OWN[x.wowhead]).find(Boolean);
+      out.push({ c, b, dps, gain: r.dps, pct: r.pct, own, href: "#" + classSlug(c) + "/" + specSlug(c, L) + "/" + L + (b ? "/" + b.id : "") });
+    };
+    if(K !== WOTLK) add(null, (c.dpsByList || {})[L], (c.lists || {})[L], bwOf(c, L));
+    for(const b of buildsOf(c, L)) if((K === WOTLK) === /^wotlk/.test(b.id)) add(b, b.dps, b.rows, b.buffWorth);
+  }
+  if(!out.length) return "";
+  const max = Math.max(...out.map(e => e.dps + e.gain));
+  const list = sort === "val" ? out.slice().sort((a, b) => (b.dps + b.gain) - (a.dps + a.gain))
+                              : out.slice().sort((a, b) => (a.c.name + specOf(a.c, L) + (a.b ? a.b.label : "")).localeCompare(b.c.name + specOf(b.c, L) + (b.b ? b.b.label : "")));
+  return '<section class="bwchart wide" id="%ID%" tabindex="-1" aria-label="With max armor reduction"><h3>With max armor reduction'
+    + '<small>each number of record, and the same profile with a teammate\'s Annihilator and Phantom Blade on the boss (-133 armor)</small>'
+    + '<small>'+out.length+' records and builds</small></h3>'
+    + '<div class="bwrows"><div class="bwrow ar arh"><span>'+(sort === "val" ? "By DPS with both" : "By spec")+'</span><span class="h0">Number</span><span class="mid"></span><span>With both</span><span>Gain</span></div>'
+    + list.map(e => {
+        const w0 = e.dps / max * 100, wg = e.gain / max * 100;
+        const what = e.b ? e.b.label : "record";
+        return '<div class="bwrow ar" style="--cc:'+e.c.color+'"><a class="nm" href="'+e.href+'"><i class="dot"></i><b>'+esc(specOf(e.c, L))+'</b><small>'+esc(what)+'</small>'
+          + (e.own ? '<small class="own">own '+esc(e.own)+'</small>' : '')+'</a>'
+          + '<span class="n0">'+e.dps.toLocaleString()+'</span>'
+          + '<span class="bar" title="'+e.dps.toLocaleString()+' as listed, '+(e.dps + e.gain).toLocaleString()+' with both debuffs"><i class="base" style="--w:'+w0.toFixed(1)+'%"></i><i class="gain" style="--w0:'+w0.toFixed(1)+'%; --wg:'+wg.toFixed(1)+'%"></i></span>'
+          + '<span class="v">'+(e.dps + e.gain).toLocaleString()+'</span>'
+          + '<span class="g"><span class="d">+'+e.gain.toLocaleString()+' </span>'+e.pct.toFixed(1)+'%</span></div>';
+      }).join('')
+    + '</div><p class="bwkey">The lighter end of a bar is what the two debuffs add. "own Vibroblade" or "own Annihilator": the set already keeps an armor debuff up, so a teammate\'s adds less. Annihilator and Vibroblade do not stack; Phantom Blade stacks with either.</p></section>';
+}
 function renderBuffs(){
   const K = VIEW_IDS.includes(state.bwlist) ? state.bwlist : "alltime", L = viewList(K);
   const specs = CLASSES.filter(c => !c.hidden && viewBw(c, K));
@@ -3464,6 +3517,7 @@ function renderBuffs(){
   const shared = {}; specs.forEach(c => { const s = specOf(c, L); shared[s] = (shared[s] || 0) + 1; });
   const SHORT = { "Death Knight": "DK", "Demon Hunter": "DH" };
   for(const [buff, sub0, only] of BW_CHARTS){
+    if(buff === AR_BUFF){ const ar = armorRanking(K, L, sort); if(ar){ idx.push('<button type="button" class="bwjump" data-bwjump="'+charts.length+'">With max armor reduction</button>'); charts.push(ar.replace("%ID%", "bwc"+charts.length)); } }
     const sub = buff === "Flask" && elixir ? "or the elixir a record runs in its place" : sub0;
     const rows = specs.filter(c => !only || only.includes(c.id)).map(c => {
       const own = viewBw(c, K);

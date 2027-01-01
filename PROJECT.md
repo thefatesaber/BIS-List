@@ -445,6 +445,15 @@ are now the rewritten one, numbers unmoved; and its talent tables name every nod
 rotationdata.js reads Shadow Blades as taken on Subtlety (it always was: four casts a fight) and
 keys the Shadow Dance line on its fuller condition.
 
+**With max armor reduction (Fate, 2027-01-01).** "All melee build with the max armor reductions to
+know how much it would affect their DPS", then, shown the table from the full run, "I need that
+info to be displayed on the site". The Buff worth view has a full-width chart of that name
+(`armorRanking` in `index.html`): every record and build of the list in view whose row "Armor:
+Annihilator + Phantom Blade" is 1% or more, as its number, that number plus the row, and the gain.
+It reads the panels and holds no data of its own, so it follows every re-run. "Max" is the two
+teammates' debuffs BracketSim lets stack, Annihilator and Phantom Blade (-133); his words left
+open whether he meant the specs wearing the weapons themselves, and he took the teammates' reading.
+
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
 build pour arms, unholy et retribution qui utilisent jackhammer soient complètement retirer pour
