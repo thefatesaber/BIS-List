@@ -349,7 +349,8 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   panels (Augmentation has none) is read off this table, each from its baseline in folder `1 raid
   buffs` as the rows before it were: a leg off its baseline, Power Infusion from the leg with the
   rotation line out where a record has one, Hunter's Mark computed. The rows of every summary
-  above are the history of the panels, no longer their rows of record.
+  above are the history of the panels, no longer their rows of record. Augmentation's panel, added on
+  2027-01-01, is read off the same table (`AT - Evoker Augmentation`, baseline 1,985).
 - `2026-12-30 windwalker - summary.csv`: 136 files, run from 17:22 to 17:35 on 2026-12-30
   (`windwalker-2026-12-30.zip`), on BracketSim's build git e0781a7. Whole runs of 20,000 iterations,
   their means the csv's numbers (three means a report prints at a half are finer figures the csv has
