@@ -523,6 +523,22 @@ item in PROF_WEAR: its list says "Professions assumed: Engineering (to wear the 
 wears an "Engineer only" badge. validate.js holds PROF_WEAR to the game data's skill line through
 SKILL_PROF, and fails an item with a skill line that the page does not name.
 
+**Restoration Druid, listed on 2027-01-02.** Fate passed two All-Time runs that day, both on his
+druid Promoting: "Resto Druid All time non nibelung" (bracketsim.gg/r/QCCswRShH5, 3,595) and "Resto
+Druid Nibelung All Time" (bracketsim.gg/r/AhW7xjGFqY, 4,013). Restoration Druid is the 29th listed
+spec and carries All-Time alone: validate.js names it in LISTS_CARRIED beside Augmentation, and the
+line goes or changes with the lists he builds for it. It is a healer's spec listed for its damage,
+as Restoration Shaman is: the druid stands in Moonkin Form, a talent of its class tree, and casts
+Wrath, Starsurge and Moonfire, the list SimulationCraft plays for the spec by default. As on the
+other casters the record is the build without Nibelung and the Nibelung build carries "RNG ceiling"
+(ruling of 2026-11-05). A link is not a run of record: the two lists ran again in Batch Sim on his
+character, without the `enchant=6crit` the links carried on the helm's line (Open rulings, the stone
+token), and those runs are the numbers, 3,559 and 3,975. Mastery has no weight on it, Restoration's
+mastery being healing, and Skyfury is worth nothing to its record. make_batch.py gives it Arcane
+Intellect, as Balance. Its Buff worth rows were measured on 2027-01-02, not with the board of
+2026-12-31: CONFIG.buffWorthOtherDay says so and the Buff worth view prints it, until the board is
+measured again.
+
 ## Open rulings
 
 - Health-timeline standard (which curve, if any, ever becomes benchmark): CLOSED 2026-12-09 on
@@ -2853,6 +2869,24 @@ SKILL_PROF, and fails an item with a skill line that the page does not name.
   build reads 4,775, 32 above the link's 4,743, so the build keeps its gear. Not looked at, and
   left: the link's consumables on the site's gear, its helm and gloves beside the site's rings, and
   whether another pick should move with the rotation.
+- The stone token beside BracketSim's own stones (2027-01-02): RULED the same day, its run to come.
+  Six records still carry a stone token on the head line: Havoc `enchant=6crit`, Arms and Unholy
+  `enchant=3crit`, on All-Time and Obtainable (Standing rulings, Head is the proxy slot: 3 crit a
+  stone, written when SimC could not compute a weapon stone at 30). BracketSim models the stones
+  itself, 12 damage and 4 crit each (read on Subtlety's off hand, above), and that crit is in the
+  run: on the stored reports of Havoc, Windwalker and Assassination the profile's `gear_crit_rating`
+  is 8 over the crit its gear rows print (two stones), and 4 over on Arms (one). So on the six the
+  stones' crit is counted twice. No other record carries a token, and lint_profiles.js (T12) still
+  accepts one. It came to light on 2027-01-02: the links Fate passed that day carried
+  `enchant=6crit` on Wastewalker Helm, as Havoc's All-Time record stores the helm, and it made the
+  Windwalker link read 35 over the record (Wave workflow, the batch of 2027-01-02). Measured in that
+  batch, each record as stored and without its token, one run each: Havoc 3,130 and 3,098 on
+  All-Time, 3,029 and 2,997 on Obtainable; Arms 3,496 and 3,483, 3,263 and 3,251; Unholy 3,433 and
+  3,418, 3,166 and 3,151 (32, 32, 13, 12, 15 and 14 DPS). No rank moves on either list without it.
+  Asked with the go for Restoration Druid whether the six should be corrected, Fate answered "Yes,
+  send me the runs". Taking it off means the six records and their six Buff worth panels run again,
+  96 files (the lot `six-records-without-token.zip`); the six keep their numbers until that run
+  lands, and lint_profiles.js then stops accepting a token.
 
 Closed: A (per-spec confirmed; Dragonspine resolved universal by two-log
 convergence — 3.5 and 2.7 both retired for 3.2), B (public), the rogue
@@ -5324,6 +5358,60 @@ overflow, the Rankings row reading 5th at 5,232, 4th at 4,902, 3rd at 4,573 and 
 goes out by a push from the working session on Fate's go. With it, every item of server58's message
 is on the site or answered: the eleven Obtainable links matched the page, the revert was patch 388,
 Demonology patch 389, Feral and Destruction patch 390, Windwalker this one.
+
+The batch of 2027-01-02: Restoration Druid, a Windwalker link and the stone token. Fate passed three
+BracketSim links at 03:00, each a whole run of that night on one of his characters, on git b7d043b,
+the build of every record: Restoration Druid's All-Time list without Nibelung (QCCswRShH5, 3,594.6)
+and with it (AhW7xjGFqY, 4,013.1) on Promoting, and "Wastewalker simmed higher for WW with Vibro"
+(MdRdQYLRdm, 5,210.8) on Fateruler. Each was read in the cloud browser, its share page for the gear
+and its full report for the build, the talents and the printed profile (a link's report cannot be
+filed: the shell does not reach bracketsim.gg). The Windwalker link is the All-Time record (5,176)
+with three things changed, Wastewalker Helm, Flask of Endless Rage and Skewered Eel, on the record's
+talents; its Gear table prints "enchant: { +6 Crit }" on the helm. The druid's two links hold one
+talent string and differ by the staff (Abracadaver at 45, Nibelung at 47) and the boot enchant
+(Precision, Haste); the first prints `enchant=6crit` on its head line and names its second ring
+`bloodoath_signet` beside the id of Ritual Commander's Ring. The token explained the Windwalker link
+before any run: at the link's own crit weight (8.63 a point) 6 crit is 52 DPS, and 5,211 less 52 is
+under the record, as the 272 runs of 2026-12-30 had the helm, the flask and the food. The lot
+`resto-druid-and-tests.zip` (60 files, sha256
+d7420787a0842bbd0b0642a8ed949068018122ac7cd752037bb75184cdc3fe94) was cut the same night on a
+scratch copy of the tree in which the spec existed (a provisional entry, the two profiles under
+Balance's option boxes, Arcane Intellect for the spec in make_batch.py), so that the repository's
+generator wrote the druid's 30 legs as it writes any record's: folder `0 record`, the two runs of
+record with stat weights; folders 1 to 4, the legs; folder `5 tests`, 28 runs that change one thing
+each (Windwalker's record, the link as run, the link without the token and the record with the helm
+alone, three runs of each; the druid's two links as run; its boot enchants crossed; and Havoc, Arms
+and Unholy on All-Time and Obtainable as stored and without their token). The lot was read back
+before it left against sources other than the scripts that wrote it: the links' item links slot by
+slot, the first link's printed profile line by line (two lines differ, the token and the ring's
+name), the generator's baselines and the stored records. Fate ran it from 10:42 to 10:44. 60 whole
+runs of 20,000 iterations on git b7d043b, none with an error, each on the roster's character of its
+class, each report printing its file; the only notes are the known ones (Mystic Touch on a monk's
+target and Chaos Brand on a Havoc's with their boxes unticked, a food printed under another name on
+six runs). The druid: 3,558.9 (its baseline leg 3,558.8) and 3,974.6 with Nibelung (3,976.5); the
+links as run 3,593.4 and 4,011.3, within 2 of what they read that night; Haste on the record's feet
+3,553.0, Precision on the Nibelung build's 3,974.6. Windwalker: record 5,180.0, 5,180.9 and 5,179.3;
+link as run 5,212.9, 5,216.5 and 5,207.3; link without the token 5,163.4, 5,166.0 and 5,162.4;
+record with the helm 5,169.5, 5,168.8 and 5,163.8. The six records as stored read within 2 of their
+numbers of record. Landed from it, on Fate's go: the two stored runs (each profile is what its
+report prints under the header, region and server written, by the rule that rebuilds Balance's
+stored file from its report byte for byte), the entry druid_restoration after druid_balance (its
+fields that no run gives taken from Balance: colour, the Consumables panel, the rows of the Buff
+worth panel, the Power Infusion row's note being the plain one since this rotation has no line of
+its own for it), the list and the build through rebase_list.js (15 rows each, every source carried
+from a row the page had, no SOURCE? to write), the two panels by the panel rule from the batch's csv
+numbers, and the share image, redrawn from the project's source (claude/share-image.svg) by the
+method its header gives: the same drawing with 28 is the repository's file byte for byte, and the
+new one differs from it in 315 pixels, all inside the digit's box. Windwalker is not touched. The
+six records keep their token until the run of their correction lands: Fate ruled it with the go
+(Open rulings). Checked before the go: the dataset by entry id (28 entries as they were, one new);
+validate.js (1,277 rows, 29 specs), lint_profiles.js (0 errors and 0 warnings on 149 profiles),
+sharepages.js (178 pages), rotationdata.js (1,364 lines for 149 records), gamedata.js and
+talentdata.js (31 strings, all legal level-30 builds) on the tree and on a fresh clone with and
+without core.autocrlf; the generator on the tree; and the page in Chrome at 1,400, 1,024, 768, 390
+and 320 px with no script error and no sideways overflow: the druid's list and its Nibelung build,
+its address without a list and on the two lists it lacks (which open Feral's), Balance's and Feral's
+views, Rankings (18th at 3,559), the Buff worth view and the home view.
 
 Until 2026-10-22 (Raidbots):
 

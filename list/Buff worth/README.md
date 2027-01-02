@@ -376,6 +376,32 @@ character provides; a mage's precombat `arcane_intellect` line is removed as wel
   each build without Vibroblade: Batch Sim wrote `-2` on the second, and the csv names each file's
   report. A record run and its baseline leg, two runs of one file, are 2.6 to 7.3 apart:
   Windwalker's runs scatter by as much.
+- `2027-01-02 resto druid and tests - summary.csv`: 60 files, run from 10:42 to 10:44 on 2027-01-02
+  (`resto-druid-and-tests.zip`), on BracketSim's build git b7d043b. Whole runs of 20,000 iterations,
+  their means the csv's numbers, every run checked against its file and on the roster's character of
+  its class (Promoting 36, Fateruler 12, Fateberserkr, gilgammeshh and Asimiir 4 each); the csv came
+  with 61 CRLF pairs and is stored with LF. Folder `0 record` holds Restoration Druid's two runs of
+  record on All-Time (stat weights on), `AT - Druid Restoration` 3,559 and `AT - Druid Restoration -
+  Nibelung` 3,975, and folders `1 raid buffs`, `2 consumables`, `3 total and power infusion` and `4
+  armor` their 30 legs, 15 a record: the rows of record of the two panels. The files are the list of
+  two links Fate passed that day (bracketsim.gg/r/QCCswRShH5, 3,595, and /r/AhW7xjGFqY, 4,013, both
+  on Promoting), the first link's profile as its report printed it with three things changed:
+  `enchant=6crit` off the head line, region and server written, and the second ring named
+  `ritual_commanders_ring` (the links wrote `bloodoath_signet` beside id 178781); the Nibelung files
+  change the staff and the boot enchant, as the second link does. They were written by the generator
+  on a copy of the tree that held the spec, before the spec was on the page. Folder `5 tests` holds
+  28 runs without stat weights. `WW test A` to `D`, three runs each, are Windwalker's All-Time
+  record as stored (5,180, 5,181, 5,179), the link bracketsim.gg/r/MdRdQYLRdm as it was run, with
+  Wastewalker Helm carrying `enchant=6crit`, Flask of Endless Rage and Skewered Eel (5,213, 5,216,
+  5,207), the same without the token (5,163, 5,166, 5,162) and the record with the helm alone
+  (5,169, 5,169, 5,164). `RD test E` and `F` are the druid's two links as they were run, with the
+  token (3,593 and 4,011); `G` is the record with Haste on the feet (3,553) and `H` the Nibelung
+  build with Precision (3,975). `Token test` is Havoc, Arms and Unholy on All-Time and Obtainable,
+  each as stored and without the `6crit` or `3crit` of its head line: 3,130 and 3,098, 3,029 and
+  2,997; 3,496 and 3,483, 3,263 and 3,251; 3,433 and 3,418, 3,166 and 3,151. A monk's runs show
+  Mystic Touch and a Havoc's Chaos Brand on the target with the box unticked, each its own; six
+  Windwalker runs print the food under another name, as before. The longest report name is 82
+  characters and is cut at 80; no two meet.
 
 A multi-actor file (every entry as a co-actor under single_actor_batch) was tried and
 rejected on 2026-11-09: in a many-actor sim SimC switches Chaos Brand and Mystic Touch

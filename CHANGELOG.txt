@@ -6,6 +6,78 @@ index.html. Every commit that modifies index.html adds its own dated
 entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
+## 2027-01-02
+- [page] Restoration Druid joins the All-Time list, 18th of 29: 3,559, and 3,975 with Nibelung.
+  The 29th spec, on All-Time alone, from the two runs Fate passed on 2 January
+  (bracketsim.gg/r/QCCswRShH5 and /r/AhW7xjGFqY, both on his druid Promoting) and ran again in Batch
+  Sim the same morning. The druid fights in Moonkin Form, which its class tree gives it: Wrath is
+  60% of the damage, Starsurge 32% and Moonfire 8%, with Berserking and Volcanic Potion as its
+  cooldowns. The record is 18th of 29 on All-Time, between Balance (3,597) and Arms (3,496), and the
+  eleven records under it each move down a place.
+  The list is Balance's leather set turned to Intellect and critical strike. Eleven of its fifteen
+  items are on Balance's All-Time list or its Nibelung build; Wastewalker Helm, Amnesia,
+  Stitchflesh's Misplaced Signet and Ritual Commander's Ring take the head, the neck and the two
+  rings. Brilliant Crimson Spinel fills every socket but three (the helm's meta gem and its
+  Culminating Blasphemite, and a Deadly Ruby on the neck), with Mark of the Claw on the neck, Accord
+  of Critical Strike on both rings and Precision on the feet. The consumables are Balance's:
+  Volcanic Potion, Flask of Distilled Wisdom, Severed Sagefish Head and Superior Wizard Oil. Stat
+  weights: Intellect 10.33, spell power 9.27, critical strike 5.87, versatility 5.22, haste 2.88;
+  mastery has none, Restoration's mastery being healing.
+  The Nibelung build holds Nibelung in place of Abracadaver and Haste in place of Precision on the
+  feet: 3,975, 416 over the record, the widest gap of the eleven Nibelung builds on All-Time, under
+  the same "RNG ceiling" tag. The two boot enchants were crossed in the same batch: the record reads
+  6 less with Haste and the Nibelung build the same with Precision, so each keeps the enchant it
+  came with.
+  The runs as passed carried `enchant=6crit` on the helm's line, the token that once stood for the
+  crit of two weapon stones on a melee list (read on the first link's profile; the second reads
+  within 2 of a run that has it). It has no place on a caster with an oil, and the runs of record
+  are without it. The links as they were run read 3,593 and 4,011 in the same batch, 34 and 36 more.
+  Both Buff worth panels are measured, 30 runs: Total is worth 665 on the record and 683 with
+  Nibelung, and Skyfury adds nothing to the record, mastery being of no use to its damage. The Buff
+  worth view names the day of these runs beside the board's (31 December); both are on BracketSim's
+  build git b7d043b.
+  The page's two descriptions say 29 specs and the share image is redrawn with 29
+  (assets/og.png?v=5). Three share pages are added, 178 in all. An address of a list the spec does
+  not have opens Feral's, the class's best spec there, as Augmentation's do.
+- [repo] list: Restoration Druid's two runs of record and the batch's summary are filed.
+  `list/All-time/3559 - Druid Restoration` and `3975 - Druid Restoration - Nibelung`, profile and
+  report: each profile is what its report prints under the header, with region and server written.
+  The files Fate ran are the first link's profile as its report printed it, less the token, with the
+  second ring named for its item (the links wrote `bloodoath_signet` beside the id of Ritual
+  Commander's Ring, which is what was simmed); the Nibelung file differs by its staff and its boot
+  enchant, as the second link does, and the two links hold the same talents. `list/Buff
+  worth/2027-01-02 resto druid and tests - summary.csv` is the batch's summary, 60 runs
+  (`resto-druid-and-tests.zip`, run from 10:42 to 10:44). 149 records, 83 lists and 66 builds, every
+  one a run on git b7d043b.
+- [repo] The batch's tests, none on the page: Windwalker's helm, and a token on six records.
+  Windwalker: the third link Fate passed ("Wastewalker simmed higher for WW with Vibro",
+  bracketsim.gg/r/MdRdQYLRdm, 5,211 on Fateruler) is the All-Time record with Wastewalker Helm,
+  Flask of Endless Rage and Skewered Eel, and its helm line carries the same `enchant=6crit`. Three
+  runs of each: the record as stored 5,179 to 5,181; the link as it was run 5,207 to 5,216; the link
+  without the token 5,162 to 5,166; the record with the helm alone 5,164 to 5,169. The token is
+  worth 48, the helm reads 13 under Frayed Scoundrel's Cap and the link's three changes 16 under the
+  record, which stands.
+  The token: Havoc, Arms and Unholy still carry it on All-Time and Obtainable (`6crit`, `3crit`,
+  `3crit`) beside BracketSim's own stones, which give 4 crit each: on four stored reports the gear's
+  crit total is 8 over the sum of its rows with two stones and 4 over with one. Run as stored and
+  without it, All-Time then Obtainable: Havoc 3,130 and 3,098, 3,029 and 2,997; Arms 3,496 and
+  3,483, 3,263 and 3,251; Unholy 3,433 and 3,418, 3,166 and 3,151. Asked with the go, Fate ruled
+  that the six lose it (PROJECT.md, Open rulings): they keep their numbers until the run of that
+  correction lands, and no rank would move.
+- [repo] The tools learn the new spec; two sentences and two icons for its rotation.
+  validate.js names druid_restoration in LISTS_CARRIED (All-Time alone) and gives it Intellect as
+  main stat; make_batch.py gives it Arcane Intellect as its raid buff, as Balance. rotationtext.js
+  says when its potion and its Moonfire go out, rotationicons.json holds the icons of Wrath (5176)
+  and Starsurge (197626) as WoWAnalyzer's table has them, and assets/rotations.js is rebuilt: 1,364
+  lines for 149 records. index.html gains CONFIG.buffWorthOtherDay: a spec whose Buff worth rows
+  were measured on another day than the board's, which the Buff worth view names with its day.
+  README.md says 29 specs.
+- [repo] PROJECT.md: the listing of Restoration Druid, the ruling on the token, the batch.
+  Standing rulings: Restoration Druid, listed on All-Time alone, a healer's spec listed for its
+  damage. Open rulings: the stone token beside BracketSim's own stones, the six records' numbers and
+  Fate's ruling that they lose it. Wave workflow: the batch of 2027-01-02, what each link was, what
+  was run and what was checked.
+
 ## 2027-01-01
 - [page] Buff worth shows every build as one stacked bar: no buffs, raid buffs, consumables, armor.
   Asked by Fate, from the picture made for him the same evening. The chart "Every build, fully

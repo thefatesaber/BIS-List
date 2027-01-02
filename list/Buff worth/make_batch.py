@@ -6,7 +6,7 @@ ROOT = __import__("os").path.dirname(__import__("os").path.dirname(__import__("o
 FIRE = {"shaman","shaman_elemental","mage_fire","warlock","warlock_demonology","warlock_destruction","evoker"}
 INT = {"mage","shaman","priest","warlock","evoker","demonhunter"}
 # Primary-stat buff by spec where it differs from the class (the page's PRIMARY map)
-INT_SPEC = {"druid_balance": True, "demonhunter_havoc": False, "shaman_enhancement": False}
+INT_SPEC = {"druid_balance": True, "druid_restoration": True, "demonhunter_havoc": False, "shaman_enhancement": False}
 OWN = {"mage":"Arcane Intellect","warrior":"Battle Shout","shaman":"Skyfury","druid":"Mark of the Wild"}
 RAID = ["Arcane Intellect","Battle Shout","Blessing of the Bronze","Mark of the Wild","Power Word: Fortitude","Skyfury","Drums of Fury","Chaos Brand","Mystic Touch","Hunter's Mark","Bleeding","Power Infusion"]
 WORLD = ["Fengus' Ferocity","Slip'kik's Savvy","Flame Cap","Icecrown Citadel buff","Plague Stream (Plague Scientist)","Adventurer's Journal"]

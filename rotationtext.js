@@ -199,6 +199,12 @@ module.exports = {
     "use_items|buff.eclipse.up":
       "During Eclipse",
   },
+  "druid_restoration": {
+    "potion|!buff.prowl.up&!buff.shadowmeld.up":
+      "At the pull",
+    "moonfire|refreshable&time_to_die>12":
+      "When it can be refreshed",
+  },
   "shaman": {
     "healing_rain,line_cd=17|": "Every 17 seconds, for Acid Rain",
     "flame_shock|dot.flame_shock.refreshable":

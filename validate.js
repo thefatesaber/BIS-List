@@ -21,6 +21,8 @@ const LISTS = ["alltime", "obtainable", "herald"];
 const LISTS_CARRIED = new Map([
   ["evoker_augmentation", { lists: ["alltime"],
      why: "Augmentation is listed on All-Time alone, the one list Fate has built it for (his word, 2026-12-11)" }],
+  ["druid_restoration", { lists: ["alltime"],
+     why: "Restoration Druid is listed on All-Time alone, the one list sent for it (two runs on Promoting, passed by Fate 2027-01-02)" }],
 ]);
 // Engine of a list's number, off its prov stamp. BracketSim is the engine of
 // record since 2026-10-22; a Raidbots number stands, tagged, until its list
@@ -710,7 +712,7 @@ const MAIN_STAT = {
     paladin: "Strength",
     deathknight: "Strength", deathknight_unholy: "Strength",
     hunter: "Agility", hunter_survival: "Agility", hunter_beast_mastery: "Agility",
-    druid: "Agility", druid_balance: "Intellect",
+    druid: "Agility", druid_balance: "Intellect", druid_restoration: "Intellect",
     rogue: "Agility", rogue_assassination: "Agility", rogue_subtlety: "Agility",
     monk: "Agility",
     demonhunter: "Intellect", demonhunter_havoc: "Agility",
