@@ -7,6 +7,16 @@ entry to this file — CHANGELOG.txt is the single canonical changelog,
 served by the site and linked from the header.
 
 ## 2027-01-01
+- [page] Buff worth shows every build as one stacked bar: no buffs, raid buffs, consumables, armor.
+  Asked by Fate, from the picture made for him the same evening. The chart "Every build, fully
+  buffed, with max armor reduction" takes the place of the morning's "With max armor reduction":
+  every list and build of the list in view, casters too (51 on All-Time), each bar built from its
+  own panel: the set with no raid buff and no consumable, what the raid buffs add, what the
+  consumables add (the number on the site), then what a teammate's Annihilator and Phantom Blade
+  add, ranked by that last number, with the three numbers beside it. Power Infusion is not in the
+  bar: it was never run together with the armor debuffs. Augmentation gets its Buff worth panel,
+  which the chart needs, from its 16 legs of the full run (Total 422, Consumables 204; armor and
+  Power Infusion 0).
 - [page] Buff worth gains "With max armor reduction": every physical record and build, ranked.
   Asked by Fate. A full-width chart in the Buff worth view, before the three armor charts and in
   its Jump to row: each record and build a teammate's Annihilator and Phantom Blade move by 1% or

@@ -453,6 +453,14 @@ Annihilator + Phantom Blade" is 1% or more, as its number, that number plus the 
 It reads the panels and holds no data of its own, so it follows every re-run. "Max" is the two
 teammates' debuffs BracketSim lets stack, Annihilator and Phantom Blade (-133); his words left
 open whether he meant the specs wearing the weapons themselves, and he took the teammates' reading.
+The same evening he asked for "a visual of all the build together with all the buffs and armor
+reduction", was sent three pictures (one a list) and, of the All-Time one, "add this one to the
+site": the chart became "Every build, fully buffed, with max armor reduction", every list and
+build as a stacked bar (number less Total; Total less Consumables; Consumables; the armor row),
+casters included, in place of the first. It follows the List control like the rest of the view,
+so Obtainable, Herald and the WotLK builds have theirs; he named All-Time alone. Power Infusion is
+out of the bar on purpose: no run has it with the armor debuffs. Augmentation's All-Time panel was
+added for it, from its legs of the full run, with Devastation's labels.
 
 **The Jackhammer is off Retribution, Arms and Unholy (2026-12-30).** These three All-Time lists are
 on Bonereaver's Edge and carry no build with The Jackhammer. Fate, 2026-12-30: "Je veux que les
